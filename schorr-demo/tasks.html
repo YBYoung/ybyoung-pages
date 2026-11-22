@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Schorr Platform</title>
+<style>
+/* The access-code screen. The page itself is stored encrypted below and can only be read with the code. */
+:root { --bg: #F6F7F9; --card: #FFFFFF; --ink: #0B1020; --body: #4A5565; --line: #E2E6EB; --teal: #0F766E; --bad: #B4235A; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0E1318; --card: #151C23; --ink: #EEF2F6; --body: #A9B4C0; --line: #26313C; --teal: #4FC7B8; --bad: #F07AAE; color-scheme: dark } }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Inter, sans-serif; display: grid; grid-template-rows: auto 1fr; }
+header { padding: 14px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); background: var(--card); font-weight: 700; font-size: 14px; }
+header span { color: var(--body); font-weight: 500; margin-left: 8px; }
+main { display: grid; place-items: center; padding: 24px 16px; }
+.card { width: 100%; max-width: 400px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 32px; text-align: center; }
+h1 { margin: 0; font-size: 19px; font-weight: 700; }
+p { margin: 8px 0 0; color: var(--body); font-size: 14px; }
+input { margin-top: 20px; width: 100%; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink); padding: 12px 8px; text-align: center; font: 600 19px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; }
+input:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+button { margin-top: 12px; width: 100%; border: 0; border-radius: 6px; background: var(--ink); color: var(--bg); padding: 12px; font: 600 15px inherit; cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.err { color: var(--bad); font-size: 13px; min-height: 20px; margin-top: 10px; }
+.fine { font-size: 12.5px; margin-top: 14px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>Schorr Architects<span>Platform plan</span></header>
+<main>
+  <form class="card" id="f" autocomplete="off" hidden>
+    <h1>Access Code Required</h1>
+    <p>Enter the access code you were sent with this link.</p>
+    <input id="c" inputmode="text" autocapitalize="characters" spellcheck="false" aria-label="Access code" placeholder="e.g. K7MX-3QTP-9HBN" maxlength="14">
+    <button id="b" type="submit" disabled>Open demo</button>
+    <div class="err" id="e" role="alert"></div>
+    <p class="fine">This page is encrypted. It opens only with your code, and stays open until you close this tab.</p>
+  </form>
+</main>
+<script id="d" type="application/json">{"g":"client","s":"XFDrbk4f+GGJjSCi3MHPxA==","n":600000,"iv":"wR0VHeHerg+fqAwB","ct":"TizhJLQ0hv78kBaEFZUWseQmzNGY1Pvy6WkgIrdkQEd7/SCYJXh89tTUdslfLLz8B0nIogc5gvhevqd18fEkVcPm3q9K2Nzou4w/ia3IpDXeE80E6Aob1Fs11MX3v3eOWTVt3vORS9f/eu56rBK6s0zAOOQsC8dt2VUJq240DxL+xwEufn4XSRc6FhaPBf5XFzeMWEsGNmzT0+zCcB5INu1Mo/GfpT/ukDeulOnY509FAOuL+Haccwc63CnIpDMCDlzcuqulKah2v9+0ZFvcgOlrzHaOTJFrGx367XXULUcss/ZVSeoOLY8m6lMuUAwQPj9bFnLQEWvsJsm4Meis874uo4Zm/BEDLX00PalWQ0H8mhAI0DeMJoT/rdi2tO5rmUkR6BGNpfE4lZIFj+2OuMFpDMNI/LMhxRQ6rpwW08cBBe68Zg2EYhWOPER2GwlJGBTYKZwPzBs7kgXsUUWKWk3XnK5DZN+0Ch9Vi8sfd5X4BbjcTtfx0yrWClFCcnQQH8AN6oUk4xBIfCOQpcmWNARZAMEDURcW5k4OT7zfAsRfxt5v/doxNQwTMB8zH1wesG2LH4LHiAjCJ2G2kWja9v6W10SBC5gB9et7BK259uhdNlPJ"}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('d').textContent), KEY = 'fp-key-' + D.g;
+  var f = document.getElementById('f'), c = document.getElementById('c'), b = document.getElementById('b'), e = document.getElementById('e');
+  var un = function (s) { var r = atob(s), a = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) a[i] = r.charCodeAt(i); return a; };
+  var b64 = function (a) { var s = ''; for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); };
+  var clean = function (v) { return v.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g, '').slice(0, 12); };
+  var fails = 0;
+
+  function open(raw) {   // raw = the 32-byte key
+    return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt'])
+      .then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: un(D.iv) }, k, un(D.ct)); })
+      .then(function (buf) {
+        try { sessionStorage.setItem(KEY, b64(new Uint8Array(raw))); } catch (x) {}
+        var html = new TextDecoder().decode(buf);
+        // Swap the whole document only once this screen has finished loading; earlier, the page would be mixed into it.
+        var swap = function () { document.open(); document.write(html); document.close(); };
+        if (document.readyState === 'complete') swap(); else window.addEventListener('load', swap);
+      });
+  }
+  function derive(code) {
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits'])
+      .then(function (k) { return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: un(D.s), iterations: D.n, hash: 'SHA-256' }, k, 256); });
+  }
+  function ask() { f.hidden = false; c.focus(); }
+
+  if (!window.crypto || !crypto.subtle) { f.hidden = false; c.disabled = true; e.textContent = 'This browser cannot open protected pages. Please use a current version of Chrome, Edge, Safari or Firefox.'; return; }
+  var saved = null; try { saved = sessionStorage.getItem(KEY); } catch (x) {}
+  if (saved) open(un(saved).buffer).catch(function () { try { sessionStorage.removeItem(KEY); } catch (x) {} ask(); }); else ask();
+
+  c.addEventListener('input', function () {
+    var v = clean(c.value); c.value = v.replace(/(.{4})(?=.)/g, '$1-'); b.disabled = v.length !== 12; e.textContent = '';
+  });
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var v = clean(c.value); if (v.length !== 12) return;
+    var label = b.textContent; b.disabled = true; c.disabled = true; b.textContent = 'Checking...';
+    var wait = new Promise(function (r) { setTimeout(r, Math.min(8000, 400 * Math.pow(2, fails))); });   // each wrong try waits longer
+    wait.then(function () { return derive(v); }).then(open).catch(function () {
+      fails++; b.textContent = label; c.disabled = false; b.disabled = false; e.textContent = 'Incorrect code. Please try again.'; c.select();
+    });
+  });
+})();
+</script>
+</body>
+</html>
