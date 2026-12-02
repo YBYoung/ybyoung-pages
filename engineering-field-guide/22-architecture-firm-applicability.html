@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Applying the research to an architecture firm | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 22 of 25</p><h1>Applying the research to an architecture firm</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#picture-the-drawing-register-and-the-drawing">Picture the drawing register and the drawing</a><a href="#foundational-concepts-and-scope">Foundational concepts and scope</a><a href="#working-map-for-discovery">Working map for discovery</a><a href="#competing-approaches-and-what-changes-the-decision">Competing approaches and what changes the decision</a><a href="#risks-in-order-of-consequence-and-timing">Risks in order of consequence and timing</a><a href="#worked-example-tools-and-audit-method">Worked example, tools and audit method</a><a href="#betterqueries-reuse-further-reading-and-unresolved-questions">BetterQueries reuse, further reading and unresolved questions</a><a href="#sources">Sources</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#picture-the-drawing-register-and-the-drawing">Picture the drawing register and the drawing</a><a href="#foundational-concepts-and-scope">Foundational concepts and scope</a><a href="#working-map-for-discovery">Working map for discovery</a><a href="#competing-approaches-and-what-changes-the-decision">Competing approaches and what changes the decision</a><a href="#risks-in-order-of-consequence-and-timing">Risks in order of consequence and timing</a><a href="#worked-example-tools-and-audit-method">Worked example, tools and audit method</a><a href="#betterqueries-reuse-further-reading-and-unresolved-questions">BetterQueries reuse, further reading and unresolved questions</a><a href="#sources">Sources</a></nav></details><article class="prose">
+<h2 id="executive-summary">Executive summary</h2>
+<p>Start discovery with three business events. A principal changes a phase fee, an employee corrects time after approval, and the accountant receives a partial payment. Ask the responsible person to show how each event appears in the current records, what may change after month-end, who can see it and who can correct it. These events distinguish a project planning tool, an accounting integration and a system that could safely authorize money movement. <a href="https://www.sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">SEI architecture evaluation</a> · <a href="https://www.aia.org/sites/default/files/2025-12/AIA_BestPractices_Budgetingkeyperformanceindicators.pdf" rel="external">AIA financial indicators</a></p>
+<h2 id="picture-the-drawing-register-and-the-drawing">Picture the drawing register and the drawing</h2>
+<p>A project manager can record that drawing A-12, revision C, was issued on Friday. The drawing register describes the issue. The PDF contains the actual drawing. A dashboard may count it as one of the month's issued drawings. Three places can refer to the same fact while doing different jobs. If someone types a new date into the dashboard, the register, PDF and dashboard could tell three different stories.</p>
+<p>Ask who has authority to change the issue date, who can mark the drawing superseded, and what someone opening Friday's project record should see next year. In engineering, choosing the <strong>system of record</strong> means identifying the authoritative home for each fact. The analogy has a limit. A drawing register entry cannot by itself reconstruct a missing PDF. Software needs both the file and its matching version history. <a href="14-backups-and-disaster-recovery.html">Document and recovery considerations</a></p>
+<h2 id="foundational-concepts-and-scope">Foundational concepts and scope</h2>
+<p>The brief establishes a small architecture firm, an integrated operational platform, sensitive information and financial calculations. It leaves the contracting entities, headcount, workload, current software editions, document classifications, chart of accounts, accounting basis, jurisdictions, recovery budget and support staffing open. An <strong>authoritative record</strong> is the one an authorized person can correct. A <strong>projection</strong> is a derived view that can be rebuilt from authoritative records. A <strong>cutoff</strong> fixes which events count for a report. Treat all ownership assignments below as interview hypotheses.</p>
+<h2 id="working-map-for-discovery">Working map for discovery</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Business fact</th>
+<th>Candidate authority and permitted changes</th>
+<th>Other consumers</th>
+<th>Hard question or failure to exercise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client, contacts and billing identity</td>
+<td>The person responsible for customer relationship management (CRM) maintains the relationship and contacts. Accounting controls billing legal name and tax settings if it is the book of record.</td>
+<td>Project setup and invoice preparation use IDs and an explicit mapping.</td>
+<td>A client renames, merges, or has several payers. Matching by display name can send a bill to the wrong entity.</td>
+</tr>
+<tr>
+<td>Project, phase, task, schedule</td>
+<td>Project manager changes the operational record within assigned projects. Baseline fee and approved changes carry dates and approvals.</td>
+<td>Time tracking uses stable phase IDs. Forecasts read a dated schedule.</td>
+<td>A phase closes while a timesheet is being submitted. Define allowed transitions and whether late work is an adjustment.</td>
+</tr>
+<tr>
+<td>Time, rate and labor cost</td>
+<td>Employee submits time. An authorized reviewer approves corrections. Payroll or finance owns a dated rate schedule.</td>
+<td>Billing and profitability consume the approved version in the client's chosen units.</td>
+<td>A person changes rate mid-period. A project manager can view hours, while cost detail may require another permission.</td>
+</tr>
+<tr>
+<td>Project drawings and issued files</td>
+<td>Identify the existing document control system. Record project, revision, status, file identity and release authority.</td>
+<td>Tasks link to a specific issue or the current working revision as appropriate.</td>
+<td>An issued drawing is superseded. A historical invoice or approval still needs the original revision.</td>
+</tr>
+<tr>
+<td>Invoices, credits, cash receipts and allocations</td>
+<td>If existing accounting software is the ledger, the official list of posted transactions, an operations user may propose a draft. Accounting approves posting and corrections.</td>
+<td>Receivables and dashboards read posted IDs, allocations and an as-of timestamp.</td>
+<td>Payment is split across two invoices, reversed, refunded or carried unapplied. A deposit alone cannot establish which invoice was settled.</td>
+</tr>
+<tr>
+<td>Forecast, profitability and solvency views</td>
+<td>Owner and accountant agree what each metric covers. Management owns scenarios and assumptions.</td>
+<td>Executives see source coverage, currency, formula version and period.</td>
+<td>A profitable project may coincide with inability to cover payroll. The client must define liquidity measures, balance-sheet measures and expert escalation.</td>
+</tr>
+</tbody>
+</table></div>
+<p>File version and financial policy examples are proposed discovery cases. A software interface can distribute these records whether modules share a deployment or communicate over a network. <a href="https://martinfowler.com/bliki/BoundedContext.html" rel="external">Domain boundaries</a> · <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/change-data-capture.html" rel="external">Intuit change capture</a></p>
+<h2 id="competing-approaches-and-what-changes-the-decision">Competing approaches and what changes the decision</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Advantage in this setting</th>
+<th>Disadvantage and failure mode</th>
+<th>Decision evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Configure an existing professional services or accounting product</td>
+<td>Vendor maintains packaged workflows. Could meet billing or timesheet needs immediately.</td>
+<td>Custom contracts, exports, permissions or revision histories may be awkward or unavailable.</td>
+<td>Make the vendor demonstrate a late correction, full export and departure of an administrator on fictitious records. Price migration, seats, storage, integrations and exit.</td>
+</tr>
+<tr>
+<td>Keep current systems and build a read-only reporting layer</td>
+<td>Lower risk to existing posting and collections. Shadow comparison is easy to reverse.</td>
+<td>Conflicting identifiers and stale feeds may make a polished dashboard misleading.</td>
+<td>Inspect source identifiers, extraction permissions, historical limits and reconciliation results by project.</td>
+</tr>
+<tr>
+<td>Build integrated operations with a separate accounting authority</td>
+<td>Project and time workflows can match the firm closely. Existing accounting controls can stay in use.</td>
+<td>Ownership disputes and retry behavior require sustained engineering and operating capacity.</td>
+<td>Agree on a writer for each fact, cost a missed-event recovery, prove a duplicate delivery changes the ledger once.</td>
+</tr>
+<tr>
+<td>Build and operate the accounting book as well</td>
+<td>Full control of unusual financial workflows and historical detail.</td>
+<td>Introduces responsibility for posting, controls, close, corrections, retention and support.</td>
+<td>An accountant and experienced engineer would need to demonstrate the specific unmet need, financial controls, maintenance capacity and comparative cost.</td>
+</tr>
+<tr>
+<td>Separate services with independent databases</td>
+<td>Isolation or independent scaling may help a confirmed document-processing or reporting workload.</td>
+<td>Frequent cross-service approval and recovery increase dependency on operators.</td>
+<td>Show measured interference, a data boundary, a maintainer and an acceptable stale-data policy.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Confidence is moderate for trying simpler ownership boundaries first. These choices are reversible at very different costs. The selection depends on demonstrations, data and contracts. Government procurement guidance supports considering reuse and the full lifecycle. Its public-sector policies have no automatic force here. <a href="https://www.gov.uk/guidance/the-technology-code-of-practice" rel="external">Government Digital Service guidance</a> · <a href="https://www.martinfowler.com/bliki/MicroservicePrerequisites.html" rel="external">Fowler on service operating costs</a></p>
+<h2 id="risks-in-order-of-consequence-and-timing">Risks in order of consequence and timing</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Preliminary classification</th>
+<th>Candidate decision</th>
+<th>Evidence the owner can request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critical, before migration</td>
+<td>Data rights, permitted locations and tools, identity mapping, originals, retention, recovery and opening balances</td>
+<td>Signed scope, field mapping with rejected rows, ID-based reconciliation, encrypted isolated restore and a person who can repeat it.</td>
+</tr>
+<tr>
+<td>Critical, before production use</td>
+<td>Cross-project access, pay-rate visibility, invoice ownership, corrections, double posting and incident authority</td>
+<td>Role matrix exercised through each relevant surface, independent period comparison, duplicate/reversal case, who can pause posting.</td>
+</tr>
+<tr>
+<td>High, before broader deployment</td>
+<td>Peak timesheet entry and simultaneous close, accessibility, stale exports, support coverage and a vendor outage</td>
+<td>Measure complete user journeys under realistic overlap. Record fallback, account ownership and how staff catch up without replaying charges.</td>
+</tr>
+<tr>
+<td>Medium, appropriate for future development</td>
+<td>More dashboards, specialized read models, performance tuning or broader automation</td>
+<td>First quantify the time saved, freshness needed, operating cost, and expected business benefit.</td>
+</tr>
+<tr>
+<td>Low, unnecessary for the current project on known facts</td>
+<td>Multi-region writes, a service per module, or a general event platform purely for possible scale</td>
+<td>Revisit if contractual recovery objectives, team independence or measured demand justify those costs.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Timing overlaps. A pilot that handles real payroll data reaches the confidential-data decision even if the team calls it staging. The thresholds for downtime, slow queries, accounting tolerances and materiality belong to the customer and responsible specialists. <a href="https://asvs.owasp.org/" rel="external">OWASP verification standard</a> · <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" rel="external">NIST recovery guide</a> · <a href="https://sre.google/workbook/implementing-slos/" rel="external">Google SRE on objectives</a></p>
+<h2 id="worked-example-tools-and-audit-method">Worked example, tools and audit method</h2>
+<p>Use the fictitious hours and dollars in <a href="01-executive-summary.html">the executive summary</a>. Reclassifying two of the principal's indirect hours to a project during the same 40 paid hours raises project hours to 42 of 80, or 52.5%. Project cost rises by $180 to $1,860 of $4,800, or 38.75%. The costing workbook and application should agree on both dates and both measures. Preserve the original result for a closed report if that is the adopted policy. An export review should also ask whether a project-level total lets one employee's wage be inferred. <a href="https://www.aia.org/sites/default/files/2025-12/AIA_BestPractices_Budgetingkeyperformanceindicators.pdf" rel="external">AIA budgeting example</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">OWASP authorization guidance</a></p>
+<p>An accountant can author the reference sheet. A project lead can confirm the approvals. A reviewer can check read-only exports, recorded actor and timestamp, the displayed result, and a repeated delivery. Use synthetic data until permissions and handling are agreed. If one system wins a comparison automatically, discrepancies in that system become invisible. The reviewer owns a list of differences, explanations, approvals and reruns. <a href="09-testing-and-verification.html">Independent testing</a> · <a href="https://www.gao.gov/products/gao-05-858" rel="external">Migration case study</a></p>
+<h2 id="betterqueries-reuse-further-reading-and-unresolved-questions">BetterQueries reuse, further reading and unresolved questions</h2>
+<p>Reuse the interview script, evidence record and risk language. For a future client, repeat ownership mapping and financial definitions with their staff. Revisit technology and isolation when the business model or team changes. Specific the firm approval roles, accounting edition and project hierarchies remain unresolved. The <a href="25-open-questions.html">question register</a> identifies who can answer and what decision each answer changes. The <a href="report.html">master report</a> explains how the evidence fits together.</p>
+<h2 id="sources">Sources</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Author or organization</th>
+<th>Publication or version</th>
+<th>Evidence and limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.aia.org/sites/default/files/2025-12/AIA_BestPractices_Budgetingkeyperformanceindicators.pdf" rel="external">Budgeting key performance indicators</a></td>
+<td>Michael A. Webber, American Institute of Architects</td>
+<td>Part 2, publication date not confirmed</td>
+<td>Direct and total labor relationships, illustrative architecture-firm indicators. Individual firm policy may differ.</td>
+</tr>
+<tr>
+<td><a href="https://www.sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">Architecture Tradeoff Analysis Method</a></td>
+<td>Rick Kazman, Mark Klein and Paul Clements, SEI</td>
+<td>2000-08-01</td>
+<td>Identify stakeholder scenarios and competing quality goals. Proposed small-team adaptation.</td>
+</tr>
+<tr>
+<td><a href="https://www.gov.uk/guidance/the-technology-code-of-practice" rel="external">Technology Code of Practice</a></td>
+<td>UK Government Digital Service</td>
+<td>2021, updated 2026-10-29</td>
+<td>Design, buy, reuse and lifecycle questions. Public-sector procurement context.</td>
+</tr>
+<tr>
+<td><a href="https://www.gao.gov/products/gao-05-858" rel="external">Navy ERP modernization</a></td>
+<td>U.S. Government Accountability Office</td>
+<td>2005-09-29</td>
+<td>Independent review identifies conversion and system-interface risks. Scale differs sharply from the firm.</td>
+</tr>
+<tr>
+<td><a href="https://www.martinfowler.com/bliki/MicroservicePrerequisites.html" rel="external">Microservice prerequisites</a></td>
+<td>Martin Fowler</td>
+<td>2014-08-28</td>
+<td>Operating capabilities needed by distributed services. Practitioner judgment.</td>
+</tr>
+</tbody>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="23-engineering-glossary.html">Engineering glossary</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

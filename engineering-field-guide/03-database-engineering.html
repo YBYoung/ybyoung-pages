@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Database engineering | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 03 of 25</p><h1>Database engineering</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#foundations-and-why-they-matter">Foundations and why they matter</a><a href="#example-schema-and-review">Example schema and review</a><a href="#engine-and-operating-model-comparisons">Engine and operating-model comparisons</a><a href="#transactions-concurrency-and-failure-modes">Transactions, concurrency and failure modes</a><a href="#operating-and-auditing-a-schema">Operating and auditing a schema</a><a href="#sources-and-further-reading">Sources and further reading</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#foundations-and-why-they-matter">Foundations and why they matter</a><a href="#example-schema-and-review">Example schema and review</a><a href="#engine-and-operating-model-comparisons">Engine and operating-model comparisons</a><a href="#transactions-concurrency-and-failure-modes">Transactions, concurrency and failure modes</a><a href="#operating-and-auditing-a-schema">Operating and auditing a schema</a><a href="#sources-and-further-reading">Sources and further reading</a></nav></details><article class="prose">
+<h2 id="executive-summary">Executive summary</h2>
+<p>Picture a project binder. Its cover has the permanent job number. Every timesheet and invoice inside refers to that number, even after the client changes the job's name. A database can enforce that link and refuse a timesheet whose job number does not exist. Unlike a physical binder, a database can have two people filing changes at the same instant. The design must say what happens then. A database decision should survive a demonstration of simultaneous approvals, a repeat import and recovery to a known balance. A relational database stores related facts in tables. It is a strong candidate when the firm needs to combine records and enforce rules about their links. SQLite can be viable behind a single application server when few people need to save changes at the same instant. PostgreSQL, MySQL/InnoDB and SQL Server each deserve evaluation against the actual workflow, hosting terms and available support. No benchmark or binding price was obtained for the firm. Confidence in any particular engine selection is <strong>medium or lower</strong>. <a href="https://sqlite.org/whentouse.html" rel="external">Appropriate uses for SQLite</a> <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-introduction.html" rel="external">InnoDB introduction</a> <a href="https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide?view=sql-server-ver17" rel="external">Transaction locking and row versioning</a> <a href="https://www.postgresql.org/docs/current/transaction-iso.html" rel="external">Transaction isolation</a></p>
+<h2 id="foundations-and-why-they-matter">Foundations and why they matter</h2>
+<p>Structured Query Language (SQL) is a common language for asking a relational database a question or requesting a change. A database <em>engine</em> stores and retrieves data. A <em>server</em> runs that engine as a separate service for clients. SQLite embeds the engine in the application. Picture one spreadsheet row per project. A database table has records (rows) and named attributes (columns). Each column can require a type, such as a calendar date or a number. A primary key identifies one row, much like a job number identifies one project even if two projects share a name. A foreign key in a child record, such as a timesheet's project number, refers to the identifier of a parent record, such as an existing project. A unique constraint rejects duplicate keys. A check constraint can require a row's minutes to be positive. Required values need a non-null constraint too. Referential integrity means a child can only point to an existing, eligible parent as defined by the key. Most document stores center records around grouped documents, and key-value stores optimize access by key. Classification alone does not establish durability or transaction guarantees. <a href="https://sqlite.org/whentouse.html" rel="external">Appropriate uses for SQLite</a> <a href="https://www.postgresql.org/docs/current/ddl-constraints.html" rel="external">Constraints</a> <a href="https://www.mongodb.com/docs/manual/core/transactions/" rel="external">Transactions</a> <a href="https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/" rel="external">Persistence</a></p>
+<h2 id="example-schema-and-review">Example schema and review</h2>
+<p>Illustrative model for discussion. PK means primary key. FK means foreign key. A composite key identifies something by a combination, such as accounting company and invoice number. The same invoice number could legitimately exist in two companies. Record how many records may be linked (cardinality), whether the link is required (optionality), units, sensitivity, owner and historical behavior in a data dictionary, a dated reference explaining what each field means. Keep the definitions agreed with the accountant alongside the entity diagram.</p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Entity and identity</th>
+<th>Relationships and question the design must answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client, Contact, ClientContact</td>
+<td>A contact can move organizations or represent more than one. Link with role and effective dates if required. Display names seldom identify real people uniquely.</td>
+</tr>
+<tr>
+<td>Project, Phase, Task</td>
+<td>Project has a client. A phase belongs to a project and tasks have phases. If a task stores both IDs, a composite FK can prevent a phase from a different project.</td>
+</tr>
+<tr>
+<td>Employee, Assignment, Timesheet, TimeEntry</td>
+<td>Assignment joins employees and projects. A timesheet groups entries by employee and period. Entries reference eligible work, store duration units, approval and revision. A FK only proves a referenced row exists. A separate rule verifies eligibility on the work date.</td>
+</tr>
+<tr>
+<td>FeeVersion, RateVersion, Expense</td>
+<td>Project fees may be amended and labor rates are effective-dated. Record currency and precision, approval and effective time. Link expenses to source document and phase.</td>
+</tr>
+<tr>
+<td>Invoice, InvoiceLine, Payment, Allocation</td>
+<td>A payment can settle several invoices and an invoice can receive several payments. Allocation joins them with amount/currency. An issued invoice retains the bill-to details, rate and terms used when issued.</td>
+</tr>
+<tr>
+<td>Forecast, ForecastLine</td>
+<td>Record as-of date, assumption set, formula version and input references. Preserve separate forecast, committed fee and posted facts.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Normalization means recording each fact once at the level it describes. An employee who logs time on 50 projects still has one employee identity. Denormalization deliberately stores a copy or calculation for performance or history. An issued line's contracted rate is a historical fact. A cached sum of today's project hours is a derived value requiring refresh. A <em>view</em> is a named query. A <em>materialized view</em> stores results and can become stale between refreshes. An index maps search keys to data, speeding particular lookups while consuming space and adding write work. Stored procedures run named operations in the engine. A trigger runs automatically on a database event. Both can centralize rules across writers but can hide behavior from application reviewers and complicate portability. <a href="https://www.postgresql.org/docs/current/sql-createtrigger.html" rel="external">PostgreSQL triggers</a> <a href="https://www.postgresql.org/docs/current/xproc.html" rel="external">User-defined procedures</a> <a href="https://www.postgresql.org/docs/current/ddl-constraints.html" rel="external">Constraints</a> <a href="https://www.postgresql.org/docs/current/rules-materializedviews.html" rel="external">Materialized views</a> <a href="https://www.postgresql.org/docs/current/using-explain.html" rel="external">Using EXPLAIN</a></p>
+<p>Column types also encode intent. Use a date for a project deadline, an unambiguous instant for a payment receipt, a duration for time worked, and explicit currency and scale for amounts. SQLite stores REAL as approximate binary floating point. For a currency with cents, one option is to store $12.34 as 1,234 whole cents. Computations that need fractions of a cent require an explicit precision and rounding rule. PostgreSQL offers an exact numeric type. Independently verify rounding at the contractual boundary. <a href="https://sqlite.org/floatingpoint.html" rel="external">SQLite floating-point numbers</a> <a href="https://www.postgresql.org/docs/current/datatype-numeric.html" rel="external">PostgreSQL numeric types</a></p>
+<p>A <em>join</em> matches records through shared keys. To read project hours, match each authorized project to its phases and approved time entries, then add up the entries for that project and period. Keep expense totals separate until both have been added up.</p>
+<p><strong>Try it.</strong> A project has two time entries of one hour each and three expenses of $10 each. What belongs on the summary? <strong>Answer.</strong> Two hours and $30. A careless query that pairs every time entry with every expense produces six rows. Adding those columns gives six hours and $60. Ask to see the five original records and the report totals, then remove one expense in a test copy. The hours should stay at two.</p>
+<p>To record a payment against two invoices, use a transaction, a group of changes that succeed or fail together. Check available balance under concurrency, create allocations, update the audit record and commit together. Verify totals by summing the original allocation records through an independently prepared report. <a href="https://www.postgresql.org/docs/current/transaction-iso.html" rel="external">Transaction isolation</a> <a href="https://www.postgresql.org/docs/current/ddl-constraints.html" rel="external">Constraints</a></p>
+<h2 id="engine-and-operating-model-comparisons">Engine and operating-model comparisons</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Integrity, security and concurrency</th>
+<th>Performance, scaling and operator work</th>
+<th>Cost, backup and suitability question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQLite</td>
+<td>Local file permissions and application authorization. Check FK enforcement on each connection. Transactions that commit related edits as a group, one writer per database at a time</td>
+<td>Low setup, fast local reads, limited simultaneous writes. Avoid direct access to a shared file over unreliable networks</td>
+<td>No separate server bill. Own secure live-backup procedure and restore. Trial single-host write contention, file protection and failover. <a href="https://sqlite.org/whentouse.html" rel="external">Appropriate uses for SQLite</a> <a href="https://www.sqlite.org/foreignkeys.html" rel="external">Foreign key support</a></td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>SQL constraints, roles, row security and multiple versions of records so readers and writers can often work at the same time. Inspect the actual isolation level</td>
+<td>Rich joins and plans, extensions, indexes and replication. The database needs housekeeping to reclaim space, capacity for connections and planned upgrades</td>
+<td>Open-source engine, self-managed or paid managed hosting. Base backups and transaction logs support timed recovery. Shortlist if reporting and cross-row integrity dominate. <a href="https://www.postgresql.org/docs/current/ddl-constraints.html" rel="external">Constraints</a> <a href="https://www.postgresql.org/docs/current/transaction-iso.html" rel="external">Transaction isolation</a> <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" rel="external">Row security policies</a> <a href="https://www.postgresql.org/docs/current/continuous-archiving.html" rel="external">Continuous archiving</a></td>
+</tr>
+<tr>
+<td>MySQL with InnoDB</td>
+<td>Atomic commits, locks on individual records, foreign keys and rules for which committed version readers see. Check engine, SQL mode and selected isolation</td>
+<td>Mature server and indexing. Evaluate actual join plans, deadlock behavior and operator experience</td>
+<td>Community engine or commercial service. Quote backup retention, recovery from the history of database changes (the binary log) and support for the chosen offering. Credible relational alternative. <a href="https://dev.mysql.com/doc/refman/8.4/en/point-in-time-recovery.html" rel="external">MySQL point-in-time recovery</a> <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-introduction.html" rel="external">InnoDB introduction</a> <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html" rel="external">Amazon RDS user guide</a></td>
+</tr>
+<tr>
+<td>SQL Server / Azure SQL</td>
+<td>Can lock records for conflicting edits or allow readers to see an earlier committed version. Permissions and supported features vary by deployment</td>
+<td>Relational reporting and established Microsoft administration. Configure concurrency and query monitoring</td>
+<td>Microsoft offers bundled capacity or separately sized processing and storage. Backup storage and retention can change the bill. <a href="https://learn.microsoft.com/en-us/azure/azure-sql/database/purchasing-models" rel="external">Azure SQL purchasing models</a> Managed and self-managed restore options differ. Test with the client's existing identity/reporting and licensing arrangements. <a href="https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide?view=sql-server-ver17" rel="external">Transaction locking and row versioning</a> <a href="https://learn.microsoft.com/en-us/azure/azure-sql/database/automated-backups-overview?view=azuresql" rel="external">Automated backups in Azure SQL Database</a></td>
+</tr>
+<tr>
+<td>MongoDB</td>
+<td>Atomic single-document writes and supported multi-document transactions. Choose which records to keep together inside one document and which to link by identifier</td>
+<td>Good fit for reading a document-shaped aggregate. Joins, integrity across documents and repeated data need explicit design</td>
+<td>Community/service and managed commercial options. Price backup separately. Demonstrate allocations across several invoices and historical reporting before using as accounting authority. <a href="https://www.mongodb.com/docs/manual/core/transactions/" rel="external">Transactions</a></td>
+</tr>
+<tr>
+<td>Redis</td>
+<td>Key-value access with optional snapshots or append-only persistence, each with loss and recovery tradeoffs</td>
+<td>Low-latency lookups and transient coordination. Set memory limits and plan how to rebuild cached entries that the system discards when space runs short</td>
+<td>Memory and replicas can be expensive per stored byte. Model failure, retention and persistence costs. Optional derived cache after measured need. <a href="https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/" rel="external">Persistence</a></td>
+</tr>
+<tr>
+<td>Managed SQL database service</td>
+<td>Provider operates parts of the engine, patching, backup and availability. Customer retains access, classification, query and restore responsibilities</td>
+<td>Smaller operating burden, service limits and dependency on provider region and control plane</td>
+<td>Compare time covered by backups, spare capacity for switching to a healthy copy, storage, requests, support and charges for data leaving the provider. This is an operating model available for several engines. <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html" rel="external">Amazon RDS user guide</a> <a href="https://learn.microsoft.com/en-us/azure/azure-sql/database/automated-backups-overview?view=azuresql" rel="external">Automated backups in Azure SQL Database</a></td>
+</tr>
+<tr>
+<td>Object storage for files</td>
+<td>Object keys and versions identify document bodies. Use authorization on access and protect version history</td>
+<td>Separates large PDFs from transaction traffic. Metadata and object can drift</td>
+<td>Compare storage, requests, egress and retained versions. Verify paired restore with database metadata. Complements a transactional system. <a href="https://aws.amazon.com/s3/features/" rel="external">Object storage features</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The SQLite community has debated whether allowing more simultaneous writers would help. The useful question for the firm is whether submissions actually wait long enough to disrupt work. The engine's own documentation establishes the single-writer behavior. The discussion supplies a test to try, rather than a performance estimate. <a href="https://sqlite.org/forum/forumpost/b4e8b29ae4" rel="external">Practitioner discussion on multiple writers</a> <a href="https://sqlite.org/whentouse.html" rel="external">Appropriate uses for SQLite</a></p>
+<h2 id="transactions-concurrency-and-failure-modes">Transactions, concurrency and failure modes</h2>
+<p>Engineers call these four transaction guarantees ACID, short for atomicity, consistency, isolation and durability. <em>Atomicity</em> commits all or none. <em>Consistency</em> preserves rules actually encoded. <em>Isolation</em> controls interactions between concurrent transactions. <em>Durability</em> protects acknowledged commits under the configured failure assumptions. SQL isolation levels range from read uncommitted (dirty reads permitted by the standard), read committed (committed values may change between statements), repeatable read (repeat reads are stable under engine-specific rules) to serializable (successful concurrent outcomes match a serial ordering). PostgreSQL treats read uncommitted as read committed. Other engines use different defaults and locking methods. A serializable conflict can require retrying the <strong>entire</strong> transaction. <a href="https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide?view=sql-server-ver17" rel="external">Transaction locking and row versioning</a> <a href="https://www.postgresql.org/docs/current/transaction-iso.html" rel="external">Transaction isolation</a></p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Candidate defense</th>
+<th>Independent check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two imports create the same payment</td>
+<td>Unique key over accounting company and external ID, plus a check for the same ID arriving again with different details</td>
+<td>Import the same batch twice, then reuse an ID with a changed amount. Inspect balances and exception records.</td>
+</tr>
+<tr>
+<td>Accidental parent deletion or cross-project link</td>
+<td>FK with appropriate delete restriction, composite key where needed. Prefer explicit archive/reversal for historical facts</td>
+<td>Attempt to retire a project with issued invoices in a fixture. Historical references and totals must survive.</td>
+</tr>
+<tr>
+<td>Two employees allocate the same remaining balance</td>
+<td>Lock the relevant parent rows in a consistent order or use a suitable serializable transaction, and retry safely. A row check cannot enforce an aggregate across rows</td>
+<td>Interleave two valid submissions whose sum exceeds funds. At most the available amount is committed.</td>
+</tr>
+<tr>
+<td>Lost edit, race or deadlock</td>
+<td>Include a version in conditional writes. A lock reserves access to a record. A deadlock occurs when two transactions each hold a record the other needs. The engine can cancel one so the other can finish. Keep transactions short and handle the engine's retryable abort</td>
+<td>Two editors start from the same revision. A conflict is visible, no silent overwrite. Repeated retries never double-charge.</td>
+</tr>
+<tr>
+<td>Unauthorized read or pooled identity leak</td>
+<td>Scoped queries and least-privilege roles. Where used, evaluate row-level security with the real runtime identity. Pooling reuses connections, so session state can cross requests</td>
+<td>Read one authorized project after switching user in the same small pool. Check reports and exports too. Table owners and elevated roles can bypass some row policies. <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" rel="external">Row security policies</a> <a href="https://www.pgbouncer.org/features.html" rel="external">Pooling modes and features</a></td>
+</tr>
+<tr>
+<td>Partly applied migration</td>
+<td>Version scripts, rehearse on representative older data. Add compatible fields, backfill repeatably, verify, switch readers and retire old fields later</td>
+<td>Interrupt the backfill, resume and compare counts, unmatched relationships and financial totals by period. Restore a pre-change copy. <a href="https://stripe.com/blog/online-migrations" rel="external">Online migrations at scale</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="operating-and-auditing-a-schema">Operating and auditing a schema</h2>
+<p>Review the entity diagram against actual metadata, including nullable columns, precision, constraints, indexes, grants and migration history. A schema is the blueprint of the tables, columns and their relationships. Build a small deliberately difficult set of example records. A query execution plan is the database's proposed route to the answer. Compare how many rows it expected to examine with how many it actually examined when using the filters staff use. On an isolated copy, time a cold and warm run and examine lock waits and pool exhaustion. A sequential scan can be appropriate for a small table. Pooling avoids repeatedly opening connections but excessive pool size can exhaust the server. Partitioning divides one logical table into pieces, which can aid retiring old records or searching only the relevant pieces when the query uses the partition key. Replication copies changes for availability or reads and can lag or propagate a mistake. Backups retain recoverable history. <a href="https://www.postgresql.org/docs/current/using-explain.html" rel="external">Using EXPLAIN</a> <a href="https://www.postgresql.org/docs/current/continuous-archiving.html" rel="external">Continuous archiving</a> <a href="https://www.pgbouncer.org/features.html" rel="external">Pooling modes and features</a> <a href="https://www.postgresql.org/docs/current/ddl-partitioning.html" rel="external">Partitioning</a> <a href="https://www.postgresql.org/docs/current/warm-standby.html" rel="external">Log-shipping standby servers</a></p>
+<p><strong>Critical before migration, high confidence.</strong> Require evidence for relationship validity, concurrent allocation behavior and restoration. <strong>High before production, medium confidence in sizing.</strong> Compare end-to-end transaction time, a month-end report and operator effort on the viable candidates with the same workload. Use native catalogs or a database client, an engine's plan viewer and a restore log. A senior database engineer should review migrations involving live financial history, isolation and standby assumptions. Across BetterQueries projects, reuse the adversarial dataset design and change-review questions. Open issues include the number of simultaneous writers, lifetime document volume, accounting periods, currency rules, supported host, recovery budget and availability of a database operator. For further reading start with constraints, isolation and the Stripe migration account. <a href="https://www.postgresql.org/docs/current/ddl-constraints.html" rel="external">Constraints</a> <a href="https://www.postgresql.org/docs/current/transaction-iso.html" rel="external">Transaction isolation</a> <a href="https://stripe.com/blog/online-migrations" rel="external">Online migrations at scale</a></p>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Author or organization</th>
+<th>Date or version</th>
+<th>Evidence and limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://sqlite.org/whentouse.html" rel="external">Appropriate uses for SQLite</a></td>
+<td>SQLite project</td>
+<td>Living manual</td>
+<td>Embedded and server use cases, writer concurrency and network-file limitations.</td>
+</tr>
+<tr>
+<td><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-introduction.html" rel="external">InnoDB introduction</a></td>
+<td>Oracle MySQL</td>
+<td>8.4 manual</td>
+<td>Storage engine guarantees and features. Version and configuration matter.</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide?view=sql-server-ver17" rel="external">Transaction locking and row versioning</a></td>
+<td>Microsoft</td>
+<td>SQL Server 17 documentation</td>
+<td>ACID, locking and isolation. Product and database settings affect behavior.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/transaction-iso.html" rel="external">Transaction isolation</a></td>
+<td>PostgreSQL Global Development Group</td>
+<td>Current manual</td>
+<td>Concurrency anomalies and retries for this engine.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/ddl-constraints.html" rel="external">Constraints</a></td>
+<td>PostgreSQL Global Development Group</td>
+<td>Current manual</td>
+<td>Keys, checks, referential actions and limits of cross-row checks.</td>
+</tr>
+<tr>
+<td><a href="https://www.mongodb.com/docs/manual/core/transactions/" rel="external">Transactions</a></td>
+<td>MongoDB</td>
+<td>Living manual</td>
+<td>Multi-document transactions, embedding and costs. Product documentation.</td>
+</tr>
+<tr>
+<td><a href="https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/" rel="external">Persistence</a></td>
+<td>Redis</td>
+<td>Living manual</td>
+<td>RDB and AOF persistence choices. Durability depends on configuration.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/rules-materializedviews.html" rel="external">Materialized views</a></td>
+<td>PostgreSQL Global Development Group</td>
+<td>Current manual</td>
+<td>Stored results and refresh. Implementation differs by engine.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/using-explain.html" rel="external">Using EXPLAIN</a></td>
+<td>PostgreSQL Global Development Group</td>
+<td>Current manual</td>
+<td>Plan interpretation. Actual measurement is workload-dependent.</td>
+</tr>
+<tr>
+<td><a href="https://www.sqlite.org/foreignkeys.html" rel="external">Foreign key support</a></td>
+<td>SQLite project</td>
+<td>Living manual</td>
+<td>Shows enabling and checking FK enforcement by connection.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" rel="external">Row security policies</a></td>
+<td>PostgreSQL Global Development Group</td>
+<td>Current manual</td>
+<td>Role policies and bypass situations. Does not design project authorization.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/continuous-archiving.html" rel="external">Continuous archiving</a></td>
+<td>PostgreSQL Global Development Group</td>
+<td>Current manual</td>
+<td>Base backup plus log archive supports timed recovery.</td>
+</tr>
+<tr>
+<td><a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html" rel="external">Amazon RDS user guide</a></td>
+<td>Amazon Web Services</td>
+<td>Living guide</td>
+<td>Managed engines and operations. Service offering, no comparable the firm price.</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/azure/azure-sql/database/automated-backups-overview?view=azuresql" rel="external">Automated backups in Azure SQL Database</a></td>
+<td>Microsoft</td>
+<td>Living guide</td>
+<td>Backup types, retention and restore scope. Actual capabilities depend on purchased configuration.</td>
+</tr>
+<tr>
+<td><a href="https://aws.amazon.com/s3/features/" rel="external">Object storage features</a></td>
+<td>Amazon Web Services</td>
+<td>Living guide</td>
+<td>Versioning, security and storage classes in one provider.</td>
+</tr>
+<tr>
+<td><a href="https://www.pgbouncer.org/features.html" rel="external">Pooling modes and features</a></td>
+<td>PgBouncer project</td>
+<td>Living manual</td>
+<td>Session versus transaction pooling compatibility. PostgreSQL example.</td>
+</tr>
+<tr>
+<td><a href="https://stripe.com/blog/online-migrations" rel="external">Online migrations at scale</a></td>
+<td>Stripe Engineering</td>
+<td>2017</td>
+<td>First-party staged migration account. Large-company choreography may be excessive.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/ddl-partitioning.html" rel="external">Partitioning</a></td>
+<td>PostgreSQL Global Development Group</td>
+<td>Current manual</td>
+<td>Pruning and operational tradeoffs. No universal table-size cutoff.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/warm-standby.html" rel="external">Log-shipping standby servers</a></td>
+<td>PostgreSQL Global Development Group</td>
+<td>Current manual</td>
+<td>Synchronous and asynchronous replication tradeoffs.</td>
+</tr>
+<tr>
+<td><a href="https://dev.mysql.com/doc/refman/8.4/en/point-in-time-recovery.html" rel="external">MySQL point-in-time recovery</a></td>
+<td>Oracle MySQL</td>
+<td>8.4 manual</td>
+<td>Restores from a base backup and binary log history.</td>
+</tr>
+<tr>
+<td><a href="https://sqlite.org/floatingpoint.html" rel="external">SQLite floating-point numbers</a></td>
+<td>SQLite project</td>
+<td>Living manual</td>
+<td>Explains limits of binary approximation and exact integer storage.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/datatype-numeric.html" rel="external">PostgreSQL numeric types</a></td>
+<td>PostgreSQL Global Development Group</td>
+<td>Current manual</td>
+<td>Differentiates exact numeric and approximate floating point.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/sql-createtrigger.html" rel="external">PostgreSQL triggers</a></td>
+<td>PostgreSQL Global Development Group</td>
+<td>Current manual</td>
+<td>Trigger events, timing and scope. Syntax varies by engine.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/xproc.html" rel="external">User-defined procedures</a></td>
+<td>PostgreSQL Global Development Group</td>
+<td>Current manual</td>
+<td>Procedure semantics and invocation in PostgreSQL.</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/azure/azure-sql/database/purchasing-models" rel="external">Azure SQL purchasing models</a></td>
+<td>Microsoft</td>
+<td>Living documentation</td>
+<td>Bundled versus independently sized capacity and backup cost inputs. No project-specific price.</td>
+</tr>
+<tr>
+<td><a href="https://sqlite.org/forum/forumpost/b4e8b29ae4" rel="external">Practitioner discussion on multiple writers</a></td>
+<td>SQLite User Forum, pyarlath, Gunter Hick and other participants</td>
+<td>2025-01-03</td>
+<td>Firsthand disagreement about write contention. Useful question for a trial, no transferable benchmark.</td>
+</tr>
+</tbody>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="04-backend-engineering.html">Backend engineering</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

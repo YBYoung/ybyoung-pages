@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Code quality and maintainability | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 10 of 25</p><h1>Code quality and maintainability</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#foundations-and-why-the-distinctions-matter">Foundations and why the distinctions matter</a><a href="#professional-review-competing-choices-and-failure-modes">Professional review, competing choices and failure modes</a><a href="#evaluating-ai-assisted-code-with-evidence">Evaluating AI-assisted code with evidence</a><a href="#a-small-change-exercise">A small change exercise</a><a href="#tools-audit-method-and-application">Tools, audit method and application</a><a href="#unresolved-questions">Unresolved questions</a><a href="#sources">Sources</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#foundations-and-why-the-distinctions-matter">Foundations and why the distinctions matter</a><a href="#professional-review-competing-choices-and-failure-modes">Professional review, competing choices and failure modes</a><a href="#evaluating-ai-assisted-code-with-evidence">Evaluating AI-assisted code with evidence</a><a href="#a-small-change-exercise">A small change exercise</a><a href="#tools-audit-method-and-application">Tools, audit method and application</a><a href="#unresolved-questions">Unresolved questions</a><a href="#sources">Sources</a></nav></details><article class="prose">
+<p>Imagine revising the firm's hourly rate in an estimating workbook someone else built. In one version the rate has a labeled cell, a date and visible references from each estimate. In another it is typed directly into six different formulas. Both work today. Six months from now, an employee could change five of those formulas and issue two quotes with different rates. Software maintainability asks whether the next person can make the intended change and tell that it worked everywhere.</p>
+<p><strong>Source code</strong> is the set of instructions developers maintain. A <strong>module</strong> groups related instructions. A <strong>dependency</strong> is another piece of software the code relies on. A <strong>review</strong> asks someone besides the author to check a proposed change. You can participate by knowing what business fact should change, which records should retain their old meaning and what outcome to expect.</p>
+<h2 id="executive-summary">Executive summary</h2>
+<p>Ask a reviewer to follow a single change through the code. If the firm changes which hours count as billable, where must a developer edit the rule, who owns it, which screens are affected and which tests would notice an omission? This reveals more about maintainability than a single quality score. <strong>High before broader deployment</strong> for recurring change trouble. <strong>Critical before production</strong> if duplicated logic already yields incorrect payments or unauthorized access. High confidence that behavior-oriented review is informative, conditional confidence in any metric used as a proxy. <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> · <a href="https://abseil.io/resources/swe-book/html/ch12.html" rel="external">Unit testing</a> · <a href="https://www.sonarsource.com/resources/cognitive-complexity/" rel="external">Cognitive Complexity</a></p>
+<h2 id="foundations-and-why-the-distinctions-matter">Foundations and why the distinctions matter</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Quality question</th>
+<th>Typical evidence</th>
+<th>Example of false confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does it work on an example?</td>
+<td>A repeatable representative journey completes.</td>
+<td>One timesheet succeeds while corrections silently fail.</td>
+</tr>
+<tr>
+<td>Is it correct?</td>
+<td>An independent expected answer, rules that must always hold, edge cases, stored records and downstream effects agree.</td>
+<td>A copy of the application's own formula produces the same wrong answer.</td>
+</tr>
+<tr>
+<td>Is it secure?</td>
+<td>Threat model and tests establish who may do what to which records.</td>
+<td>A valid request succeeds even for the wrong project.</td>
+</tr>
+<tr>
+<td>Is it maintainable?</td>
+<td>A second engineer can locate, explain, change and verify a rule with reasonable effort.</td>
+<td>Short files can hide a tangled call graph.</td>
+</tr>
+<tr>
+<td>Is its design appropriate?</td>
+<td>The components serve required reliability, cost, ownership and change patterns.</td>
+<td>Many services can look professional while increasing coordination work for one small team.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These dimensions are separate lenses. Evidence for one can inform another without settling it. <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> · <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a> · <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> · <a href="https://sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">ATAM method for architecture evaluation</a></p>
+<p><strong>Coupling</strong> is how much one unit depends on another. <strong>Cohesion</strong> is how strongly its contents serve one purpose. <strong>Cyclomatic complexity</strong> counts independent control-flow paths in a function's branching structure. <strong>Cognitive complexity</strong> is a heuristic for the effort of following nested or interrupted control flow. A long flat data table and nested policy rules impose different reading burdens. <strong>Technical debt</strong> describes design compromises that make later changes more expensive. Record the concrete future cost, trigger, owner and retirement plan when postponing work. <a href="https://www.sonarsource.com/resources/cognitive-complexity/" rel="external">Cognitive Complexity</a> · <a href="https://martinfowler.com/bliki/TechnicalDebtQuadrant.html" rel="external">Technical Debt Quadrant</a> · <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a></p>
+<h2 id="professional-review-competing-choices-and-failure-modes">Professional review, competing choices and failure modes</h2>
+<p>Some reviewer shorthand appears below. A <strong>caller</strong> is the part of the program that uses another part. An <strong>interface</strong> describes what one part can ask another to do. A <strong>type</strong> labels what sort of value is expected, such as a date or a number. <strong>Null</strong> means no value was supplied, which can have a different meaning from zero. A <strong>refactor</strong> reorganizes the code while preserving its intended observable behavior. A <strong>diff</strong> shows exactly what text changed between two versions.</p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Inspect</th>
+<th>Observable evidence or counterexample</th>
+<th>Favorable and adverse interpretations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Naming, readability and boundaries</td>
+<td>Compare domain glossary, function names, inputs, return values and one real caller. Ask another developer to explain a refund from code.</td>
+<td>A familiar term aids review. Two meanings of “billable” hide a policy difference. Give each meaning its own name.</td>
+</tr>
+<tr>
+<td>Duplication and abstractions</td>
+<td>Map rule definitions and callers. Compare calculations in the UI, worker, report and export. Check number and nature of real implementations behind an interface.</td>
+<td>One shared approved rule prevents drift. Sharing two coincidentally similar rules can couple independent policies. An interface earns its place when it isolates an actual dependency or change.</td>
+</tr>
+<tr>
+<td>Functions, exception paths and state</td>
+<td>Review compound conditions, swallowed exceptions, default values and persistence after interruption. Look for a failure reported as zero or complete.</td>
+<td>A short helper may clarify a named business step. Splitting solely to lower a score can make ordering and side effects harder to trace.</td>
+</tr>
+<tr>
+<td>Dead code and dependency coupling</td>
+<td>Trace imports and runtime configuration, scheduled jobs, plugin registration and historical migrations. Compare a dependency inventory to actual uses.</td>
+<td>An unreferenced function can be dead. Indirect startup hooks and backward-compatible migration paths need other evidence before removal.</td>
+</tr>
+<tr>
+<td>Type safety and validation</td>
+<td>Inspect nullable fields, currency/unit types and boundaries where network or spreadsheet data enters.</td>
+<td>A type checker catches inconsistent representations. A number of dollars accidentally treated as cents can still type-check.</td>
+</tr>
+<tr>
+<td>Architecture consistency</td>
+<td>Compare dependency direction with the stated design and actual import graph. Review whether each module can change a financial record outside its owner.</td>
+<td>A suitable exception has a rationale and scoped consequences. Multiple hidden write paths undermine accountability.</td>
+</tr>
+<tr>
+<td>Tests and refactoring</td>
+<td>Check behavior-level assertions before moving logic. Compare public outcomes and old records afterward.</td>
+<td>A refactor is intended to preserve observable behavior. A changed rule needs business approval and new expectations.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Automation can format code consistently, lint suspicious constructs, check types, detect copy candidates, generate import graphs and identify unusually complex or frequently changed modules. These are leads. Prioritize hotspots where change frequency, defect history, user harm and coupling coincide. A fixed function length, absolute complexity limit or duplication percentage has no general pass/fail meaning here. Human review evaluates domain fit and comprehensibility. <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> · <a href="https://www.sonarsource.com/resources/cognitive-complexity/" rel="external">Cognitive Complexity</a> · <a href="https://martinfowler.com/bliki/TechnicalDebtQuadrant.html" rel="external">Technical Debt Quadrant</a></p>
+<h2 id="evaluating-ai-assisted-code-with-evidence">Evaluating AI-assisted code with evidence</h2>
+<p>Ask the reviewer to justify every new dependency against an existing capability, inspect its actual package/publisher/repository, and tie its version to the build inventory. Spracklen and colleagues found that code-generating models proposed nonexistent packages in controlled Python and JavaScript experiments. Registry existence alone cannot establish a package's provenance, maintenance status or suitability. Findings about the tested models cannot predict the firm’s rate. <strong>High</strong> for ordinary dependencies, <strong>Critical</strong> when a package can access confidential data or production credentials. <a href="https://arxiv.org/abs/2406.10279" rel="external">We have a package for you!</a> · <a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework</a></p>
+<p>Audit unexplained volume by mapping changed files to the requested behavior. For duplicate business logic, compare independent paths on the same input. For invented configuration, perform a clean setup from the lockfile and documented settings. For unnecessary infrastructure, ask which measured requirement would fail if that component disappeared. For superficial tests, record a realistic fault they failed to detect. For undocumented assumptions, ask the business owner to resolve the specific input case. For inconsistent data models, compare schema, API and report units, identity and null meaning. A simple count of AI-produced lines, style quirks or a model's confident review cannot establish quality or authorship. <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> · <a href="https://abseil.io/resources/swe-book/html/ch12.html" rel="external">Unit testing</a> · <a href="https://arxiv.org/abs/2406.10279" rel="external">We have a package for you!</a> · <a href="https://sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">ATAM method for architecture evaluation</a></p>
+<p><strong>Observed failure.</strong> In its Knight Capital investigation the SEC described obsolete router code that was activated by an incorrect deployment. A reviewer assessing suspected dead code needs to investigate historic flags and release paths. For the firm, try a synthetic previously issued invoice against the old and new rendering paths before removing a legacy fee calculation. The regulator's trading case illustrates reachability under release conditions, not the likelihood of a comparable loss at a small firm. <a href="https://www.sec.gov/newsroom/press-releases/2013-222" rel="external">SEC Knight Capital findings</a></p>
+<h2 id="a-small-change-exercise">A small change exercise</h2>
+<p><strong>Try it.</strong> The firm approves a new hourly rate from July 1. The current quote, an issued June invoice and a July project forecast all use rates. Which pieces of evidence would tell you the code can be changed safely?</p>
+<p><strong>Answer.</strong> First establish which rule applies to each record. In this example the agreement says July work on new quotes and forecasts takes the new rate, while the issued June invoice keeps its original rate. Two agreeing July screens cannot detect a rewritten June invoice. A function score or a tidy file list says little about any of these outcomes.</p>
+<p><strong>Ask to see</strong> those three records before and after the change, the dated rate definition, the set of places that read it and a colleague finding the rule without coaching from its author. A plausible exception, such as a fixed-price June quote valid into July, is a question for the contract owner.</p>
+<h2 id="tools-audit-method-and-application">Tools, audit method and application</h2>
+<p>A <strong>formatter</strong> standardizes layout. A <strong>linter</strong> highlights patterns such as an unused value. A <strong>type checker</strong> looks for inconsistent value types before the program runs. A <strong>lockfile</strong> identifies exact versions of the other software a build uses. An <strong>import graph</strong> is a map showing which modules use which others. You can ask a reviewer to explain what their tool actually checked using one example from this application.</p>
+<p>Select the analyzer appropriate to the eventual language. A formatter and linter cover style and known mistakes. A compiler or static type checker covers compatible types. A maintainability analyzer such as SonarQube supplies complexity and duplication leads. A dependency diff, source graph, Git history, focused tests and a short code review trace actual impact. For a locally simulated rate change, measure how many modules need change, verify the original rate still reproduces past statements and have another developer explain the change from the diff. Save the old/new result, dependency analysis and remaining risks. <strong>Medium</strong> for style-only issues. This exercise is reusable at future clients, with their own domain definitions. Read the Google review guide and the unit-testing chapter together. <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> · <a href="https://abseil.io/resources/swe-book/html/ch12.html" rel="external">Unit testing</a> · <a href="https://www.sonarsource.com/resources/cognitive-complexity/" rel="external">Cognitive Complexity</a></p>
+<h2 id="unresolved-questions">Unresolved questions</h2>
+<p>Which rules change most often in the firm’s current spreadsheets? Which concepts have different meanings in accounting and operations? Who can review data access, financial formulas and maintainability independently? Which exceptions are intentional, and when will the firm revisit them?</p>
+<h2 id="sources">Sources</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Author or organization</th>
+<th>Date or version</th>
+<th>Supporting evidence and limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a></td>
+<td>Google Engineering Practices</td>
+<td>Living guide</td>
+<td>Review design, functionality, complexity, tests, naming and documentation. Human organizational guidance.</td>
+</tr>
+<tr>
+<td><a href="https://abseil.io/resources/swe-book/html/ch12.html" rel="external">Unit testing</a></td>
+<td>Erik Kuefler, Software Engineering at Google</td>
+<td>2020</td>
+<td>Behavior-oriented and maintainable test techniques. Examples reflect a large organization.</td>
+</tr>
+<tr>
+<td><a href="https://www.sonarsource.com/resources/cognitive-complexity/" rel="external">Cognitive Complexity</a></td>
+<td>SonarSource</td>
+<td>Living publisher page</td>
+<td>Distinguishes control-flow complexity from a maintainability heuristic. Vendor-defined measure.</td>
+</tr>
+<tr>
+<td><a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a></td>
+<td>Earl Barr, Mark Harman, Phil McMinn, Muzammil Shahbaz and Shin Yoo</td>
+<td>IEEE Transactions on Software Engineering, 2015</td>
+<td>Survey of automated and human sources of expected behavior. No oracle determines the client's business intent alone.</td>
+</tr>
+<tr>
+<td><a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a></td>
+<td>OWASP</td>
+<td>5.0.0, May 2025</td>
+<td>Testable controls with versioned identifiers. Select relevant requirements and assurance level for the system.</td>
+</tr>
+<tr>
+<td><a href="https://sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">ATAM method for architecture evaluation</a></td>
+<td>Rick Kazman, Mark Klein and Paul Clements, CMU SEI</td>
+<td>August 2000</td>
+<td>Quality scenarios expose risks and tradeoffs. Full method has facilitation cost.</td>
+</tr>
+<tr>
+<td><a href="https://martinfowler.com/bliki/TechnicalDebtQuadrant.html" rel="external">Technical Debt Quadrant</a></td>
+<td>Martin Fowler</td>
+<td>October 2009</td>
+<td>Classifies deliberate and inadvertent design debt. Practitioner model.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2406.10279" rel="external">We have a package for you!</a></td>
+<td>Joseph Spracklen and colleagues</td>
+<td>Preprint 2024, revised March 2025</td>
+<td>Empirical package hallucinations across languages and models. Frequencies are sample-specific.</td>
+</tr>
+<tr>
+<td><a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework</a></td>
+<td>Murugiah Souppaya, Karen Scarfone and Donna Dodson, NIST</td>
+<td>SP 800-218 v1.1, February 2022</td>
+<td>Lifecycle practices and protection of development environments. Documented practices need evidence of operation.</td>
+</tr>
+<tr>
+<td><a href="https://www.sec.gov/newsroom/press-releases/2013-222" rel="external">SEC Knight Capital findings</a></td>
+<td>US Securities and Exchange Commission</td>
+<td>October 2013</td>
+<td>Investigated obsolete code and release controls. Observed consequences are trading-specific.</td>
+</tr>
+</tbody>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="11-documentation-architecture.html">Documentation architecture</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

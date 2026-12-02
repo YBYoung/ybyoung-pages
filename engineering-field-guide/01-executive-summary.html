@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>What a founder can ask to see | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 01 of 25</p><h1>What a founder can ask to see</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#from-a-website-audit-to-a-software-audit">From a website audit to a software audit</a><a href="#foundational-concepts-and-why-they-matter">Foundational concepts and why they matter</a><a href="#highest-consequence-findings-for-firm">Highest-consequence findings for the firm</a><a href="#approaches-advantages-and-failure-modes">Approaches, advantages and failure modes</a><a href="#worked-example-and-professional-verification">Worked example and professional verification</a><a href="#use-on-future-betterqueries-projects">Use on future BetterQueries projects</a><a href="#further-reading-unresolved-questions-and-sources">Further reading, unresolved questions and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#from-a-website-audit-to-a-software-audit">From a website audit to a software audit</a><a href="#foundational-concepts-and-why-they-matter">Foundational concepts and why they matter</a><a href="#highest-consequence-findings-for-firm">Highest-consequence findings for the firm</a><a href="#approaches-advantages-and-failure-modes">Approaches, advantages and failure modes</a><a href="#worked-example-and-professional-verification">Worked example and professional verification</a><a href="#use-on-future-betterqueries-projects">Use on future BetterQueries projects</a><a href="#further-reading-unresolved-questions-and-sources">Further reading, unresolved questions and sources</a></nav></details><article class="prose">
+<h2 id="executive-summary">Executive summary</h2>
+<p>Ask a developer to take one posted invoice and show where its amount came from, who approved it, what happened when delivery was retried, and whether a second person can recover the same record after a restore. That demonstration connects architecture, accounting, security and operations in terms a business owner can judge. A walkthrough on invented data is suitable for discovery. Client acceptance will require authorized evidence representative of the firm’s work.</p>
+<p>The strongest conclusion from this research concerns the evidence to request. A choice between database or cloud vendors comes later. The biggest unknowns are what the firm means by its financial measures, which systems already control them, who may see labor cost, and how the firm would work through an outage. <a href="22-architecture-firm-applicability.html">The firm applicability</a> · <a href="25-open-questions.html">Questions and owners</a></p>
+<h2 id="from-a-website-audit-to-a-software-audit">From a website audit to a software audit</h2>
+<p>In a site audit, seeing a page in a sitemap tells you the site <strong>intends</strong> it to be found. You still check whether the page can be reached, what it contains and how the search engine treats it. Apply that instinct to a button labeled “Post invoice.” The label tells you the intended action. The screen after clicking tells you what the user saw. The invoice saved in the accounting system, its amount and its identity tell you what actually happened. A later independent check tells you whether it happened exactly once. That last question matters because software can change business records even if the user sees an error.</p>
+<p>Try asking, “If my connection drops immediately after I click, what will I see when I reopen the project, and how will I know whether to try again?” An answer you can evaluate includes one invoice in the books, a way to identify it and a clear status in the project. Ask for that demonstration using made-up records. <a href="04-backend-engineering.html">Request walkthrough</a> · <a href="https://docs.stripe.com/api/idempotent_requests" rel="external">Stripe retry behavior</a></p>
+<h2 id="foundational-concepts-and-why-they-matter">Foundational concepts and why they matter</h2>
+<p>A <strong>requirement</strong> describes a result someone needs. An <strong>invariant</strong> is a fact that must stay true across changes, such as an approved time entry being counted once. A <strong>test oracle</strong> supplies a test's expected answer. A worksheet an accountant built from source records can provide an independent oracle. A test that gets its answer from the same calculation it checks can repeat the same mistake. A <strong>control</strong> reduces a risk. <strong>Evidence</strong> is the record that shows whether a control worked in a given situation. A policy statement, a test named after the policy, and a reproduced result on a specified version carry different evidentiary weight. NIST describes examination, interview and testing as ways to assess controls. <a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" rel="external">NIST assessment procedures</a></p>
+<h2 id="highest-consequence-findings-for-firm">Highest-consequence findings for the firm</h2>
+<p>Priority describes the harm if the failure occurs. Timing is the earliest stage at which a decision or its evidence matters. Confidence concerns the finding. Actual effectiveness at the firm remains unmeasured.</p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Why and what to inspect</th>
+<th>Preliminary priority and timing</th>
+<th>Confidence and limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Give each posted financial fact an owner and reproduce a closed period.</td>
+<td>A corrected timesheet or late receipt changes some views and must preserve the approved historical record. Ask for source IDs, dates, rate versions, independent expected amounts and an exception report.</td>
+<td>Critical, before migration of balances and before financial use</td>
+<td>High for reconciliation, conditional on the firm’s accountant for every formula. <a href="https://www.gao.gov/products/gao-05-858" rel="external">GAO financial system migration study</a> · <a href="https://www.aia.org/sites/default/files/2025-12/AIA_BestPractices_Budgetingkeyperformanceindicators.pdf" rel="external">AIA budgeting example</a></td>
+</tr>
+<tr>
+<td>Prove access to individual projects, fields, files and exports.</td>
+<td>Test a former project member and an employee who may enter time but may not see pay. The saved rows, attachments, totals and downloadable results all matter.</td>
+<td>Critical, before confidential data enters any environment</td>
+<td>High for checking each access path. The firm defines the actual role combinations. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">OWASP authorization guidance</a></td>
+</tr>
+<tr>
+<td>Recover a usable project under time pressure.</td>
+<td>A person starts from a safe copy, restores records and drawings together, signs in using recovery credentials, and checks version, totals and permissions. Record the elapsed time and last recoverable change.</td>
+<td>Critical, before client migration</td>
+<td>High that recovery needs testing. The firm sets acceptable loss and downtime. <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">GitLab incident</a> · <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" rel="external">NIST contingency planning</a></td>
+</tr>
+<tr>
+<td>Follow retries and missed changes across accounting boundaries.</td>
+<td>A provider may accept a write whose reply never arrives. Persist its identifying information, recover the outcome, and compare both systems. A second copy of the same invoice could be paid.</td>
+<td>Critical for money movement, before financial use</td>
+<td>High for the failure mode. Recovery and replay guarantees vary by operation and provider. <a href="https://docs.stripe.com/api/idempotent_requests" rel="external">Stripe idempotency</a> · <a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">Intuit webhook guidance</a></td>
+</tr>
+<tr>
+<td>Size architecture against the people available to operate it.</td>
+<td>Have the maintainer identify every deployment, credential, backup and alert involved in approving a single time entry. Ask which user or operating constraint justifies each independent service.</td>
+<td>High before committing to procurement, reevaluate before expanding</td>
+<td>Moderate for a single deployment as a candidate. A separate team, workload or contractual isolation requirement can change the answer. <a href="https://www.sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">SEI architecture tradeoffs</a> · <a href="https://www.martinfowler.com/bliki/MicroservicePrerequisites.html" rel="external">Fowler on operating prerequisites</a></td>
+</tr>
+<tr>
+<td>Challenge the tests with a plausible, known error.</td>
+<td>Give a reviewer a fixed dataset and an expected result produced independently. If the reviewer changes the approved rate in a disposable copy, do the tests catch the exact discrepancy?</td>
+<td>High before relying on agent-written tests, critical for financially material results</td>
+<td>High that this probes specific gaps. It establishes sensitivity to the chosen fault only. <a href="https://research.google/pubs/please-fix-this-mutant-how-do-developers-resolve-mutants-surfaced-during-code-review/" rel="external">ICSE mutation study</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="approaches-advantages-and-failure-modes">Approaches, advantages and failure modes</h2>
+<p>A screens-first review is inexpensive and reveals confusing workflows. It can pass while an export includes another project's data. A code or scanner review covers paths a demonstration misses, although it lacks the business owner’s intended answer. An end-to-end review of a few expensive mistakes yields stronger evidence of their effects, with narrower coverage. Combine those approaches according to consequence. A clean report about one sampled workflow leaves every unsampled workflow open. <a href="16-professional-software-auditing.html">Audit categories and retests</a> · <a href="https://www.w3.org/WAI/test-evaluate/" rel="external">W3C evaluation guidance</a></p>
+<h2 id="worked-example-and-professional-verification">Worked example and professional verification</h2>
+<p>An architect works 32 project hours and eight indirect hours at $30 per hour. A principal works eight project hours and 32 indirect hours at $90. Half the firm's 80 hours are project hours. Project labor costs $1,680 out of $4,800, or 35%. Both calculations reproduce exactly. If the executive asks “what share of payroll is going to projects?” only the second calculation answers. A developer can verify the arithmetic. The client and accountant decide which measure belongs on each report and who may see the inputs. The AIA's worked example uses labor dollars. This case uses invented rates. <a href="https://www.aia.org/sites/default/files/2025-12/AIA_BestPractices_Budgetingkeyperformanceindicators.pdf" rel="external">AIA budgeting guidance</a></p>
+<p>A founder can audit that example with a four-row worksheet, a versioned definition, a report export and a payroll-authorized reviewer. Ask for the same evidence after a late correction and after a restore. Schedule deeper help where the answer depends on accounting judgment, confidential-data exposure, recovery design or contracts. <a href="08-financial-data-accuracy.html">Financial verification</a> · <a href="14-backups-and-disaster-recovery.html">Recovery</a> · <a href="21-client-protection.html">Client protection</a></p>
+<h2 id="use-on-future-betterqueries-projects">Use on future BetterQueries projects</h2>
+<p>Reuse the questions and the method of collecting evidence. Build new reference cases for each client. A different client may value offline entry over immediate synchronization, use a different accounting calendar, or require its own cloud account. A reusable audit can uncover each of these conditions before it becomes a production incident. <a href="https://www.sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">Architecture evaluation method</a></p>
+<h2 id="further-reading-unresolved-questions-and-sources">Further reading, unresolved questions and sources</h2>
+<p>Read the <a href="report.html">master report</a> for answers to the founder's 15 questions and the <a href="16-professional-software-auditing.html">software audit</a> to examine an unfamiliar application. The <a href="sources.html">source register</a> records authors, versions, dates where available and evidentiary limits. Current questions include who controls the ledger, what a closed month means, which project records must survive a provider exit, and how much interruption the firm can absorb. <a href="25-open-questions.html">Decision interviews</a></p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Author or organization</th>
+<th>Publication or version</th>
+<th>Evidence and limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://sre.google/workbook/implementing-slos/" rel="external">Implementing SLOs</a></td>
+<td>Google SRE</td>
+<td>Workbook, 2018</td>
+<td>Designing targets for user outcomes. Exact targets are local decisions.</td>
+</tr>
+<tr>
+<td><a href="https://research.google/pubs/please-fix-this-mutant-how-do-developers-resolve-mutants-surfaced-during-code-review/" rel="external">Please fix this mutant</a></td>
+<td>Goran Petrović, Gordon Fraser, Marko Ivanković and René Just</td>
+<td>ICSE, 2023</td>
+<td>Empirical review of deliberately changed code and developer response. A detected change establishes sensitivity to that fault.</td>
+</tr>
+</tbody>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="02-software-architecture.html">Software architecture</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

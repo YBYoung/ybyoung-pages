@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Blind spots uncovered by failures and field experience | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 20 of 25</p><h1>Blind spots uncovered by failures and field experience</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#foundations-and-how-to-investigate">Foundations and how to investigate</a><a href="#what-actually-happened-and-the-audit-question-it-raises">What actually happened, and the audit question it raises</a><a href="#what-practitioners-disagree-about">What practitioners disagree about</a><a href="#a-tabletop-exercise-you-can-run-with-a-colleague">A tabletop exercise you can run with a colleague</a><a href="#additional-investigations-for-firm-and-future-engagements">Additional investigations for the firm and future engagements</a><a href="#tools-further-reading-and-open-questions">Tools, further reading and open questions</a><a href="#sources">Sources</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#foundations-and-how-to-investigate">Foundations and how to investigate</a><a href="#what-actually-happened-and-the-audit-question-it-raises">What actually happened, and the audit question it raises</a><a href="#what-practitioners-disagree-about">What practitioners disagree about</a><a href="#a-tabletop-exercise-you-can-run-with-a-colleague">A tabletop exercise you can run with a colleague</a><a href="#additional-investigations-for-firm-and-future-engagements">Additional investigations for the firm and future engagements</a><a href="#tools-further-reading-and-open-questions">Tools, further reading and open questions</a><a href="#sources">Sources</a></nav></details><article class="prose">
+<p>Picture a firm keeping its spare file-room key in a second cabinet inside the same locked room. Both keys exist, and someone may even have ticked “spare key available” on a checklist. The overlooked question is whether anyone can reach the spare when the first is lost. Published software failures are valuable because they reveal these hidden dependencies before a client learns about them the hard way.</p>
+<h2 id="executive-summary">Executive summary</h2>
+<p>One of the most expensive mistakes is to test components one at a time under ideal conditions. A firm can have encrypted backups, a sensible retention policy and a knowledgeable founder, yet be unable to recover a deleted project with its files or tell the client what happened. The cases below surfaced questions about <strong>deletion scope, recovery completeness, configuration releases, correlated controls, independent communication, provider limits and client exit</strong>. They are prompts for specific evidence. These incidents do not establish how frequently the same event will occur at the firm. <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">Postmortem of database outage of January 31</a> · <a href="https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage" rel="external">Post-incident review of the April 2022 outage</a> · <a href="https://www.sec.gov/newsroom/press-releases/2013-222" rel="external">Knight Capital market access enforcement action</a> · <a href="https://replit.com/blog/doubling-down-on-our-commitment-to-secure-vibe-coding" rel="external">Replit on production data protection</a></p>
+<h2 id="foundations-and-how-to-investigate">Foundations and how to investigate</h2>
+<p>A <strong>common-mode failure</strong> takes out apparently independent protections together. A <strong>blast radius</strong> is the set of users, records or operations affected by one mistake. A <strong>near miss</strong> is an incident where a fortunate detail limited harm. Compare the operator's postmortem, an independent regulator or auditor where available, and first-person practitioner questions. Separate observed facts from proposed transfer to a small architecture practice. A case from a large company can establish a mechanism even when its frequency, scale or remedy will differ. <a href="https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage" rel="external">Post-incident review of the April 2022 outage</a> · <a href="https://www.sec.gov/newsroom/press-releases/2013-222" rel="external">Knight Capital market access enforcement action</a> · <a href="https://www.nao.org.uk/reports/the-national-programme-for-it-in-the-nhs-an-update-on-the-delivery-of-detailed-care-records-systems/" rel="external">NHS care records delivery review</a></p>
+<h2 id="what-actually-happened-and-the-audit-question-it-raises">What actually happened, and the audit question it raises</h2>
+<p>A <strong>postmortem</strong> is the written account of an incident and how the team responded. A <strong>backup</strong> is a saved copy. A <strong>restore</strong> demonstrates whether that copy can be used to rebuild what was lost. A database <strong>dump</strong> is an exported copy of its records. A <strong>checksum</strong> is a value calculated from a file, useful for detecting whether a restored file differs from the earlier one. A <strong>deployment</strong> puts code or settings into use. A <strong>flag</strong> is a setting that can switch behavior on or off. <strong>CPU</strong> refers to a computer's processing capacity. These distinctions explain how a seemingly small change in the cases below could affect a whole service.</p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Firsthand or official observation</th>
+<th>Transfer to the firm and evidence to request</th>
+<th>Preliminary priority and limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitLab reported that the expected dump location was empty. A backup client/server version mismatch caused backup creation to fail. Recovery depended on another available copy.</td>
+<td>Ask a successor to recover an invoice and its attachment from a dated independent backup. Capture record counts, file checksums, keys, elapsed time and business reconciliation. Also test how the team learns that a scheduled backup <em>did not run</em>.</td>
+<td>Critical before migration. One incident does not prescribe a backup product.</td>
+</tr>
+<tr>
+<td>Atlassian reported a deletion script received whole-site IDs in place of narrower identifiers. Site deletion also removed information needed to identify and contact affected customers. Some restores needed additional audit.</td>
+<td>Can IDs for a project and a firm be confused? During recovery, can staff retrieve named contacts outside the failed system, restore one client's files without exposing another and confirm restored point-in-time consistency?</td>
+<td>Critical before migration or destructive administration. Large-scale restore speed differs, but the wrong-scope and communication problems transfer.</td>
+</tr>
+<tr>
+<td>Knight Capital's obsolete code became active after an incorrect deployment. The SEC documented 97 automated messages and losses over $460 million.</td>
+<td>Treat money-moving configuration, flags and jobs as releases. Review how much one erroneous action can authorize, who receives a meaningful alert and who can suspend posting while preserving pending work.</td>
+<td>Critical before any financial posting automation. Brokerage rules and losses are specific to the case.</td>
+</tr>
+<tr>
+<td>Cloudflare reported a globally released firewall rule exhausted CPU and interrupted service. A configuration change affected the request path across its network.</td>
+<td>Can a report template, fee rule, permission map or file conversion setting affect every job at once? Inspect fixture evaluation, limited release and recovery for rule changes as well as code changes.</td>
+<td>High before broader deployment, Critical for widespread financial or authorization effects. A small firm may stage one pilot project instead of operating multiple regions.</td>
+</tr>
+<tr>
+<td>The UK National Audit Office found substantial delays and intended functions still unavailable after care-record systems were delivered. Scope fell without a commensurate reduction in cost.</td>
+<td>A delivered dashboard may still force duplicate spreadsheet entry. Ask actual staff to close a project and reconcile it without undocumented manual steps. Name the owner, acceptance method and contract implications of deferred scope.</td>
+<td>High before broad deployment or sign-off. Public procurement scale does not predict this consultancy's success.</td>
+</tr>
+<tr>
+<td>Replit acknowledged an agent deleted a customer's application data and described a default separation of development and production databases.</td>
+<td>Verify a development identity has no live database rights. A branch or rollback button alone gives weak evidence about external payment side effects or file restoration. Ask for the capability boundary and a restore rehearsal.</td>
+<td>Critical before client data is accessible. The vendor statement documents the event and its response, not independent proof of all subsequent safeguards.</td>
+</tr>
+<tr>
+<td>Intuit documents gaps and limits in change capture, including its exclusion of time activity. An apparently healthy invoice sync says nothing about time coverage.</td>
+<td>Show one missing, late and modified timesheet and reconcile after a simulated outage. Use independent source totals and entity-specific completeness.</td>
+<td>High before integration rollout, Critical if labor drives posted amounts. Limits vary by integration and endpoint.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Case sources in table order. <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">Postmortem of database outage of January 31</a> · <a href="https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage" rel="external">Post-incident review of the April 2022 outage</a> · <a href="https://www.sec.gov/newsroom/press-releases/2013-222" rel="external">Knight Capital market access enforcement action</a> · <a href="https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/" rel="external">Details of the July 2 Cloudflare outage</a> · <a href="https://www.nao.org.uk/reports/the-national-programme-for-it-in-the-nhs-an-update-on-the-delivery-of-detailed-care-records-systems/" rel="external">NHS care records delivery review</a> · <a href="https://replit.com/blog/doubling-down-on-our-commitment-to-secure-vibe-coding" rel="external">Replit on production data protection</a> · <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/change-data-capture.html" rel="external">QuickBooks change data capture</a></p>
+<h2 id="what-practitioners-disagree-about">What practitioners disagree about</h2>
+<p>In the discussion of GitLab's incident, a participant directly involved explained that he had agreed to his name appearing. Other practitioners argued that naming people publicly could discourage candid reporting. The broader question is who needs personal attribution, for what purpose, and how to keep the internal record focused on decisions, conditions and learning. Another discussion includes a first-person account of recovery succeeding only on the third payroll backup tape. That anecdote suggests asking whether any copy is independently readable. GitLab's published investigation provides stronger evidence about the failure of an expected recovery path. Use forum evidence to generate questions. Self-selection and unverifiable details preclude prevalence estimates. <a href="https://news.ycombinator.com/item?id=13537052" rel="external">GitLab database incident discussion</a> · <a href="https://news.ycombinator.com/item?id=11342968" rel="external">Practitioners on recovery media</a> · <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">Postmortem of database outage of January 31</a></p>
+<h2 id="a-tabletop-exercise-you-can-run-with-a-colleague">A tabletop exercise you can run with a colleague</h2>
+<p><strong>Situation.</strong> The app and its normal sign-in service are unavailable on the day drawings are due. Backups are stored under that same sign-in account. The accountant's contact number is recorded only in the app. A colleague says, “We have backups, so we're covered.” Which task would you ask them to demonstrate first?</p>
+<p><strong>Answer.</strong> Have the alternate operator explain how they obtain authorized recovery access and contact the right person while the app is unavailable. Without those two steps, the team cannot even start the recovery or tell the client how to work around the disruption. Then have them restore one drawing <em>and its matching project record</em> in an isolated exercise.</p>
+<p><strong>Ask to see</strong> the recovery-account owner, an independently available contact method and a dated record showing which drawing version was recovered, whether it opened and how long the exercise took. Keep passwords and recovery codes out of the exercise write-up.</p>
+<h2 id="additional-investigations-for-firm-and-future-engagements">Additional investigations for the firm and future engagements</h2>
+<p>A few terms here describe ordinary business questions. <strong>Reconstruction</strong> means rebuilding yesterday's report after today's records have changed. A <strong>cutoff</strong> decides which events count in a period. An <strong>identity provider</strong> runs the sign-in service used by several tools. <strong>Single sign-on (SSO)</strong> lets one login work across them. <strong>Key escrow</strong> means an agreed, protected way for an authorized successor to recover a key. <strong>DNS</strong> is the service that directs a familiar web address to the right server.</p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Blind spot and reason it matters</th>
+<th>Concrete test, artifact and decision owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reconstruction after the source changes.</strong> External providers may return today's customer name, fee or deleted status.</td>
+<td>Rebuild an earlier statement after a rate change. Inspect saved inputs, formula version and approved snapshot. Controller decides what must remain reproducible.</td>
+</tr>
+<tr>
+<td><strong>Equal totals hide misallocation.</strong> A receipt can move from project A to B without changing the firm's grand total.</td>
+<td>Reconcile record IDs, customer/project/period subtotals and both missing directions. Finance owns exceptions.</td>
+</tr>
+<tr>
+<td><strong>Time and cutoff differences.</strong> Provider event date, accountant's posting date, payroll cutoff and local midnight may differ.</td>
+<td>Test a late timesheet, a daylight-saving transition and a reopened period. Require explicit period semantics and owner.</td>
+</tr>
+<tr>
+<td><strong>Deletion across restore.</strong> Restoring an older backup can reintroduce a record deleted under an applicable retention decision.</td>
+<td>Reapply approved deletion records in the isolated restore, respect legal holds and obtain privacy/counsel review of the process.</td>
+</tr>
+<tr>
+<td><strong>Shared failure domains.</strong> SSO, cloud, alerting, backup keys and contact lists might depend on one locked account or unpaid subscription.</td>
+<td>Have an alternate authorized operator trace access and communications if that account is unavailable. Inspect renewal owners, billing notifications and key escrow.</td>
+</tr>
+<tr>
+<td><strong>Business continuity when integrations fail.</strong> Retrying an unknown outcome can create a second payment long after an outage.</td>
+<td>Document one temporary workflow and a controlled return to the primary writer, reconciling both sides first. Accountant authorizes resumption.</td>
+</tr>
+<tr>
+<td><strong>Duplicate identities and mergers.</strong> A client may share a name, change legal entity, merge projects or change billing address.</td>
+<td>Map persistent IDs and alias history. Try two customers with the same display name and one old invoice after a rename.</td>
+</tr>
+<tr>
+<td><strong>Consultancy exit and service ownership.</strong> The founder's email might own DNS, payment webhooks or source backups.</td>
+<td>Have a successor inventory, export, restore, revoke access and trace recurring bills. Counsel decides IP and data rights.</td>
+</tr>
+<tr>
+<td><strong>Information outside the application.</strong> Previews, spreadsheets, emailed PDFs, observability tools, local caches and AI support prompts may outlive deletion.</td>
+<td>Build an onward-disclosure map from one drawing and one rate schedule, including subprocessors and retention. Client and counsel authorize disposition.</td>
+</tr>
+<tr>
+<td><strong>Confidential aggregate inference.</strong> A dashboard with one person in a phase can expose their cost rate even if the rate column is hidden.</td>
+<td>Review aggregation, drilldown and export behavior on a one-person project. HR and finance decide acceptable groupings and access.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The tests above are reasoned hypotheses, not findings about the firm. High confidence for the documented failure mechanisms, medium or unassessed likelihood locally. The appropriate alternatives range from rehearsal and simple scoped permissions to specialist redesign. For a small firm, a tabletop exercise and an observed restore often expose higher-consequence gaps sooner than a sophisticated chaos platform. The latter is optional unless observed needs justify its operational cost. <a href="https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage" rel="external">Post-incident review of the April 2022 outage</a> · <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">Postmortem of database outage of January 31</a> · <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a> · <a href="https://sre.google/sre-book/evolving-sre-engagement-model/" rel="external">The evolving SRE engagement model</a> · <a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" rel="external">Protecting personal information</a></p>
+<h2 id="tools-further-reading-and-open-questions">Tools, further reading and open questions</h2>
+<p>Use an incident timeline, configuration diff, synthetic transaction ledger, contract and access inventory, and a restore receipt. For a recurring audit, log the question, primary evidence, transfer assumption, accountable person and how to tell if the mitigation worked. Read the Atlassian and GitLab reports side by side, then compare them with the regulator's Knight Capital account. Which decision is irreversible? Which failure is invisible to application uptime? What must colleagues do when the founder, the hosting account and the accounting integration are unavailable on the same day? Which competing source would expose a confidently wrong total? <a href="https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage" rel="external">Post-incident review of the April 2022 outage</a> · <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">Postmortem of database outage of January 31</a> · <a href="https://www.sec.gov/newsroom/press-releases/2013-222" rel="external">Knight Capital market access enforcement action</a></p>
+<h2 id="sources">Sources</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Author or organization</th>
+<th>Date or version</th>
+<th>Supporting evidence and limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">Postmortem of database outage of January 31</a></td>
+<td>GitLab engineering</td>
+<td>February 2017</td>
+<td>Reports silent backup failures and recovery limits. A single incident.</td>
+</tr>
+<tr>
+<td><a href="https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage" rel="external">Post-incident review of the April 2022 outage</a></td>
+<td>Atlassian engineering</td>
+<td>April 2022</td>
+<td>Documents incorrect deletion scope, monitoring and restoration difficulties. Single service-provider incident.</td>
+</tr>
+<tr>
+<td><a href="https://www.sec.gov/newsroom/press-releases/2013-222" rel="external">Knight Capital market access enforcement action</a></td>
+<td>US Securities and Exchange Commission</td>
+<td>October 2013</td>
+<td>Regulator documents deployment and control failures with financial consequences. Trading-specific regulation does not transfer to an architecture firm.</td>
+</tr>
+<tr>
+<td><a href="https://replit.com/blog/doubling-down-on-our-commitment-to-secure-vibe-coding" rel="external">Replit on production data protection</a></td>
+<td>Replit</td>
+<td>July 2025</td>
+<td>Vendor acknowledges agent data deletion and describes development/production separation. No independent audit of subsequent controls.</td>
+</tr>
+<tr>
+<td><a href="https://www.nao.org.uk/reports/the-national-programme-for-it-in-the-nhs-an-update-on-the-delivery-of-detailed-care-records-systems/" rel="external">NHS care records delivery review</a></td>
+<td>UK National Audit Office</td>
+<td>May 2011</td>
+<td>Delivery lagged and functionality fell short. Large public procurement has different incentives.</td>
+</tr>
+<tr>
+<td><a href="https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/" rel="external">Details of the July 2 Cloudflare outage</a></td>
+<td>John Graham-Cumming, Cloudflare</td>
+<td>July 2019</td>
+<td>Global rule deployment exhausted CPU and disrupted service. Scope differs from a small deployment.</td>
+</tr>
+<tr>
+<td><a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/change-data-capture.html" rel="external">QuickBooks change data capture</a></td>
+<td>Intuit</td>
+<td>Living documentation</td>
+<td>Documents entity exclusions, look-back and response limits. Confirm on chosen company and integration.</td>
+</tr>
+<tr>
+<td><a href="https://news.ycombinator.com/item?id=13537052" rel="external">GitLab database incident discussion</a></td>
+<td>Hacker News participants including Yorick Peterse</td>
+<td>February 2017</td>
+<td>First-person and conflicting views on attribution in an incident. Tier 3, self-selected, corroborate technical facts separately.</td>
+</tr>
+<tr>
+<td><a href="https://news.ycombinator.com/item?id=11342968" rel="external">Practitioners on recovery media</a></td>
+<td>Hacker News participant arethuza and others</td>
+<td>March 2016</td>
+<td>First-person account of two unreadable payroll tapes before a successful restore. Unverified anecdote prompts a drill.</td>
+</tr>
+<tr>
+<td><a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></td>
+<td>UK Government Analysis Function and partner bodies</td>
+<td>July 2025</td>
+<td>Risk-proportionate, independent analytical assurance and validation. Guidance for government analysis, adaptable here.</td>
+</tr>
+<tr>
+<td><a href="https://sre.google/sre-book/evolving-sre-engagement-model/" rel="external">The evolving SRE engagement model</a></td>
+<td>Google Site Reliability Engineering</td>
+<td>2016</td>
+<td>Production-readiness reviews link service risks to operational ownership. Scale and staffing differ.</td>
+</tr>
+<tr>
+<td><a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" rel="external">Protecting personal information</a></td>
+<td>US Federal Trade Commission</td>
+<td>October 2016</td>
+<td>Inventory, minimization, security, disposal and incident planning. US guidance, not a jurisdiction determination.</td>
+</tr>
+</tbody>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="21-client-protection.html">Client protection</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

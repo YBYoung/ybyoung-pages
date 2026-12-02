@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Testing and independent verification | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 09 of 25</p><h1>Testing and independent verification</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#foundations-and-why-they-matter">Foundations and why they matter</a><a href="#professional-methods-strengths-and-blind-spots">Professional methods, strengths and blind spots</a><a href="#a-short-test-of-a-test">A short test of a test</a><a href="#a-repeatable-independent-check-for-betterqueries">A repeatable independent check for BetterQueries</a><a href="#parallel-run-against-existing-spreadsheets">Parallel run against existing spreadsheets</a><a href="#common-failures-tools-and-future-use">Common failures, tools and future use</a><a href="#unresolved-questions">Unresolved questions</a><a href="#sources">Sources</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#foundations-and-why-they-matter">Foundations and why they matter</a><a href="#professional-methods-strengths-and-blind-spots">Professional methods, strengths and blind spots</a><a href="#a-short-test-of-a-test">A short test of a test</a><a href="#a-repeatable-independent-check-for-betterqueries">A repeatable independent check for BetterQueries</a><a href="#parallel-run-against-existing-spreadsheets">Parallel run against existing spreadsheets</a><a href="#common-failures-tools-and-future-use">Common failures, tools and future use</a><a href="#unresolved-questions">Unresolved questions</a><a href="#sources">Sources</a></nav></details><article class="prose">
+<p>An SEO crawler can report that every link works while sending visitors to the wrong office. To catch that mistake, someone needs an independently prepared list of which office each page belongs to. Software tests work the same way. A test can prove the invoice screen opened. To prove its balance is right, someone must know what it ought to say and compare that answer with what actually appeared.</p>
+<h2 id="executive-summary">Executive summary</h2>
+<p>Ask two questions of any green test. Where did its expected answer come from? What plausible defect would make it fail? A test that calls the production fee calculator to compute its expected total can repeat the original mistake with perfect consistency. The <strong>test oracle</strong> is the source of expected behavior. It can be an approved example, a separately derived constraint, a contract, a human decision or another implementation. <strong>Critical before migration and production</strong> for money, access and recovery. High confidence in using multiple independent methods. The right allocation depends on risk and change frequency. <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a> · <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></p>
+<h2 id="foundations-and-why-they-matter">Foundations and why they matter</h2>
+<p><strong>Verification</strong> checks whether the implementation satisfies the stated rule. <strong>Validation</strong> checks whether the rule and outcome serve the business decision. <strong>Coverage</strong> tells which code or paths ran under measurement. An <strong>assertion</strong> checks an observation against an expectation. A touched line may have no assertion that would detect a mistake there. A study of 30 Java classes in six open-source projects found substantial differences between measures of executed and checked code. Its results justify inspecting gaps, not importing a target percentage. <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a> · <a href="https://philmcminn.com/publications/maton2025.pdf" rel="external">Where tests fall short</a></p>
+<h2 id="professional-methods-strengths-and-blind-spots">Professional methods, strengths and blind spots</h2>
+<p>A <strong>unit</strong> is a small piece of logic such as a fee calculation. An <strong>integration</strong> is a place where parts work together. A <strong>contract</strong> is an agreed description of the messages two systems may exchange. An <strong>invariant</strong> is a fact that should remain true for every valid case, such as amounts allocated to a payment adding to its total. A <strong>fixture</strong> is a prepared set of test records. A <strong>mock</strong> is a stand-in for another component. A <strong>sandbox</strong> is a separate environment for experiments. A <strong>database transaction</strong> groups changes so that all of them succeed or fail together, which matters when an invoice and its payment allocation must agree. If the mock always replies “paid,” it cannot tell you what happens when real accounting software replies late. Read each row as a different question you can put to a developer.</p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Question and example for the firm</th>
+<th>Evidence it misses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit</td>
+<td>Does a small piece of logic return the agreed result for a half-cent fee, reversal or zero denominator?</td>
+<td>Wiring, actual database behavior, whether the business rule was right.</td>
+</tr>
+<tr>
+<td>Integration</td>
+<td>Can the real service and selected database commit one approved time entry and its audit record together?</td>
+<td>Provider and user behavior outside the tested boundary.</td>
+</tr>
+<tr>
+<td>Contract</td>
+<td>Do the consumer and provider agree on required fields, errors, identity and retry behavior? Compare fixtures to an actual sandbox response.</td>
+<td>An invented fixture or stale contract can agree with a broken consumer.</td>
+</tr>
+<tr>
+<td>End-to-end</td>
+<td>Can a staff user submit time, a supervisor approve it and the project report show the approved value?</td>
+<td>A browser test can miss rare states, security paths and accounting meaning.</td>
+</tr>
+<tr>
+<td>Acceptance</td>
+<td>Can the controller approve a closed-month comparison against signed examples?</td>
+<td>Examples may omit a later contractual exception or operations problem.</td>
+</tr>
+<tr>
+<td>Regression</td>
+<td>Does a prior defect stay fixed when the behavior changes again? Save the failing input and expected business effect.</td>
+<td>Unseen failure modes and missing features.</td>
+</tr>
+<tr>
+<td>Property-based</td>
+<td>Across generated legal inputs, allocations sum to the posted amount and unknown currencies never silently combine.</td>
+<td>A weak property or generator can miss a wrong formula.</td>
+</tr>
+<tr>
+<td>Metamorphic</td>
+<td>If lines are reordered without per-line effects, their total stays fixed. Adding a valid credit reduces that invoice's outstanding balance by its applied amount.</td>
+<td>Two consistently wrong results can preserve the relationship. State preconditions, including rounding rules.</td>
+</tr>
+<tr>
+<td>Differential</td>
+<td>Compare the new app against an independently constructed sheet and source records for the same frozen cutoff.</td>
+<td>Shared formula history, shared bad inputs or reasonable policy differences.</td>
+</tr>
+<tr>
+<td>Mutation</td>
+<td>Change one condition or operation in a disposable copy and see whether the suite fails for the intended reason.</td>
+<td>Equivalent mutations, runtime cost, real faults outside the mutation operators.</td>
+</tr>
+<tr>
+<td>Fuzz</td>
+<td>Feed generated bounded text, date and numeric inputs into an isolated parser and check defined outcomes.</td>
+<td>A parser can accept a semantically wrong amount without crashing.</td>
+</tr>
+<tr>
+<td>Snapshot</td>
+<td>Compare a serialized report or rendered representation with an approved saved example.</td>
+<td>Wholesale reapproval can preserve a defect. Volatile timestamps create noise.</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Exercise a synthetic role/record matrix through normal application interfaces and verify effects.</td>
+<td>Unknown threats and deployment-specific configuration.</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Repeat a measured workload with stated data size and concurrency to detect regressions.</td>
+<td>Different hardware, warm caches or unrepresentative data can mislead.</td>
+</tr>
+<tr>
+<td>Migration</td>
+<td>Upgrade a representative old schema with edge-case records and run the new and overlapping old application paths. Compare counts, identities, amounts and history.</td>
+<td>Biased sample, locked tables at production volume or untested restore procedure.</td>
+</tr>
+<tr>
+<td>Disaster recovery</td>
+<td>Restore database, documents, keys and work queues to an isolated environment and prove a business workflow.</td>
+<td>Provider-wide constraints or recovery contacts absent from the drill.</td>
+</tr>
+<tr>
+<td>Static analysis</td>
+<td>Inspect types, unsafe flows, invalid references or dead code without running it.</td>
+<td>Runtime values, missing requirements, dynamically loaded code.</td>
+</tr>
+<tr>
+<td>Formal verification</td>
+<td>Specify a state machine, such as a payment intent moving at most once to settled, and check its permitted transitions mathematically.</td>
+<td>Omissions in the model and divergence between model and code. Specialist method for an unusually consequential protocol.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sources distinguish established techniques from tool-specific implementations. The examples above are proposed checks. A portfolio of many small fast tests and fewer expensive journeys provides rapid feedback. An integration-heavy approach buys earlier evidence where failures arise at real database or service boundaries. Neither author prescribes a fixed test ratio for the firm. <a href="https://csrc.nist.gov/pubs/ir/8397/final" rel="external">Guidelines on developer verification</a> · <a href="https://martinfowler.com/articles/practical-test-pyramid.html" rel="external">The practical test pyramid</a> · <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a> · <a href="https://hypothesis.readthedocs.io/en/latest/" rel="external">Hypothesis documentation</a> · <a href="https://stryker-mutator.io/docs/" rel="external">What is mutation testing?</a> · <a href="https://lamport.azurewebsites.net/tla/amazon-excerpt.html" rel="external">How Amazon Web Services uses formal methods, abridged</a></p>
+<h2 id="a-short-test-of-a-test">A short test of a test</h2>
+<p><strong>Try it.</strong> A report test opens an invoice with $100 in charges and a $20 credit. It checks that the page says “Balance due” and passes. You are shown a disposable copy in which the developer has changed the calculation to add the credit. Predict whether the existing test would notice.</p>
+<p><strong>Answer.</strong> It would still pass. Both versions contain the same label. An independently written check for $80 due would fail on the defective copy, which shows $120. This deliberately introduced error is called a <strong>mutation</strong>. There is no need to change live code or know a programming language to judge the demonstration.</p>
+<p><strong>Ask to see</strong> the original input, the independently written $80 expectation, the defective copy failing for the numerical discrepancy and the restored copy passing the same check. This demonstrates sensitivity to one meaningful fault. Other defects need other examples.</p>
+<h2 id="a-repeatable-independent-check-for-betterqueries">A repeatable independent check for BetterQueries</h2>
+<ol>
+<li>Ask the client’s process owner to write the rule and one case that used to surprise staff. For finance, obtain an accountant-approved expected table from raw inputs. Restrict expected-value changes to its owner. For permissions, construct the allow/deny table with HR and project leads.</li>
+<li>Choose the released entry point and observable result. Read the stored invoice and its exported copy after submitting the request. Record the source revision, configuration, fixture identity, cutoff and expected amount before execution.</li>
+<li>Run the test on a separate copy that behaves like the intended version. A deliberately offset expected amount must fail clearly. Then introduce one plausible isolated implementation defect, for example dropping the credit from an outstanding-balance calculation. The unmodified check must fail for that specific reason.</li>
+<li>Restore the candidate and rerun. Record before/after observations, the mutation detected, blind spots, and any invented expected values awaiting approval. Check that a failure is visible to a responsible person even if the automated service that normally runs tests on each proposed change is unavailable.</li>
+<li>Keep historical regressions, vary boundaries and compare adjacent paths. One passing billing screen says little about a PDF export or executive summary that calculate independently.</li>
+</ol>
+<p>This exercise fits BetterQueries' interest in independently demonstrating that code has its intended effect. A separate reviewer or agent may author cases, but independence comes from a different source of truth and observable behavior. A human can inspect the inputs, approvals and outputs without reading the implementation. <strong>High confidence, Critical before financial cutover.</strong> <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a> · <a href="https://philmcminn.com/publications/maton2025.pdf" rel="external">Where tests fall short</a> · <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></p>
+<h2 id="parallel-run-against-existing-spreadsheets">Parallel run against existing spreadsheets</h2>
+<p>Freeze the sheet revision, approved rate schedules, posting exports and cutoff. Mask records or keep authorized client material inside a controlled client environment. Agree the calendar and display units. Map stable IDs rather than display names. Load raw inputs once into both systems. Have a verifier build expected values without copying app formulas or spreadsheet formulas. Include a normal period, a close, late edits, partial payments, credits, a rate change, duplicate notification, canceled project and zero denominator. Use the <a href="08-financial-data-accuracy.html">worked finance fixture</a> for the mechanics.</p>
+<p>First match record identities in both directions, then line amounts and states, then totals by project, phase, currency and period. Report counts of missing, extra, duplicate and mismatched records, gross absolute differences and largest individual difference. A positive error and negative error can cancel in a net total. Reconcile to accounting separately. Label each difference as application error, spreadsheet error, source input issue, timing, mapping or disputed policy. Record source, resolver, corrected expectation and repeat result. Block double-posting while systems run together by designating one live writer. The controller sets tolerances per field and approves explanation of residual differences before a dated switch and fallback. A single pilot sheet is strong evidence for those cases, weak evidence for omitted cases. <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a> · <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a> · <a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">QuickBooks webhook best practices</a></p>
+<h2 id="common-failures-tools-and-future-use">Common failures, tools and future use</h2>
+<p>Mock-only tests can miss transaction boundaries and vendor changes. Green retries can hide intermittent concurrency failures. Snapshot regeneration can overwrite the expected distinction. A test that checks only a message or a 200 response can pass despite a missing payment, duplicate expense or unauthorized export. Inspect assertion coverage for the business effect and ask for a counterexample. Prefer targeted mutation on high-risk formulas, boundary cases and incident regressions to indiscriminate mutation of display code. Read further in the oracle survey, the empirical coverage study and Stryker's worked examples. For future projects, reuse the independent evidence format and study the client's own failure history before choosing test tools. <a href="https://abseil.io/resources/swe-book/html/ch12.html" rel="external">Unit testing</a> · <a href="https://philmcminn.com/publications/maton2025.pdf" rel="external">Where tests fall short</a> · <a href="https://stryker-mutator.io/docs/" rel="external">What is mutation testing?</a> · <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a></p>
+<h2 id="unresolved-questions">Unresolved questions</h2>
+<p>Which person can independently define expected accounting values? Which historic periods and exceptional cases are representative? Can the existing sheet supply reliable source data and version history? Does the accounting sandbox approximate the intended flow? Which independent reviewer can adjudicate a discrepancy, and what evidence would justify cutover or continued parallel operation?</p>
+<h2 id="sources">Sources</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Author or organization</th>
+<th>Date or version</th>
+<th>Supporting evidence and limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a></td>
+<td>Earl Barr, Mark Harman, Phil McMinn, Muzammil Shahbaz and Shin Yoo</td>
+<td>IEEE Transactions on Software Engineering, 2015</td>
+<td>Survey of automated and human sources of expected behavior. No oracle determines the client's business intent alone.</td>
+</tr>
+<tr>
+<td><a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></td>
+<td>UK Government Analysis Function and partner bodies</td>
+<td>July 2025</td>
+<td>Risk-proportionate, independent analytical assurance and validation. Guidance for government analysis, adaptable here.</td>
+</tr>
+<tr>
+<td><a href="https://philmcminn.com/publications/maton2025.pdf" rel="external">Where tests fall short</a></td>
+<td>Megan Maton, Gregory Kapfhammer and Phil McMinn</td>
+<td>2025</td>
+<td>Empirical study of gaps between executed and checked code. Thirty Java classes across six projects limit generalization.</td>
+</tr>
+<tr>
+<td><a href="https://csrc.nist.gov/pubs/ir/8397/final" rel="external">Guidelines on developer verification</a></td>
+<td>Paul Black, Barbara Guttman and Vadim Okun, NIST</td>
+<td>October 2021</td>
+<td>Complementary techniques for verifying software. Scope is a baseline oriented to software security.</td>
+</tr>
+<tr>
+<td><a href="https://martinfowler.com/articles/practical-test-pyramid.html" rel="external">The practical test pyramid</a></td>
+<td>Ham Vocke</td>
+<td>2018</td>
+<td>Practitioner guidance on test sizes, integration, doubles and feedback. No universally correct allocation.</td>
+</tr>
+<tr>
+<td><a href="https://hypothesis.readthedocs.io/en/latest/" rel="external">Hypothesis documentation</a></td>
+<td>Hypothesis project</td>
+<td>Living documentation</td>
+<td>Generated examples and shrinking for Python. Success depends on chosen data and properties.</td>
+</tr>
+<tr>
+<td><a href="https://stryker-mutator.io/docs/" rel="external">What is mutation testing?</a></td>
+<td>Stryker project</td>
+<td>Living documentation</td>
+<td>Measures whether tests notice seeded code changes. Some mutations have equivalent outputs.</td>
+</tr>
+<tr>
+<td><a href="https://lamport.azurewebsites.net/tla/amazon-excerpt.html" rel="external">How Amazon Web Services uses formal methods, abridged</a></td>
+<td>Chris Newcombe and AWS colleagues</td>
+<td>CACM, April 2015</td>
+<td>Formal specifications helped engineers find design errors. Does not prove a released implementation matches its model.</td>
+</tr>
+<tr>
+<td><a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">QuickBooks webhook best practices</a></td>
+<td>Intuit</td>
+<td>Living documentation</td>
+<td>Notifications may be missed and arrive out of order. Advice applies to supported QuickBooks Online entities.</td>
+</tr>
+<tr>
+<td><a href="https://abseil.io/resources/swe-book/html/ch12.html" rel="external">Unit testing</a></td>
+<td>Erik Kuefler, Software Engineering at Google</td>
+<td>2020</td>
+<td>Behavior-oriented and maintainable test techniques. Examples reflect a large organization.</td>
+</tr>
+</tbody>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="10-code-quality.html">Code quality</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

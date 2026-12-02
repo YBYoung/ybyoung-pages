@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Frontend engineering | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 05 of 25</p><h1>Frontend engineering</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#foundations-business-relevance-and-competing-designs">Foundations, business relevance and competing designs</a><a href="#professional-practices-and-common-failures">Professional practices and common failures</a><a href="#audit-exercise-engineering-tools-and-evidence">Audit exercise, engineering tools and evidence</a><a href="#firm-and-future-betterqueries-projects">Application to this firm and future projects</a><a href="#sources-and-further-reading">Sources and further reading</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#foundations-business-relevance-and-competing-designs">Foundations, business relevance and competing designs</a><a href="#professional-practices-and-common-failures">Professional practices and common failures</a><a href="#audit-exercise-engineering-tools-and-evidence">Audit exercise, engineering tools and evidence</a><a href="#firm-and-future-betterqueries-projects">Application to this firm and future projects</a><a href="#sources-and-further-reading">Sources and further reading</a></nav></details><article class="prose">
+<h2 id="executive-summary">Executive summary</h2>
+<p>Think of the project board on the office wall and the official schedule in the project file. Yesterday's board can still look convincing. Staff need to know when it was last updated and who can change the official date. The frontend is the part of the application people see and operate. Some of the values it shows are temporary copies of records kept elsewhere. Save approved time, open the project and the executive report, then identify the period, approval status, version and last update time of each number. Either both use the same definition or the difference has an explanation visible to the reader. A visually polished page can silently show another user's cached projects or turn a failed request into a zero balance. A cache is a saved copy used to avoid fetching the same information again. <strong>Critical before production</strong> for confidentiality or financial misstatement. Confidence <strong>high</strong> in the need to test these outcomes, <strong>medium</strong> in the choice of rendering and state tools. <a href="https://react.dev/learn/choosing-the-state-structure" rel="external">Choosing the state structure</a> <a href="https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation" rel="external">Query invalidation</a> <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" rel="external">HTTP caching</a></p>
+<h2 id="foundations-business-relevance-and-competing-designs">Foundations, business relevance and competing designs</h2>
+<p>A <em>component</em> is a reusable part of a screen with its own job, such as a date field with a label, calendar and error message. A design system combines components, interaction conventions, accessibility behavior and written guidance. Reusing an accessible date field reduces repeated defects. Combining every form into a single configurable component can make exceptional workflows hard to understand. The UK Government Design System's error summary is a practical example: it brings users to a linked list of form errors, with corresponding field messages. The firm can test the same outcome when submitting a timesheet, without adopting another organization's visual identity. <a href="https://design-system.service.gov.uk/components/error-summary/" rel="external">Error summary</a> <a href="https://www.w3.org/TR/WCAG22/" rel="external">Web Content Accessibility Guidelines 2.2</a></p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Simpler option and advantage</th>
+<th>Alternative and cost</th>
+<th>The firm verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>State ownership</td>
+<td>Local state for a draft note, focused cell or open panel</td>
+<td>Shared state for data needed by several views. Each independently copied total increases the risk of disagreement</td>
+<td>Inspect a changed budget from project, executive view and export. Check definitions as well as cache revision. <a href="https://react.dev/learn/choosing-the-state-structure" rel="external">Choosing the state structure</a></td>
+</tr>
+<tr>
+<td>Server state</td>
+<td>Load from the authority when needed. Clear, with more network waits</td>
+<td>For remote data, distinguish the user, permissions, period, filters and currency in each saved copy. When the source changes, mark the affected copies out of date or fetch fresh ones</td>
+<td>Switch accounts in the same browser and change project assignment during a session. Cached confidential records must disappear. <a href="https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation" rel="external">Query invalidation</a> <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" rel="external">HTTP caching</a></td>
+</tr>
+<tr>
+<td>Rendering</td>
+<td>A server can send Hypertext Markup Language (HTML), the browser's description of a page, with the form already laid out</td>
+<td>With client rendering, code in the browser builds the view and supports rich editing. Hydration combines the two approaches: the server supplies the initial page, then browser code attaches interactions</td>
+<td>Test cold load, slow script, back navigation and keyboard focus on the firm's ordinary device. <a href="https://web.dev/articles/rendering-on-the-web" rel="external">Rendering on the Web</a></td>
+</tr>
+<tr>
+<td>Saving</td>
+<td>Wait for server confirmation before displaying a committed change</td>
+<td>An optimistic update shows the predicted result while waiting. It must say “saving” and be able to undo the visible change if the server rejects it</td>
+<td>Draft task titles may tolerate optimistic edits. Invoice issuance should expose confirmed, pending and uncertain outcomes distinctly.</td>
+</tr>
+<tr>
+<td>Large tables</td>
+<td>Filtering and sorting on the server and dividing the table into pages (pagination) keep downloads small and navigation predictable</td>
+<td>Virtualization renders only visible rows. This reduces work on the browser's page structure, called the Document Object Model (DOM), but can affect screen-reader position, browser find, printing and focus</td>
+<td>Compare actual saved/exported rows with page totals, keyboard traversal and printable/export results. <a href="https://web.dev/articles/virtualize-long-lists-react-window" rel="external">Virtualize large lists</a> <a href="https://www.w3.org/WAI/ARIA/apg/patterns/grid/" rel="external">Grid pattern</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Client state</em> belongs to the current interaction. <em>Server state</em> is a snapshot owned elsewhere. A cached paid invoice and an unsaved comment have different lifetimes. Preserve old read-only results only if the user is still authorized and can distinguish them from fresh ones. On logout, account switch or relevant permission change, clear or isolate the application's saved copies and consider the browser's own storage and any shared service that stores responses between browser and server. Cache-control settings govern what web requests using Hypertext Transfer Protocol (HTTP) can leave in shared storage, while a client query cache can have its own lifecycle. <a href="https://react.dev/learn/choosing-the-state-structure" rel="external">Choosing the state structure</a> <a href="https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation" rel="external">Query invalidation</a> <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" rel="external">HTTP caching</a></p>
+<h2 id="professional-practices-and-common-failures">Professional practices and common failures</h2>
+<p>A form needs states for initial load, valid empty result, failed retrieval, stale data, saving, accepted, conflict and rejected. “No outstanding payments” is appropriate after a complete successful query. A timed-out accounting connection calls for a visible “as of” timestamp or unavailable state. Preserve unsaved edits across a retriable server error without persisting confidential payroll fields to an uncontrolled browser store. Map server field errors back to labels and preserve keyboard focus. A disabled submit button can discourage double clicks. The server still needs idempotency, meaning that sending the same submission again has the same intended effect as submitting it once. <a href="https://design-system.service.gov.uk/components/error-summary/" rel="external">Error summary</a> <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation" rel="external">Client-side form validation</a></p>
+<p>Frontend validation gives immediate feedback and can prevent ordinary mistakes. A browser session is under the user's control. The server must validate the data, authorize the exact operation and filter response fields before serialization. Hiding payroll cells does not protect rates already included in network responses. Define how session renewal, expiry, revoked access and multiple tabs behave, and test those with approved fixture roles. A session token identifies a signed-in session. A cookie is a small item the browser stores for a site. Cookie settings can reduce the risk of the session token being exposed. They cannot replace resource authorization. <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation" rel="external">Client-side form validation</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies" rel="external">Using HTTP cookies</a></p>
+<p>A browser compatibility plan names the browsers, devices, zoom levels, input methods and assistive technologies staff actually use. Test responsive layouts with long project and client names, multi-column fee tables and high zoom. Data tables may require two-dimensional scrolling. Keep headings and column relationships understandable. For a read-only table, native table semantics often reduce work. An interactive grid introduces a keyboard navigation model and focus-management responsibilities. The Web Content Accessibility Guidelines (WCAG) 2.2 provide testable accessibility criteria. Automated scans cover only part of semantic meaning, focus order and task completion. <a href="https://www.w3.org/TR/WCAG22/" rel="external">Web Content Accessibility Guidelines 2.2</a> <a href="https://www.w3.org/WAI/ARIA/apg/patterns/grid/" rel="external">Grid pattern</a> <a href="https://www.w3.org/WAI/test-evaluate/easy-checks/" rel="external">Easy checks for web accessibility</a></p>
+<h2 id="audit-exercise-engineering-tools-and-evidence">Audit exercise, engineering tools and evidence</h2>
+<p><strong>Try it.</strong> While viewing receivables, the server stops answering. Which result would you accept: “$0 outstanding,” “could not load the balance,” or “$1,200 as of yesterday, refresh unavailable”? <strong>Answer.</strong> The second is honest. The third can also work if the timestamp and amount come from a permitted previously verified result. Zero requires a successful, complete check. Ask for the test recording and the corresponding failed server request. Verify that an authorized reader can tell a real zero from a failed lookup.</p>
+<p>For a fuller exercise, give a project manager a fictional time entry for 90 minutes. Submit it once on a slow connection, change its approval status from another authorized session, then view the employee list, project summary and executive dashboard. Save a redacted network response showing minutes, as-of time and approval status. Record timing in browser developer tools. Inspect the accessibility tree and rerun with keyboard and a screen reader. Compare the executive total to an independently counted fixture. Reopen from browser history after signing out. A pass includes one saved entry, a correct recipient for each field, consistent filters, intelligible conflict/failure states and a usable narrow-screen form. Browser automation can repeatedly verify the workflow. An experienced accessibility reviewer and staff member can assess whether the error message is understandable and the complete task is practical. <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" rel="external">HTTP caching</a> <a href="https://design-system.service.gov.uk/components/error-summary/" rel="external">Error summary</a> <a href="https://www.w3.org/TR/WCAG22/" rel="external">Web Content Accessibility Guidelines 2.2</a> <a href="https://www.w3.org/WAI/test-evaluate/easy-checks/" rel="external">Easy checks for web accessibility</a></p>
+<h2 id="firm-and-future-betterqueries-projects">Application to this firm and future projects</h2>
+<p>For the firm, test a timesheet on the device used in the field and a project budget on the screen used at month-end. Assess table virtualization <strong>later, low priority</strong> until measured row counts and browser traces justify it. For future projects, a reusable component inventory can record keyboard behavior, supported form states and loading/error examples. Open questions include field connectivity, browser policy, offline editing expectations, shared office devices, accessible export requirements and permissible local storage. Further reading starts with W3C's human evaluation checks and the GOV.UK form example. <a href="https://design-system.service.gov.uk/components/error-summary/" rel="external">Error summary</a> <a href="https://www.w3.org/WAI/test-evaluate/easy-checks/" rel="external">Easy checks for web accessibility</a></p>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Author or organization</th>
+<th>Date or version</th>
+<th>Evidence and limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://react.dev/learn/choosing-the-state-structure" rel="external">Choosing the state structure</a></td>
+<td>React maintainers</td>
+<td>Living documentation</td>
+<td>Duplicate and redundant state can diverge. This is React guidance with broader applicability.</td>
+</tr>
+<tr>
+<td><a href="https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation" rel="external">Query invalidation</a></td>
+<td>TanStack Query maintainers</td>
+<td>Living documentation</td>
+<td>Shows explicit stale marking and refetch behavior. Library-specific defaults.</td>
+</tr>
+<tr>
+<td><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" rel="external">HTTP caching</a></td>
+<td>MDN contributors</td>
+<td>Living reference</td>
+<td>Explains private, shared and managed caches. Application-memory caches need separate treatment.</td>
+</tr>
+<tr>
+<td><a href="https://design-system.service.gov.uk/components/error-summary/" rel="external">Error summary</a></td>
+<td>UK Government Design System</td>
+<td>Living guidance</td>
+<td>Production design-system example of focus, linking and field errors.</td>
+</tr>
+<tr>
+<td><a href="https://www.w3.org/TR/WCAG22/" rel="external">Web Content Accessibility Guidelines 2.2</a></td>
+<td>W3C</td>
+<td>Recommendation dated 2024-12-12</td>
+<td>Normative accessibility criteria. A conformance target or legal obligation requires local determination.</td>
+</tr>
+<tr>
+<td><a href="https://web.dev/articles/rendering-on-the-web" rel="external">Rendering on the Web</a></td>
+<td>Google web.dev</td>
+<td>2019-02-06, updated 2026-01-05</td>
+<td>Explains rendering and hydration tradeoffs. Actual experience depends on workload and device.</td>
+</tr>
+<tr>
+<td><a href="https://web.dev/articles/virtualize-long-lists-react-window" rel="external">Virtualize large lists</a></td>
+<td>Google web.dev</td>
+<td>2019</td>
+<td>Windowing reduces rendered elements. React-specific example.</td>
+</tr>
+<tr>
+<td><a href="https://www.w3.org/WAI/ARIA/apg/patterns/grid/" rel="external">Grid pattern</a></td>
+<td>W3C ARIA Authoring Practices</td>
+<td>Living guidance</td>
+<td>Keyboard and focus responsibilities for interactive grids. Informative pattern.</td>
+</tr>
+<tr>
+<td><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation" rel="external">Client-side form validation</a></td>
+<td>MDN contributors</td>
+<td>Living reference</td>
+<td>Immediate feedback and need for server validation. Does not address every authorization rule.</td>
+</tr>
+<tr>
+<td><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a></td>
+<td>OWASP</td>
+<td>Living guidance</td>
+<td>Server authorization, deny-by-default and per-request checks.</td>
+</tr>
+<tr>
+<td><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies" rel="external">Using HTTP cookies</a></td>
+<td>MDN contributors</td>
+<td>Living reference</td>
+<td>Cookie lifetime and security attributes. Session revocation is application-specific.</td>
+</tr>
+<tr>
+<td><a href="https://www.w3.org/WAI/test-evaluate/easy-checks/" rel="external">Easy checks for web accessibility</a></td>
+<td>W3C Web Accessibility Initiative</td>
+<td>Living guidance</td>
+<td>Practical preliminary human checks and explicit limits on coverage.</td>
+</tr>
+</tbody>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="06-application-security.html">Application security</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

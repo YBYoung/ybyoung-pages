@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Engineering glossary for a business application review | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 23 of 25</p><h1>Engineering glossary for a business application review</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#five-terms-through-one-ordinary-interaction">Five terms through one ordinary interaction</a><a href="#architecture-and-data">Architecture and data</a><a href="#requests-access-and-confidential-information">Requests, access and confidential information</a><a href="#money-dates-and-verification">Money, dates and verification</a><a href="#operations-and-decisions">Operations and decisions</a><a href="#applicability-sources-and-further-reading">Applicability, sources and further reading</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#five-terms-through-one-ordinary-interaction">Five terms through one ordinary interaction</a><a href="#architecture-and-data">Architecture and data</a><a href="#requests-access-and-confidential-information">Requests, access and confidential information</a><a href="#money-dates-and-verification">Money, dates and verification</a><a href="#operations-and-decisions">Operations and decisions</a><a href="#applicability-sources-and-further-reading">Applicability, sources and further reading</a></nav></details><article class="prose">
+<h2 id="executive-summary">Executive summary</h2>
+<p>Use this glossary when a reviewer uses a familiar word in an unfamiliar way. If a vendor says an operation is “atomic,” ask which records commit together. If it says a backup is “available,” ask when someone last used it to recover an invoice and its attachment. The distinctions below give the founder a question to ask or an artifact to inspect.</p>
+<h2 id="five-terms-through-one-ordinary-interaction">Five terms through one ordinary interaction</h2>
+<p>You hand the billing clerk a signed change order. The clerk checks your identity and authority, records the change against the correct job and gives you a numbered receipt. In a business app the <strong>frontend</strong> is the screen you interact with. The <strong>backend</strong> is the part doing the checking and recording. An <strong>API</strong>, short for application programming interface, is the agreed way the screen requests that work. The <strong>database</strong> keeps the records. An <strong>audit trail</strong> records who changed what and when. In software the same request can arrive from several screens or another program, so the place that saves the change needs its own checks.</p>
+<p>Try this thought experiment. If the button disappears for an employee but a scheduled export still includes the confidential fee, which part needs checking? Start where the export reads the data and determines what the recipient may see. You have just distinguished a <strong>screen control</strong> from <strong>authorization</strong>, the decision about whether someone may receive a specific result. <a href="06-application-security.html">Access-control examples</a></p>
+<h2 id="architecture-and-data">Architecture and data</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning in plain language</th>
+<th>Example or audit question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architecture</td>
+<td>Decisions about boundaries, dependencies and operation that are costly to change.</td>
+<td>Who can change project approval without also changing invoicing?</td>
+</tr>
+<tr>
+<td>Quality attribute</td>
+<td>A characteristic such as recoverability, maintainability or response time.</td>
+<td>Under what conditions, for which user, and how measured?</td>
+</tr>
+<tr>
+<td>Bounded context</td>
+<td>The part of a business within which words and rules have a consistent meaning.</td>
+<td>A CRM opportunity and an accounting customer can represent related but different facts.</td>
+</tr>
+<tr>
+<td>Invariant</td>
+<td>A rule that must hold through changes and retries.</td>
+<td>An allocated payment cannot be applied a second time.</td>
+</tr>
+<tr>
+<td>Coupling / cohesion</td>
+<td>Coupling is dependence between parts. Cohesion measures how closely responsibilities within one part belong together.</td>
+<td>Does changing a fee rule require editing six screens?</td>
+</tr>
+<tr>
+<td>Monolith / module / service</td>
+<td>A monolith deploys together. A module groups responsibilities behind an interface. An independently deployed service has its own operating boundary.</td>
+<td>A single deployment may contain several well-separated modules.</td>
+</tr>
+<tr>
+<td>Command / event</td>
+<td>A command requests that something happen. An event records that something happened.</td>
+<td>“Approve time” can be rejected. “Time approved” identifies an accepted revision.</td>
+</tr>
+<tr>
+<td>System of record / projection</td>
+<td>The authority for a fact and a view derived from it.</td>
+<td>A posted receipt originates in accounting. The dashboard displays a dated copy.</td>
+</tr>
+<tr>
+<td>Queue / worker / outbox</td>
+<td>A queue holds work, a worker processes it, and an outbox records the intent to deliver alongside the original database change.</td>
+<td>How does a committed change reach a worker after a crash?</td>
+</tr>
+<tr>
+<td>Schema / migration</td>
+<td>The structure and rules of stored records and the procedure for changing them.</td>
+<td>Can the prior application read records written during a rolling update?</td>
+</tr>
+<tr>
+<td>Key / foreign key</td>
+<td>A key identifies a record. A foreign key links to a valid referenced record.</td>
+<td>Can a task for project A refer to a phase in project B?</td>
+</tr>
+<tr>
+<td>Constraint / unique / check</td>
+<td>An engine-enforced rule, such as a unique external ID or an allowed value range.</td>
+<td>Can simultaneous imports create two copies of the same invoice?</td>
+</tr>
+<tr>
+<td>Grain / cardinality</td>
+<td>Grain says what one row represents. Cardinality says how many records can be related.</td>
+<td>A row per payment allocation is a different grain from a row per payment.</td>
+</tr>
+<tr>
+<td>Join / fan-out</td>
+<td>A join combines matched rows. Several matches can multiply the inputs to a total.</td>
+<td>Two time entries joined to three expenses can produce six rows.</td>
+</tr>
+<tr>
+<td>Normalization / denormalization</td>
+<td>Keep facts in their natural place, or deliberately store a redundant representation with an update policy.</td>
+<td>Is yesterday's approved rate historical evidence or a stale cache?</td>
+</tr>
+<tr>
+<td>Transaction / ACID</td>
+<td>A unit of database work. Atomicity commits the unit together, consistency preserves enforced rules, isolation governs concurrent effects, durability preserves committed work under the configured guarantees.</td>
+<td>Which parts of sending an invoice fall outside the database transaction?</td>
+</tr>
+<tr>
+<td>Isolation / race / deadlock</td>
+<td>Isolation defines how concurrent work interacts. A race depends on timing. A deadlock arises when transactions wait cyclically for each other.</td>
+<td>Two managers allocate the last available funds at once. What result can commit?</td>
+</tr>
+<tr>
+<td>Index / execution plan</td>
+<td>An index speeds up certain lookups. A plan describes how the engine will obtain a query result.</td>
+<td>Does the report scan every historical entry to display this month?</td>
+</tr>
+<tr>
+<td>View / materialized view</td>
+<td>A named query and a stored result of a query. Stored results need a refresh policy.</td>
+<td>Where is the last refresh visible and who can see the result?</td>
+</tr>
+<tr>
+<td>Replication / partitioning</td>
+<td>Replication keeps copies. Partitioning divides a dataset into pieces.</td>
+<td>Which copy reproduces an accidental deletion? What decides which partition contains July?</td>
+</tr>
+<tr>
+<td>Connection pool</td>
+<td>A reusable set of database connections, usually with a capacity limit.</td>
+<td>Can a large export exhaust the connections needed for time entry?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Evidence and competing designs are in the <a href="02-software-architecture.html">architecture</a> and <a href="03-database-engineering.html">database</a> chapters. <a href="https://www.sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">SEI evaluation method</a> · <a href="https://www.postgresql.org/docs/current/ddl-constraints.html" rel="external">PostgreSQL constraints</a></p>
+<h2 id="requests-access-and-confidential-information">Requests, access and confidential information</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example or audit question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API / contract</td>
+<td>An application programming interface (API) lets programs request work or data from each other. Its contract describes the inputs, meaning, outputs and errors each side can rely on.</td>
+<td>Does an invoice response specify currency, version and authorization?</td>
+</tr>
+<tr>
+<td>REST / GraphQL</td>
+<td>REST (representational state transfer) commonly uses web addresses and standard actions for resources such as invoices. GraphQL lets a requester specify the fields it wants using a published description of available data.</td>
+<td>How does either interface restrict access to labor cost within a project?</td>
+</tr>
+<tr>
+<td>Validation / serialization</td>
+<td>Check that input meets constraints and convert data between internal values and its transmitted form.</td>
+<td>Does a date-only completion estimate cross the network as a calendar date?</td>
+</tr>
+<tr>
+<td>ORM / direct SQL</td>
+<td>An object-relational mapper (ORM) translates code that works with objects into requests for table data. Structured Query Language (SQL) expresses those requests directly.</td>
+<td>How many queries fetch a 50-row invoice list?</td>
+</tr>
+<tr>
+<td>Middleware / dependency injection</td>
+<td>Shared request handling and providing a component with collaborators from outside.</td>
+<td>Can an integration test exercise the accounting boundary using a safe substitute?</td>
+</tr>
+<tr>
+<td>Authentication / authorization</td>
+<td>Establish identity and decide what that identity may do to a particular object.</td>
+<td>A logged-in employee may see projects A and B but only edit A.</td>
+</tr>
+<tr>
+<td>Role / attribute</td>
+<td>A role groups permissions. Attributes describe context such as project assignment, file classification or employment status.</td>
+<td>Does changing assignment remove access to yesterday's export?</td>
+</tr>
+<tr>
+<td>MFA / SSO</td>
+<td>Multi-factor authentication (MFA) asks for more than one kind of proof of identity. Single sign-on (SSO) lets an identity provider handle login across several applications.</td>
+<td>How are existing sessions revoked after someone leaves?</td>
+</tr>
+<tr>
+<td>Least privilege / separation of duties</td>
+<td>Grant only needed powers and split conflicting responsibilities.</td>
+<td>Can one person both alter a vendor's destination and approve its payment?</td>
+</tr>
+<tr>
+<td>Trust boundary / threat model</td>
+<td>A change of trust or privileges, and a model of what could go wrong there.</td>
+<td>Who can read an attachment after it moves from a private store to an export?</td>
+</tr>
+<tr>
+<td>Hash / encryption</td>
+<td>A hash gives a one-way digest. Encryption protects information with a key that permits decryption.</td>
+<td>A file digest detects differences. A restore still needs the correct decryption key.</td>
+</tr>
+<tr>
+<td>Secret / credential</td>
+<td>Sensitive material that grants access, such as a private key or API token.</td>
+<td>Which people and environments can obtain the posting credential?</td>
+</tr>
+<tr>
+<td>Idempotency</td>
+<td>Repeating the same intended operation has the same intended effect.</td>
+<td>Two retries with the same payment intent should correspond to one accepted posting.</td>
+</tr>
+<tr>
+<td>Webhook / change data capture</td>
+<td>A webhook delivers a change notification. Change data capture helps retrieve recorded changes.</td>
+<td>How are missed or out-of-order notices reconciled?</td>
+</tr>
+<tr>
+<td>Timeout / backoff / circuit breaker</td>
+<td>A deadline for waiting, spacing out retries, and temporarily stopping calls to a failing dependency.</td>
+<td>Can an uncertain posting resume without a second financial effect?</td>
+</tr>
+<tr>
+<td>Pagination / virtualization</td>
+<td>Pagination fetches bounded result pages. Virtualization renders just a visible subset.</td>
+<td>Does an exported total cover all records even when only 40 rows are on screen?</td>
+</tr>
+<tr>
+<td>Optimistic update / concurrency check</td>
+<td>Show a likely result before confirmation, or require the stored version to match what a user last read.</td>
+<td>If a save conflicts, which approved date does the user see after reload?</td>
+</tr>
+</tbody>
+</table></div>
+<p>See the <a href="04-backend-engineering.html">request walkthrough</a>, <a href="05-frontend-engineering.html">frontend comparison</a> and <a href="06-application-security.html">security review</a>. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">OWASP authorization guidance</a> · <a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">Intuit webhook guidance</a></p>
+<h2 id="money-dates-and-verification">Money, dates and verification</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example or audit question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fee / budget / forecast</td>
+<td>A contracted price, an authorized spending plan, and an estimate of a future outcome.</td>
+<td>Which can change after an executive approves a phase?</td>
+</tr>
+<tr>
+<td>Decimal / minor unit</td>
+<td>A base-ten number and a currency's smallest accounting subdivision in the relevant context.</td>
+<td>Store currency with amount. Distinguish rate precision from final posting precision.</td>
+</tr>
+<tr>
+<td>Rounding policy</td>
+<td>Rules for precision, rounding direction and when rounding takes place.</td>
+<td>Do three invoice lines round separately or only after summing?</td>
+</tr>
+<tr>
+<td>Effective date / recorded time / as-of time</td>
+<td>When a fact applies, when it was entered and the cutoff a report represents.</td>
+<td>A correction recorded in April can relate to work performed in March.</td>
+</tr>
+<tr>
+<td>Accrual / cash basis</td>
+<td>Different bases for recognizing transactions. The accountant supplies the adopted rules.</td>
+<td>A billed but unpaid fee can enter one report before it enters another.</td>
+</tr>
+<tr>
+<td>Receivable / allocation / reconciliation</td>
+<td>An amount owed to the firm, assignment of a receipt, and comparison of independent records to explain differences.</td>
+<td>A bank deposit can settle several invoices or include fees.</td>
+</tr>
+<tr>
+<td>Margin / utilization / liquidity</td>
+<td>Profit relative to a defined base, assigned project work relative to a defined capacity or labor cost, and the ability to meet near-term cash needs.</td>
+<td>Every ratio needs its numerator, denominator, units and period.</td>
+</tr>
+<tr>
+<td>Oracle / fixture</td>
+<td>An oracle supplies the expected result. A fixture supplies known test inputs. Independence depends on who or what supplied the expected answer.</td>
+<td>Who calculated the expected margin, from which approved version?</td>
+</tr>
+<tr>
+<td>Regression / contract test</td>
+<td>Check behavior after a change, or verify two sides agree on an interface.</td>
+<td>Can an older accounting event still be read after an upgrade?</td>
+</tr>
+<tr>
+<td>Property / metamorphic relation</td>
+<td>A rule covering a family of inputs, or a predictable relationship when inputs are changed.</td>
+<td>Reordering the same authorized allocations preserves the total under an order-independent policy.</td>
+</tr>
+<tr>
+<td>Differential / mutation testing</td>
+<td>Compare independent computations, or introduce a deliberate defect to learn whether tests catch it.</td>
+<td>Does moving a payment one period early fail a test?</td>
+</tr>
+<tr>
+<td>Coverage / false negative</td>
+<td>Coverage measures which code or cases ran. A false negative is a missed defect.</td>
+<td>A test can visit a calculation without checking the amount.</td>
+</tr>
+<tr>
+<td>Acceptance criterion / residual risk</td>
+<td>An observable condition for accepting work and the risk still present after controls.</td>
+<td>Does the approver know what happened to unmatched opening balances?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Professional examples and unresolved financial policy choices appear in <a href="08-financial-data-accuracy.html">financial accuracy</a> and <a href="09-testing-and-verification.html">independent verification</a>. <a href="https://www.aia.org/sites/default/files/2025-12/AIA_BestPractices_Budgetingkeyperformanceindicators.pdf" rel="external">AIA budgeting guide</a> · <a href="https://research.google/pubs/please-fix-this-mutant-how-do-developers-resolve-mutants-surfaced-during-code-review/" rel="external">ICSE mutation study</a></p>
+<h2 id="operations-and-decisions">Operations and decisions</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example or audit question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latency / throughput / saturation</td>
+<td>How long work takes, how much completes per unit time, and how close a resource is to its capacity.</td>
+<td>How do simultaneous report downloads affect saving a timesheet?</td>
+</tr>
+<tr>
+<td>Median / p95 / p99</td>
+<td>Distribution percentiles. About 95% of observed durations fall at or below the p95.</td>
+<td>Which workflow, time window, sample count and failed requests are represented?</td>
+</tr>
+<tr>
+<td>Log / metric / trace</td>
+<td>A record of an event, a numerical time series and the path of work through components.</td>
+<td>Can one correlate a failed approval without logging private salaries?</td>
+</tr>
+<tr>
+<td>SLI / SLO / SLA</td>
+<td>A service level indicator (SLI) is a measure. A service level objective (SLO) is its target over a period. A service level agreement (SLA) sets contractual commitments and may specify remedies.</td>
+<td>Measure timely approved entries, then agree which misses justify action.</td>
+</tr>
+<tr>
+<td>Error budget</td>
+<td>The amount of failure permitted by a stated reliability objective over its window.</td>
+<td>A dashboard freshness target and money correctness may need different treatment.</td>
+</tr>
+<tr>
+<td>RPO / RTO</td>
+<td>The recovery point objective (RPO) is the most recent stretch of work the business can afford to lose. The recovery time objective (RTO) is how long it can wait to resume usable operation.</td>
+<td>Was the restored document store as current as the restored invoice index?</td>
+</tr>
+<tr>
+<td>PITR</td>
+<td>Point-in-time recovery uses a backup and change history to return a database to a selected time.</td>
+<td>Can an operator recover yesterday's record while preserving today's legitimate transactions?</td>
+</tr>
+<tr>
+<td>CI / continuous delivery / continuous deployment</td>
+<td>Continuous integration (CI) combines and checks changes frequently. Continuous delivery keeps a tested version ready to release. Continuous deployment releases passing changes automatically.</td>
+<td>Who can promote the tested build into an environment with real clients?</td>
+</tr>
+<tr>
+<td>PaaS / IaaS / serverless</td>
+<td>With platform as a service (PaaS), a provider operates the environment that runs the application. With infrastructure as a service (IaaS), the team rents computing resources and runs more of the environment itself. Serverless services run work on demand within provider limits.</td>
+<td>Which party handles patching, database restore, limits and on-call support?</td>
+</tr>
+<tr>
+<td>Feature flag / canary / rollback</td>
+<td>Switch behavior at runtime, expose a release to a subset, and return to earlier behavior.</td>
+<td>Which external posting would survive all three operations?</td>
+</tr>
+<tr>
+<td>SBOM / SCA</td>
+<td>A software bill of materials lists components. Software composition analysis evaluates known issues in dependencies.</td>
+<td>Which version actually ships and can the flagged functionality be reached?</td>
+</tr>
+<tr>
+<td>ADR / RFC / runbook</td>
+<td>An architecture decision record (ADR) explains a choice and why it was made. A request for comments (RFC) invites discussion of a proposal. A runbook tells an operator how to handle a specific situation.</td>
+<td>Who last exercised the procedure and what changed afterward?</td>
+</tr>
+<tr>
+<td>DPA / data lineage</td>
+<td>A data processing agreement (DPA) sets out obligations for handling data. Data lineage traces a fact from its origin through copies and changes.</td>
+<td>Are prompts, support tickets, export buckets and expired backups in scope?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="applicability-sources-and-further-reading">Applicability, sources and further reading</h2>
+<p>For the firm, ask the speaker to attach a project example to ambiguous terms such as “current,” “profit” and “owner.” For future BetterQueries clients, keep a separate client glossary for approved business meanings. The research terms above explain mechanisms. Product, accounting, legal and service-level choices remain open until the responsible people supply evidence. Tool vocabulary, tradeoffs and manual verification are indexed in <a href="17-engineering-tooling.html">tooling</a> and <a href="16-professional-software-auditing.html">the audit</a>.</p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Author or organization</th>
+<th>Publication or version</th>
+<th>Evidence and limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://sre.google/workbook/implementing-slos/" rel="external">Implementing SLOs</a></td>
+<td>Google SRE</td>
+<td>Workbook, 2018</td>
+<td>Service-level vocabulary. The firm targets require local evidence.</td>
+</tr>
+<tr>
+<td><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization guidance</a></td>
+<td>OWASP</td>
+<td>Living guide</td>
+<td>Distinguishes authentication, permissions and per-request checks. Scope and roles are client decisions.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/continuous-archiving.html" rel="external">Continuous archiving</a></td>
+<td>PostgreSQL Global Development Group</td>
+<td>Current manual</td>
+<td>Concrete point-in-time recovery mechanism. Other engines use different tools.</td>
+</tr>
+<tr>
+<td><a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" rel="external">Contingency planning guide</a></td>
+<td>NIST</td>
+<td>Revision 1, 2010</td>
+<td>Recovery planning objectives. Contractual obligations and resources differ.</td>
+</tr>
+</tbody>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="sources.html">Source library</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

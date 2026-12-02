@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Backups and disaster recovery | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 14 of 25</p><h1>Backups and disaster recovery</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#foundations-and-tradeoffs">Foundations and tradeoffs</a><a href="#recovery-cases">Recovery cases</a><a href="#restore-drill-an-owner-can-witness">Restore drill an owner can witness</a><a href="#tools-applicability-and-unresolved-questions">Tools, applicability and unresolved questions</a><a href="#sources-and-further-reading">Sources and further reading</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#foundations-and-tradeoffs">Foundations and tradeoffs</a><a href="#recovery-cases">Recovery cases</a><a href="#restore-drill-an-owner-can-witness">Restore drill an owner can witness</a><a href="#tools-applicability-and-unresolved-questions">Tools, applicability and unresolved questions</a><a href="#sources-and-further-reading">Sources and further reading</a></nav></details><article class="prose">
+<h2 id="executive-summary">Executive summary</h2>
+<p>A duplicate drawing set is only useful if someone can find the right revision and open it when the originals are inaccessible. A copy in the same locked room offers little help when the key is lost. The digital version of that test is to ask a second person to recover one named invoice, its document, the payments applied to it and its access permissions in a separate test environment. Measure the age of the last valid data and the time until a staff member can verify the business again. GitLab's January 2017 outage illustrates why backup configuration and multiple backup procedures can coexist with data loss. <strong>Critical before migration</strong> and worth rehearsing again after material infrastructure changes. Confidence <strong>high</strong> in restore exercises and independent copies, <strong>medium</strong> in any proposed retention or recovery target until the firm names the business impact. <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">GitLab database outage postmortem</a> <a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html" rel="external">Perform periodic recovery testing</a> <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" rel="external">Contingency Planning Guide</a></p>
+<h2 id="foundations-and-tradeoffs">Foundations and tradeoffs</h2>
+<p>Two clocks matter. The recovery point objective (RPO) looks backward: how much recent work could the firm afford to lose? The recovery time objective (RTO) looks forward from the disruption: how long can the firm work without the restored service? Specify scope and start/end conditions: basic read access, the full accounting workflow, and access to all attachments may have different targets. A business continuity plan covers how people work while recovery proceeds. A disaster recovery plan covers how systems and data are restored and checked. Targets determine what is worth paying for. An illustrative 15-minute RPO for posted cash and a four-hour RTO for billing require client approval before they carry weight. <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" rel="external">Contingency Planning Guide</a> <a href="https://sre.google/sre-book/data-integrity/" rel="external">Data integrity</a></p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it covers</th>
+<th>What it misses or costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logical backup/export (a copy of the records and their definitions)</td>
+<td>Portable table definitions and records, sometimes useful for selective recovery</td>
+<td>Engine-specific roles, extensions, file objects or exact historical point can be outside scope. Restore time grows with indexes and data.</td>
+</tr>
+<tr>
+<td>Physical snapshot/base backup (a starting copy of the stored data)</td>
+<td>Efficient copy of blocks or database files for restoring a complete system</td>
+<td>Requires a consistent backup mechanism and compatible restore environment. Taking a file copy of a running database is not inherently consistent.</td>
+</tr>
+<tr>
+<td>Point-in-time recovery (PITR)</td>
+<td>A starting copy plus an unbroken history of committed changes (a transaction log) lets an operator rebuild the stored records as of a chosen point</td>
+<td>A gap in the required log chain or expired retention can make the desired point unavailable. Wrong or uncertain event time requires investigation.</td>
+</tr>
+<tr>
+<td>Read replica (a second copy used for reads) or automatic failover (switching to a healthy server)</td>
+<td>Smaller service interruption for certain machine failures</td>
+<td>Bad writes can promptly replicate. Independent historical backups serve a different purpose.</td>
+</tr>
+<tr>
+<td>Provider-managed backups</td>
+<td>Automation, supported restore workflow, reduced staff burden</td>
+<td>Which account can authorize a restore, which paid plan the firm has, where the copy is stored, and its age all limit what can be recovered. Verify latest usable restore point.</td>
+</tr>
+<tr>
+<td>Off-site and immutable storage</td>
+<td>Independent copy in another failure domain. Write-once or retention controls can resist alteration of retained objects</td>
+<td>Costs, location restrictions, key custody, retention and lawful deletion conflicts. An immutable copy of incomplete data stays incomplete.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use encryption in transit and at rest, separate the power to change live records from the power to restore backups, protect encryption keys and emergency access codes, and log restoration access. Losing the only decryption key can defeat every copy. Off-site in the same provider account may survive a building outage and still fail under account compromise. Confirm that backup administrators cannot unilaterally destroy the only recoverable copy where the threat model requires independence. Set retention to exceed plausible detection delay subject to legal and client terms. <a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html" rel="external">Perform periodic recovery testing</a> <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" rel="external">Contingency Planning Guide</a> <a href="https://sre.google/sre-book/data-integrity/" rel="external">Data integrity</a> <a href="https://aws.amazon.com/s3/features/object-lock/" rel="external">S3 Object Lock</a></p>
+<h2 id="recovery-cases">Recovery cases</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Recovery choice and checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Employee deletes a project by mistake</td>
+<td>Stop destructive activity. Build a separate copy representing the moment before deletion. Compare project IDs, children and later valid transactions. Prefer a reviewed selective repair where possible.</td>
+</tr>
+<tr>
+<td>Database corruption or failed migration</td>
+<td>Preserve damaged state and logs. Identify earliest known corruption, restore a clean point or use a proved forward repair. Test application and schema compatibility.</td>
+</tr>
+<tr>
+<td>Financial update was wrong</td>
+<td>Determine whether the accounting system posted the change. Finance owner chooses correction or reversal. A wholesale rollback could erase unrelated legitimate activity. Record the repair and reconcile external balances.</td>
+</tr>
+<tr>
+<td>Credentials compromised or malicious deletion</td>
+<td>Contain the identity, revoke and rotate affected credentials, secure a clean management path. Preserve incident evidence and restore a verified uncompromised point. A restored backup can reintroduce an unsafe configuration.</td>
+</tr>
+<tr>
+<td>Host, region or provider unavailable</td>
+<td>Rebuild from preserved configuration and artifacts at an approved alternative location. Recover the sign-in service, the Domain Name System (DNS) entries that point the website to its server, its identity certificates, files, database and credentials. Cut over only after validation. Test fallback/manual work.</td>
+</tr>
+<tr>
+<td>Object and database histories differ</td>
+<td>Restore metadata referencing exact object version IDs. Inventory missing/orphan files, verify file checksums (digital fingerprints that change if the file contents change) and open representative documents under their original permissions. Reconcile with independent manifests.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <em>snapshot</em> of one service may not include the others. Restoring yesterday's database alongside today's files and accounting feed can recreate older links or cause replay. Store external identifiers and progress markers that survive a restart. Keep outbound invoice sends, payment requests, emails and webhooks disabled in the recovery copy. Before re-enabling them during an actual incident, reconcile against what the external provider already accepted. <a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html" rel="external">Perform periodic recovery testing</a> <a href="https://www.postgresql.org/docs/current/continuous-archiving.html" rel="external">Continuous archiving and point-in-time recovery</a> <a href="https://docs.stripe.com/webhooks" rel="external">Webhook behavior</a></p>
+<h2 id="restore-drill-an-owner-can-witness">Restore drill an owner can witness</h2>
+<ol>
+<li>Agree the target date, affected workflows, maximum data loss and time allowed with the business. Use a synthetic or otherwise appropriately authorized recovery exercise. Name a recovery lead and independent verifier. <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" rel="external">Contingency Planning Guide</a> <a href="https://sre.google/sre-book/data-integrity/" rel="external">Data integrity</a></li>
+<li>Inventory dependencies and copies: database, transaction logs, document versions, encryption keys, authentication, deployment/configuration artifacts, domain and access to provider support. Record location, retention, region, owner and independently recoverable credentials. <a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html" rel="external">Perform periodic recovery testing</a> <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" rel="external">Contingency Planning Guide</a> <a href="https://aws.amazon.com/s3/features/object-lock/" rel="external">S3 Object Lock</a></li>
+<li>Record a known control dataset with counts and totals by period/currency, record IDs, representative attachments and a known authorized/denied role pair. Include late changes on both sides of the chosen restore time. Keep the expected answer independently. <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">GitLab database outage postmortem</a> <a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html" rel="external">Perform periodic recovery testing</a></li>
+<li>Start the clock. Use clean infrastructure with external writes disabled, restore to the target and run compatibility checks. Capture actual backup identifiers, start/end times and latest valid source record. Open documents and verify checksums, ownership and access using restored runtime identities. <a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html" rel="external">Perform periodic recovery testing</a> <a href="https://www.postgresql.org/docs/current/continuous-archiving.html" rel="external">Continuous archiving and point-in-time recovery</a></li>
+<li>Compare allocations and balances to independent controls, explain every exception and verify the app can perform a representative read and safe local write. If the last valid record precedes the requested restore point, calculate actual loss. Measure through business validation, accounting review and re-entry of manually recorded work. <a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html" rel="external">Perform periodic recovery testing</a> <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" rel="external">Contingency Planning Guide</a></li>
+<li>Record gaps, owner and due date, protect drill evidence and expire temporary restored data under the agreed policy. Repeat from the same instructions with a different operator after remediation. Schedule according to risk, retention, configuration change and client commitments. <a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html" rel="external">Perform periodic recovery testing</a> <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" rel="external">Contingency Planning Guide</a></li>
+</ol>
+<p><strong>Try it.</strong> The billing service stops at 14:00 and staff verify its recovery at 15:00. The recovered copy contains payments only through 13:30. An independent list confirms staff had also posted payments up to 14:00. If the firm had agreed to a four-hour RTO and a 15-minute RPO, did this drill meet its targets? <strong>Answer.</strong> Recovery took one hour, within the four-hour limit. The restored data is 30 minutes behind the point of failure, twice the permitted loss. Ask for the outage time, first verified usable transaction, and independent evidence of the last recoverable payment. Starting the server alone does not prove either result.</p>
+<p><strong>Worked example.</strong> At 14:00 the operator learns that an import starting at 10:05 corrupted allocations. First determine where the bad write began. Verify an isolated restore at 10:04 and inventory all legitimate later changes. Recovering only to 10:04 on the live system could lose almost four hours of good work. A finance-reviewed selective repair may be safer. Long detection delay can exceed even a technically healthy backup window. In the GitLab incident, several expected recovery paths were ineffective and a staging snapshot helped restore service with a gap. Its cause, dates and outcome come from GitLab's own account. <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">GitLab database outage postmortem</a></p>
+<h2 id="tools-applicability-and-unresolved-questions">Tools, applicability and unresolved questions</h2>
+<p>Native engine utilities, provider PITR, object versioning and retention locks address different parts of recovery. Render's current guide says paid database recovery windows vary by workspace plan and backups are in the database region. This is a reason to inspect an actual contract and restore receipt before describing protection to a client. PostgreSQL documents continuous archiving and the base backup/log-chain dependency. Neither source establishes that the firm has purchased, configured or exercised these capabilities. <a href="https://www.postgresql.org/docs/current/continuous-archiving.html" rel="external">Continuous archiving and point-in-time recovery</a> <a href="https://render.com/docs/postgresql-backups" rel="external">Render Postgres backups</a></p>
+<p>For the firm, choose the tolerated loss separately for daily time entry, legally or financially significant records and large documents. Ask how long an error could go unnoticed, what paper/spreadsheet work continues during disruption, which roles reenter transactions, who can access emergency keys, and which geography is permissible for an independent copy. For future BetterQueries clients, carry forward a dated restore receipt and dependency inventory. A multi-region warm standby remains <strong>future only</strong> until a timed rehearsal shows a less expensive approach cannot meet an approved RTO. Further reading starts with the GitLab timeline and the AWS verification procedure. <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">GitLab database outage postmortem</a> <a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html" rel="external">Perform periodic recovery testing</a></p>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Author or organization</th>
+<th>Date or version</th>
+<th>Evidence and limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">GitLab database outage postmortem</a></td>
+<td>GitLab</td>
+<td>2017-02-10</td>
+<td>First-party account of accidental deletion, recovery failures and snapshot recovery. Historical incident.</td>
+</tr>
+<tr>
+<td><a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html" rel="external">Perform periodic recovery testing</a></td>
+<td>AWS Well-Architected Framework</td>
+<td>Living guide</td>
+<td>Restore to a new location, verify content, measure RTO and RPO. Examples use AWS.</td>
+</tr>
+<tr>
+<td><a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" rel="external">Contingency Planning Guide</a></td>
+<td>NIST</td>
+<td>2010-05, updated 2010-11-11</td>
+<td>Impact analysis, recovery strategy, testing and maintenance. Written for federal systems.</td>
+</tr>
+<tr>
+<td><a href="https://sre.google/sre-book/data-integrity/" rel="external">Data integrity</a></td>
+<td>Google Site Reliability Engineering</td>
+<td>2016</td>
+<td>Operational data loss, recovery and layered verification. Google-specific targets do not transfer.</td>
+</tr>
+<tr>
+<td><a href="https://aws.amazon.com/s3/features/object-lock/" rel="external">S3 Object Lock</a></td>
+<td>Amazon Web Services</td>
+<td>Living guide</td>
+<td>Retention and write-once capabilities. Correct scope, key custody and retention remain customer choices.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/continuous-archiving.html" rel="external">Continuous archiving and point-in-time recovery</a></td>
+<td>PostgreSQL Global Development Group</td>
+<td>Current manual</td>
+<td>Base backup, successive log records and targeted recovery. Does not cover file storage.</td>
+</tr>
+<tr>
+<td><a href="https://docs.stripe.com/webhooks" rel="external">Webhook behavior</a></td>
+<td>Stripe</td>
+<td>Living documentation</td>
+<td>Duplicate and delayed notifications make reconciliation important when resuming integrations. Provider-specific.</td>
+</tr>
+<tr>
+<td><a href="https://render.com/docs/postgresql-backups" rel="external">Render Postgres backups</a></td>
+<td>Render</td>
+<td>Living documentation</td>
+<td>Current plan and region dependencies. Does not establish a particular account's coverage.</td>
+</tr>
+</tbody>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="15-software-development-lifecycle.html">Software development lifecycle</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

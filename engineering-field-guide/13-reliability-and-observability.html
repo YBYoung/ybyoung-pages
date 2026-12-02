@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Reliability and observability | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 13 of 25</p><h1>Reliability and observability</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#foundations-and-competing-approaches">Foundations and competing approaches</a><a href="#indicators-objectives-and-evidence">Indicators, objectives and evidence</a><a href="#auditing-and-verification">Auditing and verification</a><a href="#applicability-and-open-questions">Applicability and open questions</a><a href="#sources-and-further-reading">Sources and further reading</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#foundations-and-competing-approaches">Foundations and competing approaches</a><a href="#indicators-objectives-and-evidence">Indicators, objectives and evidence</a><a href="#auditing-and-verification">Auditing and verification</a><a href="#applicability-and-open-questions">Applicability and open questions</a><a href="#sources-and-further-reading">Sources and further reading</a></nav></details><article class="prose">
+<h2 id="executive-summary">Executive summary</h2>
+<p>A mailroom can stamp every payment envelope “received” while the receipts pile up unopened. A tidy register of incoming envelopes would miss an urgent question: did anyone post the money to the right invoices? Software has the same blind spot. A payment integration can acknowledge every message while the program that records payments has stopped. Watch the business result, the age of pending work and the service that reports both. For the firm, a paid invoice that reappears in collections is more consequential than a brief delay rendering a dashboard. Observability means using evidence from the running application to find out what happened. A short list of indicators with a recipient and an action is practical for a small firm. <strong>Critical before production</strong> for silent financial loss and unauthorized access. Confidence <strong>high</strong> in testing end-to-end outcomes, <strong>medium</strong> in any proposed threshold before the firm specifies its tolerance. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://sre.google/sre-book/data-integrity/" rel="external">Data integrity</a> <a href="https://sre.google/workbook/implementing-slos/" rel="external">Implementing SLOs</a></p>
+<h2 id="foundations-and-competing-approaches">Foundations and competing approaches</h2>
+<p>A log is a recorded event. Structured logs give each detail a named field, such as a job identifier (ID), result and elapsed time. An operator can ask for every failed job from the same run. Metrics count or measure behavior over time. A distributed trace follows the same operation across parts of the system. Each timed step, such as fetching an invoice from the database, is called a span. OpenTelemetry standardizes instrumentation, collection and export of these signals. An application performance monitoring service (APM) helps relate slow requests, errors and dependencies. Error tracking groups exceptions by cause/release. Neither tool automatically knows whether a payment was allocated to the right invoice. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://opentelemetry.io/docs/concepts/signals/" rel="external">OpenTelemetry signals</a></p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>What it sees</th>
+<th>Useful limits and failure modes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uptime probe</td>
+<td>An external observer can reach a selected endpoint</td>
+<td>A responding health page can coexist with lost jobs. A check that runs outside the provider can still report an outage that disables the provider's own checks.</td>
+</tr>
+<tr>
+<td>Liveness/readiness checks (is the process running, and can it serve a request?)</td>
+<td>Whether a process should restart or receive traffic</td>
+<td>A failed optional integration should not automatically restart every healthy frontend. Deep probes can themselves be expensive. <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring" rel="external">Health endpoint monitoring</a></td>
+</tr>
+<tr>
+<td>Synthetic monitoring</td>
+<td>A controlled test actor completes a known workflow</td>
+<td>Keep test data identifiable and isolated. A synthetic billing check needs an authorized practice environment (sandbox) or an action that only reads existing data.</td>
+</tr>
+<tr>
+<td>Real-user measurements and error tracking</td>
+<td>Experience on staff devices, exceptions by version</td>
+<td>Low activity and retaining only some measurements can hide rare workflows. Protect project names, time narratives, payroll and document content.</td>
+</tr>
+<tr>
+<td>Database monitoring</td>
+<td>Growth in storage, connections, time waiting for other edits to finish, delay before a copy used for reads reflects changes, slow data lookups</td>
+<td>These signals localize symptoms. Cross-record financial correctness requires separate controls.</td>
+</tr>
+<tr>
+<td>Business reconciliation</td>
+<td>Two independently derived counts or amounts differ for the same entity, period and source cutoff</td>
+<td>A shared upstream error can affect both sides. Preserve provenance, independent source and mismatch handling. <a href="https://sre.google/sre-book/data-integrity/" rel="external">Data integrity</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Grafana and Prometheus can visualize and alert on metrics. A hosted APM can simplify operation but charges for ingestion/retention and extends the confidentiality boundary. Start with structured events and the few metrics that an operator can act on. Add traces when the path crosses enough components that a correlation ID and timings stop answering the question. A separate chart series for every invoice ID can generate millions of series. This is called high cardinality. Keep those IDs in restricted event detail where a reviewer can look up one invoice. Apply minimization and redaction to sampled traces before external export. <a href="https://opentelemetry.io/docs/security/handling-sensitive-data/" rel="external">Handling sensitive data</a> <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://opentelemetry.io/docs/concepts/signals/" rel="external">OpenTelemetry signals</a> <a href="https://prometheus.io/docs/practices/alerting/" rel="external">Alerting practices</a></p>
+<h2 id="indicators-objectives-and-evidence">Indicators, objectives and evidence</h2>
+<p>A service level indicator (SLI) is a measured property, such as the share of valid save attempts that reach the timesheet register. A service level objective (SLO) names its agreed target and measurement window. A service level agreement (SLA) is a commitment with specified consequences. An error budget is the permitted shortfall from an objective. For an <strong>illustrative</strong> 99.5% objective and 2,000 eligible attempts in a window, up to 10 bad attempts fit the budget. This arithmetic assumes count-based measurement, a defined denominator and comparable observations. An error budget for availability cannot authorize duplicate or inaccurate payments. Define the separate invariant and exception procedure. <a href="https://sre.google/workbook/implementing-slos/" rel="external">Implementing SLOs</a> <a href="https://sre.google/sre-book/service-level-objectives/" rel="external">Service level objectives</a></p>
+<p>Mean time to detection (MTTD) is the average elapsed time from incident onset to detection. Mean time to recovery (MTTR) requires the team to define the endpoint, for example the time staff can safely post again. Report incident counts, ranges and impact alongside means. Track first bad event, detection, acknowledgement, containment and validated recovery. A dashboard restored before payment reconciliation does not end a financial incident. <a href="https://sre.google/sre-book/postmortem-culture/" rel="external">Postmortem culture</a></p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>The firm workflow</th>
+<th>Example evidence and what to page or investigate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time entry</td>
+<td>Successful authorized submissions divided by eligible attempts, plus count of independently submitted entries absent from the register. Compare time range and permission scope.</td>
+</tr>
+<tr>
+<td>Background jobs</td>
+<td>Oldest eligible unfinished job age, last successful completion and terminal failures. A worker heartbeat can stay live while one job makes no progress. Detect a missing scheduled run even when the queue is empty.</td>
+</tr>
+<tr>
+<td>Payments and invoices</td>
+<td>For a closed interval, compare provider payments by stable ID and currency to local matching/allocation outcomes. Inspect duplicates, unmatched or reversed items and amount differences. A zero mismatch with a stale provider feed is insufficient.</td>
+</tr>
+<tr>
+<td>Accounting synchronization</td>
+<td>Last successful provider checkpoint (the saved position from which reading resumes) and time, backlog age and reconciliation cutoff. Surface stale data to report readers, distinguish no changes from no successful request.</td>
+</tr>
+<tr>
+<td>Confidential accounts</td>
+<td>Audit elevated access, role changes, denied requests and sensitive exports with purpose and scope. Correlate with legitimate office activity. Restrict audit-log readers and define retention.</td>
+</tr>
+<tr>
+<td>Performance and availability</td>
+<td>Tail latency, errors, saturation and throughput by workflow, plus an external check. Distinguish dependency outage from slow client rendering or rejected permissions.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A concrete precedent is Google's account of a Gmail incident in which data recovery took days. Recovering the service and recovering every user's data were distinct concerns. Its separate work on data integrity describes checks along the write, storage and recovery paths. The firm’s analogue is an application that serves dashboards again before all payment allocations or attachments have been restored. <a href="https://sre.google/sre-book/data-integrity/" rel="external">Data integrity</a></p>
+<h2 id="auditing-and-verification">Auditing and verification</h2>
+<p><strong>Try it.</strong> On Tuesday the system acknowledges 12 payment messages. At closing time accounting shows 11 new payments. Is one payment missing? <strong>Answer.</strong> There is not enough information. Two messages might describe the same payment. Match the provider's distinct payment IDs, currencies, amounts and cutoff time against the accounting records. If 12 distinct payments were due and 11 were posted, identify the missing ID and who is following up. Ask for the comparison, the age of the oldest unresolved item and the time someone was alerted.</p>
+<p>In an isolated environment pause the worker after a receipt has been stored in a way that survives a restart, then send a duplicate and an older synthetic notification. Record the first time the dependency health, oldest-job alert, reconciliation report and client-visible as-of label detect the condition. Restore the worker, compare per-project allocations against the independent provider fixture, and check that the alert resolves. Disconnect the monitor's own data source once to ensure “unknown” produces a useful signal. Tools include a program outside the main service that exercises a known test transaction, job metrics, database aggregates, a trace viewer and a business control-total report. A pass demonstrates that a named operator can distinguish “provider has no payments,” “provider unavailable” and “local import failed.” <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://sre.google/sre-book/data-integrity/" rel="external">Data integrity</a> <a href="https://prometheus.io/docs/practices/alerting/" rel="external">Alerting practices</a></p>
+<p>For an incident, appoint a decision owner, record a shared timeline, protect evidence, contain the failure and communicate user impact. Record known causes and contributing conditions. Use a blameless postmortem with corrective actions, owners and evidence of effectiveness. A threshold tuned to reduce noise without preserving sensitivity to actual loss is an unresolved finding. <a href="https://sre.google/sre-book/postmortem-culture/" rel="external">Postmortem culture</a></p>
+<h2 id="applicability-and-open-questions">Applicability and open questions</h2>
+<p>For the firm, assign who receives an alert during working hours and close, how staff continue recording time during an outage and who authorizes reconciliation after recovery. For future BetterQueries projects, carry forward a mapping of business promises to signals, owners, runbooks and receipts. Full distributed tracing or a 24/7 on-call contract needs a demonstrated operational requirement and budget. Further reading begins with Google's user-centered SLO workbook and its data integrity case history. <a href="https://sre.google/sre-book/data-integrity/" rel="external">Data integrity</a> <a href="https://sre.google/workbook/implementing-slos/" rel="external">Implementing SLOs</a></p>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Author or organization</th>
+<th>Date or version</th>
+<th>Evidence and limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a></td>
+<td>Google Site Reliability Engineering</td>
+<td>2016</td>
+<td>Covers user symptoms, saturation, alerts and instrumentation. Scale differs.</td>
+</tr>
+<tr>
+<td><a href="https://sre.google/sre-book/data-integrity/" rel="external">Data integrity</a></td>
+<td>Google Site Reliability Engineering</td>
+<td>2016</td>
+<td>Gmail recovery experience and layered integrity checks. No accounting policy.</td>
+</tr>
+<tr>
+<td><a href="https://sre.google/workbook/implementing-slos/" rel="external">Implementing SLOs</a></td>
+<td>Google SRE Workbook</td>
+<td>2018</td>
+<td>Design of meaningful indicators, error budgets and stakeholder agreement.</td>
+</tr>
+<tr>
+<td><a href="https://opentelemetry.io/docs/concepts/signals/" rel="external">OpenTelemetry signals</a></td>
+<td>OpenTelemetry project</td>
+<td>Living documentation</td>
+<td>Describes traces, metrics and logs. Instrumentation cannot define business correctness.</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring" rel="external">Health endpoint monitoring</a></td>
+<td>Microsoft Azure Architecture Center</td>
+<td>Living guidance</td>
+<td>Probe depth, external dependencies and usage considerations.</td>
+</tr>
+<tr>
+<td><a href="https://prometheus.io/docs/practices/alerting/" rel="external">Alerting practices</a></td>
+<td>Prometheus project</td>
+<td>Living guidance</td>
+<td>Symptom-focused alerts and monitoring of monitoring. Thresholds are local.</td>
+</tr>
+<tr>
+<td><a href="https://sre.google/sre-book/service-level-objectives/" rel="external">Service level objectives</a></td>
+<td>Google Site Reliability Engineering</td>
+<td>2016</td>
+<td>Distinguishes SLIs, SLOs and SLAs. Contract drafting is a separate decision.</td>
+</tr>
+<tr>
+<td><a href="https://sre.google/sre-book/postmortem-culture/" rel="external">Postmortem culture</a></td>
+<td>Google Site Reliability Engineering</td>
+<td>2016</td>
+<td>Incident timelines, learning, follow-up and blameless analysis.</td>
+</tr>
+<tr>
+<td><a href="https://opentelemetry.io/docs/security/handling-sensitive-data/" rel="external">Handling sensitive data</a></td>
+<td>OpenTelemetry project</td>
+<td>Living guidance</td>
+<td>Data minimization and telemetry redaction. Actual processors and exporter configuration require inspection.</td>
+</tr>
+</tbody>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="14-backups-and-disaster-recovery.html">Backups and disaster recovery</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

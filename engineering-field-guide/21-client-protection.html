@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Privacy, ownership and client protection | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 21 of 25</p><h1>Privacy, ownership and client protection</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#foundational-concepts-and-competing-ownership-models">Foundational concepts and competing ownership models</a><a href="#confidentiality-and-third-party-data-flows">Confidentiality and third-party data flows</a><a href="#ai-provider-retention-and-minimization">AI provider retention and minimization</a><a href="#licensing-retention-and-exit-practices">Licensing, retention and exit practices</a><a href="#a-handover-exercise">A handover exercise</a><a href="#failure-modes-audit-tools-and-future-applicability">Failure modes, audit tools and future applicability</a><a href="#unresolved-questions">Unresolved questions</a><a href="#sources">Sources</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#foundational-concepts-and-competing-ownership-models">Foundational concepts and competing ownership models</a><a href="#confidentiality-and-third-party-data-flows">Confidentiality and third-party data flows</a><a href="#ai-provider-retention-and-minimization">AI provider retention and minimization</a><a href="#licensing-retention-and-exit-practices">Licensing, retention and exit practices</a><a href="#a-handover-exercise">A handover exercise</a><a href="#failure-modes-audit-tools-and-future-applicability">Failure modes, audit tools and future applicability</a><a href="#unresolved-questions">Unresolved questions</a><a href="#sources">Sources</a></nav></details><article class="prose">
+<p>At the end of an architecture commission, delivering a PDF drawing, handing over the editable drawing file and transferring rights to reuse the design are three different acts. The client might also need access to a shared project account to keep working tomorrow. Software handover has the same distinctions. Ask separately what the firm can obtain, what its people can open, what it may legally reuse and which ongoing services it can operate.</p>
+<p><strong>Source code</strong> is the editable set of instructions used to build the software. <strong>Client data</strong> includes the project records and files the application handles. A <strong>provider account</strong> controls a service such as hosting or billing. The login for that account can determine who can operate the system after a contract ends, even when ownership of the underlying records is clear.</p>
+<h2 id="executive-summary">Executive summary</h2>
+<p>Before the firm supplies real records, identify who can access the drawings, employee hours, employee cost rates, billing records and backups, which suppliers could receive them, and how the firm gets them back. Before signing the engagement, distinguish ownership of client records, rights to drawings, bespoke code, BetterQueries' pre-existing methods, third-party components and provider accounts. Engineering can demonstrate access and portability. Counsel interprets the contracts and governing law, and an insurance adviser evaluates coverage. <strong>Critical before client data migration or external disclosure.</strong> High confidence that this evidence is needed, unknown which laws, agreements and insurance conditions apply to the firm. <a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" rel="external">Protecting personal information</a> · <a href="https://www.copyright.gov/circs/circ30.pdf" rel="external">Works made for hire, Circular 30</a> · <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/guide-to-accountability-and-governance/contracts/" rel="external">Contracts between controllers and processors</a></p>
+<h2 id="foundational-concepts-and-competing-ownership-models">Foundational concepts and competing ownership models</h2>
+<p>A <strong>data-processing agreement (DPA)</strong> records processing responsibilities between parties where applicable. A <strong>subprocessor</strong> handles personal data for a processor. A <strong>retention schedule</strong> states what to retain, for what purpose, for how long, in which copies and who authorizes disposal. <strong>Data portability</strong> means the client can obtain and use an intelligible export, including relationships, units and attachments. <strong>Intellectual property (IP)</strong> includes rights that may differ across source, documentation, diagrams, designs and data. Possession of a repository or cloud login is a separate operational fact. <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/guide-to-accountability-and-governance/contracts/" rel="external">Contracts between controllers and processors</a> · <a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" rel="external">Protecting personal information</a> · <a href="https://www.copyright.gov/circs/circ30.pdf" rel="external">Works made for hire, Circular 30</a></p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Alternatives, advantages and tradeoffs</th>
+<th>What to collect for the firm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bespoke source and reusable know-how</td>
+<td>Assignment may give the firm control over commissioned deliverables. A license may let BetterQueries maintain shared components across engagements. A mixed model can separate pre-existing IP, customer-specific work and third-party dependencies.</td>
+<td>Written inventory of deliverables and pre-existing assets, contractor chain of title, rights to use, modify, transfer and engage a replacement supplier. Counsel confirms terminology, exclusions and transfer formalities.</td>
+</tr>
+<tr>
+<td>Who holds service accounts?</td>
+<td>The firm-owned cloud, domain and accounting organizations ease continuity. Consultancy-managed hosting can concentrate support and simplify operations while increasing exit dependence.</td>
+<td>Inventory account owner, billing contact, delegated roles, backup administrators, emergency access and credential transfer or reissue process. Verify using a second authorized operator.</td>
+</tr>
+<tr>
+<td>Hosted service versus portable deployment</td>
+<td>Managed features can reduce operations. Proprietary formats, identities, queues and dashboard definitions can increase migration work.</td>
+<td>Representative export plus restore/import and rebuild of one report and linked file in a clean environment. Estimate exit effort and agree delivery format, time and responsibilities.</td>
+</tr>
+<tr>
+<td>Scope of payment processing</td>
+<td>Hosted provider collection can reduce card data handled by the firm’s platform. Direct handling increases duties and review burden.</td>
+<td>Payment data-flow diagram, acquirer guidance, provider's covered services, shared responsibility terms and compliance evidence. Card numbers have no place in test fixtures or support transcripts.</td>
+</tr>
+</tbody>
+</table></div>
+<p>In US copyright law, “work made for hire” refers to specific circumstances in which the hiring or commissioning party is treated as the author. US Copyright Office Circular 30 describes those circumstances. Commissioning software alone cannot settle every ownership question. A lawyer must apply jurisdiction, employment status and actual agreements to the firm. The Payment Card Industry Security Standards Council (PCI SSC) says outsourcing payment processing leaves merchant responsibilities, including provider oversight and validation with the compliance-accepting organization. Confirm the proposed payment flow with the merchant's acquirer or a qualified payments specialist. <a href="https://www.copyright.gov/circs/circ30.pdf" rel="external">Works made for hire, Circular 30</a> · <a href="https://www.pcisecuritystandards.org/faqs/1092/" rel="external">Outsourcing all payment processing</a></p>
+<h2 id="confidentiality-and-third-party-data-flows">Confidentiality and third-party data flows</h2>
+<p>A <strong>data flow</strong> traces where information travels and where copies remain. For example, a support ticket about a late invoice may include a screenshot showing the client's name, fee and employee cost rate. The ticketing provider receives a new copy. A <strong>legal hold</strong> is an instruction to preserve specified records. <strong>Jurisdiction</strong> identifies which legal authority may govern particular activities. Counsel needs those facts to interpret an agreement or applicable law.</p>
+<p>Inventory the data, purpose, recipient, retention and deletion capability for hosting, database, file storage, backups, analytics, error tracking, support desk, AI tools, contractors and accounting providers. Trace one drawing and one salary-derived number into logs, browser recordings, test workspaces, tickets, emails and exports. Remove unnecessary copies and use synthetic examples when investigating errors. A project fee, drawing revision history or document metadata can be commercially sensitive even without personally identifying information. Verify client authority to share drawings owned by another architect or consultant. <a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" rel="external">Protecting personal information</a> · <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/guide-to-accountability-and-governance/contracts/" rel="external">Contracts between controllers and processors</a></p>
+<p>A vendor review can collect current service terms, DPA, subprocessor list, storage locations, cross-border transfer mechanisms where relevant, breach contact and promised timing, retention exceptions, export rights, service termination, security evidence and who receives change notices. The UK regulator identifies return/deletion, written instructions, confidentiality and subprocessor terms under the United Kingdom's General Data Protection Regulation (UK GDPR). Its guidance is under review. Use it as an example of the questions counsel must resolve once jurisdictions and legal roles are established. Counsel also reviews confidentiality, data-use restrictions, indemnities, service commitments, remedies and liability caps. An insurance broker evaluates professional liability, cyber coverage, notification duties and exclusions. <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/guide-to-accountability-and-governance/contracts/" rel="external">Contracts between controllers and processors</a> · <a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" rel="external">Protecting personal information</a></p>
+<h2 id="ai-provider-retention-and-minimization">AI provider retention and minimization</h2>
+<p>Here <strong>API</strong> means a programmatic connection to an AI provider, which can have different terms from the chat website the founder uses. An <strong>endpoint</strong> is a particular service operation, such as creating a conversation. <strong>Retention</strong> asks how long the provider keeps a copy. <strong>Training</strong> asks whether the provider uses it to improve models. <strong>Application state</strong> includes saved items such as a conversation or uploaded file. An answer to one of these questions leaves the others open.</p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Service and checked documentation</th>
+<th>What the provider documents</th>
+<th>Question before sending any the firm material</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI API</td>
+<td>Default abuse-monitoring logs can include customer content for up to 30 days, with stated exceptions. Application-state retention differs by endpoint. For example, conversation objects can persist until deletion. Modified monitoring or zero-retention controls require eligibility and have exceptions. Training and retention are separate questions.</td>
+<td>Which product, organization, endpoint, tools, model and terms apply? Is an approved setting active here? What application state, rate-limit logs, provider routing or third-party tools retain content?</td>
+</tr>
+<tr>
+<td>Anthropic commercial API and workplace products</td>
+<td>The commercial policy generally deletes API inputs and outputs within 30 days, subject to conditions including certain features, agreements, enforcement, model-specific rules and legal requirements. Saved commercial chats and coding sessions follow a different lifecycle. The provider identifies consumer account use separately.</td>
+<td>Which account runs the coding tool? Can users attach files or retain sessions? Does a signed agreement cover this traffic and these features? What happens to support or flagged data?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check the signed terms and actual settings again at purchase and when product, model, region or connector changes. Vendor documentation can change and cannot prove a tenant's configuration. Keep a small procurement record with date, service, purposes, enabled features, allowed data classes and verified settings. A candidate default for the firm is to provide invented rows, sanitized error codes or minimal schema extracts for development. Keep production credentials and confidential exports inaccessible to ordinary coding agents. Check whether a tool uploads a directory, terminal output, screenshot or crash report automatically. High confidence in data minimization. Suitability of any vendor remains unverified for this client. <a href="https://developers.openai.com/api/docs/guides/your-data" rel="external">Data controls in the OpenAI platform</a> · <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" rel="external">Commercial product retention</a> · <a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" rel="external">Protecting personal information</a></p>
+<h2 id="licensing-retention-and-exit-practices">Licensing, retention and exit practices</h2>
+<p>Generate a <strong>software bill of materials (SBOM)</strong> for the released artifact. Record direct and transitive packages, source, version, license, exceptions, notices, modifications and distribution model. Review fonts, icons, document templates, generated code and copied snippets as well as libraries. A missing license declaration deserves investigation. The MIT license, for example, includes a copyright-and-permission notice condition. The AGPL v3 includes an offer-of-corresponding-source condition in section 13 for remote users interacting with a modified program in covered circumstances. An SPDX identifier makes inventory easier. Counsel determines actual duties, compatibility and distribution implications. <a href="https://spdx.dev/learn/overview/" rel="external">SPDX overview</a> · <a href="https://opensource.org/license/MIT" rel="external">MIT license text</a> · <a href="https://spdx.org/licenses/AGPL-3.0-only.html" rel="external">GNU Affero General Public License v3</a></p>
+<p>Define retention by class and purpose with the client. Financial recordkeeping, employee privacy, professional architectural obligations, litigation holds, client confidentiality and insurance can impose different requirements. Counsel and the accountant determine the periods and exceptions. The engineer maps the decision to primary storage, derived data, search, files, logs, backups, provider copies and eventual disposal. Preserve an approved deletion record so an older restore receives required deletions again. Make the backup expiry timeline and legal-hold handling explicit. NIST's media guidance addresses effective sanitization. Managed storage needs provider-specific process evidence. <a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" rel="external">Protecting personal information</a> · <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/guide-to-accountability-and-governance/contracts/" rel="external">Contracts between controllers and processors</a> · <a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final" rel="external">Guidelines for media sanitization</a></p>
+<p><strong>Exit rehearsal.</strong> Agree an authorized cutoff and export records, IDs, relationships, data dictionary, formulas, approved snapshots, original drawings, file versions and access rights. Transfer or reissue approved account access and recovery keys securely. A successor imports a sample, compares counts and checksums, reproduces a report, verifies a drawing and tests accounting linkage in a controlled environment. Record outstanding fees or assistance, retention/hold exceptions and the date remaining supplier access will be revoked. Verify revocation, backup disposition and billing ownership. Keep a signed handover receipt and tested contacts independent of the application. This is a proposed acceptance exercise, not a determination of legal entitlement to every item. <a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" rel="external">Protecting personal information</a> · <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/guide-to-accountability-and-governance/contracts/" rel="external">Contracts between controllers and processors</a> · <a href="https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage" rel="external">Post-incident review of the April 2022 outage</a></p>
+<h2 id="a-handover-exercise">A handover exercise</h2>
+<p><strong>Try it.</strong> Your supplier delivers a spreadsheet listing every drawing name, a folder of preview images and the password for a shared support account. The client wants a different consultant to issue the next revision. What remains to be demonstrated?</p>
+<p><strong>Answer.</strong> Pick one drawing and ask the successor to find the correct editable original and revision history, link it to the correct project and open it with appropriately licensed software. Have them use their own authorized account and demonstrate control over the necessary service subscriptions. Ask counsel to confirm rights to edit and transfer the materials. A complete-looking file list answers none of those questions on its own.</p>
+<p><strong>Ask to see</strong> one successfully opened editable file, its project and version identifiers, the client-controlled account owner, the signed rights provision and a record of which supplier access ends on handover. This sample helps focus a larger exit rehearsal. It cannot establish rights for every drawing.</p>
+<h2 id="failure-modes-audit-tools-and-future-applicability">Failure modes, audit tools and future applicability</h2>
+<p>Common failures include a founder-owned domain with no successor, an export lacking attachment relationships, a chat session that retains a whole payroll spreadsheet, and a hosted backup that outlives a promised deletion date. Collect an asset register, signed supplier register, access and billing export, sanitized configuration evidence, SBOM, file manifest and timed handover drill. Technical evidence can prove that an account was revoked or an export imported. It cannot determine ownership, legal notice deadlines, privilege, liability, copyrightability of AI-assisted work or insurance sufficiency. Future BetterQueries engagements can reuse the evidence questions and populate them with each client's actual contracts and jurisdiction. Read the FTC guide and Circular 30 alongside the actual proposed contract. <a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" rel="external">Protecting personal information</a> · <a href="https://www.copyright.gov/circs/circ30.pdf" rel="external">Works made for hire, Circular 30</a> · <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/guide-to-accountability-and-governance/contracts/" rel="external">Contracts between controllers and processors</a> · <a href="https://spdx.dev/learn/overview/" rel="external">SPDX overview</a></p>
+<h2 id="unresolved-questions">Unresolved questions</h2>
+<p>Where are the firm, its employees, clients, work products and providers located? Which confidentiality or record-retention clauses already bind the firm? Who owns each class of drawing, template and commissioned code? Which providers and subprocessors may receive files or staff data? Can tickets contain screen recordings? Who pays for and oversees handover, and what rights survive termination or a vendor outage?</p>
+<h2 id="sources">Sources</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Author or organization</th>
+<th>Date or version</th>
+<th>Supporting evidence and limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" rel="external">Protecting personal information</a></td>
+<td>US Federal Trade Commission</td>
+<td>October 2016</td>
+<td>Inventory, minimization, security, disposal and incident planning. US guidance, not a jurisdiction determination.</td>
+</tr>
+<tr>
+<td><a href="https://www.copyright.gov/circs/circ30.pdf" rel="external">Works made for hire, Circular 30</a></td>
+<td>US Copyright Office</td>
+<td>Revised August 2024</td>
+<td>Explains specified US work-for-hire conditions. Actual rights depend on facts, jurisdiction and agreements.</td>
+</tr>
+<tr>
+<td><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/guide-to-accountability-and-governance/contracts/" rel="external">Contracts between controllers and processors</a></td>
+<td>UK Information Commissioner's Office</td>
+<td>Living guidance, under review</td>
+<td>Explains contract provisions where UK GDPR applies. Local counsel determines applicable obligations.</td>
+</tr>
+<tr>
+<td><a href="https://www.pcisecuritystandards.org/faqs/1092/" rel="external">Outsourcing all payment processing</a></td>
+<td>PCI Security Standards Council</td>
+<td>FAQ 1092, June 2025</td>
+<td>Outsourcing changes scope while responsibilities remain. Merchant and acquirer establish validation path.</td>
+</tr>
+<tr>
+<td><a href="https://developers.openai.com/api/docs/guides/your-data" rel="external">Data controls in the OpenAI platform</a></td>
+<td>OpenAI</td>
+<td>Living API documentation</td>
+<td>Retention differs by endpoint, control, exception and account. Verify the precise service and signed terms.</td>
+</tr>
+<tr>
+<td><a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" rel="external">Commercial product retention</a></td>
+<td>Anthropic</td>
+<td>July 2026</td>
+<td>Documents API default, exceptions and stored chats. Consumer and commercial offerings differ.</td>
+</tr>
+<tr>
+<td><a href="https://spdx.dev/learn/overview/" rel="external">SPDX overview</a></td>
+<td>SPDX project, Linux Foundation</td>
+<td>Living documentation</td>
+<td>Standardizes component, provenance and license metadata. Inventory cannot resolve license compatibility.</td>
+</tr>
+<tr>
+<td><a href="https://opensource.org/license/MIT" rel="external">MIT license text</a></td>
+<td>Open Source Initiative</td>
+<td>License text, undated</td>
+<td>Notice conditions in the license. Review actual component and distribution.</td>
+</tr>
+<tr>
+<td><a href="https://spdx.org/licenses/AGPL-3.0-only.html" rel="external">GNU Affero General Public License v3</a></td>
+<td>Free Software Foundation, text via SPDX</td>
+<td>November 2007</td>
+<td>Section 13 addresses remote interaction with a modified program. Counsel determines scope and interaction with other components.</td>
+</tr>
+<tr>
+<td><a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final" rel="external">Guidelines for media sanitization</a></td>
+<td>NIST</td>
+<td>SP 800-88 Rev. 2, September 2025</td>
+<td>Defines risk-based media sanitization. Hosted storage also needs provider procedures and contractual evidence.</td>
+</tr>
+<tr>
+<td><a href="https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage" rel="external">Post-incident review of the April 2022 outage</a></td>
+<td>Atlassian engineering</td>
+<td>April 2022</td>
+<td>Documents incorrect deletion scope, monitoring and restoration difficulties. Single service-provider incident.</td>
+</tr>
+</tbody>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="22-architecture-firm-applicability.html">Applying the research</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

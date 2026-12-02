@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Questions to resolve with the firm | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 25 of 25</p><h1>Questions to resolve with the firm</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#foundational-concepts-and-reason-for-keeping-this-register">Foundational concepts and reason for keeping this register</a><a href="#how-to-ask-the-first-question">How to ask the first question</a><a href="#decision-interviews">Decision interviews</a><a href="#competing-approaches-and-failure-modes">Competing approaches and failure modes</a><a href="#recording-and-verifying-answers">Recording and verifying answers</a><a href="#reuse-further-reading-and-sources">Reuse, further reading and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#foundational-concepts-and-reason-for-keeping-this-register">Foundational concepts and reason for keeping this register</a><a href="#how-to-ask-the-first-question">How to ask the first question</a><a href="#decision-interviews">Decision interviews</a><a href="#competing-approaches-and-failure-modes">Competing approaches and failure modes</a><a href="#recording-and-verifying-answers">Recording and verifying answers</a><a href="#reuse-further-reading-and-sources">Reuse, further reading and sources</a></nav></details><article class="prose">
+<h2 id="executive-summary">Executive summary</h2>
+<p>Ask first for one agreed reporting period, one signed fee amendment and one example of a disputed or corrected entry. In discovery these can be invented or redacted with authorization. They give the interview a shared set of facts. An answer is ready to use when a named decision owner can explain it on the example and accept what the system would do in an exception. <a href="https://www.sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">SEI scenario-based architecture review</a></p>
+<h2 id="foundational-concepts-and-reason-for-keeping-this-register">Foundational concepts and reason for keeping this register</h2>
+<p>A <strong>discovery question</strong> asks what the business needs or already does. A <strong>testable decision</strong> states a rule and a case that could disprove its implementation. An <strong>assumption</strong> allows a comparison to proceed temporarily. A <strong>constraint</strong> comes from evidence such as a signed agreement, provider capability or approved operational limit. Misclassifying an assumption as a constraint can waste money or put confidential data in the wrong hands.</p>
+<h2 id="how-to-ask-the-first-question">How to ask the first question</h2>
+<p>Treat discovery like the meeting before a building renovation. “We need more space” is a starting point. Watching how people enter, store equipment and move between rooms changes what you would draw. “We need a profitability dashboard” deserves the same follow-up. Ask the principal to describe the last decision that was hard to make and the documents they consulted.</p>
+<p>For example, “Was our signed fee enough to cover the design phase?” and “Can we cover payroll Friday?” are both financial questions. An unpaid invoice can help answer the first, depending on the approved accounting policy, while contributing no available cash to the second. An informative interview ends with the decision, the responsible person, an agreed example and the source records they trust. <a href="08-financial-data-accuracy.html">Finance chapter</a></p>
+<h2 id="decision-interviews">Decision interviews</h2>
+<p>These are unresolved research questions. “Before” identifies the decision that depends on the answer. Titles name the needed expertise, even where one person at the firm performs several roles.</p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Decision and preliminary risk</th>
+<th>Ask whom, and precisely what</th>
+<th>Evidence or small exercise</th>
+<th>What the answer changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Product boundary, High before design</td>
+<td>Principal and operations lead: which weekly decisions cannot be made in today's tools? What works well enough to retain?</td>
+<td>Have staff show a normal week and a closed project. Compare configure, integrate and build on the same exceptions.</td>
+<td>Scope, cost model and whether any custom system of record is warranted.</td>
+</tr>
+<tr>
+<td>2. Client structure, High before mapping</td>
+<td>Practice administrator: can one client have several legal entities, payers, contacts, projects or joint ventures?</td>
+<td>Map an exception, duplicate name and changed billing entity to stable IDs.</td>
+<td>Identity keys, contact merge, receivables and permission scopes.</td>
+</tr>
+<tr>
+<td>3. Project hierarchy, High before migration</td>
+<td>Project managers: can a task span phases? How are consultants, retainers, additional services and abandoned proposals represented?</td>
+<td>Follow one fee amendment into a phase budget and its owner-approved effective date.</td>
+<td>Keys, allocation rules and historical reports.</td>
+</tr>
+<tr>
+<td>4. Financial authority, Critical before financial writes</td>
+<td>Accountant: which book, edition, company file, currency and basis govern each posted fact? Who may close and reopen a period?</td>
+<td>Obtain an authorized sample with opening balances and report filters. Trace one invoice, credit, payment and adjustment.</td>
+<td>Direction of synchronization, history, close and reversals.</td>
+</tr>
+<tr>
+<td>5. Cost and utilization, Critical before management use</td>
+<td>Principal and accountant: which costs are loaded, whose rates apply and on which date? Is utilization measured in hours or labor dollars?</td>
+<td>Calculate two staff members at unequal rates, overtime, leave, an expense and a rate change. Repeat with a zero denominator.</td>
+<td>Named formulas, restricted fields, rounding and comparability.</td>
+</tr>
+<tr>
+<td>6. Fees and contingency, Critical before quoting or invoicing</td>
+<td>Principal and contract manager: what is contingency based on? Which additions change fee, fee ceiling or forecast only?</td>
+<td>Mark up a signed example, including a partially approved change and tax treatment.</td>
+<td>Billing eligibility, authority to approve, and calculation order.</td>
+</tr>
+<tr>
+<td>7. Cash and solvency, Critical before executive reliance</td>
+<td>Accountant, executive and counsel where relevant: what question is the indicator answering? Which obligations, dates and restricted balances count?</td>
+<td>Compare a profitable unpaid project and a loss-making project with cash on hand. Identify the judgment requiring escalation.</td>
+<td>Distinct cash forecast, liquidity and solvency views, time horizon and wording.</td>
+</tr>
+<tr>
+<td>8. Project access, Critical before importing confidential data</td>
+<td>HR, security and project owners: may principals, contractors, temporary cover or departed staff see files, rates, exports and aggregates?</td>
+<td>Complete an allow/deny matrix for two similar projects. Include transfers, overlapping roles, access revocation and emergency access.</td>
+<td>Identity scope, admin design, reporting and privacy.</td>
+</tr>
+<tr>
+<td>9. Drawings and attachments, Critical before file migration</td>
+<td>Document controller: which revision is issued, what may be superseded, who may export it and when must it be preserved?</td>
+<td>Locate original bytes, revision, author, approver and linked project after export and recovery.</td>
+<td>Whether to integrate an existing document system, retention, access and restore scope.</td>
+</tr>
+<tr>
+<td>10. Data rights and jurisdiction, Critical before transfer</td>
+<td>Client officer and counsel: who owns each class of data and IP, where may it travel, which subcontractors or AI tools are approved, which holds or deletion deadlines apply?</td>
+<td>Review executed contracts, incident terms, retention, insurance and processor terms by product/plan. Inventory development and support copies.</td>
+<td>Permitted vendors, environments, contract language and exit process.</td>
+</tr>
+<tr>
+<td>11. Payments, Critical before enabling collections</td>
+<td>Accountant, acquirer or payment specialist: who is the merchant? Is the app linking to a provider, initiating a charge, or recording settlement?</td>
+<td>Walk through a disputed payment, partial refund, settlement fee and a lost reply. Have the acquirer confirm validation scope.</td>
+<td>Credentials, accounting mappings, approval boundary and card security obligations.</td>
+</tr>
+<tr>
+<td>12. Load and accessibility, High before broad rollout</td>
+<td>Staff, including assistive technology users: how many people save timesheets at deadline? What device, bandwidth and table sizes occur?</td>
+<td>Observe a keyboard-only weekly entry and measure an export during concurrent saves on representative data.</td>
+<td>Performance objective, responsive design, concurrency and hosting decision.</td>
+</tr>
+<tr>
+<td>13. Downtime and data loss, Critical before migration</td>
+<td>Owners of billing, time and documents: what work can be re-entered? What can be done offline? Who can authorize recovery?</td>
+<td>Compare a short daytime outage with a month-end incident. Time reconstruction and reconciliation from an isolated restore.</td>
+<td>Recovery point, recovery time, staffing, copy location and service tier.</td>
+</tr>
+<tr>
+<td>14. Integration permissions and capacity, High before buying an integration</td>
+<td>Client system administrator and vendor: can the exact edition access the needed fields, track deletion, backfill an outage and export IDs?</td>
+<td>Read official limits and compare a provider sandbox with the intended contract. Include an expired authorization and missing events.</td>
+<td>Sync approach, expected lag, replay, manual fallback and support.</td>
+</tr>
+<tr>
+<td>15. Adoption and sign-off, High before rollout</td>
+<td>Staff lead, accountant and executive sponsor: who can accept each workflow and an unexplained variance?</td>
+<td>Run the existing method beside a read-only candidate on identical cutoffs. Set tolerances and decision dates before examining results.</td>
+<td>Pilot size, remediation, cutover conditions, fallbacks and training.</td>
+</tr>
+<tr>
+<td>16. Support, continuity and exit, Critical before relying on the platform</td>
+<td>Named client and consultancy leads: who owns domain, cloud, identity and subscriptions? Who covers absences and incidents?</td>
+<td>Have a second person export data and files, start from the runbook, access accounts through approved recovery and name incident contacts.</td>
+<td>Support agreement, account ownership, operating budget, portability and transition assistance.</td>
+</tr>
+<tr>
+<td>17. Evidence and confidentiality, High before commissioning an audit</td>
+<td>Client security owner and reviewers: which artifacts may be shared, with whom, for how long, and what independent reviewer can see enough to assess them?</td>
+<td>Prepare a redacted evidence packet, map each redaction to its original custodian, and agree on secure review for restricted items.</td>
+<td>Audit confidence, evidence custody, segregation of duties and residual risks.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="competing-approaches-and-failure-modes">Competing approaches and failure modes</h2>
+<p>An interview is fast and captures intent. Observing a real workflow reveals undocumented exceptions. A representative export reveals what IDs and timestamps the existing system actually preserves. Each method has a different blind spot. Combine them on the most consequential decisions. If a spreadsheet and the accountant disagree, retain the mismatch and determine which assumptions produced it. A disagreement is evidence that the policy needs attention. <a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" rel="external">NIST assessment methods</a> · <a href="https://www.gao.gov/products/gao-05-858" rel="external">GAO migration study</a></p>
+<h2 id="recording-and-verifying-answers">Recording and verifying answers</h2>
+<p>For each question, record the decision owner, business example, evidence location, date, approved rule, explicit exclusions, open disagreement, verification result and event that would reopen it. Keep actual records in client-authorized storage. A research note can reference a restricted evidence identifier. Examples of reopening events include changing accounting products, adding a second legal entity, acquiring the first outside client portal user or switching AI plans. Relevant tools include a decision record, a role matrix, a read-only export and a reference worksheet. <a href="11-documentation-architecture.html">Architecture decisions and documentation</a> · <a href="21-client-protection.html">Client protection</a></p>
+<h2 id="reuse-further-reading-and-sources">Reuse, further reading and sources</h2>
+<p>BetterQueries can reuse the decision interview across projects while changing examples, specialists and consequences for each client. The unresolved facts above belong to the firm. Source material supports why to ask, and a client answer determines what to build.</p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Author or organization</th>
+<th>Publication or version</th>
+<th>Evidence and limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">ATAM</a></td>
+<td>Kazman, Klein and Clements, SEI</td>
+<td>August 2000</td>
+<td>Eliciting stakeholder goals and scenarios. The questions here are an adaptation.</td>
+</tr>
+<tr>
+<td><a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" rel="external">Assessing security and privacy controls</a></td>
+<td>NIST Joint Task Force</td>
+<td>Revision 5, 2022</td>
+<td>Tailored assessment procedures. Contractual obligations require independent review.</td>
+</tr>
+<tr>
+<td><a href="https://www.pcisecuritystandards.org/faqs/1092/" rel="external">Outsourcing payment processing</a></td>
+<td>PCI Security Standards Council</td>
+<td>FAQ 1092, living guidance</td>
+<td>Outsourcing affects scope and leaves merchant responsibilities. The acquirer confirms the applicable validation.</td>
+</tr>
+<tr>
+<td><a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/change-data-capture.html" rel="external">Change data capture operation</a></td>
+<td>Intuit</td>
+<td>QuickBooks Online, living reference</td>
+<td>Documents the scope and time window. Actual product and authorization remain unconfirmed.</td>
+</tr>
+</tbody>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="report.html">Master report</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

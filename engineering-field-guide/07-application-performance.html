@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Application performance | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 07 of 25</p><h1>Application performance</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#foundations-and-why-averages-mislead">Foundations and why averages mislead</a><a href="#workload-and-expectations-for-firm">Workload and expectations for the firm</a><a href="#investigation-sequence-and-competing-options">Investigation sequence and competing options</a><a href="#test-methods-tools-and-example">Test methods, tools and example</a><a href="#applicability-further-reading-and-unresolved-questions">Applicability, further reading and unresolved questions</a><a href="#sources-and-further-reading">Sources and further reading</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#foundations-and-why-averages-mislead">Foundations and why averages mislead</a><a href="#workload-and-expectations-for-firm">Workload and expectations for the firm</a><a href="#investigation-sequence-and-competing-options">Investigation sequence and competing options</a><a href="#test-methods-tools-and-example">Test methods, tools and example</a><a href="#applicability-further-reading-and-unresolved-questions">Applicability, further reading and unresolved questions</a><a href="#sources-and-further-reading">Sources and further reading</a></nav></details><article class="prose">
+<h2 id="executive-summary">Executive summary</h2>
+<p>Think of a plotter with a print queue. One drawing can spend three seconds printing after waiting ten minutes behind a full drawing set. The architect experiences both waits. A fast server can look like that fast plotter while the employee still waits for work ahead of them or for the browser to draw the result. For the firm, an employee waiting to save time, a partner opening the portfolio and an accountant waiting for a month-end export place different demands on the system. A report job may run for minutes with honest progress while ordinary time entry remains responsive. No employee count, report size, office network profile or confirmed latency objective was supplied. The examples below are hypotheses for stakeholder testing. <strong>High before production</strong> for interactive work and <strong>critical</strong> if timeouts can duplicate a financial effect. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://grafana.com/docs/k6/latest/testing-guides/test-types/" rel="external">Load test types</a></p>
+<h2 id="foundations-and-why-averages-mislead">Foundations and why averages mislead</h2>
+<p>Latency is elapsed time for one operation. Throughput is completed operations per unit of time. Concurrency counts work in flight. Error rate is bad outcomes divided by relevant attempts. Saturation measures closeness to a limit, such as all database connections in use with a growing queue. The central processing unit (CPU) does the computing, memory holds information in use, and disk storage holds longer-lived information. Measure how busy each is, how long data takes to travel, and whether a task is waiting for another task to release a record (a lock wait). High CPU alone does not establish that a customer is waiting. Measure the complete action including client rendering. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a></p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>How to interpret it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Average</td>
+<td>Sum of observed durations divided by their count. A few slow requests can substantially change it.</td>
+</tr>
+<tr>
+<td>Median or P50</td>
+<td>The middle of the distribution. Frequent fast paths can hide an unusable report path.</td>
+</tr>
+<tr>
+<td>P95 / P99</td>
+<td>About 95% / 99% of observations finish at or below this value. Name the operation, time window, dataset and sample count. Small samples make tails unstable.</td>
+</tr>
+<tr>
+<td>Apdex (Application Performance Index)</td>
+<td>For an agreed time T, satisfied requests count 1, tolerating requests up to 4T count 0.5, frustrated requests count 0. Divide by total requests. Product-specific error classification matters.</td>
+</tr>
+<tr>
+<td>Performance budget</td>
+<td>A provisional allowance, such as a user-visible wait, JavaScript transfer size or row count per page, assigned to a journey and signed off by its owner.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Try it.</strong> Ninety-five saves take 0.2 seconds each, and five take eight seconds each. If the dashboard says “average save under one second,” is that accurate? <strong>Answer.</strong> Yes, (95 × 0.2 + 5 × 8) ÷ 100 = 0.59 seconds. Five people still waited eight seconds. Sort the 100 times from fastest to slowest. The 50th and 95th saves took 0.2 seconds, while the 99th took eight. These positions give median, P95 and P99 under the nearest-rank convention. Ask for the measured times, the five slow requests and the screen or project each involved. Compute percentiles from appropriately combined observations or histograms, which count how many waits fell within each time range. Averaging per-server P95s does not reconstruct the global distribution. Separate successful and failed request latency because fast failures can make a service look faster. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://docs.newrelic.com/docs/apm/new-relic-apm/apdex/apdex-measure-user-satisfaction/" rel="external">Apdex</a></p>
+<h2 id="workload-and-expectations-for-firm">Workload and expectations for the firm</h2>
+<p>Start by observing, with consent, an ordinary timesheet save, a project search and a period-close export. Record actual wait, browser, page depth, data volume and conflicting background work. As an <strong>illustration only</strong>, if staff say a two-second save is acceptable, test whether 95 of 100 saves complete within two seconds on an agreed office connection, then inspect the other five and every data error. Ask separately what an acceptable export completion time is and how soon the user needs confirmation the job was accepted. Derive concurrency from overlapping user actions and batch schedules. A firm of 30 does not automatically produce 30 simultaneous invoice submissions. Confidence <strong>medium</strong> until measured. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://grafana.com/docs/k6/latest/testing-guides/test-types/" rel="external">Load test types</a></p>
+<p>Google's suggested Core Web Vitals “good” ranges at the 75th percentile are Largest Contentful Paint (major visible content) within 2.5 seconds, Interaction to Next Paint (response to interactions) within 200 milliseconds and Cumulative Layout Shift (unexpected visual movement) at most 0.1. These are published web-experience reference points. An internal tool's payment correctness, query time and end-to-end save objective need separate evidence. <a href="https://web.dev/articles/vitals" rel="external">Web Vitals</a></p>
+<h2 id="investigation-sequence-and-competing-options">Investigation sequence and competing options</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Candidate explanation</th>
+<th>Intervention and test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slow dashboard, many short database queries written in Structured Query Language (SQL)</td>
+<td>An N+1 query pattern. One query loads the projects and a separate query for each project loads its staff</td>
+<td>Trace query count as projects grow. Try loading related records in groups or matching and returning just the needed fields in one query. Check that joining multiple child sets does not inflate totals. <a href="https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying" rel="external">Efficient querying</a></td>
+</tr>
+<tr>
+<td>One query dominates time</td>
+<td>The database may estimate the wrong number of matching records, lack an index (a fast lookup by a particular field), spend time sorting or wait for another edit</td>
+<td>Inspect slow query logs or statement aggregates. Compare actual rows with estimated rows and latency with representative filters. Measure write cost after adding an index. EXPLAIN ANALYZE executes the statement, so use disposable representative data for mutations. <a href="https://www.postgresql.org/docs/current/using-explain.html" rel="external">Using EXPLAIN</a> <a href="https://www.postgresql.org/docs/current/pgstatstatements.html" rel="external">pg_stat_statements</a></td>
+</tr>
+<tr>
+<td>Workers increase while request latency rises</td>
+<td>The application may be waiting for a free database connection from its reusable pool or for another edit to finish. More connections may overload the engine</td>
+<td>Bound worker concurrency and pool size across instances. Test report processing alongside interactive saves. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a></td>
+</tr>
+<tr>
+<td>Fast reply from the application programming interface (API), slow visible result</td>
+<td>The browser may download a large bundle of code, spend too long running it, receive too much data or draw every row at once</td>
+<td>Use browser developer tools to show requests in time order, where the browser spent its processing time, and when it drew the result. Compare fetching fewer fields, showing one page of results, or drawing only the rows visible on screen on the target laptop. <a href="https://web.dev/articles/vitals" rel="external">Web Vitals</a> <a href="https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying" rel="external">Efficient querying</a></td>
+</tr>
+<tr>
+<td>Repeated identical reads are slow</td>
+<td>Possibly a candidate for caching</td>
+<td>First measure frequency and how often a saved copy could answer the same request. Compare optimized query, in-process cache, shared cache such as Redis, and precomputed aggregate. Price freshness, access scoping, invalidation, cold start and rebuild. <a href="https://www.postgresql.org/docs/current/rules-materializedviews.html" rel="external">Materialized views</a></td>
+</tr>
+<tr>
+<td>Slow exports block office work</td>
+<td>Shared CPU, memory or disk pressure</td>
+<td>Compare bounded asynchronous jobs and an isolated worker. Measure queue age and <strong>completion</strong>, including while the worker is unavailable. A quick enqueue can hide a growing backlog. <a href="https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/" rel="external">Avoiding insurmountable queue backlogs</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="test-methods-tools-and-example">Test methods, tools and example</h2>
+<p>A load test exercises expected demand. A stress test increases it to find degradation and recovery behavior. A spike test changes arrival rate suddenly. A soak test sustains normal or elevated use to reveal leaks, pool exhaustion and storage growth. A benchmark compares two implementations under the same named conditions. A profiler measures where a running program spends time or allocates memory. A regression test repeats a meaningful scenario and compares distributions across releases. Fixed virtual users can submit less work as the service slows. Where actual arrivals continue, model arrival rate and report dropped, late or failed requests. Use synthetic data with realistic relationships and historical depth. <a href="https://grafana.com/docs/k6/latest/testing-guides/test-types/" rel="external">Load test types</a></p>
+<p>For the firm, generate a fixture with one small current project and one multi-year project with skewed time entries. Run entry saves through the same month-end reporting window. Collect browser timings, identifiers for each request and run, the paths used to retrieve database records (execution plans), processor use, memory reserved by the program, connections, disk reads/writes, time spent waiting and counts of each outcome. k6, Locust or JMeter can drive traffic. Browser developer tools reveal rendering cost. pg_stat_statements can group PostgreSQL statements, with access and query visibility controlled. Change one candidate bottleneck, repeat on the same fixture and confirm totals still match the control dataset. Provider-scale benchmarks cannot substitute for this comparison. <a href="https://grafana.com/docs/k6/latest/testing-guides/test-types/" rel="external">Load test types</a> <a href="https://www.postgresql.org/docs/current/using-explain.html" rel="external">Using EXPLAIN</a> <a href="https://www.postgresql.org/docs/current/pgstatstatements.html" rel="external">pg_stat_statements</a></p>
+<p>A published redBus case describes how the team expected interaction latency to be good until field measurements revealed slow interactions at the tail. They instrumented the affected pages to locate the problem. A comparable the firm check would capture actual device timing when a manager opens the phase picker in a long-running project. Ticket sales and public-web conditions do not establish an expected benefit for the firm. <a href="https://web.dev/case-studies/redbus-inp" rel="external">redBus interaction latency case</a></p>
+<h2 id="applicability-further-reading-and-unresolved-questions">Applicability, further reading and unresolved questions</h2>
+<p>For the firm, treat a proven timeout in routine time entry or a failed period close as <strong>high</strong>. A speculative need for a cache cluster, sharding or distributed profiling is <strong>low, future only</strong>. For BetterQueries, keep reproducible test inputs, workload shape, hardware, software version, warm/cold state and raw results with any performance claim. Decide with the firm which devices, locations, peak dates, report periods and waits matter, and who owns performance after handover. Further reading starts with the SRE monitoring chapter and k6's test-type distinctions. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://grafana.com/docs/k6/latest/testing-guides/test-types/" rel="external">Load test types</a></p>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Author or organization</th>
+<th>Date or version</th>
+<th>Evidence and limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a></td>
+<td>Google Site Reliability Engineering</td>
+<td>2016</td>
+<td>Four golden signals, successful and failed latency, distributions and actionable monitoring. Large-system perspective.</td>
+</tr>
+<tr>
+<td><a href="https://grafana.com/docs/k6/latest/testing-guides/test-types/" rel="external">Load test types</a></td>
+<td>Grafana Labs</td>
+<td>Living guide</td>
+<td>Differentiates expected, stress, spike and soak traffic patterns. Tool vendor.</td>
+</tr>
+<tr>
+<td><a href="https://docs.newrelic.com/docs/apm/new-relic-apm/apdex/apdex-measure-user-satisfaction/" rel="external">Apdex</a></td>
+<td>New Relic</td>
+<td>Living guide</td>
+<td>Explains calculation, thresholds and low-volume instability for its implementation.</td>
+</tr>
+<tr>
+<td><a href="https://web.dev/articles/vitals" rel="external">Web Vitals</a></td>
+<td>Google web.dev</td>
+<td>2020-05-04, updated 2024-10-31</td>
+<td>Defines metrics and recommended thresholds. Measures browser experience.</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying" rel="external">Efficient querying</a></td>
+<td>Microsoft</td>
+<td>Living EF Core guide</td>
+<td>Explains N+1, projections and indexes. Examples use EF Core.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/using-explain.html" rel="external">Using EXPLAIN</a></td>
+<td>PostgreSQL Global Development Group</td>
+<td>Current manual</td>
+<td>Plan estimates, observed execution and side effects of ANALYZE.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/pgstatstatements.html" rel="external">pg_stat_statements</a></td>
+<td>PostgreSQL Global Development Group</td>
+<td>Current manual</td>
+<td>Aggregated DB statement statistics. Requires configuration and does not explain application latency.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/rules-materializedviews.html" rel="external">Materialized views</a></td>
+<td>PostgreSQL Global Development Group</td>
+<td>Current manual</td>
+<td>Precomputation and freshness tradeoffs. Engine-specific.</td>
+</tr>
+<tr>
+<td><a href="https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/" rel="external">Avoiding insurmountable queue backlogs</a></td>
+<td>Amazon Builders' Library</td>
+<td>Living article</td>
+<td>First-party operational experience with backlog, throughput and isolation.</td>
+</tr>
+<tr>
+<td><a href="https://web.dev/case-studies/redbus-inp" rel="external">redBus interaction latency case</a></td>
+<td>Amit Kumar and Saurabh Rajpal, web.dev</td>
+<td>Updated 2023-05-10</td>
+<td>First-party account of field instrumentation and interaction latency. Ecommerce results do not predict internal application outcomes.</td>
+</tr>
+</tbody>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="08-financial-data-accuracy.html">Financial data accuracy</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Engineering tooling as audit evidence | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 17 of 25</p><h1>Engineering tooling as audit evidence</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#where-to-start-with-a-question">Where to start with a question</a><a href="#foundational-concepts-and-why-they-matter">Foundational concepts and why they matter</a><a href="#professional-practices-alternatives-and-tradeoffs">Professional practices, alternatives and tradeoffs</a><a href="#common-failure-modes-and-worked-audit-example">Common failure modes and worked audit example</a><a href="#check-your-understanding">Check your understanding</a><a href="#applicability-further-reading-and-unresolved-questions">Applicability, further reading and unresolved questions</a><a href="#sources">Sources</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#where-to-start-with-a-question">Where to start with a question</a><a href="#foundational-concepts-and-why-they-matter">Foundational concepts and why they matter</a><a href="#professional-practices-alternatives-and-tradeoffs">Professional practices, alternatives and tradeoffs</a><a href="#common-failure-modes-and-worked-audit-example">Common failure modes and worked audit example</a><a href="#check-your-understanding">Check your understanding</a><a href="#applicability-further-reading-and-unresolved-questions">Applicability, further reading and unresolved questions</a><a href="#sources">Sources</a></nav></details><article class="prose">
+<h2 id="executive-summary">Executive summary</h2>
+<p>An SEO crawler can tell you that a page loads and contains a title. Deciding whether that page answers the customer's search requires reading it. The same distinction applies when engineering teams show you a dashboard full of green checks. A browser tool can record that the “Export invoices” button produced a file. To know whether the export contains every unpaid invoice, somebody needs an independently prepared list of the invoices it should contain.</p>
+<p>Ask a vendor to show one defect the tool can detect, one important defect it will miss, the data it receives and the cost of running it on a representative month. An invoice can calculate the wrong balance while every scanner reports success. A small consultancy gets more value from evidence it can investigate and repeat than from the number of products it installs. The comparison below identifies candidates. Product capability has <strong>high confidence</strong> where documented. Setup, fit and likely operational effort are <strong>moderate-confidence research judgments</strong> pending a trial with synthetic data. <a href="https://snyk.io/plans/" rel="external">Snyk</a> <a href="https://playwright.dev/docs/ci" rel="external">Playwright continuous integration</a> <a href="https://github.com/security/plans" rel="external">GitHub security plans</a></p>
+<h2 id="where-to-start-with-a-question">Where to start with a question</h2>
+<p>You can try these checks with a spreadsheet, a browser and invented records. Read the product tables when you know which question your current evidence leaves unanswered.</p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>What you want to know</th>
+<th>First thing to request or try</th>
+<th>When a specialist tool helps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does this report show the right money?</td>
+<td>Write down the expected balance for three invented invoices before opening the report. Compare both identifiers and amounts.</td>
+<td>A test runner such as pytest can repeat the comparison after every change. An accountant supplies the expected answer.</td>
+</tr>
+<tr>
+<td>Can staff finish their work?</td>
+<td>Sit beside a project manager entering and then correcting time. Include one mistake and watch how they recover.</td>
+<td>Playwright can replay the same steps in supported browsers and save a trace, a timeline of actions and results.</td>
+</tr>
+<tr>
+<td>Why is the dashboard slow?</td>
+<td>Time the wait from clicking “Open project” until the figures are usable. Ask whether it happens on all projects or only large ones.</td>
+<td>Chrome DevTools can show whether the browser is waiting for data or spending time drawing it. A database plan helps if the delay is in retrieving records.</td>
+</tr>
+<tr>
+<td>Would anyone notice a missing payment import?</td>
+<td>Ask for the most recent expected import, its recorded completion and the name of the person who checks a missed run. Try a missed run with invented payments away from production.</td>
+<td>Monitoring software can notify someone. A dated comparison with the accounting records shows what was missed.</td>
+</tr>
+<tr>
+<td>Could a change expose another project's wages?</td>
+<td>Ask the reviewer to show the same action with two fictitious accounts, one allowed and one denied, including the downloaded report.</td>
+<td>A browser test can repeat those scenarios. A security reviewer looks for additional ways the data can leave.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are examples of matching a question to evidence. The cited manuals describe each tool's capability. <a href="https://playwright.dev/" rel="external">Playwright</a> <a href="https://developer.chrome.com/docs/devtools" rel="external">Chrome DevTools</a> <a href="https://docs.pytest.org/en/stable/" rel="external">pytest</a></p>
+<h2 id="foundational-concepts-and-why-they-matter">Foundational concepts and why they matter</h2>
+<p><strong>Static analysis</strong> examines code without running the application. <strong>Software composition analysis</strong> identifies components and known issues. <strong>Dynamic assessment</strong> observes a running application. <strong>Continuous integration</strong> (CI) runs repeatable checks on proposed changes. A <strong>test oracle</strong> is the authority for an expected answer. A vendor can provide a runner (a program that executes checks) or an advisory database (a list of disclosed problems). The firm’s finance owner and independent reference calculations supply the oracle for project profitability. A <strong>false positive</strong> is an alert for a problem that is absent. A <strong>false negative</strong> is a missed real problem. Silence does not quantify either rate. <a href="https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-code-scanning" rel="external">CodeQL</a> <a href="https://owasp.org/projects/dependency-check" rel="external">OWASP Dependency-Check</a> <a href="https://playwright.dev/" rel="external">Playwright</a></p>
+<h2 id="professional-practices-alternatives-and-tradeoffs">Professional practices, alternatives and tradeoffs</h2>
+<p>Setup ratings describe effort to obtain credible evidence for one service. Low means a developer can use a local command or integrated feature. Medium adds fixtures (prepared test records), credentials or settings. High involves specialist judgment or a maintained environment. Direct license cost is only one expense. Add automated testing time, storage, charges for moving data out or sending data in, support and the staff hours needed to investigate alerts. A paid product can cost less overall if it removes genuine operating work. Prices below are examples from provider pages checked December 2, 2026, using the displayed currency. Actual entitlement, region, taxes, contract term and metering can change. The Gitleaks command-line interface (CLI) is the program engineers can run by typing a command. Its separately packaged GitHub Action, an automation used on GitHub, has different license terms. GitHub differentiates vulnerability alerts from routine version upgrades. <a href="https://github.com/gitleaks/gitleaks-action" rel="external">Gitleaks Action licensing</a> <a href="https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-alerts" rel="external">Dependabot alerts</a> <a href="https://github.com/security/plans" rel="external">GitHub security plans</a> <a href="https://docs.structurizr.com/local" rel="external">Structurizr local</a></p>
+<h3 id="code-quality-dependencies-and-security">Code quality, dependencies and security</h3>
+<p>These tools read software, its settings, or the list of outside libraries it uses. If an alert says a library has a known problem, ask whether the affected version is in the copy staff actually use and who will verify the fix. A <strong>repository</strong> (repo) stores the project files and their change history. A <strong>pull request</strong> (PR) proposes a change for review. A <strong>dependency</strong> is code the team relies on from elsewhere.</p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Candidate and supported technology</th>
+<th>Evidence and blind spot</th>
+<th>Setup and automation</th>
+<th>Cost basis</th>
+<th>When it could fit the firm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SonarQube. Java, JavaScript/TypeScript (JS/TS), Python, C# and other supported analyzers</td>
+<td>Finds rule violations, complexity and duplication. An approved invoice formula can still be implemented incorrectly.</td>
+<td>Medium. PR analysis and CI scanner.</td>
+<td>Free and paid editions. Server and Cloud plans vary by size and features.</td>
+<td>Useful for trends if someone reviews exceptions. Compare with the project's existing linters (automated checks for coding mistakes and inconsistent style) first. <a href="https://www.sonarsource.com/plans-and-pricing/" rel="external">SonarQube</a></td>
+</tr>
+<tr>
+<td>Semgrep. Supported source languages, including Python and JavaScript</td>
+<td>Rules detect matching code patterns. Framework wrappers, unmodeled flows and incorrect business intent can escape detection.</td>
+<td>Low for a rule scan, medium for tuned rules. CLI or hosted PR checks.</td>
+<td>Free edition and commercial platform. Verify terms for the desired rules, engine and private repos.</td>
+<td>A targeted duplicate financial-rule check can be worth more than thousands of generic warnings. <a href="https://semgrep.dev/pricing/" rel="external">Semgrep</a></td>
+</tr>
+<tr>
+<td>CodeQL. Supported languages include JS/TS, Python, Java/Kotlin and C#</td>
+<td>Queries track program relationships and flows. Unsupported languages or unmodeled frameworks leave gaps.</td>
+<td>Medium. GitHub Actions default setup or external CI uploads.</td>
+<td>Public GitHub repos eligible. Private organizational repos require a qualifying plan with GitHub Code Security.</td>
+<td>Consider if language, code hosting and confidentiality align. Check private-repo entitlement. <a href="https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-code-scanning" rel="external">CodeQL</a></td>
+</tr>
+<tr>
+<td>Snyk. Supported package manifests, source languages, container images and infrastructure definitions</td>
+<td>Finds advisories and configured source or infrastructure findings. Coverage follows enabled products and supported ecosystems.</td>
+<td>Low for a supported repository, medium to investigate findings. Works from a command line or with the tools that manage code and run checks.</td>
+<td>Free with limits. Team shown from $25/month. Enterprise pricing and limits differ.</td>
+<td>Compare incremental findings, transfer of code and ongoing attention with existing checks. <a href="https://snyk.io/plans/" rel="external">Snyk</a></td>
+</tr>
+<tr>
+<td>Trivy. Container images (packaged copies of software and the environment it runs in), supported repositories, infrastructure configurations and clusters</td>
+<td>Detects known package vulnerabilities, configuration issues and secrets. Reachability and business impact need investigation.</td>
+<td>Low for one image, medium for multiple targets. CLI can scan release artifacts in CI.</td>
+<td>Open-source CLI, runner and database update costs remain.</td>
+<td>Useful if distribution includes containers. A container report adds little when the host owns that layer. <a href="https://github.com/aquasecurity/trivy" rel="external">Trivy</a></td>
+</tr>
+<tr>
+<td>Gitleaks. Git history and files</td>
+<td>Finds likely embedded credentials by rules. A clean scan cannot exclude unknown formats or secrets leaked elsewhere.</td>
+<td>Low. Local hook or CLI in CI. Review new baselines.</td>
+<td>Open-source CLI. Organization use of the separately packaged GitHub Action has distinct license terms.</td>
+<td>Good fit for a consultancy with deployment credentials. A found live secret needs rotation and access review. <a href="https://github.com/gitleaks/gitleaks" rel="external">Gitleaks</a></td>
+</tr>
+<tr>
+<td>Dependabot. GitHub repos with supported package ecosystems</td>
+<td>Proposes version updates. Advisory alerts are a related feature. A successful update PR can change rounding or authentication behavior.</td>
+<td>Low for one manifest. Scheduled PRs trigger normal CI.</td>
+<td>Version updates included on GitHub. Check runner charges and limits for the chosen setup.</td>
+<td>Evaluate when already on GitHub. Assign someone to review and exercise updates. <a href="https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-version-updates" rel="external">Dependabot</a></td>
+</tr>
+<tr>
+<td>Renovate. Multiple repository hosts, package ecosystems and configuration files</td>
+<td>Identifies upgrade candidates and groups proposals. A resolver-compatible update can still break an integration.</td>
+<td>Medium. A hosted app or scheduled self-hosted bot opens PRs for CI.</td>
+<td>Open-source self-hosted tool with operating costs. Hosted and enterprise offerings have separate terms.</td>
+<td>Broader manager support is useful if the service inventory warrants configuration work. <a href="https://docs.renovatebot.com/" rel="external">Renovate</a></td>
+</tr>
+<tr>
+<td>ZAP. Running web applications and their APIs (application programming interfaces), which exchange requests and responses over the web using HTTP</td>
+<td>Analyzes observed HTTP traffic and supports dynamic assessment. Coverage follows visited paths, roles and scanner rules.</td>
+<td>Medium to high. Automation framework and pipeline reports. Assessment scope requires human agreement.</td>
+<td>Free open-source software. Budget specialist time and a controlled non-production environment.</td>
+<td>Review its passive evidence for headers and data handling. Business authorization requires modeled roles and human review. <a href="https://www.zaproxy.org/docs/automate/" rel="external">ZAP</a></td>
+</tr>
+<tr>
+<td>Burp Suite. Browser and HTTP/API traffic</td>
+<td>Supports manual application security review. Findings depend on edition and reviewer skill. No assurance that all payment or export rules have been inspected.</td>
+<td>High for a skilled review. Desktop supports interactive work. Its dynamic application security testing (DAST) product supports automation in CI.</td>
+<td>Community edition free. Professional and organizational DAST products separately priced.</td>
+<td>An assessor's tool for high-impact flows. A consultancy need not operate an enterprise scanner to commission a review. <a href="https://portswigger.net/burp" rel="external">Burp Suite</a></td>
+</tr>
+<tr>
+<td>OWASP Dependency-Check. Build dependencies, especially Java and .NET with other analyzer-specific coverage</td>
+<td>Matches component evidence to vulnerability records. Identification errors, unknown vulnerabilities and vulnerable-but-unused methods require triage.</td>
+<td>Medium. CLI, build plugins and CI reports. Advisory-source availability matters.</td>
+<td>Open-source project. Feed use and maintenance have operating costs.</td>
+<td>Consider when its analyzers understand the chosen build. Compare findings on the same locked dependencies. <a href="https://owasp.org/projects/dependency-check" rel="external">OWASP Dependency-Check</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="testing-and-independent-verification">Testing and independent verification</h3>
+<p>A <strong>unit test</strong> checks a small piece of logic. An <strong>integration test</strong> checks parts working together. A <strong>mock</strong> substitutes a controlled stand-in for another service. An <strong>assertion</strong> states what a test expects. Read the evidence column to see which part of the business action a passing result covers.</p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Candidate and supported technology</th>
+<th>Evidence and blind spot</th>
+<th>Setup and automation</th>
+<th>Cost basis</th>
+<th>When it could fit the firm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Playwright. Chromium, Firefox and WebKit. JS/TS runner and multiple language bindings</td>
+<td>Detects failures along exercised browser journeys. A mocked accounting service cannot prove actual posting behavior.</td>
+<td>Medium. CI runs browsers and saves traces on failure.</td>
+<td>Open-source library. Browser runners and storage add cost.</td>
+<td>Good candidate for roles, exports and month-end correction journeys. Scrub traces before sharing. <a href="https://playwright.dev/" rel="external">Playwright</a></td>
+</tr>
+<tr>
+<td>pytest. Python</td>
+<td>Runs assertions and fixtures across unit and integration tests. A test can faithfully reproduce a mistaken formula.</td>
+<td>Low. CLI in CI, configurable fixtures and reports.</td>
+<td>Open-source test framework.</td>
+<td>Useful if Python is selected. Compare against an accountant-owned expected table. <a href="https://docs.pytest.org/en/stable/" rel="external">pytest</a></td>
+</tr>
+<tr>
+<td>Vitest. JS/TS, especially Vite projects</td>
+<td>Checks functions and components with mocks and assertions. A simulated browser can diverge from a browser used by staff.</td>
+<td>Low within Vite, medium otherwise. Non-watch CLI in CI.</td>
+<td>Open-source framework.</td>
+<td>Candidate for a compatible frontend. Compare existing build configuration before adding. <a href="https://vitest.dev/" rel="external">Vitest</a></td>
+</tr>
+<tr>
+<td>Jest. JavaScript and TypeScript through compatible transforms</td>
+<td>Runs unit tests, mocks and snapshots. Updating all snapshots can legitimize an unintended change.</td>
+<td>Low to medium. CLI reports in CI.</td>
+<td>Open-source framework.</td>
+<td>Candidate for an existing Jest ecosystem. Little reason to run both Jest and Vitest for the same assertion. <a href="https://jestjs.io/" rel="external">Jest</a></td>
+</tr>
+<tr>
+<td>Hypothesis. Python</td>
+<td>Generates values and shrinks failing cases for stated properties. It cannot invent the right financial invariant.</td>
+<td>Medium to express a valuable property. Run through normal test CI.</td>
+<td>Open-source library.</td>
+<td>Ask whether splitting time entries preserves total cost under the approved rounding policy, then encode that precise property. <a href="https://hypothesis.readthedocs.io/en/latest/" rel="external">Hypothesis</a></td>
+</tr>
+<tr>
+<td>Stryker. JavaScript/TypeScript, .NET and Scala variants</td>
+<td>Changes code temporarily to see whether tests catch it. Equivalent changes and exhausted time limits can mislead.</td>
+<td>Medium. CI mutation reports consume additional test time.</td>
+<td>Open-source mutation tools. Runner time scales with code and tests.</td>
+<td>Use selectively on rounding and permissions. Investigate surviving material changes. <a href="https://stryker-mutator.io/" rel="external">Stryker</a></td>
+</tr>
+<tr>
+<td>Testcontainers. Language-specific libraries and a compatible container runtime</td>
+<td>Tests real database or service behavior including migrations. A local instance lacks managed failover and commercial integration semantics.</td>
+<td>Medium. CI runner must support containers and pinned images.</td>
+<td>Open-source libraries. Runtime licensing and hosted services have separate terms.</td>
+<td>Useful for transaction behavior and migration fixtures using the proposed production engine. <a href="https://testcontainers.com/" rel="external">Testcontainers</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="performance-and-database-engineering">Performance and database engineering</h3>
+<p>A slow project screen can spend time waiting for the network, looking up records or drawing the table. <strong>Latency</strong> is elapsed time for one operation. <strong>Throughput</strong> is operations completed per unit of time. A <strong>p95 latency</strong> of two seconds means about 95 in 100 measured operations finished within two seconds under the measured conditions. Ask where time went before approving a faster hosting plan.</p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Candidate and supported technology</th>
+<th>Evidence and blind spot</th>
+<th>Setup and automation</th>
+<th>Cost basis</th>
+<th>When it could fit the firm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grafana k6. Scripted virtual users, JS test definitions, HTTP and supported protocols</td>
+<td>Measures latency and errors under a workload. Bad traffic assumptions can produce persuasive, irrelevant p95s.</td>
+<td>Medium. CLI scenarios and thresholds in CI. Hosted runs optional.</td>
+<td>Open-source engine. Cloud charges depend on usage.</td>
+<td>Evaluate with a documented mix of timesheet saves, reports and invoice work. <a href="https://grafana.com/oss/k6/" rel="external">Grafana k6</a></td>
+</tr>
+<tr>
+<td>Locust. Python user models, HTTP clients and extendable protocols</td>
+<td>Measures simulated request workloads. An HTTP simulation omits browser rendering and human think time unless modeled.</td>
+<td>Medium. Headless and distributed execution fit CI or scheduled runs.</td>
+<td>Open source, plus generated load and runner cost.</td>
+<td>Good match if test authors are comfortable in Python. Compare with k6 on team skill and sample quality. <a href="https://locust.io/" rel="external">Locust</a></td>
+</tr>
+<tr>
+<td>Apache JMeter. Java-based tool. HTTP, Java database connections (JDBC) and other protocols</td>
+<td>Measures throughput and latency under specified protocols. It does not render browser pages.</td>
+<td>Medium. Graphical interface for design, command-line execution for scheduled or CI runs.</td>
+<td>Open source, plus runner and target infrastructure.</td>
+<td>Potential fit for varied protocols or team familiarity. Excessive for one simple HTTP benchmark. <a href="https://jmeter.apache.org/" rel="external">Apache JMeter</a></td>
+</tr>
+<tr>
+<td>Lighthouse. Web pages in Chrome, DevTools and CLI</td>
+<td>Measures lab web performance and selected accessibility checks. Device, network and page state affect results. It cannot certify accessibility.</td>
+<td>Low. CLI or Lighthouse CI in builds.</td>
+<td>Free open-source auditing tool.</td>
+<td>Run a representative populated dashboard and compare conditions across releases. <a href="https://developer.chrome.com/docs/lighthouse/overview" rel="external">Lighthouse</a></td>
+</tr>
+<tr>
+<td>Chrome DevTools. Chromium browser pages</td>
+<td>A trace reveals long tasks, layout work and network stalls on one session. Fleet-wide user experience requires separate evidence.</td>
+<td>Low for interactive use. Protocol-based automation possible, with higher setup.</td>
+<td>Included with Chrome.</td>
+<td>Inspect one slow project table before deciding to virtualize rows. <a href="https://developer.chrome.com/docs/devtools" rel="external">Chrome DevTools</a></td>
+</tr>
+<tr>
+<td>DBeaver Community. Multiple databases that use SQL, a language for asking a database for records, through compatible connectors</td>
+<td>Makes schemas, data and query results inspectable. The ability to edit rows does not validate their correctness.</td>
+<td>Low. Desktop/manual first. Use versioned SQL and separate CLI for repeatable CI.</td>
+<td>Community edition free/open source. Commercial editions differ.</td>
+<td>Use read-only credentials in a synthetic audit database. Good when comparing engines. <a href="https://dbeaver.io/" rel="external">DBeaver Community</a></td>
+</tr>
+<tr>
+<td>pgAdmin. PostgreSQL</td>
+<td>Inspects database objects and execution plans. It cannot decide business ownership or retention.</td>
+<td>Low for desktop, medium for hosted administration. Primarily interactive.</td>
+<td>Free and open source.</td>
+<td>Useful only if PostgreSQL is under consideration. DBeaver or the native SQL client may already suffice. <a href="https://www.pgadmin.org/" rel="external">pgAdmin</a></td>
+</tr>
+<tr>
+<td>EXPLAIN ANALYZE. PostgreSQL SQL statements</td>
+<td>Compares row estimates with actual rows and timings. It executes the query, and its measurements add overhead.</td>
+<td>Low for one read-only synthetic query. Plans can be captured with a database client in CI.</td>
+<td>Included in PostgreSQL. Execution consumes database resources.</td>
+<td>Investigate a project report with realistic sizes and current statistics. Avoid brittle exact-plan comparisons. <a href="https://www.postgresql.org/docs/current/using-explain.html" rel="external">EXPLAIN ANALYZE</a></td>
+</tr>
+<tr>
+<td>pg_stat_statements. PostgreSQL extension</td>
+<td>Aggregates normalized SQL count and time. Aggregation obscures rare cases and reset windows change the baseline.</td>
+<td>Medium. Server configuration, permissions and periodic snapshots. Runtime telemetry, usually outside CI.</td>
+<td>Extension included with PostgreSQL. Host support and configuration vary.</td>
+<td>Candidate to find high cumulative query cost if the chosen managed tier permits it. <a href="https://www.postgresql.org/docs/current/pgstatstatements.html" rel="external">pg_stat_statements</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="monitoring-and-telemetry">Monitoring and telemetry</h3>
+<p><strong>Telemetry</strong> is information software sends about its behavior. A <strong>log</strong> records an event, a <strong>metric</strong> counts or measures something over time, and a <strong>trace</strong> follows work through several steps. A software development kit (SDK) is a library the engineer can add to collect information. For a payment that failed to arrive, first ask which signal would reveal the absence.</p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Candidate and supported technology</th>
+<th>Evidence and blind spot</th>
+<th>Setup and automation</th>
+<th>Cost basis</th>
+<th>When it could fit the firm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sentry. Application SDKs for browser, backend and other runtimes</td>
+<td>Groups errors and connects traces to releases. A successful but miscalculated report may emit no error.</td>
+<td>Medium. Instrument SDK and mark deployments in CI. Redact payloads and consider replay privacy.</td>
+<td>Developer free. Team shown at $29 monthly or $26/month on annual billing, with event and usage limits.</td>
+<td>Evaluate error triage with a synthetic failed invoice sync and a redaction check. <a href="https://sentry.io/pricing/" rel="external">Sentry</a></td>
+</tr>
+<tr>
+<td>Grafana. Dashboards over supported metrics, logs and trace sources</td>
+<td>Visualizes trends and alert conditions. Bad source fields or missing series can create a healthy-looking panel.</td>
+<td>Medium. Provision panels and alerts as code or use a hosted service. Runtime tool with deployable config.</td>
+<td>Open-source self-managed option. Cloud free allowance and Pro $19/month platform fee plus applicable usage.</td>
+<td>Potential value where several sources must be correlated and someone owns dashboards. <a href="https://grafana.com/pricing/" rel="external">Grafana</a></td>
+</tr>
+<tr>
+<td>Prometheus. Instrumented services and exporters, labeled time series</td>
+<td>Tracks counters, rates and resource signals. It is unsuitable as an exact billing ledger. Too many distinct label values increase cost.</td>
+<td>Medium. Scrape and alert configuration can be reviewed in CI. Server collects at runtime.</td>
+<td>Open source, storage and operations extra.</td>
+<td>An aggregate count of unmatched transactions can alert staff. Investigate individual records in restricted business storage. <a href="https://prometheus.io/docs/introduction/overview/" rel="external">Prometheus</a></td>
+</tr>
+<tr>
+<td>OpenTelemetry. Language SDKs and compatible collectors and backends</td>
+<td>Produces, processes and exports telemetry. A storage, analysis and alerting destination is still needed.</td>
+<td>Medium to high. Instrument code, test export in CI, configure collection and redaction.</td>
+<td>Open-source instrumentation. Collector hosting and telemetry destinations may charge.</td>
+<td>Useful for portability when multiple components justify tracing. Start from specific unanswered operational questions. <a href="https://opentelemetry.io/docs/what-is-opentelemetry/" rel="external">OpenTelemetry</a></td>
+</tr>
+<tr>
+<td>Datadog. Hosted infrastructure, application, logs and browser monitoring</td>
+<td>Correlates observed signals. Sampling, retention and missing instrumentation can hide rare financial failures.</td>
+<td>Medium. Agent or SDK and deployment integrations. Verify configuration changes in CI.</td>
+<td>Commercial, by enabled product, host, event, spans or ingestion/retention. Charges for separate products can add up.</td>
+<td>Compare one monthly profile and export path against a simpler managed dashboard before a contract. <a href="https://www.datadoghq.com/pricing/" rel="external">Datadog</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="architecture-documentation-and-additional-alternatives">Architecture, documentation and additional alternatives</h3>
+<p>A relationship pictured in a diagram is a claim the reviewer can investigate. A useful starting question is “Who changes the official invoice balance?” Ask someone to draw the path in plain language and check it against a known transaction. Diagram and interface tools make a verified explanation easier to maintain and share.</p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Candidate and supported technology</th>
+<th>Evidence and blind spot</th>
+<th>Setup and automation</th>
+<th>Cost basis</th>
+<th>When it could fit the firm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mermaid. Text-defined diagrams in supported Markdown renderers and CLI</td>
+<td>Renders flows and sequences. Valid syntax can draw an incorrect ownership relationship.</td>
+<td>Low. Render and check diagrams in docs CI.</td>
+<td>Open-source rendering library. Hosted editing features may cost extra.</td>
+<td>Suitable for a short invoice sequence in an architecture decision record (ADR), a note recording what the team chose and why. <a href="https://mermaid.js.org/" rel="external">Mermaid</a></td>
+</tr>
+<tr>
+<td>Structurizr. C4 diagrams that show a system at different levels of detail, and a specialized text language for describing the model</td>
+<td>One model keeps element identities consistent across views. Real dependencies still need inspection.</td>
+<td>Medium. Model and export views in build workflows. Shared server increases operating work.</td>
+<td>Local tooling available. Prebuilt server tiers start at £300/month for 1 to 20 unique users, billed annually.</td>
+<td>Consider if hand-maintained views are diverging. A shared paid server needs a collaboration case. <a href="https://docs.structurizr.com/server/pricing" rel="external">Structurizr</a></td>
+</tr>
+<tr>
+<td>PlantUML. Text-defined sequence, class, component and other diagrams</td>
+<td>Generates diagrams and surfaces malformed descriptions. No evidence that a modeled call actually happens.</td>
+<td>Low to medium. Local rendering or CI artifact build.</td>
+<td>Open-source software with distribution-specific licenses. Hosted services have separate terms.</td>
+<td>Useful for complex sequences if a reviewer can edit the source. Render private models locally. <a href="https://plantuml.com/" rel="external">PlantUML</a></td>
+</tr>
+<tr>
+<td>OpenAPI. Language-independent HTTP API description</td>
+<td>Encodes operations, input/output shapes and security scheme declarations. The specification needs validators and real contract tests to find mismatches.</td>
+<td>Medium. Generate or author a description, validate it and diff releases in CI.</td>
+<td>Open specification. Editors, generators and hosted registries have their own pricing.</td>
+<td>Useful at the accounting integration boundary. Include separately reviewed retry and authorization semantics. <a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI</a></td>
+</tr>
+<tr>
+<td>Swagger tools. OpenAPI documents, browsers and generated client/server targets</td>
+<td>Editor, UI and generators expose contract syntax and render references. A rendered endpoint can disagree with runtime behavior.</td>
+<td>Low to medium. Render as part of docs build and test generated clients separately.</td>
+<td>Open-source tools available. Hosted collaboration/governance sold separately.</td>
+<td>Share a scrubbed API reference with approved integrators. Use restricted access for internal details. <a href="https://swagger.io/open-source/" rel="external">Swagger tools</a></td>
+</tr>
+<tr>
+<td>SchemaSpy. Databases with compatible JDBC drivers</td>
+<td>Extracts metadata and diagrams relationships. Inferred links and missing foreign keys can misrepresent meaning.</td>
+<td>Medium. Build against a synthetic schema after migrations and publish a restricted artifact in CI.</td>
+<td>Open-source tool, runner and driver costs may apply.</td>
+<td>Useful to compare the deployed schema version to the business dictionary. <a href="https://schemaspy.org/" rel="external">SchemaSpy</a></td>
+</tr>
+<tr>
+<td>axe-core. Web pages and the structure the browser gives them, the document object model (DOM)</td>
+<td>Detects machine-checkable accessibility violations. Keyboard flow, meaningful instructions and screen-reader experience need manual assessment.</td>
+<td>Low to medium. Run on rendered states in a browser test pipeline.</td>
+<td>Open-source core. Commercial testing products differ.</td>
+<td>Pair with actual keyboard testing of a timesheet, error summary and dynamic rows. <a href="https://github.com/dequelabs/axe-core" rel="external">axe-core</a></td>
+</tr>
+<tr>
+<td>psql. PostgreSQL command-line client</td>
+<td>Replays a read-only evidence query reproducibly. Query authors can still use the wrong join, timezone or denominator.</td>
+<td>Low given working credentials. CLI fits CI and offline rehearsal.</td>
+<td>Included. Its operations and hosting still have cost.</td>
+<td>A simple alternative to adding a desktop tool when a reviewer needs the same saved report on every release. <a href="https://www.postgresql.org/docs/current/app-psql.html" rel="external">psql</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="common-failure-modes-and-worked-audit-example">Common failure modes and worked audit example</h2>
+<p>Suppose an accounts receivable dashboard silently drops invoices whose projects have been archived. A browser journey may pass because the page loads. A source scanner may report clean code. A database plan may show an efficient join. None supplies the missing accounting assertion. Use an <strong>independently prepared synthetic population</strong> containing an unpaid archived-project invoice, a partial payment and a zero balance. Compare the dashboard, API and accounting reference by invoice ID and total. Inspect the query only after reproducing the discrepancy on the isolated data. Preserve the difference, revised check and result of running the same fixture after remediation. This scenario is illustrative. <a href="https://playwright.dev/docs/ci" rel="external">Playwright continuous integration</a> <a href="https://docs.pytest.org/en/stable/" rel="external">pytest</a></p>
+<p>For a short tool evaluation, give each competing tool the same supported repository, revision, seeded examples and permissions. Record versions, scope, skipped files, license terms, network destinations, defaults, execution time, evidence portability, true findings, nuisance alerts and missed cases. Ask a second reviewer to decide whether each result changes a release decision. Record how to reproduce a result using retained artifacts if the subscription lapses. Evaluate read-only analysis and credential scope, especially for hosted tools. This is a proposed audit method, not a published ranking or a benchmark of any product. <a href="https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-code-scanning" rel="external">CodeQL</a> <a href="https://snyk.io/plans/" rel="external">Snyk</a> <a href="https://playwright.dev/docs/ci" rel="external">Playwright continuous integration</a></p>
+<p>In GitLab's published outage review, database backups had been failing and the emails reporting the failures were rejected. A receiving-system record or a successfully exercised alert would have exposed a different fact than a configured notification. For the firm, a failed-payment alert trial should establish that the intended person received it, can identify the record and can act without revealing client information. <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">GitLab's database outage postmortem</a></p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<p><strong>A clean browser test.</strong> A test signs in, opens “Receivables” and downloads a file. It ends successfully. You independently prepared invoice A for $900 unpaid and invoice B for $600, of which $200 has been paid. The downloaded file shows only B with $400 due. What did the browser test establish, and what finding would you record?</p>
+<p><strong>Worked answer.</strong> The tested account could reach the screen and trigger a download. The expected balance is $900 + ($600 minus $200), or $1,300. The file omits invoice A and understates the balance by $900. Request the dated reference entries, the downloaded file, the user's permissions and the software version. Add a check for both invoice identities and amounts. Rerun the original journey after correction and compare its output with the independent $1,300 total.</p>
+<h2 id="applicability-further-reading-and-unresolved-questions">Applicability, further reading and unresolved questions</h2>
+<p><strong>Critical before production or migration</strong> where a business decision relies on a financial or access assertion. Identify how that assertion will be checked independently. <strong>High before broader deployment</strong> for repeatable browser checks and the ability to diagnose a failed integration. <strong>Medium or future</strong> for paid aggregation, mutation beyond critical functions and generated model suites when a small team can already answer the question more simply. For other clients, reuse the selection questions and evidence trail. Reevaluate supported languages, traffic, code-sharing terms, staff skill and spend. <a href="https://playwright.dev/docs/ci" rel="external">Playwright continuous integration</a> <a href="https://github.com/security/plans" rel="external">GitHub security plans</a> <a href="https://docs.structurizr.com/local" rel="external">Structurizr local</a></p>
+<p>For a first comparison, read a tool's limitations alongside its billing unit and CI requirements. Who owns alerts on leave? May source, stack traces, session replays or schema diagrams leave the client boundary? What code paths are excluded? What monthly volume and retention would actually be billed? Who can export the findings? No vendor trial, paid run or comparative accuracy benchmark was performed for this research.</p>
+<h2 id="sources">Sources</h2>
+<p>Publisher pages and editions were checked on December 2, 2026. Living means the source can change.</p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Author or organization</th>
+<th>Publication or version</th>
+<th>Evidence and limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.sonarsource.com/plans-and-pricing/" rel="external">SonarQube</a></td>
+<td>Sonar</td>
+<td>Living product documentation</td>
+<td>Finds rule violations, complexity and duplication. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://semgrep.dev/pricing/" rel="external">Semgrep</a></td>
+<td>Semgrep</td>
+<td>Living product documentation</td>
+<td>Rules detect matching code patterns. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-code-scanning" rel="external">CodeQL</a></td>
+<td>GitHub</td>
+<td>Living product documentation</td>
+<td>Queries track program relationships and flows. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://snyk.io/plans/" rel="external">Snyk</a></td>
+<td>Snyk</td>
+<td>Living product documentation</td>
+<td>Finds advisories and configured source or infrastructure findings. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/aquasecurity/trivy" rel="external">Trivy</a></td>
+<td>Aqua Security and contributors</td>
+<td>Living product documentation</td>
+<td>Detects known package vulnerabilities, configuration issues and secrets. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gitleaks/gitleaks" rel="external">Gitleaks</a></td>
+<td>Gitleaks maintainers</td>
+<td>Living product documentation</td>
+<td>Finds likely embedded credentials by rules. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-version-updates" rel="external">Dependabot</a></td>
+<td>GitHub</td>
+<td>Living product documentation</td>
+<td>Proposes version updates. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://docs.renovatebot.com/" rel="external">Renovate</a></td>
+<td>Mend and project contributors</td>
+<td>Living product documentation</td>
+<td>Identifies upgrade candidates and groups proposals. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://www.zaproxy.org/docs/automate/" rel="external">ZAP</a></td>
+<td>ZAP project</td>
+<td>Living product documentation</td>
+<td>Analyzes observed HTTP traffic and supports dynamic assessment. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://portswigger.net/burp" rel="external">Burp Suite</a></td>
+<td>PortSwigger</td>
+<td>Living product documentation</td>
+<td>Supports manual application security review. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://owasp.org/projects/dependency-check" rel="external">OWASP Dependency-Check</a></td>
+<td>OWASP contributors</td>
+<td>Living product documentation</td>
+<td>Matches component evidence to vulnerability records. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://playwright.dev/" rel="external">Playwright</a></td>
+<td>Microsoft and contributors</td>
+<td>Living product documentation</td>
+<td>Detects failures along exercised browser journeys. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://docs.pytest.org/en/stable/" rel="external">pytest</a></td>
+<td>pytest community</td>
+<td>Living product documentation</td>
+<td>Runs assertions and fixtures across unit and integration tests. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://vitest.dev/" rel="external">Vitest</a></td>
+<td>Vitest project</td>
+<td>Living product documentation</td>
+<td>Checks functions and components with mocks and assertions. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://jestjs.io/" rel="external">Jest</a></td>
+<td>Jest project</td>
+<td>Living product documentation</td>
+<td>Runs unit tests, mocks and snapshots. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://hypothesis.readthedocs.io/en/latest/" rel="external">Hypothesis</a></td>
+<td>Hypothesis maintainers</td>
+<td>Living product documentation</td>
+<td>Generates values and shrinks failing cases for stated properties. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://stryker-mutator.io/" rel="external">Stryker</a></td>
+<td>Stryker Mutator team</td>
+<td>Living product documentation</td>
+<td>Changes code temporarily to see whether tests catch it. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://testcontainers.com/" rel="external">Testcontainers</a></td>
+<td>Testcontainers project / Docker</td>
+<td>Living product documentation</td>
+<td>Tests real database or service behavior including migrations. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://grafana.com/oss/k6/" rel="external">Grafana k6</a></td>
+<td>Grafana Labs</td>
+<td>Living product documentation</td>
+<td>Measures latency and errors under a workload. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://locust.io/" rel="external">Locust</a></td>
+<td>Locust project</td>
+<td>Living product documentation</td>
+<td>Measures simulated request workloads. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://jmeter.apache.org/" rel="external">Apache JMeter</a></td>
+<td>Apache Software Foundation</td>
+<td>Living product documentation</td>
+<td>Measures throughput and latency under specified protocols. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://developer.chrome.com/docs/lighthouse/overview" rel="external">Lighthouse</a></td>
+<td>Google Chrome</td>
+<td>Living product documentation</td>
+<td>Measures lab web performance and selected accessibility checks. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://developer.chrome.com/docs/devtools" rel="external">Chrome DevTools</a></td>
+<td>Google Chrome</td>
+<td>Living product documentation</td>
+<td>A trace reveals long tasks, layout work and network stalls on one session. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://dbeaver.io/" rel="external">DBeaver Community</a></td>
+<td>DBeaver</td>
+<td>Living product documentation</td>
+<td>Makes schemas, data and query results inspectable. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://www.pgadmin.org/" rel="external">pgAdmin</a></td>
+<td>pgAdmin Development Team</td>
+<td>Living product documentation</td>
+<td>Inspects database objects and execution plans. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/using-explain.html" rel="external">EXPLAIN ANALYZE</a></td>
+<td>PostgreSQL Global Development Group</td>
+<td>Living product documentation</td>
+<td>Compares row estimates with actual rows and timings. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/pgstatstatements.html" rel="external">pg_stat_statements</a></td>
+<td>PostgreSQL Global Development Group</td>
+<td>Living product documentation</td>
+<td>Aggregates normalized SQL count and time. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://sentry.io/pricing/" rel="external">Sentry</a></td>
+<td>Sentry</td>
+<td>Living product documentation</td>
+<td>Groups errors and connects traces to releases. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://grafana.com/pricing/" rel="external">Grafana</a></td>
+<td>Grafana Labs</td>
+<td>Living product documentation</td>
+<td>Visualizes trends and alert conditions. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://prometheus.io/docs/introduction/overview/" rel="external">Prometheus</a></td>
+<td>Prometheus project</td>
+<td>Living product documentation</td>
+<td>Tracks counters, rates and resource signals. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://opentelemetry.io/docs/what-is-opentelemetry/" rel="external">OpenTelemetry</a></td>
+<td>OpenTelemetry project / CNCF</td>
+<td>Living product documentation</td>
+<td>Produces, processes and exports telemetry. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://www.datadoghq.com/pricing/" rel="external">Datadog</a></td>
+<td>Datadog</td>
+<td>Living product documentation</td>
+<td>Correlates observed signals. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://mermaid.js.org/" rel="external">Mermaid</a></td>
+<td>Mermaid project</td>
+<td>Living product documentation</td>
+<td>Renders flows and sequences. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://docs.structurizr.com/server/pricing" rel="external">Structurizr</a></td>
+<td>Structurizr</td>
+<td>Living product documentation</td>
+<td>One model keeps element identities consistent across views. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://plantuml.com/" rel="external">PlantUML</a></td>
+<td>PlantUML project</td>
+<td>Living product documentation</td>
+<td>Generates diagrams and surfaces malformed descriptions. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI</a></td>
+<td>OpenAPI Initiative</td>
+<td>Living product documentation</td>
+<td>Encodes operations, input/output shapes and security scheme declarations. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://swagger.io/open-source/" rel="external">Swagger tools</a></td>
+<td>SmartBear and contributors</td>
+<td>Living product documentation</td>
+<td>Editor, UI and generators expose contract syntax and render references. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://schemaspy.org/" rel="external">SchemaSpy</a></td>
+<td>SchemaSpy project</td>
+<td>Living product documentation</td>
+<td>Extracts metadata and diagrams relationships. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dequelabs/axe-core" rel="external">axe-core</a></td>
+<td>Deque Systems and contributors</td>
+<td>Living product documentation</td>
+<td>Detects machine-checkable accessibility violations. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/app-psql.html" rel="external">psql</a></td>
+<td>PostgreSQL Global Development Group</td>
+<td>Living product documentation</td>
+<td>Replays a read-only evidence query reproducibly. Scope depends on edition, configuration and workload.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gitleaks/gitleaks-action" rel="external">Gitleaks Action licensing</a></td>
+<td>Gitleaks maintainers</td>
+<td>Living README</td>
+<td>Distinguishes the organization Action license from the CLI.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/security/plans" rel="external">GitHub security plans</a></td>
+<td>GitHub</td>
+<td>Living pricing</td>
+<td>Private-repository security features and paid units depend on the product and plan.</td>
+</tr>
+<tr>
+<td><a href="https://docs.structurizr.com/local" rel="external">Structurizr local</a></td>
+<td>Structurizr</td>
+<td>Living</td>
+<td>Describes the local architecture modeling tool. The prebuilt server has separate pricing.</td>
+</tr>
+<tr>
+<td><a href="https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-alerts" rel="external">Dependabot alerts</a></td>
+<td>GitHub</td>
+<td>Living</td>
+<td>Describes advisory-driven alerts, distinct from routine version updates.</td>
+</tr>
+<tr>
+<td><a href="https://playwright.dev/docs/ci" rel="external">Playwright continuous integration</a></td>
+<td>Microsoft and contributors</td>
+<td>Living</td>
+<td>Documents reproducible CI browser runs and runner choices. Results depend on tested paths.</td>
+</tr>
+<tr>
+<td><a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">GitLab's database outage postmortem</a></td>
+<td>GitLab engineering</td>
+<td>2017-02-10</td>
+<td>Documents undelivered backup failure notifications. One historical example, independent of current vendor products.</td>
+</tr>
+</tbody>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="18-ai-assisted-engineering.html">AI-assisted engineering</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>
