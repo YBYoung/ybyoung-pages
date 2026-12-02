@@ -1,102 +1,100 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Infrastructure and deployment | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="noindex, nofollow" name="robots"/><meta content="#143e38" name="theme-color"/><title>What happens when you put a new version online? | BetterQueries</title><link href="assets/guide.css" rel="stylesheet"/><script defer="" src="assets/guide.js"></script></head>
 <body class=""><a class="skip" href="#main">Skip to content</a>
-<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
-<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 12 of 25</p><h1>Infrastructure and deployment</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#foundations">Foundations</a><a href="#competing-hosting-approaches">Competing hosting approaches</a><a href="#delivery-practice-tradeoffs-and-failure-modes">Delivery practice, tradeoffs and failure modes</a><a href="#a-release-decision-to-rehearse">A release decision to rehearse</a><a href="#real-example-audit-and-applicability">Real example, audit and applicability</a><a href="#sources-and-further-reading">Sources and further reading</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#foundations">Foundations</a><a href="#competing-hosting-approaches">Competing hosting approaches</a><a href="#delivery-practice-tradeoffs-and-failure-modes">Delivery practice, tradeoffs and failure modes</a><a href="#a-release-decision-to-rehearse">A release decision to rehearse</a><a href="#real-example-audit-and-applicability">Real example, audit and applicability</a><a href="#sources-and-further-reading">Sources and further reading</a></nav></details><article class="prose">
-<h2 id="executive-summary">Executive summary</h2>
-<p>Leasing office space can include power, elevators and building security. The lease might still leave the firm responsible for its keys, archives and continuity during a closure. Hosting software has a similar division of duties. Someone runs the computers, stores the files, controls access, watches for failures and restores service. Identify who does each job and how they will demonstrate it. A low web-host price can leave the most expensive obligation, restoring the business during a provider outage, entirely with BetterQueries. Render and Vercel are familiar options in the supplied repository. Familiarity can reduce training time. Their service boundaries, backup coverage, costs and support responsibilities still need comparison with a single managed application platform and a self-managed alternative. <strong>High before broader deployment</strong>, <strong>critical before client migration</strong> for data isolation and recovery. <a href="https://csrc.nist.gov/pubs/sp/800/145/final" rel="external">The NIST Definition of Cloud Computing</a> <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree" rel="external">Compute decision tree</a> <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html" rel="external">Amazon RDS</a></p>
-<h2 id="foundations">Foundations</h2>
-<p>Infrastructure is the equipment and supporting services an application relies on. Deployment puts a particular version into service. Cloud hosting rents computing power, storage and network connections that can be adjusted as needed. Infrastructure as a service (IaaS) gives the customer virtual machines, which act like computers whose underlying hardware is shared, and the networks that connect them. Platform as a service (PaaS) runs the application while the provider handles more of the runtime. A managed database transfers some patching (applying fixes), backup and failover duties (switching to a healthy copy) to the provider. Customer responsibilities include application access, data behavior, recovery choices and validation. A container runs a program in an isolated environment. A Docker image is a packaged copy of the program and the software it needs, so the same package can run in different environments. Kubernetes orchestrates container placement and operation across a cluster. A managed cluster still needs operating decisions. Serverless functions or managed containers run on demand, with service-specific duration, startup, concurrency, state and billing models. <a href="https://csrc.nist.gov/pubs/sp/800/145/final" rel="external">The NIST Definition of Cloud Computing</a> <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html" rel="external">Amazon RDS</a> <a href="https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/" rel="external">What is a container?</a> <a href="https://kubernetes.io/docs/setup/production-environment/" rel="external">Production environment</a></p>
-<p>The Domain Name System (DNS) maps the firm's web address to the network location serving the application. A reverse proxy terminates or forwards requests. A load balancer distributes requests to healthy instances. A content delivery network (CDN) caches eligible assets close to the user. Transport Layer Security (TLS) encrypts the connection and uses a certificate to help verify the server's identity. Older certificate interfaces sometimes use the name Secure Sockets Layer (SSL). Track certificate renewal, domain ownership and expiry. A service may supply proxy, balancing and TLS together. Avoid caching authenticated financial responses in a shared CDN without checking whether a response saved for one user could reach another. Infrastructure as code records intended configuration in version-controlled declarations. Protect secrets and sensitive deployment state separately. <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree" rel="external">Compute decision tree</a> <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" rel="external">HTTP caching</a></p>
-<h2 id="competing-hosting-approaches">Competing hosting approaches</h2>
+<header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 12 of 25</p><h1>What happens when you put a new version online?</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#follow-a-request-from-a-url-you-know">Follow a request from a URL you know</a><a href="#five-ways-to-host-the-same-app">Five ways to host the same app</a><a href="#moving-a-change-without-losing-work">Moving a change without losing work</a><a href="#rehearse-one-release">Rehearse one release</a><a href="#sources-and-further-reading">Sources and further reading</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#follow-a-request-from-a-url-you-know">Follow a request from a URL you know</a><a href="#five-ways-to-host-the-same-app">Five ways to host the same app</a><a href="#moving-a-change-without-losing-work">Moving a change without losing work</a><a href="#rehearse-one-release">Rehearse one release</a><a href="#sources-and-further-reading">Sources and further reading</a></nav></details><article class="prose">
+<p>You change a reporting app so it labels unknown traffic “unassigned.” You preview it and everything looks right. Now imagine shipping it while someone is halfway through generating a client report. Which version finishes the report? If the new version writes an unfamiliar label, can yesterday's version still open it? That's the practical question behind <strong>deployment</strong>, moving a particular version into service. <strong>Infrastructure</strong> is everything it depends on to keep running.</p>
+<a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="foundations"></a><a class="legacy-section" id="competing-hosting-approaches"></a><a class="legacy-section" id="delivery-practice-tradeoffs-and-failure-modes"></a><a class="legacy-section" id="real-example-audit-and-applicability"></a><h2 id="follow-a-request-from-a-url-you-know">Follow a request from a URL you know</h2>
+<p>Someone opens your report URL. <strong>DNS</strong> tells the browser where to send it. <strong>TLS</strong> protects the connection and lets the browser check the site's identity. A <strong>reverse proxy</strong> accepts the request and forwards it to the app. A <strong>load balancer</strong> can choose among healthy copies. A <strong>content delivery network</strong>, or CDN, can serve eligible cached responses closer to readers. Caching a public logo and caching a private client report require very different rules. The app reads the report record, and a separate <strong>worker</strong> may generate a large export in the background. The host you pay for may run some of these parts. Your agreement and settings tell you which. <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" rel="external">HTTP caching</a> <a href="https://csrc.nist.gov/pubs/sp/800/145/final" rel="external">The NIST Definition of Cloud Computing</a></p>
+<h2 id="five-ways-to-host-the-same-app">Five ways to host the same app</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Approach</th>
-<th>Reliability, recovery and security</th>
-<th>Cost, operation, lock-in and scale</th>
-<th>What to demonstrate</th>
+<th>Choice</th>
+<th>What you're buying</th>
+<th>What could make it a sensible or costly choice?</th>
+<th>Ask for a demonstration</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Render application, background worker and managed database, optionally Vercel for the screens sent to the browser</td>
-<td>The screens, server logic and database can fail separately. Render documents paid Postgres point-in-time recovery, window by workspace plan, backups in the database region. Reverting a Vercel deployment operates on the application deployment</td>
-<td>Separate bills, limits, support relationships and incident timelines. Managed operations reduce routine infrastructure work. Cross-provider traffic and previews need explicit configuration</td>
-<td>One authorized user can still locate/import an independent backup after loss of the hosting account or region. An older screen still works with the new application programming interface (API), the contract used to request data or actions. <a href="https://render.com/docs/postgresql-backups" rel="external">Render Postgres recovery</a> <a href="https://vercel.com/docs/deployments/rollback-production-deployment" rel="external">Instant Rollback</a> <a href="https://vercel.com/pricing" rel="external">Vercel pricing</a></td>
+<td>Managed app platform and database, such as Render</td>
+<td>The host runs the servers, process restarts and parts of the database operation. You own data access, app behavior and configuration. Vercel can serve a separate frontend if the split buys something.</td>
+<td>Convenient for a small team. A second host adds a second set of accounts, logs and deployment steps. Recovery features and price vary by plan.</td>
+<td>Deploy an app and worker, then restore sample records into an isolated copy.</td>
 </tr>
 <tr>
-<td>Azure App Service or comparable single PaaS with managed relational database</td>
-<td>Integrated identity/monitoring options. Separate app runtime, DB and file-store backup policies still apply</td>
-<td>Platform conveniences increase dependency on provider configuration. Can reduce operational breadth if client already supports it. Quote standby, backups and support</td>
-<td>Restore to a separate environment under client-controlled credentials and re-enable only intended outbound services. <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree" rel="external">Compute decision tree</a> <a href="https://azure.microsoft.com/en-us/pricing/calculator/" rel="external">Azure pricing calculator</a></td>
+<td>One cloud's managed app and database, such as Azure App Service</td>
+<td>One vendor can operate several pieces and integrate identity and operations.</td>
+<td>Existing organizational expertise can help. Network rules, service limits, region and permissions still need someone who understands them.</td>
+<td>A second maintainer uses their own account to inspect and release a practice version.</td>
 </tr>
 <tr>
-<td>Managed containers such as Cloud Run or event-triggered functions such as Lambda</td>
-<td>Managed runtime, graceful restart and idempotent jobs matter. Short-lived processes cannot own the only copy of active work</td>
-<td>Consumption pricing suits uneven load. Starting a process from idle can delay its first request. Limits on simultaneous work, always-running components and network charges affect the bill</td>
-<td>Model peak month-end jobs, duration limits and database pool capacity. Test interruption between commit and acknowledgement. <a href="https://cloud.google.com/run/docs/overview/what-is-cloud-run" rel="external">What is Cloud Run?</a> <a href="https://aws.amazon.com/lambda/faqs/" rel="external">Lambda FAQ</a></td>
+<td>On-demand containers or functions, such as Cloud Run or Lambda</td>
+<td>A container packages software with its runtime. A function runs a unit of work when an event arrives. Capacity can change with traffic.</td>
+<td>Useful for irregular workloads. Startup delays, duration limits, duplicate events and database connections can affect a crawl or large export.</td>
+<td>Run the longest representative job, repeat a delivery and record duration and cost.</td>
 </tr>
 <tr>
-<td>Virtual machine with packaged service and managed or self-hosted database</td>
-<td>Greater control over runtime and networking. Operating system patching, disk management, backup and failover require a named operator</td>
-<td>A small instance price can be attractive. Staff time, recovery and on-call may dominate. Fewer proprietary platform APIs</td>
-<td>Time a rebuild on a fresh virtual machine using recorded configuration and recover application plus files. <a href="https://csrc.nist.gov/pubs/sp/800/145/final" rel="external">The NIST Definition of Cloud Computing</a> <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree" rel="external">Compute decision tree</a></td>
+<td>A virtual machine, with a managed or self-run database</td>
+<td>You rent a machine and control the operating system. This is infrastructure as a service, or IaaS.</td>
+<td>More control over special software. Patching, monitoring, recovery and availability consume staff time.</td>
+<td>Have another operator recreate the service, with the right data, after a machine loss.</td>
 </tr>
 <tr>
-<td>Managed Kubernetes</td>
-<td>Granular isolation, rollout and scheduling controls. Cluster and workload security and resilience remain work</td>
-<td>Extra components, upgrades and operational expertise. Stronger case with existing platform team or independently scaled services</td>
-<td>Identify the concrete deployment or isolation requirement other candidates cannot satisfy. Low priority for the initial firm on present evidence. <a href="https://kubernetes.io/docs/setup/production-environment/" rel="external">Production environment</a></td>
+<td>Kubernetes</td>
+<td>Software schedules and manages containers across machines. A managed cluster delegates some of its operation.</td>
+<td>Useful when multiple services and teams need this control. For one small portal it can add expertise and incident work before there is a corresponding need.</td>
+<td>Ask which measured constraint the cluster fixes and who will operate it on a bad day.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Use one worksheet for every quotation. Include geographic region, chargeable staff accounts, computing power at quiet and busy times, and the cost of a practice environment (staging). Include the database and any spare copy, storage and retained versions, network use, activity records (logs), support, operator hours and a restore exercise. Compare normal and worst credible month. Plan availability and vendor terms change. The pricing pages supply inputs, and no measured the firm workload or contract price was available. <a href="https://render.com/docs/postgresql-backups" rel="external">Render Postgres recovery</a> <a href="https://vercel.com/pricing" rel="external">Vercel pricing</a> <a href="https://azure.microsoft.com/en-us/pricing/calculator/" rel="external">Azure pricing calculator</a></p>
-<h2 id="delivery-practice-tradeoffs-and-failure-modes">Delivery practice, tradeoffs and failure modes</h2>
-<p>Development is a disposable working environment. Staging rehearses production-like configurations with synthetic or properly authorized data. Production holds the live business. Use separate credentials, integration endpoints, secrets, databases and alert destinations. A preview, a temporary version built to review a change, defeats this separation if it can post a real invoice. Verify the runtime identity and effective permissions in each environment. Keep secrets out of images and source. A build turns source code into a runnable package, often called an artifact. Retaining its version and the settings that changed lets a reviewer identify what actually ran. <a href="https://sre.google/sre-book/release-engineering/" rel="external">Release engineering</a> <a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments" rel="external">Deployment environments</a></p>
-<p>Continuous integration (CI) builds and checks changes frequently. Continuous delivery keeps a releasable artifact ready. Continuous deployment automatically releases after configured checks. Manual authorization can separate release from build for a sensitive migration. Deployment approvals and environment-scoped credentials can be enforced by the deployment platform. The client and founder should decide what approvals fit the risk and on-call coverage. <a href="https://sre.google/sre-book/release-engineering/" rel="external">Release engineering</a> <a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments" rel="external">Deployment environments</a></p>
+<p>These are alternatives to evaluate. Provider documentation explains product boundaries. Cost depends on region, retention, traffic, backups, support, staff time and each app's permissions. Price the same workload across all candidates, including a practice environment and the cost to take your data elsewhere. <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree" rel="external">Compute decision tree</a> <a href="https://render.com/docs/postgresql-backups" rel="external">Render Postgres recovery</a> <a href="https://azure.microsoft.com/en-us/pricing/calculator/" rel="external">Azure pricing calculator</a> <a href="https://cloud.google.com/run/docs/overview/what-is-cloud-run" rel="external">What is Cloud Run?</a> <a href="https://aws.amazon.com/lambda/faqs/" rel="external">Lambda FAQ</a> <a href="https://kubernetes.io/docs/setup/production-environment/" rel="external">Production environment</a></p>
+<h2 id="moving-a-change-without-losing-work">Moving a change without losing work</h2>
+<p><strong>Development</strong> is where you experiment. <strong>Staging</strong> is a practice setup that uses the same important behavior as live service with safe data and separate credentials. <strong>Production</strong> is the version customers depend on. Connecting staging to a real email sender or payment account can give a practice click a real-world consequence. <strong>Infrastructure as code</strong> stores the intended setup in reviewable files, but actual settings can still drift. <a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments" rel="external">Deployment environments</a> <a href="https://sre.google/sre-book/release-engineering/" rel="external">Release engineering</a></p>
+<p><strong>Continuous integration</strong> runs checks when changes are made. <strong>Continuous delivery</strong> keeps tested software ready for a release decision. <strong>Continuous deployment</strong> automates that release. Decide who can approve one, what evidence they see, which active jobs could be interrupted, and how to identify the exact software that went live.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Release strategy</th>
-<th>Benefit</th>
-<th>Failure to rehearse</th>
+<th>Release approach</th>
+<th>What the user experiences</th>
+<th>Catch to rehearse</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Replace or rolling release</td>
-<td>Simple or gradual instance replacement, little duplicate capacity</td>
-<td>Old and new readers overlap. In-flight jobs can restart halfway. Record progress and test compatibility. <a href="https://aws.amazon.com/builders-library/ensuring-rollback-safety-during-deployments/" rel="external">Ensuring rollback safety</a></td>
+<td>Replace or roll through copies</td>
+<td>Everybody sees the new code at once or copies adopt it in turn.</td>
+<td>An old worker and a new screen may read the same records simultaneously.</td>
 </tr>
 <tr>
 <td>Blue-green</td>
-<td>Two application environments permit a traffic switch back</td>
-<td>Both can still write one database. Switching traffic cannot reverse amounts already posted or undo a schema drop. <a href="https://aws.amazon.com/builders-library/ensuring-rollback-safety-during-deployments/" rel="external">Ensuring rollback safety</a> <a href="https://docs.aws.amazon.com/whitepapers/latest/overview-deployment-options/bluegreen-deployments.html" rel="external">Blue/green deployments</a></td>
+<td>Prepare two environments, then switch traffic.</td>
+<td>Switching traffic back leaves new records and outside messages in place.</td>
 </tr>
 <tr>
 <td>Canary</td>
-<td>Expose a controlled cohort, compare journey outcomes and stop expansion on regression</td>
-<td>With few employees the sample may never reveal a rare close-period defect. Use seeded checks and a business-significant pilot. <a href="https://sre.google/workbook/canarying-releases/" rel="external">Canarying releases</a></td>
+<td>A limited group receives the new version first.</td>
+<td>A rare failure won't show up unless that group actually exercises the affected workflow.</td>
 </tr>
 <tr>
 <td>Feature flag</td>
-<td>Decouple deploying code from enabling a feature for a named group</td>
-<td>Flags create additional modes and can strand data created by the new path. Test both modes and define expiry/owner. <a href="https://martinfowler.com/articles/feature-toggles.html" rel="external">Feature toggles</a></td>
+<td>A switch controls whether a behavior is available.</td>
+<td>Test both positions, retain an owner and remove the switch when it no longer serves a purpose.</td>
 </tr>
 <tr>
-<td>Expand, migrate, contract</td>
-<td>Add compatible shape, stage writes/backfill, compare, switch reads, remove old shape when safe</td>
-<td>Concurrent writers can defeat a backfill that assumes data is stationary. Rehearse retry and compatibility across app versions. <a href="https://aws.amazon.com/builders-library/ensuring-rollback-safety-during-deployments/" rel="external">Ensuring rollback safety</a> <a href="https://stripe.com/blog/online-migrations" rel="external">Online migrations at scale</a></td>
+<td>Expand, migrate, then contract</td>
+<td>First support old and new data formats, move and check the records, then retire the old format.</td>
+<td>Removing support early can strand old jobs or readers.</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="a-release-decision-to-rehearse">A release decision to rehearse</h2>
-<p><strong>Try it.</strong> The team deploys a billing change at 10:00. Five invoices are posted before an error is noticed at 10:15. An engineer says, “We put yesterday's software back.” Which question remains? <strong>Answer.</strong> What happened to each of the five invoices? Replacing the program changes future behavior. It does not reverse a posting already accepted by accounting. Ask for all five external invoice IDs, the posting and any approved correction associated with each, and a demonstration that the old release can still read them.</p>
-<h2 id="real-example-audit-and-applicability">Real example, audit and applicability</h2>
-<p>Amazon's rollback experience describes the failure when older readers encounter data a newer writer has emitted. For the firm, imagine a new invoice status added by a worker. Reverting the web interface to a version that cannot read that status strands invoices although the load balancer and application are healthy. Stage a fixture with old/new readers and workers, interrupted writes, rollback and forward recovery. Record identifying fingerprints of the released packages, versions of the database structure, approvals and outcome totals alongside hosting costs and restore receipts. Release readiness evidence includes a known safe response for a partially migrated dataset. <a href="https://aws.amazon.com/builders-library/ensuring-rollback-safety-during-deployments/" rel="external">Ensuring rollback safety</a> <a href="https://stripe.com/blog/online-migrations" rel="external">Online migrations at scale</a></p>
-<p>For future BetterQueries work, reuse the environment ownership map, equivalent-cost worksheet and mixed-version rehearsal. Open questions include who owns the domain and hosting accounts, the availability of a second operator, peak billing dates, region/residency commitments, acceptable downtime and who can approve or stop a rollout. Start further reading with NIST's service models and Amazon's rollback case. <a href="https://csrc.nist.gov/pubs/sp/800/145/final" rel="external">The NIST Definition of Cloud Computing</a> <a href="https://aws.amazon.com/builders-library/ensuring-rollback-safety-during-deployments/" rel="external">Ensuring rollback safety</a></p>
+<p>Amazon describes failures caused by software versions disagreeing about data written during a deployment. Other delivery references explain when moving traffic, testing a subset and changing a database in stages can help. <a href="https://aws.amazon.com/builders-library/ensuring-rollback-safety-during-deployments/" rel="external">Ensuring rollback safety</a> <a href="https://docs.aws.amazon.com/whitepapers/latest/overview-deployment-options/bluegreen-deployments.html" rel="external">Blue/green deployments</a> <a href="https://sre.google/workbook/canarying-releases/" rel="external">Canarying releases</a> <a href="https://martinfowler.com/articles/feature-toggles.html" rel="external">Feature toggles</a> <a href="https://stripe.com/blog/online-migrations" rel="external">Online migrations at scale</a></p>
+<a class="legacy-section" id="a-release-decision-to-rehearse"></a><h2 id="rehearse-one-release">Rehearse one release</h2>
+<p>A membership portal accidentally sends five renewal notices. An engineer restores yesterday's software. <strong>What still needs checking?</strong> List the five actual message IDs, determine which recipients received them, check whether retrying will send more, and ask the business owner how to handle the consequences. A software rollback cannot retrieve a delivered email. For an SEO app substitute a queued client report. For a booking app substitute a confirmation. Record expected and observed deliveries using fictitious recipients in rehearsal.</p>
+<p><strong>Priority and open questions.</strong> Before production, establish who owns domains, secrets, hosting, billing and recovery. Before a broader rollout, measure the busiest real workflow and demonstrate a mixed-version release. Which obligations make a second region or second provider worthwhile? High confidence in the compatibility and recovery checks. The hosting choice awaits workload, budget and staffing.</p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -220,7 +218,7 @@
 <td><a href="https://stripe.com/blog/online-migrations" rel="external">Online migrations at scale</a></td>
 <td>Stripe Engineering</td>
 <td>2017</td>
-<td>Staged online migration example. The firm’s deployment scale is unknown.</td>
+<td>Staged online migration example. A large company’s rollout is one example. Check the size of your own release.</td>
 </tr>
 <tr>
 <td><a href="https://render.com/pricing" rel="external">Render pricing</a></td>
@@ -229,5 +227,5 @@
 <td>Compute, storage and workspace dimensions. Verify a scoped quote.</td>
 </tr>
 </tbody>
-</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="13-reliability-and-observability.html">Reliability and observability</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
-<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="13-reliability-and-observability.html">Would you know if the app quietly stopped doing its job?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

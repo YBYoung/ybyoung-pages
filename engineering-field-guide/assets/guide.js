@@ -1,21 +1,27 @@
 'use strict';
 
-const paymentExamples = {
-  original: { paid: '$700', balance: '$1,300', note: 'One $700 payment reduces the balance to $1,300.' },
-  repeat: { paid: '$700', balance: '$1,300', note: 'Two notices refer to the same payment. The balance stays at $1,300.' },
-  second: { paid: '$1,400', balance: '$600', note: 'Two distinct payments of $700 leave $600 due.' }
+const clickDays = document.querySelectorAll('[data-month]');
+const dateWindows = {
+  april: {title: 'April only', months: ['April'], note: 'Five plus seven gives you 12 April clicks. What happens if the report includes one extra day?'},
+  extra: {title: 'April plus May 1', months: ['April','May'], note: 'The same records now give you 15. May 1 accounts for all three extra clicks.'},
+  may: {title: 'May only', months: ['May'], note: 'May 1 belongs in the May report. The right answer for this sample is three clicks.'}
 };
-document.querySelectorAll('[data-case]').forEach(button => {
+const windowButtons = document.querySelectorAll('[data-window]');
+for (const button of windowButtons) {
   button.addEventListener('click', () => {
-    const example = paymentExamples[button.dataset.case];
-    document.querySelector('#paid').textContent = example.paid;
-    document.querySelector('#balance').textContent = example.balance;
-    document.querySelector('#case-note').textContent = example.note;
-    document.querySelectorAll('[data-case]').forEach(option => {
-      option.setAttribute('aria-pressed', String(option === button));
-    });
+    const selection = dateWindows[button.dataset.window];
+    let total = 0;
+    for (const day of clickDays) {
+      const included = selection.months.includes(day.dataset.month);
+      day.querySelector('.day-inclusion').textContent = included ? 'Counted' : 'Left out';
+      if (included) total += Number(day.querySelector('[data-clicks]').textContent);
+    }
+    document.querySelector('#period-title').textContent = selection.title;
+    document.querySelector('#click-total').textContent = total;
+    document.querySelector('#case-note').textContent = selection.note;
+    for (const option of windowButtons) option.setAttribute('aria-pressed', String(option === button));
   });
-});
+}
 
 const searchInput = document.querySelector('#find-source');
 if (searchInput) {

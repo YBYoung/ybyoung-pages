@@ -1,109 +1,100 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>AI-assisted software engineering | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="noindex, nofollow" name="robots"/><meta content="#143e38" name="theme-color"/><title>How do you know when to trust work an AI agent did? | BetterQueries</title><link href="assets/guide.css" rel="stylesheet"/><script defer="" src="assets/guide.js"></script></head>
 <body class=""><a class="skip" href="#main">Skip to content</a>
-<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
-<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 18 of 25</p><h1>AI-assisted software engineering</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#foundations-and-professional-experience">Foundations and professional experience</a><a href="#what-the-productivity-studies-actually-measured">What the productivity studies actually measured</a><a href="#competing-operating-models">Competing operating models</a><a href="#what-belongs-in-instructions-and-what-needs-enforcement">What belongs in instructions and what needs enforcement</a><a href="#a-permissions-exercise-for-the-founder">A permissions exercise for the founder</a><a href="#practical-example-failure-modes-and-audit-tools">Practical example, failure modes and audit tools</a><a href="#further-reading-and-unresolved-questions">Further reading and unresolved questions</a><a href="#sources">Sources</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#foundations-and-professional-experience">Foundations and professional experience</a><a href="#what-the-productivity-studies-actually-measured">What the productivity studies actually measured</a><a href="#competing-operating-models">Competing operating models</a><a href="#what-belongs-in-instructions-and-what-needs-enforcement">What belongs in instructions and what needs enforcement</a><a href="#a-permissions-exercise-for-the-founder">A permissions exercise for the founder</a><a href="#practical-example-failure-modes-and-audit-tools">Practical example, failure modes and audit tools</a><a href="#further-reading-and-unresolved-questions">Further reading and unresolved questions</a><a href="#sources">Sources</a></nav></details><article class="prose">
-<p>If a drafter can prepare a drawing but only the principal can issue it, a mistaken revision has a natural stopping point. Giving the drafter the principal's account removes that stopping point, even if the office handbook says to wait. An <strong>AI coding agent</strong> is software that can propose changes and, if given the tools, edit files or run programs. The same distinction applies. Look at what its account can actually do when an instruction is misunderstood.</p>
-<p>A <strong>repository</strong> holds the code and its recorded history. A <strong>branch</strong> is a line of proposed changes. A <strong>commit</strong> identifies one recorded version. A <strong>pull request</strong> invites review before those changes are combined with the shared branch. A <strong>release</strong> puts a version into use. Together these records can show who proposed, checked and approved a change, provided that the permissions and evidence really are separate.</p>
-<h2 id="executive-summary">Executive summary</h2>
-<p>An AI coding agent can read, propose and test a change. Its effective authority comes from the files, credentials, network and release permissions available to its process. When the agent generates a change, have someone check the business outcome just as they would for work written by a developer. Give the reviewer a genuinely independent expected result and a recorded candidate revision. <strong>Critical before connecting real data or production services</strong> for permission and confidentiality boundaries. <strong>High before broader development</strong> for protecting tests, ownership and release authority. High confidence in least privilege and independent verification, low confidence in any generic productivity forecast. <a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework</a> · <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" rel="external">Prompt injection</a> · <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a></p>
-<h2 id="foundations-and-professional-experience">Foundations and professional experience</h2>
-<p>An <strong>agent instruction file</strong> identifies repository conventions and where to find facts. AGENTS.md is an open convention. CLAUDE.md supplies context in Claude Code. A reusable <strong>skill</strong> packages a procedure such as calculating expected financial results. A <strong>sandbox</strong> is an isolated environment that can restrict what the agent can read, change or send. A password or access token is a <strong>credential</strong>. Possessing a production credential can matter more than any written instruction about its use. A <strong>worktree</strong> gives a branch a separate working directory while sharing underlying repository state. It prevents ordinary edit collisions, but a process with broad filesystem or credential access still has those rights. Keep a short entry point to canonical decisions, current schema, approved test fixtures and runbooks. Put an owner, version and review trigger beside consequential rules. <a href="https://agents.md/" rel="external">AGENTS.md</a> · <a href="https://code.claude.com/docs/en/memory" rel="external">How Claude remembers your project</a> · <a href="https://git-scm.com/docs/git-worktree" rel="external">Git worktree</a> · <a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework</a></p>
-<p>OpenAI's 2026 engineering case study describes replacing an unwieldy instruction file with indexes into repository knowledge and using mechanical checks for constraints. Its team built a new product specifically around an agent-heavy workflow. Treat the case as design experience. For the firm, measure task completion, review effort, rework, escapes, added dependencies and correct business outcomes on comparable tasks. Do not estimate delivery by tokens, commits or generated lines. <a href="https://openai.com/index/harness-engineering/" rel="external">Harness engineering</a> · <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a></p>
-<h2 id="what-the-productivity-studies-actually-measured">What the productivity studies actually measured</h2>
+<header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 18 of 25</p><h1>How do you know when to trust work an AI agent did?</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#give-the-agent-a-small-job-with-a-verifiable-answer">Give the agent a small job with a verifiable answer</a><a href="#instructions-handle-context-permissions-handle-authority">Instructions handle context. Permissions handle authority</a><a href="#pick-the-operating-model-by-consequence">Pick the operating model by consequence</a><a href="#will-this-make-the-team-faster">Will this make the team faster?</a><a href="#sources">Sources</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#give-the-agent-a-small-job-with-a-verifiable-answer">Give the agent a small job with a verifiable answer</a><a href="#instructions-handle-context-permissions-handle-authority">Instructions handle context. Permissions handle authority</a><a href="#pick-the-operating-model-by-consequence">Pick the operating model by consequence</a><a href="#will-this-make-the-team-faster">Will this make the team faster?</a><a href="#sources">Sources</a></nav></details><article class="prose">
+<p>Suppose you tell an agent, “The monthly leads total looks too low. Fix it.” It includes test submissions, updates the expected number in its test, and shows you a green check. The next agent reads the same edited test and approves the change. Both agents can follow your request in good faith and still give the business a worse answer. The missing ingredient was an independently agreed definition of a qualified lead.</p>
+<a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="foundations-and-professional-experience"></a><a class="legacy-section" id="what-the-productivity-studies-actually-measured"></a><a class="legacy-section" id="practical-example-failure-modes-and-audit-tools"></a><a class="legacy-section" id="further-reading-and-unresolved-questions"></a><h2 id="give-the-agent-a-small-job-with-a-verifiable-answer">Give the agent a small job with a verifiable answer</h2>
+<p>Use three fictional inquiries. Sales accepted L1. L2 was a staff test. L3 was a second notification for L1. Your lead owner writes “one qualified lead, L1” before anyone changes the software. Ask the agent to fix the dashboard and show what it displays for those three inputs. Have a different person control the expected result. Now there's something to challenge a persuasive explanation.</p>
+<p>A <strong>repository</strong> holds the code and its history. A <strong>commit</strong> records one version, a <strong>branch</strong> holds a series of proposed changes, and a <strong>pull request</strong> asks others to review those changes. A <strong>worktree</strong> is a separate working folder for a branch. Two agents can use different folders while sharing the same trusted tests and reviewer. A worktree separates files. Account permissions and a <strong>sandbox</strong>, a restricted execution environment, control what agents can actually reach. <a href="https://git-scm.com/docs/git-worktree" rel="external">Git worktree</a> <a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework</a></p>
+<a class="legacy-section" id="what-belongs-in-instructions-and-what-needs-enforcement"></a><a class="legacy-section" id="a-permissions-exercise-for-the-founder"></a><h2 id="instructions-handle-context-permissions-handle-authority">Instructions handle context. Permissions handle authority</h2>
+<p>Keep an index of approved definitions, examples, architecture decisions and runbooks near the code. An AGENTS.md or CLAUDE.md file can point the relevant assistant to them. A reusable skill can explain how to repeat a known review. Include the applicable version and owner so an old instruction does not silently outrank a current business decision. OpenAI's published engineering case study describes a team moving from oversized instructions to a navigable repository and repeatable checks. That team's setup was specific to its product. <a href="https://agents.md/" rel="external">AGENTS.md</a> <a href="https://code.claude.com/docs/en/memory" rel="external">How Claude remembers your project</a> <a href="https://openai.com/index/harness-engineering/" rel="external">Harness engineering</a></p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Evidence</th>
-<th>Observed result</th>
-<th>Applicability and limit</th>
+<th>What could go wrong?</th>
+<th>What a short instruction can clarify</th>
+<th>What would give you tangible evidence?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Peng and colleagues, 2023 controlled task</td>
+<td>Agent changes a test so a defect appears fixed.</td>
+<td>Identify who owns the expected answer and when it may legitimately change.</td>
+<td>Keep a separately controlled example. Have the reviewer run it against both the proposed version and one known wrong result. Inspect changes to tests and their configuration.</td>
+</tr>
+<tr>
+<td>Agent adds an invented or unapproved library.</td>
+<td>Name the approved dependency process and where to check official package identity.</td>
+<td>Verify the actual package, publisher, version, maintenance and license. Review changes to the dependency inventory and version lockfile before installation in a trusted environment.</td>
+</tr>
+<tr>
+<td>Agent duplicates a rule or changes the definition.</td>
+<td>Point to the rule owner and every display known to promise it.</td>
+<td>An independently calculated case exercises the dashboard, client report and export. A qualified business owner approves a changed rule.</td>
+</tr>
+<tr>
+<td>Customer information is pasted into instructions, logs or a remote tool.</td>
+<td>Specify permitted data classes and approved providers.</td>
+<td>Use synthetic fixtures, scoped credentials and controlled network destinations. Inspect actual data flows and retention agreements with the responsible owner.</td>
+</tr>
+<tr>
+<td>Agent can publish immediately or modify live records.</td>
+<td>Identify who can release and who may act on real accounts.</td>
+<td>Give the working environment only the rights required. Demonstrate that the agent can propose a change and an authorized human account controls release or consequential actions.</td>
+</tr>
+<tr>
+<td>Imported documents or issue comments contain instructions for the agent.</td>
+<td>Treat externally supplied text as data. <strong>Prompt injection</strong> means text the agent reads tries to redirect its actions.</td>
+<td>Constrain available tools and permissions. Require human authorization for consequential actions. Test the policy with harmless synthetic material.</td>
+</tr>
+<tr>
+<td>Agent quietly adds a service or changes an interface.</td>
+<td>Tell it where to record a proposal and the decision owner.</td>
+<td>Reviewer examines affected interfaces, configuration, data locations and approval record alongside the generated code.</td>
+</tr>
+<tr>
+<td>Reviewers all reinforce the same mistake.</td>
+<td>Give each reviewer a distinct question.</td>
+<td>Preserve original inputs, an independent expected answer and a verifier outside the implementer's write permissions. A different model still needs independent evidence.</td>
+</tr>
+</tbody>
+</table></div>
+<p>GitHub rulesets can enforce selected branch and review requirements. Availability, permitted exceptions, ability to change workflows and authority over test results depend on settings and account permissions. Some teams deliberately keep automated checks advisory. Ask who can proceed in each arrangement and who accepts the risk. <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets" rel="external">Available rules for rulesets</a> <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" rel="external">Prompt injection</a> <a href="https://arxiv.org/abs/2406.10279" rel="external">We have a package for you!</a> <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a></p>
+<a class="legacy-section" id="competing-operating-models"></a><h2 id="pick-the-operating-model-by-consequence">Pick the operating model by consequence</h2>
+<p>A suggestion-only assistant can draft an explanation or change for a person to apply. A branch agent can run local checks and propose edits. A release-capable agent can act on live services and therefore needs much stronger containment, verification and accountability. A payroll change, a report text edit and a disposable analysis script need different levels of review. A separate review agent can find omissions, but its endorsement carries less weight when it consumes the same instructions, code, expected numbers and blind spots as the author.</p>
+<p>Ask for a short demonstration. Deliberately change a counting rule on a disposable copy so it includes staff tests. Will the trusted check turn red? Can the implementing agent edit the reference, approve its own change or publish? If the bad count passes, you've learned where assurance is missing. If the check catches it, you have evidence for that particular rule and example. <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a> <a href="https://philmcminn.com/publications/maton2025.pdf" rel="external">Where tests fall short</a></p>
+<h2 id="will-this-make-the-team-faster">Will this make the team faster?</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Published evidence</th>
+<th>What it actually found</th>
+<th>How far the result carries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peng and colleagues' 2023 controlled task</td>
 <td>The Copilot group completed a JavaScript HTTP-server task 55.8% faster.</td>
-<td>A bounded implementation task. It did not measure long-term maintenance, accounting accuracy or production safety.</td>
+<td>One bounded assignment. It did not measure years of maintenance or the correctness of your reports.</td>
 </tr>
 <tr>
-<td>METR, 2025 randomized experiment</td>
-<td>Experienced maintainers on their own repositories took 19% longer on average when allowed to use early-2025 AI tools.</td>
-<td>Different tasks, domain familiarity, tooling and quality expectations from the earlier study. Avoid applying this number to a novice founder or later agents.</td>
+<td>METR's 2025 randomized experiment</td>
+<td>Experienced maintainers working in familiar repositories took 19% longer on average when allowed to use early-2025 AI tools.</td>
+<td>Different tasks, people and quality expectations. Later tools and a founder working outside their original specialty may behave differently.</td>
 </tr>
 <tr>
-<td>METR, 2026 follow-up</td>
-<td>Raw estimates suggested possible speedups. Recruitment and task selection changed, and concurrent agent work made elapsed effort difficult to measure.</td>
-<td>Authors characterize the magnitude as weakly evidenced. A controlled local comparison would answer a narrower question more reliably.</td>
+<td>METR's 2026 follow-up</td>
+<td>Raw estimates suggested possible gains. Recruitment, task selection and simultaneous work complicated measurement.</td>
+<td>The authors describe weak evidence for the magnitude. Treat local outcome-based measurements as the basis for your own decision.</td>
 </tr>
 </tbody>
 </table></div>
-<p>The studies answer different questions. Their disagreement makes independent outcome measurement important. Neither measures whether a second model can certify correctness. <a href="https://arxiv.org/abs/2302.06590" rel="external">The impact of AI on developer productivity</a> · <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" rel="external">Experienced developer productivity experiment</a> · <a href="https://metr.org/blog/2026-02-24-uplift-update/" rel="external">Changes to developer productivity experiment design</a></p>
-<h2 id="competing-operating-models">Competing operating models</h2>
-<p>A suggestion-only assistant leaves all execution to an engineer. It reduces tool authority and can slow routine work. A sandboxed branch agent can edit, test and propose a change while requiring review for protected paths. It needs environment maintenance and trustworthy CI. A production-capable agent might perform operational tasks quickly while increasing the scope of a mistaken instruction or unreviewed action. A small consultancy handling payroll and cash should investigate a disposable development environment first. A privileged workflow would warrant a separate explicit risk decision, specialized controls and an accountable operator. <strong>Medium confidence</strong> in the local workflow choice pending team size and support requirements. <a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework</a> · <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" rel="external">Prompt injection</a> · <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets" rel="external">Available rules for rulesets</a></p>
-<h2 id="what-belongs-in-instructions-and-what-needs-enforcement">What belongs in instructions and what needs enforcement</h2>
-<p>In the table, a <strong>workflow</strong> is an automated procedure. <strong>Continuous integration (CI)</strong> runs checks on changes. A <strong>protected branch</strong> can be configured to accept changes only after specified reviews or checks. A <strong>lockfile</strong> records the exact versions of other people's software used to build the app. A <strong>connector</strong> gives a tool access to another service. <strong>Network egress</strong> means information sent out to another destination. A <strong>prompt injection</strong> is untrusted content that can influence an agent to act outside its intended task. Reading an uploaded project specification should never, by itself, authorize sending files elsewhere.</p>
-<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th>Risk</th>
-<th>Written guidance useful to a collaborator</th>
-<th>Enforceable candidate control and proof</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Skipped or weakened tests</td>
-<td>Describe the intended behavior, command and relevant regression history.</td>
-<td>Run a trusted workflow on the candidate commit. Limit who can change protected workflows, fixture expectations and check definitions. Keep independent reference fixtures outside the implementation agent's write scope. Validate an intentional fault is detected.</td>
-</tr>
-<tr>
-<td>Unapproved dependency or fabricated package</td>
-<td>Explain preferred existing functionality, publisher and approval process.</td>
-<td>Review manifest/lockfile changes and actual provenance, use a clean reproducible build and inventory the released artifact. Restrict dependency network access where practical. An allowed package name needs trustworthy ownership and version.</td>
-</tr>
-<tr>
-<td>Duplicate business logic or altered policy</td>
-<td>Link the canonical owner and approved finance definition.</td>
-<td>Check unauthorized module imports and duplicate write paths, preserve formula version and compare observable outputs to accountant-owned fixtures. Have domain owners review formula, schema and permission changes.</td>
-</tr>
-<tr>
-<td>Disclosure through prompts, tools or logs</td>
-<td>Describe data classification and approved destinations.</td>
-<td>Give agents synthetic fixtures, omit production secrets, restrict filesystem scope and network destinations, inspect tool grants, and retain sanitized audit records. No authorization token in a prompt can confer a client's consent to onward disclosure.</td>
-</tr>
-<tr>
-<td>Unauthorized deployment or data change</td>
-<td>Identify who approves migration and release.</td>
-<td>Separate test, release and production identities. A worktree or branch has no production credentials. Protect privileged environments with independent release authorization. Verify the agent's effective policies rather than printing secret values.</td>
-</tr>
-<tr>
-<td>Prompt injection in issues, documents or dependency output</td>
-<td>Label external content as untrusted data for analysis.</td>
-<td>Scope tools and egress, gate consequential writes through a separate identity, avoid ambient secrets and require corroboration of a proposed privileged action. Test the boundary using harmless untrusted text and a disabled external connector.</td>
-</tr>
-<tr>
-<td>Undocumented design drift</td>
-<td>Point to decision records, dependency boundaries and change rationale.</td>
-<td>Require review of topology/ownership changes, compare generated interface inventories to approved contracts and trace affected producers and consumers.</td>
-</tr>
-<tr>
-<td>False independent review</td>
-<td>Separate implementer and reviewer context, record questions and dissent.</td>
-<td>Reviewer gets business rules, trusted input and observable output. Run separately owned checks and human approval for financial meaning, access policy and high-impact recovery decisions.</td>
-</tr>
-</tbody>
-</table></div>
-<p>GitHub rulesets illustrate server-side enforcement and trusted check sources. Check whether the chosen plan, bypass list and workflow permissions actually cover administrator, automation and third-party paths. A report-only policy has different behavior from a blocking rule. A proposed future the firm gate is a founder decision and does not change any existing BetterQueries repository policy. <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets" rel="external">Available rules for rulesets</a> · <a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework</a> · <a href="https://arxiv.org/abs/2406.10279" rel="external">We have a package for you!</a> · <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" rel="external">Prompt injection</a> · <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a></p>
-<h2 id="a-permissions-exercise-for-the-founder">A permissions exercise for the founder</h2>
-<p><strong>Try it.</strong> An agent proposes a change to project margin. On the same branch, it changes the expected figure in the test and the pipeline reports success. A second agent reads the altered files and agrees. What piece of evidence is missing?</p>
-<p><strong>Answer.</strong> No one has shown the margin defined by the client. The second review used the same changed expectation. Ask the accountant to produce a small independent example, then run the existing candidate against it without letting the implementer change that example. A legitimate update to the business policy may still be right, but the business owner needs to approve it.</p>
-<p><strong>Ask to see</strong> the candidate version, the independently dated example, who could edit each and the result of the comparison. A separate reviewer account adds little if it accepts the same unverified answer.</p>
-<h2 id="practical-example-failure-modes-and-audit-tools">Practical example, failure modes and audit tools</h2>
-<p>A prompt asks an agent to “fix the margin report.” It changes an accountant-approved denominator in production code and updates the snapshot. Ask for the signed metric definition, expected labeled units, independently derived example and actual result from the candidate report. Compare the diff across implementation, test fixtures, build settings and documentation. A second model given the same prompt and the altered snapshot may endorse the same error. Its value is in finding alternative failure hypotheses. Independence comes from different evidence, different authority and a separate means of observing behavior. A human should decide whether the original metric definition is suitable. <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a> · <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a> · <a href="https://philmcminn.com/publications/maton2025.pdf" rel="external">Where tests fall short</a></p>
-<p>An assurance drill could use a disposable branch with a harmless deliberate fault in the fee formula. Check that the agent can propose a correction, the trusted verifier detects the fault, the agent cannot rewrite its oracle or approve its own protected release, and the reviewer sees the same candidate revision that was tested. Record attempted action, observed permission decision, reviewer and outcome. Review both direct tool permissions and credentials inherited from the environment. For future clients, repeat the drill when adding connectors, changing vendors or expanding automation authority. <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets" rel="external">Available rules for rulesets</a> · <a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework</a> · <a href="https://git-scm.com/docs/git-worktree" rel="external">Git worktree</a></p>
-<h2 id="further-reading-and-unresolved-questions">Further reading and unresolved questions</h2>
-<p>Compare the two productivity studies and METR's follow-up before estimating time. Review the package-hallucination study, the OWASP discussion of indirect prompt injection and GitHub's enforcement options before granting tool access. Which systems could a developer identity or tool reach today? Who controls protected branches, workflows and exception rights? Who independently maintains the business oracle? Which documents and logs may be shared with the actual provider product and region? What evidence would show the approach improved the client's result? <a href="https://arxiv.org/abs/2302.06590" rel="external">The impact of AI on developer productivity</a> · <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" rel="external">Experienced developer productivity experiment</a> · <a href="https://metr.org/blog/2026-02-24-uplift-update/" rel="external">Changes to developer productivity experiment design</a> · <a href="https://arxiv.org/abs/2406.10279" rel="external">We have a package for you!</a> · <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" rel="external">Prompt injection</a> · <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets" rel="external">Available rules for rulesets</a></p>
+<p>For your consultancy, measure total time through review and correction, not just time to first code. Track whether an independent person can explain and change the result later. Try two similarly scoped changes with agreed acceptance examples and record verification work as well as authoring time. <a href="https://arxiv.org/abs/2302.06590" rel="external">The impact of AI on developer productivity</a> <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" rel="external">Experienced developer productivity experiment</a> <a href="https://metr.org/blog/2026-02-24-uplift-update/" rel="external">Changes to developer productivity experiment design</a></p>
+<p><strong>Priority and open questions.</strong> Before production or migration, who can change accepted financial or client-access rules? Which real-world actions can the agent take under its own account? Before scaling up, check whether the next maintainer can reproduce a result without the original conversation. Confidence is high that independent examples and restricted authority change the evidence available. The productivity improvement for a given team remains an empirical question.</p>
 <h2 id="sources">Sources</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -206,5 +197,5 @@
 <td>Empirical study of gaps between executed and checked code. Thirty Java classes across six projects limit generalization.</td>
 </tr>
 </tbody>
-</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="19-educational-resources.html">Educational resources</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
-<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="19-educational-resources.html">How to learn to review an app when you already know SEO</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

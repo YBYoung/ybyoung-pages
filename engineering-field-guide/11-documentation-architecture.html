@@ -1,89 +1,92 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Documentation architecture | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="noindex, nofollow" name="robots"/><meta content="#143e38" name="theme-color"/><title>Can someone else explain how your app works? | BetterQueries</title><link href="assets/guide.css" rel="stylesheet"/><script defer="" src="assets/guide.js"></script></head>
 <body class=""><a class="skip" href="#main">Skip to content</a>
-<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
-<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 11 of 25</p><h1>Documentation architecture</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#foundational-concepts-and-why-they-matter">Foundational concepts and why they matter</a><a href="#professional-practices-and-competing-approaches">Professional practices and competing approaches</a><a href="#failure-modes-and-a-worked-business-example">Failure modes and a worked business example</a><a href="#check-your-understanding">Check your understanding</a><a href="#tools-auditing-and-verification">Tools, auditing and verification</a><a href="#applicability-further-reading-and-unresolved-questions">Applicability, further reading and unresolved questions</a><a href="#sources">Sources</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#foundational-concepts-and-why-they-matter">Foundational concepts and why they matter</a><a href="#professional-practices-and-competing-approaches">Professional practices and competing approaches</a><a href="#failure-modes-and-a-worked-business-example">Failure modes and a worked business example</a><a href="#check-your-understanding">Check your understanding</a><a href="#tools-auditing-and-verification">Tools, auditing and verification</a><a href="#applicability-further-reading-and-unresolved-questions">Applicability, further reading and unresolved questions</a><a href="#sources">Sources</a></nav></details><article class="prose">
-<h2 id="executive-summary">Executive summary</h2>
-<p>Imagine handing an SEO audit to a colleague six months after a site migration. The redirect map says what was intended, a crawl shows where a URL goes today, and the launch notes explain why the team kept an unusual redirect. Each answers a different question. The firm needs the same separation when a principal asks why last June's labor cost changed. The accountant's rule, the application's actual calculation and the instructions for correcting it belong together where a second person can find them.</p>
-<p>Ask a second person to explain a disputed invoice, export a project and recover a missing attachment using the available documentation. Record where they guessed, needed the original author, or followed a page for the wrong release. This exercise evaluates whether the documents support decisions and operations. Page count has little bearing on the result. <strong>High priority before production</strong> for recovery and permissions, <strong>critical before migration</strong> for financial definitions and data mapping. These priorities are BetterQueries research judgments. <a href="https://diataxis.fr/" rel="external">Diátaxis documentation framework</a> <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> <a href="https://sre.google/workbook/engagement-model/" rel="external">SRE engagement model</a></p>
-<h2 id="foundational-concepts-and-why-they-matter">Foundational concepts and why they matter</h2>
-<p>A <strong>source of truth</strong> is the designated authority for a particular fact. A database <strong>schema</strong>, the description of what can be stored and how records connect, can say that a fee is a decimal. Only the engagement agreement and a client-approved rule can say whether that fee includes a reimbursable expense. <strong>Lineage</strong> records how an input became an output. <strong>Traceability</strong> connects the approved intent to a specific version of the implementation and evidence from a test. An <strong>owner</strong> is the role accountable for reviewing a change, including when the original author leaves. Treat records of intent, observed behavior and operational instructions as distinct evidence. <a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions" rel="external">Documenting architecture decisions</a> <a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI Specification</a> <a href="https://www.writethedocs.org/guide/docs-as-code/" rel="external">Docs as code</a></p>
-<h2 id="professional-practices-and-competing-approaches">Professional practices and competing approaches</h2>
-<p>A knowledge base that staff can edit suits workshop notes and training. Version control keeps dated revisions of a file and identifies who changed them. It lets an engineer compare instructions with a <strong>release</strong>, one particular version of the software. A generated reference can be rebuilt from a particular version. Each choice has a cost. A wiki can move faster than a controlled release, Git, a common version-control tool, can be difficult for a client reviewer to use, and generated wording inherits omissions in its inputs. A practical combination is to capture approvals in the client's accessible system, record stable references and version IDs in engineering records, and publish a readable view. Check that the client can still retrieve the approved version at handover. <strong>High confidence</strong> in the distinctions, <strong>moderate confidence</strong> in the combination pending the firm’s tools and staffing. <a href="https://www.writethedocs.org/guide/docs-as-code/" rel="external">Docs as code</a> <a href="https://diataxis.fr/" rel="external">Diátaxis documentation framework</a> <a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions" rel="external">Documenting architecture decisions</a></p>
-<p>Start with the person who asked the question. If they ask “Why is this $180?”, the financial definition matters first. If they ask “Where did the $180 come from?”, follow the inputs. If they ask “How do I correct it?”, open the procedure. The table names the engineering records you may hear someone ask for.</p>
+<header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 11 of 25</p><h1>Can someone else explain how your app works?</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#one-label-three-plausible-answers">One label, three plausible answers</a><a href="#which-document-answers-which-question">Which document answers which question?</a><a href="#who-writes-what-and-how-it-gets-stale">Who writes what, and how it gets stale</a><a href="#how-this-travels-to-your-next-product">How this travels to your next product</a><a href="#sources">Sources</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#one-label-three-plausible-answers">One label, three plausible answers</a><a href="#which-document-answers-which-question">Which document answers which question?</a><a href="#who-writes-what-and-how-it-gets-stale">Who writes what, and how it gets stale</a><a href="#how-this-travels-to-your-next-product">How this travels to your next product</a><a href="#sources">Sources</a></nav></details><article class="prose">
+<p>Give a teammate a report you've never discussed with them. Point at “Qualified leads” and ask them to recreate the number from three pretend inquiries. If they have to message the person who wrote the report, you've found the first piece of documentation worth writing. Documentation is what lets a second person make a correct decision when the first person is away.</p>
+<a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="foundational-concepts-and-why-they-matter"></a><a class="legacy-section" id="professional-practices-and-competing-approaches"></a><a class="legacy-section" id="failure-modes-and-a-worked-business-example"></a><a class="legacy-section" id="tools-auditing-and-verification"></a><a class="legacy-section" id="applicability-further-reading-and-unresolved-questions"></a><h2 id="one-label-three-plausible-answers">One label, three plausible answers</h2>
+<p>Imagine these inquiries all arrived on Friday.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Audience and question</th>
-<th>Human-maintained authority</th>
-<th>Generated or derived aid</th>
-<th>Evidence of drift and how to investigate</th>
+<th>Inquiry</th>
+<th>What happened</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Business staff: what constitutes approval?</td>
-<td>Record the work people need to do (functional requirements), how well it must work (non-functional requirements), whose task it is (user story), and what observable result they would accept (acceptance criteria). Add the process map, exceptions, glossary and signed formula. The person accountable for that business area resolves disputes.</td>
-<td>Index rules by ID, affected reports and evidenced examples.</td>
-<td>Interview the approver about a reopened phase. Trace the decision to a dated acceptance example and a release.</td>
+<td>L1</td>
+<td>A new prospect submitted the form. Sales accepted it.</td>
 </tr>
 <tr>
-<td>Architect: who owns what?</td>
-<td>A context diagram names people and external systems. A container view shows deployable applications and data stores. An RFC is a request for comments before deciding. A design document sets out the proposal. An architecture decision record (ADR) explains the chosen option, its constraints and consequences.</td>
-<td>Render C4 diagrams, which zoom from people and systems down through the application's parts. A sequence diagram gives the order of actions. A flow diagram shows where information travels and crosses between parties with different access. A deployment diagram shows where the software runs. An entity relationship diagram shows which records connect.</td>
-<td>Follow one invoice through the actual code, service settings and recorded history. Automatically drawn boxes do not reveal the owner's rationale. <a href="https://c4model.com/diagrams" rel="external">C4 diagrams</a> <a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions" rel="external">Documenting architecture decisions</a> <a href="https://community.owasp.org/Threat_Modeling" rel="external">Threat modeling</a></td>
+<td>L2</td>
+<td>A test inquiry submitted by staff.</td>
 </tr>
 <tr>
-<td>Database reviewer: what does this amount mean?</td>
-<td>The dictionary names the thing recorded (entity), its fields (attributes), units, currency, meaning of an empty value, identifiers (keys), how many records can relate, deletion rules, rate dates, origin and owner. Explain each costly index, a lookup structure that speeds reads.</td>
-<td>Generate the field list and enforced rules from a rehearsal database. A migration records a change to the database's structure. Explain which software versions can safely use each changed structure.</td>
-<td>Compare generated descriptions with the deployed-version schema and a test record with a known answer. A name like “amount” cannot resolve gross versus net. <a href="https://schemaspy.org/" rel="external">SchemaSpy</a></td>
-</tr>
-<tr>
-<td>Integration developer: what requests can another system make?</td>
-<td>An application programming interface (API) is how programs make requests to one another. Specify who may ask for which records or fields, how to repeat a failed request, how much traffic is allowed and how to fetch the next page of results.</td>
-<td>OpenAPI can generate a reference showing addresses, sign-in methods, permitted inputs, response structures and example statuses. Compare releases and exercise examples against the versioned implementation.</td>
-<td>Optional field documented as mandatory, undocumented denial, different pagination on a large set. Schema validation alone cannot demonstrate permission enforcement or end-to-end compatibility. <a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI Specification</a></td>
-</tr>
-<tr>
-<td>Engineer: how can someone build and change this safely?</td>
-<td>Repository map, local setup, dependency policy, configuration purpose, naming conventions, test data and procedure, release and migration procedure. Document environment variable names, sources and rotation owners.</td>
-<td>List the software libraries the release actually uses from its lockfile, the inventory of exact library versions. Record the build and test results. Link to the protected credential store without copying passwords.</td>
-<td>Have a new maintainer set up in an empty environment and run a named example. Retain version, elapsed steps and deviations. <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> <a href="https://www.writethedocs.org/guide/docs-as-code/" rel="external">Docs as code</a></td>
-</tr>
-<tr>
-<td>Operator: what happens when synchronization stops?</td>
-<td>Alert meaning, first checks, escalation, incident actions, runbooks (step-by-step instructions) for restoring data or returning to an earlier software version, expected recovery checks, maintenance calendar and contact coverage.</td>
-<td>Link release IDs, dashboard queries, alert rules, backup age and most recent timed restore receipt.</td>
-<td>In an isolated rehearsal, follow the exact runbook under the intended role. Test access to independent backups and recovery credentials. <a href="https://sre.google/workbook/engagement-model/" rel="external">SRE engagement model</a></td>
-</tr>
-<tr>
-<td>Client: how do we do the work after a staff change?</td>
-<td>User manual by task, administrator manual, new-hire guide, permissions in staff language, training samples, export and re-import instructions, handover and account ownership.</td>
-<td>Generate field reference and role listings where they reflect the deployed version.</td>
-<td>A replacement administrator exports projects and files and accounts for expected totals. An employee distinguishes a hidden charge from a zero amount. <a href="https://diataxis.fr/" rel="external">Diátaxis documentation framework</a></td>
+<td>L3</td>
+<td>An existing customer asked to move an appointment.</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="failure-modes-and-a-worked-business-example">Failure modes and a worked business example</h2>
-<p>Suppose the firm introduces effective-dated labor rates. The finance owner records whether to apply the rate on the day worked, approval day or posting day. A fictional June 30 entry of two hours at $40 and a July 1 entry of two hours at $50 make $180 under a date-worked rule. Applying July's rate to all four hours yields $200. Give the rule a version, effective date, example with inputs and an expected answer, responsible role, exception for corrections and links to affected reports. An engineer links the requirement to the migration, API field description and a test that recalculates the example. When the accountant changes the policy next year, preserve the basis for reproducing the older result. These numbers illustrate documentation drift and carry no accounting authority. <a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions" rel="external">Documenting architecture decisions</a> <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a></p>
-<p>Other traps include screenshots that outlive a permission change, valuable guidance stranded in a former employee's personal drive, diagrams that treat a third-party file service as trusted, and generated dictionaries that omit spreadsheet imports. A recent edit timestamp records editing activity. Evidence of successful use records whether a particular procedure worked. <a href="https://www.writethedocs.org/guide/docs-as-code/" rel="external">Docs as code</a> <a href="https://community.owasp.org/Threat_Modeling" rel="external">Threat modeling</a> <a href="https://sre.google/workbook/engagement-model/" rel="external">SRE engagement model</a></p>
-<p>GitLab's January 2017 database outage gives a concrete example. Operators encountered a replication tool waiting silently. The expected behavior was missing from the runbook, and the usual backup was unavailable when restoration was needed. An audit of the firm’s restore guide could ask a second operator to identify the expected waiting state, the point at which to stop, the recovery copy and the business records used to confirm success. The underlying vendor and failure probability may be very different. <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">GitLab's database outage postmortem</a></p>
-<h2 id="check-your-understanding">Check your understanding</h2>
-<p><strong>A handover exercise.</strong> The billing guide says to apply the rate in effect when the employee worked. A manager opens June's report in August and sees $200 for the four hours in the example. The guide has a recent review date and the report has a green “up to date” indicator. What evidence would let you decide which is wrong?</p>
-<p><strong>Worked answer.</strong> First request the dated, approved rule that applied to June and the actual two time entries with the rates in effect on those dates. If they are the June 30 and July 1 entries above, their combined cost under that rule is $180. Clarify the dates covered by the report as well: a June-only report includes just the June entry, worth $80. Request the report's date filter, calculation version and original export, then have someone reproduce the result on those same inputs. The $20 difference in the four-hour case and the inclusion of July in a June-only view are different defects with different remedies.</p>
-<h2 id="tools-auditing-and-verification">Tools, auditing and verification</h2>
-<ol>
-<li>Choose a high-impact real workflow and identify the document version that applies to a named release. A resolver who cannot find the right document has exposed a navigation or ownership problem.</li>
-<li>Compare three things independently: approved intent, generated interface/schema, and observed output from a synthetic case. Save the differing field, expected/observed value, release, owner and consequence.</li>
-<li>For <strong>docs as code</strong>, review a documentation change beside the corresponding code or migration. Render it in continuous integration, the automated checks that run when a change is proposed, check internal links and tagged examples, and compare generated artifacts with the versioned inputs. Retain a dated client-readable copy when it records approval.</li>
-<li>Review an old but still supported release, ambiguous field, missing integration or recently changed role manually. A passing link checker only verifies that an address resolved. For agent use, put controlling documents in a short index by domain, owner and applicable release. An agent finding conflicting versions records the conflict and routes it to the decision owner. Confirm behavior against the executable system before a consequential change.</li>
-</ol>
-<p>These are audit options with <strong>high confidence</strong> in the provenance and version checks. Staff retrieval and the cadence of reviews require local validation. <a href="https://www.writethedocs.org/guide/docs-as-code/" rel="external">Docs as code</a> <a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI Specification</a> <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a></p>
-<h2 id="applicability-further-reading-and-unresolved-questions">Applicability, further reading and unresolved questions</h2>
-<p>For the firm, begin the documentation investigation with an approved timesheet flowing into labor cost, a document shared outside its original project and a payment correction. Ask the actual employees and accountant to walk the examples. For later BetterQueries projects, the reusable asset is a trace from a question through authority to observed behavior. The client's policies, authors and approval channel change per engagement. Start reading Nygard for decisions, Brown for diagram scope and Diátaxis for reader tasks. <a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions" rel="external">Documenting architecture decisions</a> <a href="https://c4model.com/diagrams" rel="external">C4 diagrams</a> <a href="https://diataxis.fr/" rel="external">Diátaxis documentation framework</a></p>
-<p>Open questions include who can approve a financial definition, how long to retain the approved version, which client staff can use Git, who owns diagrams after handover, how documents will be exported, and which legal or contract terms constrain retained copies.</p>
+<p>The form system recorded three submissions. Two came from real people asking about service. Sales accepted one as a new prospect. Which number belongs on the dashboard? The screen label alone leaves you guessing. Write down the decision with the person who owns the measure. A <strong>business rule</strong> states what qualifies, and an <strong>acceptance example</strong> gives specific inputs and the answer staff expect. Keep “3 submissions, 1 qualified lead” beside the rule. Another agency may reasonably make a different decision.</p>
+<p>Keep three things within reach of that example. The owner-approved definition says what should happen. A test result shows what one release actually did. A dated decision explains why you count leads this way. The word <strong>release</strong> means a particular version of the app. When these disagree, ask the owner about intent and replay the example before editing the instructions. <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> <a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions" rel="external">Documenting architecture decisions</a></p>
+<h2 id="which-document-answers-which-question">Which document answers which question?</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>A question someone actually asks</th>
+<th>What to keep</th>
+<th>How to check it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“What did we promise?”</td>
+<td>A business requirement describes the outcome. A functional requirement describes what people can do. A non-functional requirement covers conditions such as speed or accessibility. Add a user story, acceptance example, decision owner, and exceptions. A process map traces the handoffs.</td>
+<td>Ask sales to classify the three inquiries without seeing the app's answer.</td>
+</tr>
+<tr>
+<td>“Who owns this number?”</td>
+<td>A glossary defines “qualified lead.” A data dictionary names each field, unit, missing value, source, permission and owner. A database schema describes what the store actually allows. Record links between records, important lookups, and migration history.</td>
+<td>Trace one CRM record through to its report. A generated field named “leads” cannot settle the counting policy.</td>
+</tr>
+<tr>
+<td>“How do the parts talk?”</td>
+<td>A context diagram names users and outside services. A C4 container view shows the individually running pieces. A sequence diagram shows the order of a request. A data flow diagram shows where records travel and where permission changes. An entity relationship diagram shows linked records. A deployment diagram shows where things run.</td>
+<td>Start with one inquiry. Follow it from form to inbox to CRM. Mark the first handoff the diagram omits.</td>
+</tr>
+<tr>
+<td>“Why did we choose this?”</td>
+<td>A request for comments (RFC) invites discussion of alternatives. A design document describes the proposed change. An architecture decision record (ADR) preserves the choice, reason and consequences after the discussion.</td>
+<td>Ask what new fact would make the team reconsider. A list of products rarely explains that.</td>
+</tr>
+<tr>
+<td>“What may an integration send?”</td>
+<td>An API is an agreed way programs ask one another for things. Describe inputs, responses, errors, who can read which records, limits, how to get the next page and what happens after a retry. OpenAPI can generate a browsable reference.</td>
+<td>Exercise an ordinary response, an empty result and an unauthorized synthetic account using the documented interface.</td>
+</tr>
+<tr>
+<td>“Can I run and support this tomorrow?”</td>
+<td>A maintainer needs the repository map, setup instructions, configuration names, tests, release steps and owners. An operator needs alert meanings, runbooks (step-by-step responses), recovery procedures, rollback and escalation contacts.</td>
+<td>Give another maintainer a fresh workspace and a made-up failed import. Watch where they have to guess.</td>
+</tr>
+<tr>
+<td>“Can the client take this over?”</td>
+<td>Staff and admins need distinct guides for everyday work, roles, onboarding, exports, training and account ownership.</td>
+<td>Let the next administrator export a single customer's work, remove a departing colleague and identify whom to call.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The technical references support these document types and generated views. The exercises are examples of how you could review a particular app. <a href="https://c4model.com/diagrams" rel="external">C4 diagrams</a> <a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI Specification</a> <a href="https://schemaspy.org/" rel="external">SchemaSpy</a> <a href="https://community.owasp.org/Threat_Modeling" rel="external">Threat modeling</a></p>
+<h2 id="who-writes-what-and-how-it-gets-stale">Who writes what, and how it gets stale</h2>
+<p>A shared wiki makes it easy for sales and operations to own policy. <strong>Docs as code</strong> keeps documents with the software's revision history so a reviewer can see a change to the report and its guide together. Generated references can list real fields, accepted request shapes and software versions. Someone still has to explain business intent, unusual exceptions and why an older release behaved differently. Pick a home for each decision and point other pages to it. A runbook can fit in a wiki while interface examples are checked alongside code. <a href="https://www.writethedocs.org/guide/docs-as-code/" rel="external">Docs as code</a> <a href="https://diataxis.fr/" rel="external">Diátaxis documentation framework</a></p>
+<p>To test for drift, change a sample user's role in a practice account and follow the old admin guide. Compare the instructions, actual result and approved policy. Record the release and first divergent step. Link or spelling checks are useful housekeeping. This practical rehearsal checks whether a person can accomplish the job.</p>
+<a class="legacy-section" id="check-your-understanding"></a><h2 id="how-this-travels-to-your-next-product">How this travels to your next product</h2>
+<p>For a bookings app, define a cancellation. For a billing app, define when a credit becomes spendable. For an SEO reporting app, define the date range and what happens to missing data. Feed agents a short, versioned index pointing to the active rule and its examples. Ask them to report disagreements rather than silently deciding which document wins.</p>
+<p><strong>Real incident.</strong> GitLab's account of its database outage describes gaps in backup and recovery knowledge that mattered during the incident. A new maintainer following the runbook under realistic conditions provides evidence a document review alone cannot supply. <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">GitLab's database outage postmortem</a></p>
+<p><strong>Priority and open questions.</strong> Before migrating customer records, ask who can approve definitions, where the previous version lives, and which instructions an independent operator has rehearsed. Before handover, ask whether the client can access, edit and export its documents. Confidence is high that versioned, exercised documentation exposes specific gaps. The quantity, owners and review schedule depend on the app.</p>
 <h2 id="sources">Sources</h2>
 <p>Publisher pages and editions were checked on December 2, 2026. Living means the source can change.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
@@ -157,5 +160,5 @@
 <td>Records an undocumented normal wait state and failed recovery methods. Case-specific evidence, not a frequency estimate.</td>
 </tr>
 </tbody>
-</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="12-infrastructure-and-deployment.html">Infrastructure and deployment</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
-<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="12-infrastructure-and-deployment.html">What happens when you put a new version online?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

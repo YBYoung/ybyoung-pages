@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Find the booking that changes the count | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><link rel="stylesheet" href="assets/booking-desk.css"><script defer src="assets/booking-desk.js"></script><script defer src="assets/list-comparison.js"></script></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main">
+<section class="booking-intro"><div class="wrap"><a class="breadcrumb" href="start-here.html">Hands-on field guide</a><h1>Find the booking that<br>changes the count.</h1><p>The host and the kitchen both need to know how many guests to expect. Put their screens side by side, open the booking slips, and see if you can explain what each screen counted.</p>
+<nav aria-label="On this page"><a href="#booking-desk">Try the restaurant desk</a><a href="#compare-own">Compare two lists of your own</a><a href="#real-tools">Use this on a real app</a></nav></div></section>
+<div class="wrap bench-body">
+<section id="booking-desk" aria-labelledby="desk-heading"><h2 id="desk-heading">The restaurant desk</h2><p>This is a fictional restaurant. Both screens promise to count the people on confirmed reservations for <strong>Friday dinner</strong>, using the latest booking slips.</p>
+<noscript><p>For a paper version, imagine bookings for two and four people, plus a canceled booking for three. The host reports six people. The kitchen reports nine. The canceled booking accounts for the three extra places. Enable JavaScript for the interactive cases and list comparison.</p></noscript>
+<div id="desk-interactive" hidden>
+<div class="case-switch" role="group" aria-label="Choose a practice case"><button type="button" data-desk="service" aria-pressed="true">The dinner count</button><button type="button" data-desk="amendment" aria-pressed="false">The late phone call</button><button type="button" data-desk="offset" aria-pressed="false">The matching totals</button></div>
+<h3 id="case-question"></h3><p id="case-context"></p>
+<div class="screen-pair" aria-label="The two screens"><article><h4>Host’s screen</h4><p><strong id="host-total"></strong> guests</p></article><article><h4>Kitchen’s screen</h4><p><strong id="kitchen-total"></strong> guests</p></article></div>
+<details class="open-slips" id="evidence"><summary>Inspect the booking slips</summary><p>Each booking has a number that stays with it, like a receipt number. Match that number across the two screens. “Left out” means the screen counted no guests from that slip.</p>
+<div id="booking-records"></div><p class="evidence-foot" id="source-clue"></p></details>
+<fieldset class="pick-slips"><legend>Which booking slips explain the difference?</legend><p>Select every slip the two screens counted differently.</p><div id="pick-options"></div></fieldset>
+<div class="bench-actions"><button type="button" class="button dark" id="check-slips">Check my answer</button><button type="button" class="bench-link" id="reveal-slips">Walk me through it</button></div>
+<p id="verdict" role="status"></p>
+<div id="diagnosis" class="diagnosis" hidden><h4 id="diagnosis-title"></h4><p id="diagnosis-text"></p><p id="independent-check"></p><button type="button" id="repair" class="bench-outline"></button><p id="repair-message" role="status"></p></div>
+</div></section>
+<section id="compare-own" class="pairs-section" aria-labelledby="pairs-title">
+  <h2 id="pairs-title">Compare two lists of your own</h2>
+  <p>Pick two lists that promise to count the same thing for the same dates and place. Give each record the same ID on both sides. This lets you find the exact record behind a difference.</p>
+  <p id="pairs-format">Copy two columns from a spreadsheet, the ID and a whole-number count. An optional header row may read <strong>ID</strong> and <strong>Count</strong>. Leave an unknown count blank. A recorded zero means you know the count is zero.</p>
+  <p>Use made-up or anonymized IDs. This tool compares the text in your browser without sending or saving it.</p>
+  <noscript><p>Turn on JavaScript to compare your lists in this page.</p></noscript>
+  <form id="pairs-form" autocomplete="off" hidden>
+    <div class="pairs-inputs">
+      <div class="pairs-side">
+        <label for="pairs-left"><strong>List A</strong></label>
+        <textarea id="pairs-left" rows="5" wrap="off" spellcheck="false" autocapitalize="off" aria-describedby="pairs-format" placeholder="Paste two columns here"></textarea>
+        <label><input id="pairs-left-empty" type="checkbox"> List A has no records</label>
+      </div>
+      <div class="pairs-side">
+        <label for="pairs-right"><strong>List B</strong></label>
+        <textarea id="pairs-right" rows="5" wrap="off" spellcheck="false" autocapitalize="off" aria-describedby="pairs-format" placeholder="Paste two columns here"></textarea>
+        <label><input id="pairs-right-empty" type="checkbox"> List B has no records</label>
+      </div>
+    </div>
+    <div class="pairs-actions">
+      <button type="submit" class="button dark">Compare lists</button>
+      <button type="button" id="pairs-example">Try example</button>
+      <button type="button" id="pairs-clear">Clear lists</button>
+    </div>
+  </form>
+  <div class="pairs-output">
+    <p id="pairs-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <ul id="pairs-findings" class="pairs-findings" aria-label="Records to inspect" hidden></ul>
+  </div>
+</section>
+
+<section id="real-tools" class="bench-reading"><h2>Try this on a real app</h2><p>Suppose two reporting screens promise a call count for the same report. Pick one report, office and date range. Write those down, along with the time if either screen shows live data. A report frozen on the day it was sent may legitimately differ from today’s dashboard.</p>
+<ol><li><strong>Get the two lists behind the totals.</strong> If the screens only show totals, ask the developer for a read-only breakdown from each screen’s actual calculation. For calls, one row per office and day can work when both sides have daily data. Keep the same unit on both sides. Give each row the same identifying label, such as “North / June 30.” A missing day and a recorded zero are different pieces of evidence.</li>
+<li><strong>Find the first row that differs.</strong> Paste the ID and count into the comparison above. For longer or repeatable comparisons in Excel, Power Query can line up rows and keep the ones that appear on just one side. A difference tells you where to investigate. The report’s agreed rules or an independent source tell you which answer is right. <a href="https://learn.microsoft.com/en-us/power-query/merge-queries-full-outer">Microsoft’s illustrated guide to matching both lists</a></li>
+<li><strong>See what reached the screen.</strong> Chrome’s Network panel records replies the browser receives. Open it, reload a test report, and inspect the relevant reply. If it contains 140, the number was already 140 when it reached the browser. If the field the page should show contains 137 and the screen displays 140, ask how the screen chose or recalculated the value. This narrows the search. <a href="https://developer.chrome.com/docs/devtools/network/">Chrome’s hands-on Network tutorial</a></li>
+<li><strong>Make the discovery repeatable.</strong> Ask an engineer to set up a Playwright test that opens both screens on a made-up report with a hand-checked answer. Pick an example right at the boundary, such as one call on June 30 and one on July 1. A saved recording lets you inspect each step and its replies. <a href="https://playwright.dev/docs/test-assertions">Playwright’s guide to checks</a> · <a href="https://playwright.dev/docs/trace-viewer">How to read a trace</a></li></ol>
+<details><summary>What to send a developer</summary><p>“I compared these two screens for the same report, office, date range and version. I expected ___ because ___. Screen A showed ___ and screen B showed ___. The first row that differs is ___. Can you show me where their paths split, then turn this example into a repeatable check?”</p></details>
+</section></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

@@ -1,126 +1,127 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Backend engineering | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="noindex, nofollow" name="robots"/><meta content="#143e38" name="theme-color"/><title>What happens after you click Approve? | BetterQueries</title><link href="assets/guide.css" rel="stylesheet"/><script defer="" src="assets/guide.js"></script></head>
 <body class=""><a class="skip" href="#main">Skip to content</a>
-<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
-<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 04 of 25</p><h1>Backend engineering</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#foundational-concepts-and-competing-approaches">Foundational concepts and competing approaches</a><a href="#worked-request-and-how-to-audit-each-step">Worked request and how to audit each step</a><a href="#background-jobs-integrations-and-failure-handling">Background jobs, integrations and failure handling</a><a href="#firm-applicability-future-reuse-and-open-questions">The firm applicability, future reuse and open questions</a><a href="#sources-and-further-reading">Sources and further reading</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#foundational-concepts-and-competing-approaches">Foundational concepts and competing approaches</a><a href="#worked-request-and-how-to-audit-each-step">Worked request and how to audit each step</a><a href="#background-jobs-integrations-and-failure-handling">Background jobs, integrations and failure handling</a><a href="#firm-applicability-future-reuse-and-open-questions">The firm applicability, future reuse and open questions</a><a href="#sources-and-further-reading">Sources and further reading</a></nav></details><article class="prose">
-<h2 id="executive-summary">Executive summary</h2>
-<p>Imagine a manager emails the records office to change a completion date. Someone checks who sent the request, whether they manage that job, and which dated schedule they were looking at. Only then does the office file the revision and send a receipt. The backend is the software doing that work behind the screen. The order matters. A receipt sent before the change is safely recorded can leave both people believing the job is done. For the firm, a change to a project's estimated finish date is a useful audit. It reveals who may edit the project, which day the date means, how two simultaneous edits interact, and when the dashboard can be trusted. A claim of success is credible when the authorized write, its audit evidence and its eventual downstream effect can be distinguished. <strong>High before production</strong>, rising to <strong>critical</strong> for posting fees, payments or restricted information. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox</a></p>
-<h2 id="foundational-concepts-and-competing-approaches">Foundational concepts and competing approaches</h2>
-<p>An application programming interface (API) defines how callers exchange requests and results. Representational State Transfer (REST) is a style used to organize web interfaces around named things such as projects. A caller uses the web's Hypertext Transfer Protocol (HTTP) to request an operation and receive a status code. A conditional write can say “save only if the date I saw is still current.” GraphQL lets clients select typed fields and related objects. That can reduce round trips for varying views but adds questions about who may request each field, how much work a query may cause, and how the program retrieves related records (the resolver). A small internal application may find a narrow resource or command interface easier to review. Use GraphQL where real clients need flexible traversals and the team can bound them. Confidence <strong>medium</strong>, dependent on actual consumers. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://graphql.org/learn/serving-over-http/" rel="external">Serving over HTTP</a></p>
-<p><em>Serialization</em> converts a value into a transferable representation. Specify date-only values, time-zone offsets for exact moments, decimal precision, explicitly empty values, fields omitted altogether and permitted response fields. Request schema validation checks shape and ranges. Business validation checks whether the transition makes sense for these records. Authorization answers whether this actor may perform it. Middleware is code that runs around many requests. It can read the signed-in session or attach a unique request identifier (ID) used to find the record later. It cannot determine every project-specific permission without the resource context. OpenAPI can specify inputs, outputs, security schemes and error responses. A matching schema cannot prove the correct principal edited the correct row. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI Specification</a></p>
+<header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 04 of 25</p><h1>What happens after you click Approve?</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#you-clicked-approve-what-did-the-app-promise">You clicked Approve. What did the app promise?</a><a href="#follow-one-change-through-eleven-steps">Follow one change through eleven steps</a><a href="#what-different-backend-designs-buy-you">What different backend designs buy you</a><a href="#why-try-again-can-send-a-second-invoice">Why “try again” can send a second invoice</a><a href="#how-to-review-your-next-app">How to review your next app</a><a href="#sources-and-further-reading">Sources and further reading</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#you-clicked-approve-what-did-the-app-promise">You clicked Approve. What did the app promise?</a><a href="#follow-one-change-through-eleven-steps">Follow one change through eleven steps</a><a href="#what-different-backend-designs-buy-you">What different backend designs buy you</a><a href="#why-try-again-can-send-a-second-invoice">Why “try again” can send a second invoice</a><a href="#how-to-review-your-next-app">How to review your next app</a><a href="#sources-and-further-reading">Sources and further reading</a></nav></details><article class="prose">
+<a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="foundational-concepts-and-competing-approaches"></a><a class="legacy-section" id="worked-request-and-how-to-audit-each-step"></a><a class="legacy-section" id="background-jobs-integrations-and-failure-handling"></a><a class="legacy-section" id="firm-applicability-future-reuse-and-open-questions"></a><h2 id="you-clicked-approve-what-did-the-app-promise">You clicked Approve. What did the app promise?</h2>
+<p>Your editor approves the August content calendar. A green check appears. Then the writer opens their queue and the article is missing. Where did the promise end? At the click? At a saved approval? At the writer receiving an assignment? Choose the business outcome first. Then follow that one approval through the app.</p>
+<p>The <strong>frontend</strong> is the part you interact with. The <strong>backend</strong> receives requests, checks them, changes shared records and arranges follow-up work. An <strong>API</strong> is the agreement about which requests the backend accepts and what it sends back. Think of the fields on a crawl export. If “URL” sometimes means requested URL and sometimes means final destination, the next person cannot use the sheet reliably. An API contract has the same problem with ambiguous fields. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI Specification</a></p>
+<h2 id="follow-one-change-through-eleven-steps">Follow one change through eleven steps</h2>
+<p>Imagine shifting a campaign’s planned launch from August 12 to August 19. Two editors already have the calendar open. Use a practice campaign and give the change an identifier you can follow.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Data and logic choice</th>
-<th>Advantage</th>
-<th>Failure to look for</th>
+<th>Step</th>
+<th>Ask to see</th>
+<th>The failure it can reveal</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Object-relational mapper (ORM) translates application objects and questions into database instructions</td>
-<td>Passes values separately from database instructions, translates common fields and tracks edits</td>
-<td>Lazy-loading a relationship can issue one query per displayed project. Inspect the database instructions actually issued and which fields they request.</td>
-</tr>
-<tr>
-<td>Parameterized Structured Query Language (SQL), database instructions with values supplied separately</td>
-<td>Direct control over which records to match and add up, with a visible plan for the work</td>
-<td>Duplication, unsafe string construction or incompatible engine assumptions. Test on the deployed engine.</td>
-</tr>
-<tr>
-<td>Repository mediates access to domain objects</td>
-<td>Useful where the same aggregate queries recur or storage adapters differ</td>
-<td>One class per table wrapping identical ORM methods adds maintenance without isolating a rule.</td>
-</tr>
-<tr>
-<td>Service layer owns a use case</td>
-<td>The user interface (UI), imports and workers can call the same approval transition</td>
-<td>An HTTP handler or job writes around the service. Trace all write paths.</td>
-</tr>
-<tr>
-<td>Dependency injection passes collaborators into a use case</td>
-<td>Can replace the clock, accounting adapter and notification sender for tests</td>
-<td>Excessive mocks can hide an incompatible database or provider contract. Exercise the real adapter against authorized fixtures.</td>
-</tr>
-</tbody>
-</table></div>
-<p>A data access layer reads and writes records. A business layer decides, for example, whether an archived project can be reopened. A service layer coordinates the business decision, transaction and after-commit work. Combining these roles can be reasonable for simple reads. Introduce the separation where there is a rule or failure boundary worth testing. <a href="https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying" rel="external">Efficient querying</a> <a href="https://martinfowler.com/eaaCatalog/repository.html" rel="external">Repository</a> <a href="https://martinfowler.com/eaaCatalog/serviceLayer.html" rel="external">Service Layer</a></p>
-<h2 id="worked-request-and-how-to-audit-each-step">Worked request and how to audit each step</h2>
-<p><strong>Try it.</strong> Two managers who are both authorized to edit this project open the May 31 schedule. The first changes the finish date to June 14. The second, who still sees May 31, saves June 7. What should the second person see? <strong>Answer.</strong> If the firm wants to protect earlier revisions, show that the date changed, display June 14 and let the second manager decide whether to submit a revised request. Ask for the original revision number, both replies and the saved history. Two success messages with only the last date left in history would be a failure. The trace below follows the first edit. Both dates are project-calendar dates. Illustrative policy: only an assigned manager can make the change on an active project.</p>
-<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th>Stage</th>
-<th>Expected behavior</th>
-<th>Failure and evidence</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1. User interface</td>
-<td>Show project, current date and loaded record version. Distinguish pending from saved.</td>
-<td>Two tabs have different versions. Keep the pending edit visible until the server responds.</td>
+<td>1. Screen</td>
+<td>Which campaign and which date the editor actually opened.</td>
+<td>The app kept showing a previous client while loading a new one.</td>
 </tr>
 <tr>
 <td>2. Authentication</td>
-<td>Session establishes a current staff identity at the server.</td>
-<td>Expired session prompts sign-in. Protected data and write access stay closed.</td>
+<td>The app recognized the signed-in editor and their still-valid session.</td>
+<td>A session expired in another tab. Preserve unsaved work safely while the person signs in again.</td>
 </tr>
 <tr>
 <td>3. Authorization</td>
-<td>The server checks action, project assignment and allowed fields when it resolves the request.</td>
-<td>A valid employee session lacks this assignment. Verify denials using approved test identities, including revoked assignments.</td>
+<td>The backend checked this editor can change this campaign today.</td>
+<td>The menu looked right while the underlying record belonged to another team.</td>
 </tr>
 <tr>
-<td>4. API request</td>
-<td>The request carries the proposed date and the version the editor saw. HTTP calls this condition If-Match and its version marker an entity tag.</td>
-<td>Stale or missing preconditions can overwrite someone else's changes. Document whether the API requires one and how conflicts surface.</td>
+<td>4. Request</td>
+<td>The request named the campaign, August 19 and the version the editor first saw.</td>
+<td>A connection drop leaves the caller uncertain whether the save arrived.</td>
 </tr>
 <tr>
-<td>5. Input validation</td>
-<td>Parse a date, enforce permitted keys and inspect the project start bound.</td>
-<td>Reject malformed dates and unauthorized field changes. Do not silently coerce an invalid date to today.</td>
+<td>5. Validation</td>
+<td>The date is a valid calendar day and only allowed fields are accepted.</td>
+<td>A blank becomes January 1 or a date shifts a day when interpreted as an instant.</td>
 </tr>
 <tr>
-<td>6. Business logic</td>
-<td>Load current project state, decide whether this transition is permitted and whether a reason is required.</td>
-<td>A project becomes archived after the page loads. Reevaluate the rule at commit.</td>
+<td>6. Business rule</td>
+<td>The agreed workflow permits rescheduling this item, given its actual approval state.</td>
+<td>Well-formed input silently alters a locked schedule.</td>
 </tr>
 <tr>
-<td>7. Database transaction</td>
-<td>Conditionally update the matching current revision and increment it.</td>
-<td>A competing update wins. The server can return HTTP status 412, meaning that the version condition failed. Keep original inputs for resolution.</td>
+<td>7. Transaction</td>
+<td>The database saves the approved change only if the expected version is still current.</td>
+<td>A second editor unknowingly overwrites newer work. Show them the current revision and let them resolve it.</td>
 </tr>
 <tr>
-<td>8. Audit logging</td>
-<td>Commit a minimal durable history entry with actor, old/new values, time and reason in the same transaction where history is required.</td>
-<td>Audit insert fails. For an inseparable audited change both writes roll back. Operational logging has separate availability/privacy rules.</td>
+<td>8. Audit record</td>
+<td>A durable record says who intended what, which revision changed and when.</td>
+<td>A success message survives despite the write failing, or a shared log exposes confidential copy.</td>
 </tr>
 <tr>
-<td>9. Dependent modules</td>
-<td>If the forecast may lag, atomically record pending recomputation. Worker records the input version and completion.</td>
-<td>Worker offline, duplicate delivery or older update arrives late. Deduplicate and prevent an old result from replacing a newer one.</td>
+<td>9. Dependent work</td>
+<td>The planner receives the new date or a visible pending update that can be retried.</td>
+<td>A saved calendar revision never reaches the writer’s list.</td>
 </tr>
 <tr>
-<td>10. API response</td>
-<td>After commit, return canonical date and revision. If appropriate state forecast refresh is pending.</td>
-<td>Connection drops after commit. Read current state or resolve a durable operation ID before initiating more side effects.</td>
+<td>10. Response</td>
+<td>The API returns the saved field and revision, or a reason the change could not finish.</td>
+<td>The UI treats a rejected save or an accepted background job as finished.</td>
 </tr>
 <tr>
-<td>11. UI update</td>
-<td>Replace the draft with the saved value and invalidate affected project/list views.</td>
-<td>A stale response arrives after a newer edit. Match revision and scope. Reopen project and forecast to verify provenance.</td>
+<td>11. Screen again</td>
+<td>Reopen the campaign as another permitted user, then inspect the writer’s queue.</td>
+<td>A locally updated screen conceals an unchanged record or an old cached list.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Request-specific authorization is evaluated <strong>at the backend on receipt</strong>. The earlier authorization stage in the table identifies the decision, while enforcement can also require checks inside the transaction. Production evidence includes a redacted request/response pair, conditional update result, authenticated audit entry and downstream completion tied to the same project version. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox</a></p>
-<h2 id="background-jobs-integrations-and-failure-handling">Background jobs, integrations and failure handling</h2>
-<p>A webhook is a provider calling the application when an event occurs. A scheduled job runs by clock. A worker processes durable tasks outside the request. For a payment notice, authenticate the sender using the provider's documented mechanism, durably record the event, acknowledge promptly, process asynchronously and reconcile to the provider's canonical payment. Durable means the record survives a restart. If the application acknowledges a message and then crashes before storing it, it can lose the event. Redelivery and out-of-order delivery are expected under Stripe's contract. Check each provider's rules before applying the example. Maintain a replayable failure queue with an owner. <a href="https://docs.stripe.com/webhooks" rel="external">Webhook delivery behavior</a> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox</a></p>
-<p>An idempotent operation has the same intended effect when repeated. For charge creation, scope a client operation key to the account and operation, retain the result for an agreed retry window, and reject the same key carrying a different intent. A timeout means the caller lacks an answer, including when the remote side already committed. Set a limit on the wait, retry a temporary failure only a limited number of times in one chosen part of the system, spread the attempts over time with a small random delay, and explicit handling of uncertain outcomes. A circuit breaker temporarily stops calls to a failing dependency and admits probes during recovery. It adds state and may delay recovery for a small integration. Measure when it earns that complexity. <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" rel="external">Timeouts, retries, and backoff with jitter</a> <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" rel="external">Making retries safe with idempotent APIs</a> <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker" rel="external">Circuit breaker pattern</a></p>
-<p>For large lists, use a bounded page size and deterministic ordering including a unique tie-breaker. Offset pagination is easy but shifting rows can move results between pages. A cursor records a last-seen key, which is efficient on aligned indexes. An audit export can need a fixed snapshot or cutoff for completeness. Limit work per actor or company and document retry behavior. Version contracts when existing clients would break. Preserve old webhook event shapes for replay. Publish stable machine-readable errors, a useful recovery action and correlation identifier. Keep exception details in restricted diagnostics. RFC 9457 supplies a standardized problem-details format. <a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI Specification</a> <a href="https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying" rel="external">Efficient querying</a> <a href="https://datatracker.ietf.org/doc/html/rfc9457" rel="external">Problem Details for HTTP APIs</a> <a href="https://www.rfc-editor.org/info/rfc6585" rel="external">Additional HTTP Status Codes</a></p>
-<h2 id="firm-applicability-future-reuse-and-open-questions">The firm applicability, future reuse and open questions</h2>
-<p>Rehearse the date change, failed authorization, conflict and response loss together on synthetic data. Compare the database, employee view, project list, export and dashboard after a promised refresh. For financial decisions also request an independently signed reference total. Reuse the request trace for future BetterQueries engagements. Decide with the firm who can amend archived projects, how stale a forecast may be, how older desktop clients are supported and which operations need a permanent approval history. Start with HTTP conditional requests and the AWS idempotency example. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" rel="external">Making retries safe with idempotent APIs</a></p>
+<p>For a project-management tool the same exercise works with an estimated completion date. For a booking service it might move an appointment. Decide which actions must finish before replying “saved” and which can happen later. For a later action, a <strong>transactional outbox</strong> records the pending message alongside the change. A separate worker sends it. Deliveries can repeat, so the recipient must recognize one logical change. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox</a></p>
+<h2 id="what-different-backend-designs-buy-you">What different backend designs buy you</h2>
+<p><strong>REST</strong> organizes web requests around named resources such as calendars or projects. <strong>GraphQL</strong> lets a caller request a particular set of fields, including related records. Flexible queries can help several different screens and make it harder to predict how much work a request will trigger. A simple command such as “approve this revision” can be easier to review for one tightly defined workflow. In each design check authorization at the point that supplies the actual records. <strong>Serialization</strong> means turning internal data into transferable text or another format. Agree what an absent field, an explicit empty value, a date-only field and a timestamp mean. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://graphql.org/learn/serving-over-http/" rel="external">Serving over HTTP</a> <a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI Specification</a></p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Choice you may hear</th>
+<th>Why an engineer might choose it</th>
+<th>What evidence to request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An object-relational mapper (ORM)</td>
+<td>Translates familiar program objects into database queries. Useful for ordinary saves and relationships.</td>
+<td>Show the actual queries for a list of 100 articles. An innocent loop can ask separately for every author. <a href="https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying" rel="external">Efficient querying</a></td>
+</tr>
+<tr>
+<td>Parameterized SQL</td>
+<td>A developer writes the database question directly, supplying user-entered values separately. Good for a carefully defined cross-client aggregate.</td>
+<td>Inspect its access restrictions, date rules and execution plan. Review who owns the formula when another report needs it. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying" rel="external">Efficient querying</a></td>
+</tr>
+<tr>
+<td>A repository</td>
+<td>Groups access to records behind named operations such as “load approved calendar.”</td>
+<td>A meaningful name makes the rule easier to find. A wrapper around every database call can add indirection without answering a business question. <a href="https://martinfowler.com/eaaCatalog/repository.html" rel="external">Repository</a></td>
+</tr>
+<tr>
+<td>A service layer</td>
+<td>Groups a whole action such as “approve and schedule.”</td>
+<td>Follow the same action from the UI, an import and a worker. Confirm each reaches the agreed rule. <a href="https://martinfowler.com/eaaCatalog/serviceLayer.html" rel="external">Service Layer</a></td>
+</tr>
+<tr>
+<td>Dependency injection</td>
+<td>Supplies collaborators, such as a clock or mail sender, from outside the action.</td>
+<td>Try the deadline or notification failure using a controlled clock or sender. Also exercise the real integration separately. <a href="https://martinfowler.com/eaaCatalog/serviceLayer.html" rel="external">Service Layer</a> <a href="https://docs.stripe.com/webhooks" rel="external">Webhook delivery behavior</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Middleware</strong> is code shared across requests, often used for sign-in checks and a request identifier. A middleware sign-in check alone cannot decide whether this editor may publish this specific page. A standardized error response lets a screen distinguish an invalid date, a permission failure, a conflicting edit and a temporarily busy service. Unexpected internal exceptions need usable diagnostics for staff and a restrained message for the user. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://datatracker.ietf.org/doc/html/rfc9457" rel="external">Problem Details for HTTP APIs</a></p>
+<h2 id="why-try-again-can-send-a-second-invoice">Why “try again” can send a second invoice</h2>
+<p>A <strong>timeout</strong> sets how long a caller will wait. The operation might already have succeeded when its reply goes missing. A retry is safe for consequential actions when the recipient can recognize the same action twice. Engineers call that <strong>idempotency</strong>. Generate one identifier for the logical submission and reuse it after a lost reply. A fresh identifier for every attempt defeats the protection. Test two simultaneous submissions as well as two in sequence. <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" rel="external">Timeouts, retries, and backoff with jitter</a> <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" rel="external">Making retries safe with idempotent APIs</a></p>
+<p>A <strong>webhook</strong> is a notification another service sends your app. It can arrive late, out of order or again. Verify the sender using the provider’s documented method. Keep durable event identifiers, accept the event only once it is safely recorded, process it in a worker and reconcile against the provider afterward. <strong>Scheduled jobs</strong> run at agreed times. Give month-end jobs an explicit time zone, a record of runs and a plan for replay after interruption. <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox</a> <a href="https://docs.stripe.com/webhooks" rel="external">Webhook delivery behavior</a> <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" rel="external">Timeouts, retries, and backoff with jitter</a></p>
+<p>For temporary failures, <strong>backoff</strong> increases the wait between attempts and <strong>jitter</strong> varies it so everyone does not retry at once. Put a ceiling on attempts and surface unfinished work. A <strong>circuit breaker</strong> temporarily stops contacting an unhealthy dependency and later tests whether it has recovered. <strong>Rate limiting</strong> caps request rates to protect capacity. Pagination splits large responses into pages. Verify that consecutive pages have stable ordering, especially if new records arrive while a report is loading. When changing a public API, specify old versus new behavior and test an existing caller through the transition. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI Specification</a> <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" rel="external">Timeouts, retries, and backoff with jitter</a> <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker" rel="external">Circuit breaker pattern</a> <a href="https://www.rfc-editor.org/info/rfc6585" rel="external">Additional HTTP Status Codes</a></p>
+<h2 id="how-to-review-your-next-app">How to review your next app</h2>
+<p>Choose one ordinary update and one costly action. Draw their paths in plain English. Ask for a record before and after, a stale edit, an allowed user, an unassigned user and one delivery interrupted after the save. OpenAPI can describe the request and response. Browser network tools reveal what the browser actually received. A local test with a real database checks effects that a pretend success response cannot. Confidence is high in this method. The interface and number of layers remain project choices. Settle whether downstream work may lag, who resolves conflicts and how support finds an unfinished action before promising the workflow to a customer. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox</a> <a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI Specification</a> <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" rel="external">Making retries safe with idempotent APIs</a></p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -142,7 +143,7 @@
 <td><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a></td>
 <td>OWASP</td>
 <td>Living guidance</td>
-<td>Recommends validating permissions for every request. Does not define the firm’s roles.</td>
+<td>Recommends validating permissions for every request. Does not define any product’s roles.</td>
 </tr>
 <tr>
 <td><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox</a></td>
@@ -217,5 +218,5 @@
 <td>Defines 429 and 428. Does not dictate application's quotas.</td>
 </tr>
 </tbody>
-</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="05-frontend-engineering.html">Frontend engineering</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
-<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="05-frontend-engineering.html">Why can a screen show the wrong month?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

@@ -1,246 +1,166 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>How to evaluate professional business software | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
-<body class=""><a class="skip" href="#main">Skip to content</a>
-<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
-<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Master report</p><h1>How to evaluate professional business software</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#start-with-one-receipt">Start with one receipt</a><a href="#one-project-exposes-five-different-questions">One project exposes five different questions</a><a href="#where-an-architecture-decision-is-worth-making">Where an architecture decision is worth making</a><a href="#how-a-founder-can-audit-an-unfamiliar-application">How a founder can audit an unfamiliar application</a><a href="#disagreements-that-change-an-actual-decision">Disagreements that change an actual decision</a><a href="#what-deserves-attention-at-each-decision">What deserves attention at each decision</a><a href="#answers-to-the-founders-15-questions">Answers to the founder&#x27;s 15 questions</a><a href="#evidence-learning-and-founder-review">Evidence, learning and founder review</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#start-with-one-receipt">Start with one receipt</a><a href="#one-project-exposes-five-different-questions">One project exposes five different questions</a><a href="#where-an-architecture-decision-is-worth-making">Where an architecture decision is worth making</a><a href="#how-a-founder-can-audit-an-unfamiliar-application">How a founder can audit an unfamiliar application</a><a href="#disagreements-that-change-an-actual-decision">Disagreements that change an actual decision</a><a href="#what-deserves-attention-at-each-decision">What deserves attention at each decision</a><a href="#answers-to-the-founders-15-questions">Answers to the founder&#x27;s 15 questions</a><a href="#evidence-learning-and-founder-review">Evidence, learning and founder review</a></nav></details><article class="prose"><p><strong>New to software engineering?</strong> Begin with the <a href="start-here.html">hands-on Save walkthrough</a>. Return here when you want to explore how those ideas apply to a business.</p>
+<!DOCTYPE html>
 
-<h2 id="executive-summary">Executive summary</h2>
-<p>A good first audit for the example architecture firm is to follow one closed project from its signed fee through approved time, expenses, an issued invoice, a partial payment and the figure the principal sees at month-end. Have the accountant establish the expected figures independently. Have someone with a different project assignment open the same reports. Then have a second operator recover the project and its issued documents from an isolated backup. Each exercise answers a different question. Does the system calculate correctly? Who can see the underlying information? Can the firm resume work after a loss?</p>
-<p>The founder's SEO auditing experience transfers directly. Follow an outcome from its source to the point where someone relies on it, identify where it diverges, and reproduce the result after a fix. Software adds a complication. A failed request may already have written a record, sent a bill or moved money. Retesting must account for those effects. <a href="https://www.sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">SEI architecture evaluation</a> · <a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" rel="external">NIST assessment methods</a> · <a href="https://docs.stripe.com/api/idempotent_requests" rel="external">Stripe's retry semantics</a></p>
-<p>Three designs warrant comparison. They involve configuring an existing product, building a read-only reporting layer, and owning the project workflow while delegating posted accounting to an established ledger. For the third option, one candidate is an application divided into parts with clear jobs, released together. Engineers call that a <strong>modular monolith</strong>. It could keep related records in tables in a <strong>relational database</strong> whose routine operation is partly handled by a hosting company. Selection requires evidence about the firm’s actual process, workload, permissions, contracts, staffing and recovery needs. This study examined public evidence using synthetic business cases. Confidence in the general failure modes is substantially higher than confidence in any particular purchase or design for the firm. <a href="22-architecture-firm-applicability.html">The firm decision comparison</a> · <a href="https://www.martinfowler.com/bliki/MicroservicePrerequisites.html" rel="external">Fowler on independent services</a></p>
-<h2 id="start-with-one-receipt">Start with one receipt</h2>
-<p>Imagine the firm sends a $2,000 invoice. A client pays $700. Before reading on, answer two questions. <strong>What should the client owe now? What should happen if the bank emails the same receipt again?</strong></p>
-<p>The answers are $1,300, and the balance should stay at $1,300. A person at a desk recognizes the second email as a second notice about the same payment. Software needs an explicit way to recognize it. An accountant's reference sheet can record the opening invoice, the payment identity and the expected closing balance. A reviewer can send two copies of the notice to a <strong>test environment</strong>, a separate copy of the system used for practice, and inspect the number of saved payments and the balance. The engineer's word for preserving the same intended effect when an action is repeated is <strong>idempotency</strong>. You understood the requirement before learning its name. <a href="16-professional-software-auditing.html">Worked audit finding</a> · <a href="https://docs.stripe.com/api/idempotent_requests" rel="external">Payment retry example</a></p>
-<p>Now vary just one fact. The client really does make a <strong>second</strong> $700 payment. The balance should become $600. A system that discards every payment with the same amount will pass the first exercise and fail the second. Ask the reviewer to show the two different receipt IDs and both balances. In a technical SEO audit, two URLs with similar content are a clue to investigate. Likewise, equal amounts are a clue. The provider's payment record supplies the evidence of whether these were two payments or two messages about one payment.</p>
-<p><strong>Read in three sittings if the subject is new.</strong></p>
-<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th>Start with a question you already understand</th>
-<th>Read</th>
-<th>Try this before moving on</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Where did the number come from?</td>
-<td><a href="01-executive-summary.html">Executive summary</a> and <a href="08-financial-data-accuracy.html">financial accuracy</a></td>
-<td>Calculate the receipt example on paper. Explain why the date of an invoice and the date cash arrives may differ.</td>
-</tr>
-<tr>
-<td>Who can change it, and who can see it?</td>
-<td><a href="02-software-architecture.html">Architecture</a>, <a href="03-database-engineering.html">database engineering</a> and <a href="06-application-security.html">security</a></td>
-<td>Draw three boxes for project management, time and accounting. Point to who approves each record, and who can only read a copy.</td>
-</tr>
-<tr>
-<td>How would I know if it went wrong?</td>
-<td><a href="09-testing-and-verification.html">Testing</a>, <a href="14-backups-and-disaster-recovery.html">recovery</a> and <a href="16-professional-software-auditing.html">audit</a></td>
-<td>Choose a normal case, a likely mistake and the evidence a second person would use to tell them apart.</td>
-</tr>
-</tbody>
-</table></div>
-<p>Use the <a href="23-engineering-glossary.html">glossary</a> as a lookup while reading. The <a href="19-educational-resources.html">course guide</a> gives a longer path if you want to practice a skill before hiring someone to do it.</p>
-<h2 id="one-project-exposes-five-different-questions">One project exposes five different questions</h2>
-<p>Suppose a principal authorizes an additional design phase. Project management records the fee amendment. Employees submit time and a supervisor approves it. Finance posts invoices and applies receipts. The executive dashboard combines all three. The agreed fee, labor cost incurred, amount invoiced and cash received can all be correct and all be different. A reader needs to know which figure appears, its source, the applicable period and when the source was last checked. <a href="08-financial-data-accuracy.html">Financial accuracy and reference dataset</a> · <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" rel="external">SEC guide to financial statements</a></p>
-<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th>Ask about</th>
-<th>Evidence to put on the table</th>
-<th>What can go wrong in an apparently successful demonstration</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Meaning</td>
-<td>Signed fee amendment, time approval, accounting basis, formula and independently derived result.</td>
-<td>Utilization can be 50% of hours and 35% of labor dollars on the same time entries.</td>
-</tr>
-<tr>
-<td>Identity and ownership</td>
-<td>Stable project, employee and provider IDs. Name the person or system who can correct each fact.</td>
-<td>Matching by client name links a payment to the wrong legal entity. Two incorrect allocations can cancel in the grand total.</td>
-</tr>
-<tr>
-<td>Authority</td>
-<td>Which role can view, edit, approve and export each type of record, including totals.</td>
-<td>A manager can infer an employee's wage from a one-person project cost report.</td>
-</tr>
-<tr>
-<td>Time</td>
-<td>Work date, approval time, posted period, report cutoff, latest processed source change and correction history.</td>
-<td>Updating a pay rate retroactively changes a report the principal used to approve a project.</td>
-</tr>
-<tr>
-<td>Recovery</td>
-<td>Restored database, issued file versions, encryption keys and reconciliation against provider-side effects.</td>
-<td>The database goes back a day while payments at the processor still stand. Resuming jobs can repeat work already completed.</td>
-</tr>
-</tbody>
-</table></div>
-<p>The AIA's labor-dollar example and Intuit's documented reconciliation limits support concrete parts of these scenarios. A qualified accountant and client stakeholders must approve the firm’s formulas, definitions, reference cases and treatment of differences. <a href="https://www.aia.org/sites/default/files/2025-12/AIA_BestPractices_Budgetingkeyperformanceindicators.pdf" rel="external">AIA financial indicators</a> · <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/change-data-capture.html" rel="external">Intuit change-data limits</a> · <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">UK guidance on analytical assurance</a></p>
-<h2 id="where-an-architecture-decision-is-worth-making">Where an architecture decision is worth making</h2>
-<p>Ask two questions of each module. Who owns the record? Which operations must succeed together for the business result to be valid? Those answers can justify a boundary before the team chooses how to host it.</p>
-<figure class="flow"><figcaption>How records reach the report</figcaption><ol><li><strong>Client and contact IDs</strong><span>CRM → Project team</span></li><li><strong>Approved phases and fees</strong><span>Project team → Time and reporting</span></li><li><strong>Approved time and corrections</strong><span>Time → Finance and reporting</span></li><li><strong>Reviewed billing inputs</strong><span>Finance → Accounting</span></li><li><strong>Posted records and as-of time</strong><span>Accounting → Reconciled report</span></li><li><strong>File and issued revision</strong><span>Document control → Project team</span></li></ol></figure>
-<p>The arrows show candidate information flows. Each could be an internal call, a query against a published view, a queued job, or a provider integration. Several internal changes may fit within a database transaction that commits all the writes together. External posting crosses a second system. Think of a numbered instruction in an outgoing mail tray. If the reply goes missing, the number lets staff ask whether that specific instruction was processed before sending it again. Software can keep the same kind of durable record and compare it with the provider afterward. Intuit documents missed and out-of-order notifications. Its <strong>change feed</strong>, a list of records changed since a given time, excludes the time-entry category called TimeActivity and only looks back 30 days. A proposal to use that feed alone for indefinite timesheet recovery fails before anyone writes the integration. <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">AWS transactional outbox guide</a> · <a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">Intuit webhook guidance</a> · <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/change-data-capture.html" rel="external">Intuit change data capture</a></p>
-<p>Give competing designs the same exercises. Close a period during peak time entry, recover an interrupted posting, and hand operating responsibility to a second person. SQLite lets one writer change a database file at a time. That can work well when changes are brief and other writers can wait. A server database offers other concurrency and deployment choices. A document store can fit project-shaped data. Separate services can isolate a demanding workload and bring additional deployment and recovery work. Managed hosting transfers specific tasks to a provider and leaves configuration, access, reconciliation and recovery acceptance with the customer. Compare measured behavior and total cost at the same agreed service level. <a href="03-database-engineering.html">Database comparison</a> · <a href="12-infrastructure-and-deployment.html">Hosting comparison</a> · <a href="https://sqlite.org/whentouse.html" rel="external">SQLite design guidance</a> · <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/" rel="external">Azure architecture styles</a></p>
-<h2 id="how-a-founder-can-audit-an-unfamiliar-application">How a founder can audit an unfamiliar application</h2>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="noindex, nofollow" name="robots"/><meta content="#143e38" name="theme-color"/><title>A software field guide for an SEO who builds apps | BetterQueries</title><link href="assets/guide.css" rel="stylesheet"/><script defer="" src="assets/guide.js"></script></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Master report</p><h1>A software field guide for an SEO who builds apps</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#you-know-what-to-do-with-a-suspicious-number">You know what to do with a suspicious number</a><a href="#look-over-the-developers-shoulder">Look over the developer’s shoulder</a><a href="#what-engineers-mean-when-they-say-architecture">What engineers mean when they say “architecture”</a><a href="#the-same-investigation-in-three-different-businesses">The same investigation in three different businesses</a><a href="#four-failures-worth-rehearsing-before-launch">Four failures worth rehearsing before launch</a><a href="#how-much-engineering-does-this-app-need">How much engineering does this app need?</a><a href="#when-an-ai-agent-says-all-tests-pass">When an AI agent says “all tests pass”</a><a href="#keep-this-page-handy-on-your-next-build">Keep this page handy on your next build</a><a href="#where-to-go-next">Where to go next</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#you-know-what-to-do-with-a-suspicious-number">You know what to do with a suspicious number</a><a href="#look-over-the-developers-shoulder">Look over the developer’s shoulder</a><a href="#what-engineers-mean-when-they-say-architecture">What engineers mean when they say “architecture”</a><a href="#the-same-investigation-in-three-different-businesses">The same investigation in three different businesses</a><a href="#four-failures-worth-rehearsing-before-launch">Four failures worth rehearsing before launch</a><a href="#how-much-engineering-does-this-app-need">How much engineering does this app need?</a><a href="#when-an-ai-agent-says-all-tests-pass">When an AI agent says “all tests pass”</a><a href="#keep-this-page-handy-on-your-next-build">Keep this page handy on your next build</a><a href="#where-to-go-next">Where to go next</a></nav></details><article class="prose">
+<a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="start-with-one-receipt"></a><a class="legacy-section" id="how-a-founder-can-audit-an-unfamiliar-application"></a><a class="legacy-section" id="disagreements-that-change-an-actual-decision"></a><a class="legacy-section" id="what-deserves-attention-at-each-decision"></a><a class="legacy-section" id="evidence-learning-and-founder-review"></a><h2 id="you-know-what-to-do-with-a-suspicious-number">You know what to do with a suspicious number</h2>
+<p>Imagine you're about to send a client their April search report. Your dashboard says 12 clicks. Its spreadsheet download says 15. You open the daily figures. April 1 has five, April 30 has seven, and May 1 has three. Every other day in this made-up example has zero. You'd send the client <strong>12</strong>. You can explain where the extra three came from.</p>
+<p>Now put yourself on the other side of the conversation. You're the person <em>building</em> that reporting app. How did two parts of your own product come up with different answers? If someone fixes the download today, what keeps the PDF from making the same mistake next month? And what happens to the report the client already received?</p>
+<p>This guide is about being able to answer those questions. An SEO report is a familiar starting place. The app you build next could run a membership business, take restaurant bookings, or manage a professional firm's invoices. Each business decides what the right answer is. You can learn how to follow that answer through the software and check the places it might go wrong.</p>
+<a class="legacy-section" id="answers-to-the-founders-15-questions"></a><h2 id="look-over-the-developers-shoulder">Look over the developer’s shoulder</h2>
+<p>Pick one thing a customer actually does. “Alice downloads April’s report” works. “Evaluate the architecture” gives you nowhere obvious to start.</p>
 <ol>
-<li><strong>Agree on the claim.</strong> For example, a receipt allocated to invoice A reduces A's receivable once, regardless of repeated notifications. Choose an owner and a dated reference balance. Ask about credits, unapplied cash and closed periods. Record disagreements and the decisions they affect. <a href="08-financial-data-accuracy.html">Financial definitions</a> · <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">Analytical quality assurance</a></li>
-<li><strong>Trace the case in both directions.</strong> Follow a source record through storage, processing, dashboard and export. Then choose a displayed figure and trace it back to the original IDs. Include a second project with the same name or amount, an employee denied access, and an older record. Reconcile per identifier and period as well as in total. <a href="16-professional-software-auditing.html">Audit categories</a> · <a href="https://www.gao.gov/products/gao-05-858" rel="external">GAO's business-system migration review</a></li>
-<li><strong>Disturb the path in an isolated setting.</strong> With synthetic records, repeat a legitimate payment notification, interrupt a worker after acceptance, or request an ordinary project action as a former assignee. Inspect the saved result, permitted fields, count of external effects and audit record. <a href="04-backend-engineering.html">Backend walkthrough</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">OWASP authorization guidance</a></li>
-<li><strong>Test the test.</strong> Have a reviewer independently derive the expected result. In a disposable copy, substitute yesterday's rate for the approved rate. Record which checks detect it, the discrepancy and the checks that stay green. A tool can also make small intentional changes to code and see which tests notice. Engineers call this <strong>mutation testing</strong>. Some generated changes preserve observable behavior, so a surviving change calls for inspection. <a href="09-testing-and-verification.html">Independent verification</a> · <a href="https://research.google/pubs/please-fix-this-mutant-how-do-developers-resolve-mutants-surfaced-during-code-review/" rel="external">ICSE mutation study</a></li>
-<li><strong>Return a finding someone can close.</strong> Record version, scope, expected and observed outcomes, customer consequence, evidence location, suspected or demonstrated cause, responsible person, urgency, retest and residual risk. Have another person repeat the check on the corrected revision and verify an adjacent case. Treat unavailable evidence as open. <a href="16-professional-software-auditing.html">Worked audit finding</a> · <a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" rel="external">NIST assessment procedures</a></li>
+<li><strong>Open what Alice opens.</strong> Where does the 15 appear? What site, dates and filters are visible? Save enough detail for another person to find the same example. A dashboard for two locations and an export for one location can both be right.</li>
+<li><strong>Find the records.</strong> Ask for the rows behind <em>each</em> total. Match them by day and location. If May 1 appears on one side only, you have a precise question for the developer.</li>
+<li><strong>Follow the number back one step at a time.</strong> What number did the screen receive? What did the program behind it calculate? Which dates did it request? Stop at the first place where what happened differs from what should have happened.</li>
+<li><strong>Try the repair on all the places that make the same promise.</strong> Ask for the dashboard, the download and the email for that same report. Three matching 15s would still be wrong. You have the independent answer, 12.</li>
+<li><strong>Try one case where the answer should be different.</strong> A May-only report should include the three clicks. A fix that drops May 1 everywhere would make April look good and break May.</li>
 </ol>
-<h2 id="disagreements-that-change-an-actual-decision">Disagreements that change an actual decision</h2>
+<p>For bigger lists, you can pair up rows in a spreadsheet. When a page has lots of moving parts, a browser test can open the same screens and check what they show after each software change. The work begins with knowing <em>which rows and which screens are supposed to agree</em>. <a href="16-professional-software-auditing.html">Auditing an unfamiliar app</a> · <a href="09-testing-and-verification.html">Checking the tests</a> · <a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" rel="external">NIST’s approach to assessing evidence</a></p>
+<p><a href="booking-desk.html" rel="external">Try it yourself on the practice booking desk</a>. You can inspect each booking, then paste two lists of your own.</p>
+<a class="legacy-section" id="where-an-architecture-decision-is-worth-making"></a><h2 id="what-engineers-mean-when-they-say-architecture">What engineers mean when they say “architecture”</h2>
+<p>Someone has to decide where the rule for “April clicks” lives. One possibility is for each screen to calculate it. That is quick for the first screen. By the time there are three, a change has to reach all three. Another possibility is for one part of the app to prepare the chosen report and give the same result to the dashboard and download. That saves duplicate work. It also means you'll want a clear way to ask for a different measure when somebody genuinely needs one.</p>
+<p><strong>Software architecture</strong> includes decisions like that. A <strong>module</strong> is a part of the app with a particular job, such as preparing reports. One app can have several modules and still go online as one release. Engineers call that a <strong>modular monolith</strong>. A <strong>service</strong> can run and be released separately. If clients must keep reading last month’s reports while an import runs for three hours, separating the slow work might help. If two people support the entire product, every new service also gives them another thing to monitor and recover.</p>
+<p>To compare designs, ask the engineer to walk the same change through both. “Next month we add a second office. What changes? What would break? How would we know?” Ask whether configuring software you already buy, or reading its data into a reporting app, gets the job done with less ongoing responsibility. Team size, cost and the freedom you actually need can change the decision. <a href="02-software-architecture.html">Architecture walkthrough</a> · <a href="https://www.sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">SEI on comparing tradeoffs</a> · <a href="https://www.martinfowler.com/bliki/MicroservicePrerequisites.html" rel="external">Operating separate services</a></p>
+<a class="legacy-section" id="one-project-exposes-five-different-questions"></a><h2 id="the-same-investigation-in-three-different-businesses">The same investigation in three different businesses</h2>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>App you're building</th>
+<th>What the screen claims</th>
+<th>What would convince you?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A reporting app for agencies</td>
+<td>“This client received 12 clicks in April.”</td>
+<td>Add the same site's daily counts for those dates. Check the dashboard and the export against 12.</td>
+</tr>
+<tr>
+<td>A restaurant booking app</td>
+<td>“Six guests are coming on Friday.”</td>
+<td>Add the party sizes, then match the booking IDs. The host expects B11 (two guests) and B12 (four). The kitchen expects B11 and B14 (also four). Both totals are six, but they disagree about who is coming.</td>
+</tr>
+<tr>
+<td>A billing app for a professional firm</td>
+<td>“This customer owes $300.”</td>
+<td>An issued $500 invoice has one $200 payment applied. A second notification about that same payment leaves the balance at $300.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The interesting differences come from the business. A restaurant manager can tell you whether to include canceled tables. An accountant can tell you when an invoice counts as issued and what to do when a payment is reversed. An SEO can tell you that clicks, visits and leads answer three different questions. The developer's job is to put the agreed meaning into the product. Yours as the builder is to make sure someone can demonstrate it. <a href="08-financial-data-accuracy.html">Financial accuracy</a> · <a href="22-architecture-firm-applicability.html">Applying the guide to a new project</a></p>
+<h2 id="four-failures-worth-rehearsing-before-launch">Four failures worth rehearsing before launch</h2>
+<p><strong>Someone clicks twice.</strong> A card charge goes through, but the reply never reaches the customer. They press Pay again. Ask how the payment system recognizes that this is a retry of the same purchase. A request identifier can let it return the first result safely. Which operations support this and how long the identifier is remembered depend on the provider. <a href="https://docs.stripe.com/api/idempotent_requests" rel="external">Stripe’s retry rules</a> · <a href="04-backend-engineering.html">How a request gets handled</a></p>
+<p><strong>The wrong person gets a link.</strong> Make up two client accounts in a practice environment. Alice is allowed to read one report. Ben is allowed to read the other. Walk through the page, the download and the share link with the engineer. Agree first about which links are intentionally shareable. The evidence you want is what each account can actually retrieve. A security specialist can examine the harder paths and judge the remaining risk. <a href="06-application-security.html">Access decisions</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">OWASP on authorization</a></p>
+<p><strong>The app loads and yesterday's work is missing.</strong> A green uptime chart tells you the website answered a request. A daily import can still have stopped on Friday. Put the last successful import date and the number of expected accounts beside the job result. Then try stopping one import in a test system. Would anyone notice before a client opened the dashboard? <a href="13-reliability-and-observability.html">Monitoring the business outcome</a> · <a href="https://sre.google/workbook/implementing-slos/" rel="external">Google on choosing service objectives</a></p>
+<p><strong>Someone needs yesterday's records back.</strong> Start with a made-up project, a file and one recent change. Restore a separate copy. Have another person open the file, find the record, tell you which change survived and time the whole exercise. “We got yesterday's data back in two hours” gives the client something concrete to accept or challenge. The same drill can reveal missing files, passwords or people. <a href="14-backups-and-disaster-recovery.html">Recovery chapter</a> · <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" rel="external">NIST recovery planning</a></p>
+<h2 id="how-much-engineering-does-this-app-need">How much engineering does this app need?</h2>
+<p>Put the most expensive mistake first. Losing a confidential export, applying one payment twice, or importing a customer's records incorrectly can justify work before a single real record moves. A slow admin filter used twice a year has a different deadline. Ask how many people a failure affects, how you would spot it, what recovery would cost, and who would do it.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Decision</th>
-<th>What the competing evidence supports</th>
-<th>How to resolve it for the firm</th>
+<th>When the extra work earns its keep</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Separate services now or later?</td>
-<td>Independent deployment and scaling can isolate some failures. Distributed consistency and more on-call responsibilities introduce others.</td>
-<td>Have the proposed operator rehearse failure in the accounting connector and a resource-heavy report. A separately run worker may resolve the interference. <a href="02-software-architecture.html">Architecture</a></td>
+<td>A bigger database or a faster query</td>
+<td>Measure a real task at a representative size. Show how much time is spent fetching the data and which change improves that time. <a href="03-database-engineering.html">Databases</a> · <a href="07-application-performance.html">Speed</a></td>
 </tr>
 <tr>
-<td>Treat the spreadsheet as the reference?</td>
-<td>A workbook records business practice, including manual exceptions. Shared assumptions can make the application and workbook agree incorrectly.</td>
-<td>Freeze a comparison period, derive a separate expected sample, tie posted balances to accounting, and have the accountant classify each difference. <a href="09-testing-and-verification.html">Parallel verification</a></td>
+<td>A second copy of the data for a dashboard</td>
+<td>The original is too slow or unavailable when the dashboard needs it. Decide how old a copy can be, show its age and test how it catches up. <a href="04-backend-engineering.html">Backend</a> · <a href="05-frontend-engineering.html">What the user sees</a></td>
 </tr>
 <tr>
-<td>Use hours or labor dollars for utilization?</td>
-<td>Both can be legitimate measures. Different wages change the results.</td>
-<td>Present both calculations with units. Approve names, audience and definitions before executive use. <a href="01-executive-summary.html">Worked example</a> · <a href="https://www.aia.org/sites/default/files/2025-12/AIA_BestPractices_Budgetingkeyperformanceindicators.pdf" rel="external">AIA</a></td>
+<td>A more complicated release system</td>
+<td>A bad release would cause enough harm to justify running two versions or gradually switching traffic. Rehearse recovery with both the program and the records it writes. <a href="12-infrastructure-and-deployment.html">Hosting and releases</a></td>
 </tr>
 <tr>
-<td>Automate every review?</td>
-<td>Static checks and reproducible tests can run frequently. Business meaning, accessibility experience, threat priority and legal obligations require human judgment.</td>
-<td>Commission automation for a specified observable defect. Have a second person perform the workflow and explain a deliberately introduced error. <a href="17-engineering-tooling.html">Tool comparisons</a> · <a href="https://www.w3.org/WAI/test-evaluate/" rel="external">W3C evaluation</a></td>
-</tr>
-<tr>
-<td>Assume a productivity gain from AI?</td>
-<td>Controlled studies reached different results on a short standalone task and on real work by experienced maintainers. Later research identified selection and time-measurement limitations.</td>
-<td>Measure accepted work, escaped defects and review time on comparable tasks. Confidence in a generic speed multiplier is low. <a href="18-ai-assisted-engineering.html">AI evidence</a> · <a href="https://metr.org/blog/2026-02-24-uplift-update/" rel="external">METR follow-up</a></td>
+<td>A larger audit</td>
+<td>The app handles money, sensitive data or a workflow users cannot pause. Cover the highest-consequence paths first. Decide who can sign off on the remaining uncertainty. <a href="16-professional-software-auditing.html">Audit methods</a> · <a href="21-client-protection.html">Client protection</a></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="what-deserves-attention-at-each-decision">What deserves attention at each decision</h2>
+<p>Before moving real client records, rehearse the import, compare the results and recover an example. Before people depend on the app in production, demonstrate access, the important calculations, monitoring and recovery. Before rolling it out more widely, use a larger sample, check support arrangements and rehearse a bad release. Performance targets and acceptable downtime need a real user's deadline behind them. The research points to questions and evidence. Each project still needs its own decisions. <a href="https://www.gao.gov/products/gao-05-858" rel="external">GAO’s account of a financial system migration</a> · <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/" rel="external">Comparing hosting styles</a></p>
+<h2 id="when-an-ai-agent-says-all-tests-pass">When an AI agent says “all tests pass”</h2>
+<p>Ask for one test you can understand. Give the agent April, May 1 and the expected 12. Have it show that the test catches the old result of 15, then passes after the repair. Ask another person to choose a different example without seeing the calculation. Agreement between two agents that read the same faulty specification can be agreement about the same mistake. <a href="09-testing-and-verification.html">Testing</a> · <a href="18-ai-assisted-engineering.html">AI-assisted development</a> · <a href="https://research.google/pubs/please-fix-this-mutant-how-do-developers-resolve-mutants-surfaced-during-code-review/" rel="external">Research on tests that catch deliberately introduced faults</a></p>
+<p>Walk through one ordinary change with the next maintainer. Can they find the definition of an approved lead, make a small edit, and name the screens that will change? Can they explain why yesterday’s published report stays frozen? That tells you about code quality and documentation in terms you can judge. <a href="10-code-quality.html">Code quality</a> · <a href="11-documentation-architecture.html">Documentation</a></p>
+<h2 id="keep-this-page-handy-on-your-next-build">Keep this page handy on your next build</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>When</th>
-<th>Preliminary priorities</th>
-<th>Evidence to request</th>
+<th>What you want to know</th>
+<th>A concrete way to find out</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Before client data migration</td>
-<td><strong>Critical:</strong> ownership, permitted processors, export and retention, identity mapping, restricted fields, restore and opening balances.</td>
-<td>Signed scope, import reconciled by rows and balances, and a second person restoring a project with its attachments and permissions.</td>
+<td>1. Was this app built professionally?</td>
+<td>Follow one important action through the screen, saved record, downstream recipient and failure path.</td>
 </tr>
 <tr>
-<td>Before production use</td>
-<td><strong>Critical:</strong> posting authority, duplicate or lost money movement, closed-period corrections, offboarding and incident control. <strong>High:</strong> supported releases, usable essential workflows and actionable monitoring.</td>
-<td>Accountant-approved examples and exception disposition. Access decisions on screens, at the software interface other programs call, and in files and exports. An operator who can suspend posting and resume safely.</td>
+<td>2. Does the design fit?</td>
+<td>Compare two designs against the same likely change and the same outage.</td>
 </tr>
 <tr>
-<td>Before broader deployment</td>
-<td><strong>High:</strong> adoption, close-period concurrency, job recovery, accessibility, support and training.</td>
-<td>A parallel pilot in which staff explain differences. Named responders demonstrate failure, alert, fallback and recovery.</td>
+<td>3. Does the database protect the records?</td>
+<td>Try two edits at once on a sample record. Test a duplicate and a missing parent record. <a href="03-database-engineering.html">Database chapter</a></td>
 </tr>
 <tr>
-<td>Future development</td>
-<td><strong>Medium:</strong> remove measured maintenance bottlenecks, expand reporting and automate document generation. <strong>Low:</strong> optional speed gains.</td>
-<td>Measured need, comparative cost, expected benefit and an owner.</td>
+<td>4. Is private information protected?</td>
+<td>Demonstrate the access rules across two different accounts and involve a security reviewer for the highest risks.</td>
 </tr>
 <tr>
-<td>Unnecessary on present evidence</td>
-<td><strong>Low:</strong> a service for every module, multi-region active writers, enterprise orchestration or a tool from every category.</td>
-<td>Reopen when a contractual objective, measured workload, isolation requirement or independently staffed team changes the case.</td>
+<td>5. Is it fast enough?</td>
+<td>Time the task people actually perform, including the slow experiences at busy times. <a href="07-application-performance.html">Performance</a></td>
+</tr>
+<tr>
+<td>6. Can I trust the money?</td>
+<td>Reconstruct a small invoice, payment and correction with the person who owns the books. Save the agreed answer.</td>
+</tr>
+<tr>
+<td>7. How do I spot fragile AI-generated work?</td>
+<td>Trace where a business rule appears. Ask what else must change if the rule changes. <a href="18-ai-assisted-engineering.html">AI review</a></td>
+</tr>
+<tr>
+<td>8. How do I know a test works?</td>
+<td>Give it a plausible wrong result and watch it fail. Check the real screen or record the user relies on.</td>
+</tr>
+<tr>
+<td>9. Is our documentation enough?</td>
+<td>Let another person set up the app or restore a backup using what you've written. Record where they get stuck.</td>
+</tr>
+<tr>
+<td>10. Where do I start with an unfamiliar app?</td>
+<td>Choose a promise, gather the evidence, note the first disagreement and retest after the fix. <a href="16-professional-software-auditing.html">Audit walkthrough</a></td>
+</tr>
+<tr>
+<td>11. Can this go live?</td>
+<td>Agree with the owner what must work on day one. Show those cases plus how the team will notice a failure and recover.</td>
+</tr>
+<tr>
+<td>12. Who keeps it working next year?</td>
+<td>Name who owns updates, incidents, backups, costs, accounts and handover. Test one of those handoffs. <a href="15-software-development-lifecycle.html">Development lifecycle</a></td>
+</tr>
+<tr>
+<td>13. How do I protect my client and my business?</td>
+<td>Rehearse export, access removal and handover. Have counsel review the actual contract and data obligations. <a href="21-client-protection.html">Client protection</a></td>
+</tr>
+<tr>
+<td>14. When do I bring in a specialist?</td>
+<td>Finance defines posting and reporting rules. Security assesses sensitive access. Legal interprets obligations. Experienced engineers review risky releases, migrations and recovery.</td>
+</tr>
+<tr>
+<td>15. What am I forgetting?</td>
+<td>Ask “What happens a day later, on the second try, with a closed account, or when the only person who knows is away?” <a href="20-unknown-unknowns.html">What people miss</a></td>
 </tr>
 </tbody>
 </table></div>
-<p>Priority describes harm and urgency. Confidence describes the evidence for the judgment. A critical risk can remain untested, and a small firm can have low traffic and sustain serious damage from one incorrect action. <a href="22-architecture-firm-applicability.html">The firm priorities</a> · <a href="06-application-security.html">Security</a> · <a href="https://sre.google/workbook/implementing-slos/" rel="external">Service objectives</a> · <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" rel="external">Recovery planning</a></p>
-<h2 id="answers-to-the-founders-15-questions">Answers to the founder's 15 questions</h2>
-<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th>Founder question</th>
-<th>What would give me confidence?</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1. Is the application professionally built?</td>
-<td>Someone other than its author can explain, verify, recover and safely change a consequential workflow on a specified version. Ask for the evidence and its limits. <a href="16-professional-software-auditing.html">Audit</a></td>
-</tr>
-<tr>
-<td>2. Is its architecture appropriate?</td>
-<td>Alternatives were compared on stakeholder scenarios, operating demands and cost. Each boundary has an owner and an identifiable failure behavior. <a href="02-software-architecture.html">Architecture</a></td>
-</tr>
-<tr>
-<td>3. Is the database sound?</td>
-<td>Inspect keys, constraints, types, history, migrations, simultaneous updates and a verified restore. Challenge the model with a split payment and duplicate import. <a href="03-database-engineering.html">Database</a></td>
-</tr>
-<tr>
-<td>4. Is it secure?</td>
-<td>There is a threat model, scoped evidence of required security controls, allowed and denied access cases, and qualified review of material exposure. Residual risk has an owner. <a href="06-application-security.html">Security</a></td>
-</tr>
-<tr>
-<td>5. Does it perform well?</td>
-<td>Compare full task durations, errors and how close resources come to filling up, under agreed working conditions, including billing exports during time entry. Record sample size and slow-user experience. <a href="07-application-performance.html">Performance</a></td>
-</tr>
-<tr>
-<td>6. Are the financial results accurate?</td>
-<td>An accountant reproduces a closed period from source records under approved rules and explains material differences at transaction level. <a href="08-financial-data-accuracy.html">Finance</a></td>
-</tr>
-<tr>
-<td>7. Where is generated code weak?</td>
-<td>Trace critical rules to their implementations, find contradictory copies and unused abstractions, verify packages, and inspect error paths that could lose data. <a href="10-code-quality.html">Code quality</a> · <a href="18-ai-assisted-engineering.html">Agent controls</a></td>
-</tr>
-<tr>
-<td>8. Do the tests work?</td>
-<td>Demonstrate detection of a plausible known fault, compare against a result calculated independently, and record important defects that might still slip through. <a href="09-testing-and-verification.html">Verification</a></td>
-</tr>
-<tr>
-<td>9. Is documentation sufficient?</td>
-<td>An unfamiliar operator can explain a figure, run a permitted environment, recover it and handle a typical change using the current documents. <a href="11-documentation-architecture.html">Documentation</a></td>
-</tr>
-<tr>
-<td>10. How do I audit unfamiliar software?</td>
-<td>Start with roles, assets, sources and three costly failures. Follow a case end to end, then use the category matrix to identify coverage gaps. <a href="16-professional-software-auditing.html">Audit matrix</a></td>
-</tr>
-<tr>
-<td>11. Is it production-ready?</td>
-<td>Client and operator have evidence for expected operating conditions, fallback, reconciliation and recovery. The person accountable for the consequences explicitly accepts the remaining gaps. <a href="12-infrastructure-and-deployment.html">Deployment</a> · <a href="14-backups-and-disaster-recovery.html">Recovery</a></td>
-</tr>
-<tr>
-<td>12. How do I maintain it for years?</td>
-<td>Name owners and triggers for patching, dependency retirement, access review, restore drills, documentation updates, renewals, migration rehearsal and handover. Revisit when people, contracts or workloads change. <a href="15-software-development-lifecycle.html">Lifecycle</a> · <a href="13-reliability-and-observability.html">Observability</a></td>
-</tr>
-<tr>
-<td>13. How do I protect the client and BetterQueries?</td>
-<td>Minimize data and privilege, verify restoration and exit, identify processors, agree on incident responsibilities, and get contract and insurance review for this engagement. <a href="21-client-protection.html">Client protection</a></td>
-</tr>
-<tr>
-<td>14. Which decisions require an experienced human?</td>
-<td>An architect weighs consequential design tradeoffs, a security specialist assesses exposure, a database or operations specialist reviews a high-risk migration, an accountant approves financial meaning, counsel interprets obligations, and the client accepts business risk. <a href="16-professional-software-auditing.html">Specialist roles</a></td>
-</tr>
-<tr>
-<td>15. What am I missing?</td>
-<td>Ask what is impossible to reconstruct, what a restore could repeat, who is reachable during an identity outage, which accounts the firm can take over, and whether equal totals conceal missing records. <a href="20-unknown-unknowns.html">Failure investigations</a> · <a href="25-open-questions.html">Open questions</a></td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="evidence-learning-and-founder-review">Evidence, learning and founder review</h2>
-<p>A protocol states what an implementation should do. A provider manual establishes advertised behavior and limits. A postmortem establishes that a failure occurred under particular conditions. None supplies the firm’s workload, acceptance criteria or actual performance. The chapter citations and central register distinguish published findings from contextual suggestions. Community experiences supplied questions to investigate. <a href="sources.html">Source register</a> · <a href="research-notes.html">Research progress and review</a></p>
-<p>A free first learning exercise is to draw the boundary between time approval and billing using Simon Brown's C4 model, apply MIT's test-design material to a partial payment, then ask another person to locate a deliberately misplaced payment in a synthetic month-end report. The founder's evidence of progress is the ability to locate the faulty step, explain the cost to a client and specify a retest. The learning chapter also assesses paid options, including Carnegie Mellon's architecture evaluation course and its prerequisite. <a href="19-educational-resources.html">Learning sequence</a></p>
-<p>Financial definitions, contractual terms, recovery commitments and technology selection remain open. The next decision for the founder is which issues justify a the firm discovery or specialist review engagement. Any formal BetterQueries engineering standards require a separate decision after reviewing this research. <a href="25-open-questions.html">Client and specialist questions</a> · <a href="23-engineering-glossary.html">Engineering glossary</a></p></article><div class="next"><span><span class="meta">Continue reading</span><a href="01-executive-summary.html">Executive summary</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
-<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>
+<h2 id="where-to-go-next">Where to go next</h2>
+<p>If you want to learn by doing, start with one number in a report you already understand. If someone has proposed a database, start with the database chapter and bring the actual workload. If you're getting ready to hand over an app, start with recovery and ownership. The learning chapter orders the books and courses by what you’ll be able to do after studying them. <a href="19-educational-resources.html">Learning resources</a> · <a href="23-engineering-glossary.html">Glossary</a> · <a href="sources.html">Source library</a> · <a href="25-open-questions.html">Open questions for a client</a></p>
+<p>The research behind this guide started with the example architecture firm. Its fees, employee time, financial reports and document approvals supplied concrete questions. The guide includes that project as one worked application. No stack, engineering standard or purchase has been approved here. <a href="22-architecture-firm-applicability.html">How the approach applies across businesses</a></p></article><p><a href="start-here.html">New to software? Try the hands-on Save lesson.</a></p><div class="next"><span><span class="meta">Continue reading</span><a href="01-executive-summary.html">How to tell whether an app does its job</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

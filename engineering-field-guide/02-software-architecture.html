@@ -1,192 +1,209 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Software architecture | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="noindex, nofollow" name="robots"/><meta content="#143e38" name="theme-color"/><title>Why do the dashboard and the download disagree? | BetterQueries</title><link href="assets/guide.css" rel="stylesheet"/><script defer="" src="assets/guide.js"></script></head>
 <body class=""><a class="skip" href="#main">Skip to content</a>
-<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
-<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 02 of 25</p><h1>Software architecture</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#foundations-and-why-the-boundaries-matter">Foundations and why the boundaries matter</a><a href="#what-owns-what-at-firm">What owns what at the firm</a><a href="#transaction-and-failure-decisions">Transaction and failure decisions</a><a href="#auditing-and-verification">Auditing and verification</a><a href="#applicability-further-work-and-unresolved-questions">Applicability, further work and unresolved questions</a><a href="#sources-and-further-reading">Sources and further reading</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#foundations-and-why-the-boundaries-matter">Foundations and why the boundaries matter</a><a href="#what-owns-what-at-firm">What owns what at the firm</a><a href="#transaction-and-failure-decisions">Transaction and failure decisions</a><a href="#auditing-and-verification">Auditing and verification</a><a href="#applicability-further-work-and-unresolved-questions">Applicability, further work and unresolved questions</a><a href="#sources-and-further-reading">Sources and further reading</a></nav></details><article class="prose">
-<h2 id="executive-summary">Executive summary</h2>
-<p>Think of an issued drawing. The project team can consult it, the administrator can send it, and an authorized architect can issue a revision. Having access to the same sheet does not give all three people the authority to redraw it. Software architecture involves a similar decision about each important business fact: who may change it and how everyone else learns about that change. A deployment is a version of the software put into service. A single deployment can give Projects, Time, Billing and Documents different owners and interfaces. Even programs running on different computers can interfere if they can both rewrite the original records. In software, the firm can enforce ownership by granting or withholding write access. Compare the cost of proving an invoice correct under each design. A modular monolith, one application built from clearly separated parts, deserves a place on the shortlist while the business vocabulary is changing. Confidence in that project fit is <strong>medium</strong> until the team size, release constraints and integration contracts are known. <a href="https://martinfowler.com/bliki/MonolithFirst.html" rel="external">Monolith First</a> <a href="https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity" rel="external">Deconstructing the monolith</a> <a href="https://martinfowler.com/bliki/BoundedContext.html" rel="external">Bounded Context</a></p>
-<h2 id="foundations-and-why-the-boundaries-matter">Foundations and why the boundaries matter</h2>
-<p>A <em>module</em> groups the code for one area and exposes agreed ways to use it, called its interface. A <em>service</em> runs as a separate program and receives requests or messages from other programs. A <em>domain</em> is an area of the business. Domain-driven design uses business language and bounded contexts, places where one model and its terms have a specific meaning. “Client” can mean an organization in customer relationship management (CRM) and a bill-to party with terms and historical address in Billing. A stable identifier (ID), such as a permanent client number, and an explicit translation preserve both meanings. <em>Cohesion</em> describes how closely related a unit's responsibilities are. <em>Coupling</em> describes what must change together. Examine actual changes, such as adding a new fee type, to find boundaries that require coordinated edits. <a href="https://martinfowler.com/bliki/BoundedContext.html" rel="external">Bounded Context</a> <a href="https://martinfowler.com/articles/microservices.html" rel="external">Microservices</a></p>
+<header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 02 of 25</p><h1>Why do the dashboard and the download disagree?</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#what-belongs-in-the-client-email">What belongs in the client email?</a><a href="#follow-the-number-from-google-to-the-client">Follow the number from Google to the client</a><a href="#how-would-you-check-the-next-version">How would you check the next version?</a><a href="#would-you-build-one-app-or-several">Would you build one app or several?</a><a href="#what-if-the-app-saves-the-report-and-the-next-step-fails">What if the app saves the report and the next step fails?</a><a href="#how-does-the-same-idea-work-in-a-billing-app">How does the same idea work in a billing app?</a><a href="#sources-and-further-reading">Sources and further reading</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#what-belongs-in-the-client-email">What belongs in the client email?</a><a href="#follow-the-number-from-google-to-the-client">Follow the number from Google to the client</a><a href="#how-would-you-check-the-next-version">How would you check the next version?</a><a href="#would-you-build-one-app-or-several">Would you build one app or several?</a><a href="#what-if-the-app-saves-the-report-and-the-next-step-fails">What if the app saves the report and the next step fails?</a><a href="#how-does-the-same-idea-work-in-a-billing-app">How does the same idea work in a billing app?</a><a href="#sources-and-further-reading">Sources and further reading</a></nav></details><article class="prose">
+<p><a id="executive-summary"></a></p>
+<h2 id="what-belongs-in-the-client-email">What belongs in the client email?</h2>
+<p>You're about to send a client their April SEO report. The dashboard says the site got <strong>12 clicks from Google Search</strong>. The spreadsheet you just downloaded says <strong>15</strong>. Both say “April.” Which would you put in the email?</p>
+<p>You probably know what you'd do next. Check that you've got the same site, the same dates and the same filters. Then open the daily figures and add them yourself. Suppose this is the complete set of days with any clicks in our practice example. All other days had zero.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Design dimension</th>
-<th>Advantage</th>
-<th>Cost and failure condition</th>
-<th>Evidence that would favor it</th>
+<th>Day</th>
+<th style="text-align: right;">Clicks</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Conventional monolith, one deployable</td>
-<td>Fewer steps between a request and its result, easier investigation, and related writes can be committed together</td>
-<td>Changes spread when every feature can read or write everything</td>
-<td>Small application with a single business vocabulary and a short expected life</td>
+<td>April 1</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr>
-<td>Modular monolith, one deployable with domain interfaces</td>
-<td>Same deployment simplicity, explicit ownership, one transaction when needed</td>
-<td>An import, meaning one module reaching into another module's code, or shared database access can silently defeat boundaries. One bad release can affect all modules</td>
-<td>Frequent cross-domain workflows, one team, ability to test dependency rules</td>
+<td>April 30</td>
+<td style="text-align: right;">7</td>
 </tr>
 <tr>
-<td>Service-oriented architecture (SOA)</td>
-<td>Coarse business capabilities communicate by explicit service contracts, useful across vendor or team boundaries</td>
-<td>Network failure and the work of agreeing what messages mean when either side changes. A central integration layer can accumulate business rules</td>
-<td>Existing independent systems with stable, relatively coarse interfaces</td>
-</tr>
-<tr>
-<td>Microservices</td>
-<td>Independent release, scaling and failure containment if dependencies permit</td>
-<td>Each service must know who the caller is, handle repeated requests, agree on data, and have someone ready to respond to failures. If each service waits for the next to answer, they can still fail together</td>
-<td>Demonstrated independent release ownership, security isolation or a measured resource bottleneck</td>
-</tr>
-<tr>
-<td>Event-driven communication</td>
-<td>Consumers subscribe to facts after they occur. Slow reporting can catch up independently</td>
-<td>Delay, duplicates and ordering. Someone owns reconciliation and replay</td>
-<td>Staff can tolerate a specified delay, e.g. refreshing an executive forecast</td>
-</tr>
-<tr>
-<td>Layered design</td>
-<td>Presentation calls application/domain logic, then data access. Responsibilities are visible</td>
-<td>A simple change crosses every horizontal layer when ownership follows technical specialty</td>
-<td>Useful within a module when business rules outlive individual screens</td>
-</tr>
-<tr>
-<td>Hexagonal or Clean Architecture</td>
-<td>Business rules specify what they need, such as “fetch the agreed rate.” An adapter translates that request for the actual database or accounting service. Tests can replace the outside world</td>
-<td>More code to trace. Tests that use only stand-ins for real services can miss broken connections</td>
-<td>A second accounting provider is credible, or rules need independent verification</td>
+<td>May 1</td>
+<td style="text-align: right;">3</td>
 </tr>
 </tbody>
 </table></div>
-<p>The rows describe different decisions. For example, a modular monolith can use layers internally and publish events externally. Clean Architecture prescribes inward source dependencies. Hexagonal architecture starts from the ways outside actors interact with the application. Neither requires a network between layers. Fowler advocates starting small based on practitioner experience and acknowledges counterexamples. Shopify chose internal modularization in an established codebase. That case supplies a feasible alternative, with a very different team and scale. <a href="https://martinfowler.com/bliki/MonolithFirst.html" rel="external">Monolith First</a> <a href="https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity" rel="external">Deconstructing the monolith</a> <a href="https://alistair.cockburn.us/hexagonal-architecture" rel="external">Hexagonal architecture</a> <a href="https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html" rel="external">The Clean Architecture</a> <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/" rel="external">Architecture styles</a> <a href="https://www.w3.org/TR/ws-arch/" rel="external">Web Services Architecture</a></p>
-<h2 id="what-owns-what-at-firm">What owns what at the firm</h2>
-<p>Illustrative discovery map, to be checked with the people who run the workflows.</p>
+<p>April gets 5 + 7 = <strong>12</strong>. In this example the person who built the download gave it its own date rule and accidentally included May 1. The dashboard and the download can read the very same three rows and still disagree.</p>
+<p>Now ask a bigger question. If someone adds a PDF version next month, where will its April total come from? They could write a third formula. Or they could ask the part of the app that already knows how to produce an April report. <strong>Deciding where that responsibility lives, and how the other parts reach it, is software architecture.</strong> You can evaluate that decision by tracing one number you understand.</p>
+<p><a id="foundations-and-why-the-boundaries-matter"></a></p>
+<h2 id="follow-the-number-from-google-to-the-client">Follow the number from Google to the client</h2>
+<p>Imagine you're looking over a developer's shoulder. Ask them to show you four things.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Module</th>
-<th>Candidate authority</th>
-<th>Interface and access boundary</th>
+<th>What you ask to see</th>
+<th>What you'd expect in this example</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>CRM</td>
-<td>Client and contact identity, current contact details</td>
-<td>Projects references the client's permanent identifier (ID). A subsequent contact edit cannot silently rewrite issued invoices.</td>
+<td>“Where did we get the figures?”</td>
+<td>The import keeps the daily counts and which Search Console site, dates and filters they describe.</td>
 </tr>
 <tr>
-<td>Projects and Tasks</td>
-<td>Project identity, phases, assignments, dates and approved fee changes</td>
-<td>An authorized project manager submits a dated change. A task references its project and phase.</td>
+<td>“Who decides what ‘April clicks’ means?”</td>
+<td>The reporting code applies the agreed date rule to those daily figures for that site.</td>
 </tr>
 <tr>
-<td>Time</td>
-<td>Entries, revisions, submitter and approval status</td>
-<td>Submit time against an eligible assignment. Billing consumes approved entries with stable IDs.</td>
+<td>“Where do the dashboard and download get their numbers?”</td>
+<td>Both ask for the same report result. One displays 12 on screen. The other writes 12 into a spreadsheet.</td>
 </tr>
 <tr>
-<td>Billing and accounting connector</td>
-<td>Draft invoices and submission state in the app. Posting and settlement authority subject to accountant agreement</td>
-<td>A distinct permission can release a draft. Match external records by company and external ID. Preserve corrections.</td>
-</tr>
-<tr>
-<td>Documents</td>
-<td>Metadata, access, versions and file references</td>
-<td>Resolve current project membership on download. Store immutable versions where issued artifacts require them.</td>
-</tr>
-<tr>
-<td>Reporting</td>
-<td>Rebuildable read models with source IDs, as-of time and formula version</td>
-<td>Expose permitted aggregates. A dashboard never becomes another write path into posted facts.</td>
+<td>“Can I find out what we actually sent?”</td>
+<td>An issued report keeps a dated copy, called a <strong>snapshot</strong>. If the underlying figures change later, you can still open the version the client received.</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Established practice, high confidence. Critical before migration.</strong> For each important fact, record the writer, allowed readers, durable identity, timing and correction procedure. Test that imports, scheduled jobs and administrative paths go through the same rules as the user interface (UI), the screens staff use. A shared database may grant each module's runtime role access only to its own tables or published views. A common all-powerful connection leaves isolation dependent on application discipline. Roles require separate credentials/connection handling and cannot enforce every object-level employee permission. <a href="https://martinfowler.com/bliki/BoundedContext.html" rel="external">Bounded Context</a> <a href="https://www.postgresql.org/docs/current/ddl-priv.html" rel="external">Database privileges</a></p>
-<figure class="flow"><figcaption>Following an approved time entry</figcaption><ol><li><strong>Time approval</strong><span>Save the entry and its pending notification together.</span></li><li><strong>Delivery</strong><span>A background worker delivers the saved notification.</span></li><li><strong>Billing</strong><span>Recognize that entry ID once and prepare the draft invoice.</span></li><li><strong>Reporting</strong><span>Update the report and its as-of time.</span></li></ol></figure>
-<h2 id="transaction-and-failure-decisions">Transaction and failure decisions</h2>
-<p>An interface is a documented way to ask for something. Within one program that may be a function call. Across a network it may be an application programming interface (API) using the web’s Hypertext Transfer Protocol (HTTP), or an agreed message format. Think of a queue as a tray of tasks. A worker picks a task up and handles it. A queue usually distributes work among competing workers. A bus can deliver a published event to multiple subscribers. When a budget cap must hold immediately, put the decision and write inside one transaction with suitable concurrency control. A report that can lag can consume committed facts asynchronously and show its last synchronized time. With separate databases, a shared transaction is harder. Consider a workflow with explicit pending, confirmed and compensation states. Cancelling a reservation may be a valid compensation. Erasing an issued invoice rarely is. <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/" rel="external">Architecture styles</a> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox pattern</a></p>
-<p>If an approval commits and publishing fails, a direct “save, then send” leaves Billing unaware. A transactional outbox is the electronic equivalent of filing an approved time entry and its dispatch slip together. It stores the approval and a pending event in the same local transaction, so both survive or neither does. Delivery can happen more than once. The consumer records the event or business operation ID atomically with its side effect. A monitor compares unprocessed age, source counts and downstream amounts. A queue does not establish the accounting meaning of an event or guarantee one external payment. <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox pattern</a></p>
-<h2 id="auditing-and-verification">Auditing and verification</h2>
-<p><strong>Try it.</strong> A supervisor approves one billable hour. The message reaches Billing twice after a connection drops. How many hours should reach the draft invoice? <strong>Answer.</strong> One. The second message describes the same approval. Counting each arrival would turn a delivery problem into an extra charge. Ask for the original time-entry ID, the two delivery receipts and the draft line carrying the same ID. That ties the amount to the actual work.</p>
-<p>Trace one billable hour from the entry form through the invoice, export and forecast. Collect the context map, table grants, actual call paths, one transaction trace and a reconciliation report. Vary the actor and project assignment. Simulate a duplicate notification, a delayed report and a failed worker after commit in an isolated fixture. A passing result is one authorized charge, an honest pending state and an independently rebuildable report. A second charge or an unexplained cross-project total is a critical finding. A reviewer can draw which modules use each other from the actual code (an import graph), inspect database permissions, test the messages two systems promise to exchange (contract tests), and draw the order of events (a sequence diagram). A diagram alone cannot establish runtime isolation. <a href="https://www.postgresql.org/docs/current/ddl-priv.html" rel="external">Database privileges</a> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox pattern</a></p>
-<h2 id="applicability-further-work-and-unresolved-questions">Applicability, further work and unresolved questions</h2>
-<p>For the firm, independently deployed services for every module and an enterprise message bus appear <strong>low priority, future only</strong> without a measured isolation or scaling need. A long-running document conversion worker or a separately controlled accounting connector may have an earlier justification. Across BetterQueries projects, keep the ownership map and failure tests reusable. Reassess the deployment unit when teams cannot release independently or a workload regularly harms unrelated work. Ask whether external sharing crosses firms, whether a fee approval must update reports immediately, and who can correct an approved time entry after an invoice is issued. Start further reading with Fowler's two contrasting decision factors, then the AWS failure sequence. <a href="https://martinfowler.com/bliki/MonolithFirst.html" rel="external">Monolith First</a> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox pattern</a></p>
+<p>A <strong>module</strong> is a part of the code with a particular job. In this example, one module imports measurements and another produces reports. An <strong>interface</strong> is the agreed way to ask a module to do its job. You could describe the reporting interface by asking, “Give me the approved April results for this site and this report version.” The dashboard can use the answer without knowing the formula. A spreadsheet and a PDF can use it too. For a given report version, that approved result is the <strong>single source of truth</strong>. The importer still owns the daily measurements behind it.</p>
+<p>Sometimes the same word really does mean two things. “Page” might mean an address the crawler discovered, or an address included in a particular Search Console report. A page can be live and receive zero clicks. If a developer tells you “we have no page,” you'd ask which list they looked at. <strong>Domain-driven design</strong> starts with that kind of conversation. A <strong>domain</strong> is an area of work. A <strong>bounded context</strong> is the area in which an agreed meaning applies. You can use a permanent ID, a label that stays with a record, to connect the two records while preserving what each one means. <a href="https://martinfowler.com/bliki/BoundedContext.html" rel="external">Martin Fowler on bounded contexts</a></p>
+<p><a id="auditing-and-verification"></a></p>
+<h2 id="how-would-you-check-the-next-version">How would you check the next version?</h2>
+<p>Give the developer the three rows above and keep your own expected answer. Ask someone to open the dashboard, export the spreadsheet and generate the PDF for the same report version. All three should say 12. Could the app also get May right? Change the selected month to May. This time the answer is 3. An app that simply prints “12” everywhere would fail that second check.</p>
+<p>Then add a wrinkle. Suppose a correction arrives for April after you've sent the report. Ask to see the original report again and the newly calculated April result, each labeled with its version or date. Those two figures can legitimately differ. Whether an issued report can be replaced, and who can issue the replacement, is a decision for the business.</p>
+<p>For a code review, you can ask, <strong>“Show me the rule all three outputs use, where the raw rows came from, and a test that would fail if the download included May 1 again.”</strong> Engineers call that last check a <strong>regression test</strong>. It catches the return of a known mistake. An <strong>import graph</strong> is a map of which pieces of code use each other. It can help a reviewer find other callers of the shared rule. Searching for other date calculations still matters because a screen that copied the formula may never call that rule.</p>
+<p>You can ask for a permission check in the same demonstration. Can a staff member who serves one client open that client's report? Can the same person open a different client's report? Repeat those checks through the download and the PDF. A reviewer can inspect the database permissions and test the actual screens. Each kind of evidence answers a different question. <a href="https://www.postgresql.org/docs/current/ddl-priv.html" rel="external">PostgreSQL's guide to database permissions</a></p>
+<p><a id="one-app-or-several"></a></p>
+<h2 id="would-you-build-one-app-or-several">Would you build one app or several?</h2>
+<p>For the April report, you could organize the code in each of the ways below. Think of a <strong>release</strong> as putting a new version into use. A <strong>service</strong> is a program that other programs can ask to do a job. These terms tell you who can change and release what.</p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>What the developer proposes</th>
+<th>Why you might choose it</th>
+<th>What you'd ask before agreeing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Monolith.</strong> One app handles the import, the report and the download. They go live together.</td>
+<td>A small team can follow the whole calculation in one place.</td>
+<td>“What stops the next download from growing its own April formula?” One app can still have several versions of the same rule.</td>
+</tr>
+<tr>
+<td><strong>Modular monolith.</strong> It's still one release. Imports, Reports and Exports each have a defined job and an agreed way to work together.</td>
+<td>A small team can share the report calculation and keep a straightforward release process.</td>
+<td>“Can Exports quietly bypass Reports and read the raw rows?” Also, a failed release can still take all three offline.</td>
+</tr>
+<tr>
+<td><strong>Service-oriented architecture.</strong> Several programs offer agreed business services. An existing reporting system might supply approved reports to a client portal and an accounting system.</td>
+<td>Useful when independently managed systems already need to exchange results.</td>
+<td>“If one side changes the meaning of ‘approved,’ who notices?” Teams can test the agreement with sample requests and answers. This is a <strong>contract test</strong>.</td>
+</tr>
+<tr>
+<td><strong>Microservices.</strong> The team divides the work into services it can release independently. One might run just the reporting work.</td>
+<td>Worth considering if that work needs its own capacity, release schedule or security controls.</td>
+<td>“If Reporting stops answering, what does the portal do?” Separate services add network calls and monitoring. They can still fail together if each waits on the next.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two words often come up in this conversation. <strong>Cohesion</strong> asks whether the jobs grouped together belong together. Keeping “calculate April” and “apply April's correction policy” close makes sense. <strong>Coupling</strong> asks how much one change forces another. If renaming a column in the import breaks all three outputs, they depend heavily on the import's internal layout.</p>
+<p>Shopify faced a version of that problem. Its engineers put clearer boundaries inside a large app. Their account shows what that choice looked like at Shopify. Martin Fowler describes why many teams prefer one release while they are still learning where the boundaries belong, and acknowledges teams that succeed with services from the start. Which choice fits depends on the work and the people available to operate it. <a href="https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity" rel="external">Shopify's experience</a> · <a href="https://martinfowler.com/bliki/MonolithFirst.html" rel="external">Monolith First</a> · <a href="https://martinfowler.com/articles/microservices.html" rel="external">Microservices</a> · <a href="https://www.w3.org/TR/ws-arch/" rel="external">W3C on service-oriented architecture</a></p>
+<h3 id="could-the-parts-share-one-database">Could the parts share one database?</h3>
+<p>A shared database makes it easier to save related changes together. The app can give Reports permission to read the daily counts while reserving permission to change those counts for the importer. A database <strong>role</strong> is a set of permissions assigned to a login or group. If every part uses the same all-powerful login, the database has little basis for telling those parts apart. The app must also check which client the person at the keyboard may see.</p>
+<p>Separate databases give each service control over its records. The portal then needs a way to get the approved total from Reports. It can ask for it when you open the screen, or keep a local copy that updates later. If it keeps a copy, ask how you can tell when it was last updated and how someone discovers a missed update. PostgreSQL is one database that supports roles. The choice of database and the choice of who owns the report calculation are separate decisions. <a href="https://www.postgresql.org/docs/current/ddl-priv.html" rel="external">Database privileges</a> · <a href="https://martinfowler.com/articles/microservices.html" rel="external">Microservices and data ownership</a></p>
+<h3 id="what-if-someone-suggests-layers-hexagonal-or-clean-architecture">What if someone suggests “layers,” “hexagonal,” or “Clean Architecture”?</h3>
+<p>These ideas describe how to organize code <em>inside</em> an app or service. You can use any of them while releasing one app.</p>
+<ul>
+<li><strong>Layered design</strong> separates the screen, the business rules and the code that reads stored data. A designer can change the report layout without touching April's date rule. Too many layers can turn a small change into a tour of nearly identical files.</li>
+<li><strong>Hexagonal architecture</strong>, also called <strong>ports and adapters</strong>, starts with what the report needs. It needs daily clicks for a site. An <strong>adapter</strong> translates that request into something the chosen data source understands. A test can supply the three practice rows instead. This can pay off when sources change. Someone still needs to check that the real import works.</li>
+<li><strong>Clean Architecture</strong> has a specific rule about dependencies. The April calculation can describe what data it needs. The code for a specific database or screen can depend on that rule, while the rule itself can run without either. Ask what change this extra structure would make easier. A second copy of the date formula wrapped in extra folders still gives you two formulas.</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/" rel="external">Microsoft's guide to architecture styles</a> · <a href="https://alistair.cockburn.us/hexagonal-architecture" rel="external">Alistair Cockburn on ports and adapters</a> · <a href="https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html" rel="external">Robert C. Martin on Clean Architecture</a></p>
+<p><a id="transaction-and-failure-decisions"></a></p>
+<h2 id="what-if-the-app-saves-the-report-and-the-next-step-fails">What if the app saves the report and the next step fails?</h2>
+<p>You click <strong>Approve April report</strong>. The client portal should eventually offer the approved version as a PDF. If the app crashes just after saving your approval, what will remind it to make the PDF?</p>
+<p>One approach is to do everything while you wait. A module can ask another module directly. When programs talk across a network, they often use an agreed set of requests and responses called an <strong>application programming interface (API)</strong>. An immediate answer is useful when you must know whether approval succeeded before doing anything else. A slow PDF generator can make everyone wait.</p>
+<p>Another approach is to save the approval and a “PDF still needed” entry together. A database <strong>transaction</strong> can make those two changes succeed together or leave both undone. A <strong>background worker</strong> is a program that picks up jobs later. If the worker is offline, the approval and reminder are still there. The portal can say “Approved, PDF pending.” Engineers call the saved reminder a <strong>transactional outbox</strong> when a worker uses it to send a message after the transaction succeeds. <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">AWS's illustrated outbox example</a></p>
+<p>A <strong>queue</strong> holds jobs for workers to pick up. An <strong>event</strong> is a message that something happened, such as “version 3 was approved.” An <strong>event bus</strong> can deliver that news to several interested parts, perhaps the PDF maker and the reporting dashboard. This is <strong>event-driven architecture</strong>. If the dashboard catches up later, it can briefly show version 2 while the report already shows version 3. <strong>Eventual consistency</strong> is a promise that both will reach the same version once updates have been delivered and processed. A message may arrive twice, or version 3 may arrive before version 2. Ask how the dashboard spots an old message so it keeps the newer version. <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/" rel="external">Microsoft's architecture styles</a> · <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">AWS on duplicate deliveries</a></p>
+<p><strong>Try the audit.</strong> Ask the developer to pause the PDF worker on a practice copy, approve the report, then restart the worker and deliver the same approval twice. You should be able to find one approved version with one current PDF, identify any delays, and see which approval the PDF used. The worker can recognize a previously handled version by its ID. It needs to record the ID and its completed work together wherever that can be done in one transaction. Across separate systems, the team may need to record each step and reconcile the results afterward. Before planning more infrastructure, ask who would notice tomorrow morning if yesterday's report were still pending.</p>
+<p>
+<a id="what-owns-what-at-firm"></a>
+<a id="applicability-further-work-and-unresolved-questions"></a></p>
+<h2 id="how-does-the-same-idea-work-in-a-billing-app">How does the same idea work in a billing app?</h2>
+<p>Take one approved hour on a project. Ask the same questions you asked about April's clicks. Who records it? Who can approve it? Which invoice and profitability report count it? If someone corrects it after an invoice goes out, what should a person reopening that invoice see?</p>
+<p>Here is a starting point to discuss with the example architecture firm. The contact directory could own the current client name and address. Projects could own tasks, dates, assignments and approved fees. Time could own the approved entry. Billing could refer to that entry by its permanent ID when preparing an invoice. Documents could keep the issued version and check the reader's access on download. A dashboard could read the permitted totals and show when it last updated. The accountant and the firm would still need to agree which system can post a final invoice, record a payment or issue a correction.</p>
+<p><strong>Critical before moving client data, high confidence.</strong> For one billable hour, have staff name the official record, show who can change it and demonstrate how to correct it. Try billing the same hour twice in a practice system. Trace one approved hour through the invoice and report, and ask for the evidence just as you would for April. This exercise applies to future BetterQueries projects wherever a number travels between screens. <a href="https://martinfowler.com/bliki/BoundedContext.html" rel="external">Bounded Context</a> · <a href="https://www.postgresql.org/docs/current/ddl-priv.html" rel="external">Database privileges</a> · <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox pattern</a></p>
+<p><strong>A candidate design, medium confidence.</strong> One app with clear internal responsibilities is worth comparing first for a small team. Decide how long a report may stay out of date, whether anyone must release or operate Billing separately, and what happens to another team if the accounting service goes offline. A separate worker might earn its keep early if preparing large documents slows everyone down. Giving every feature its own service adds cost now and looks like a future option until there's a specific problem it would solve. <a href="https://martinfowler.com/bliki/MonolithFirst.html" rel="external">Monolith First</a> · <a href="https://martinfowler.com/articles/microservices.html" rel="external">Microservices</a></p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
+<p>If you want one more example, start with Shopify. Read the part about what happened when developers tried to make a change. Then read the AWS diagrams about what happens when only half a job succeeds. The remaining sources unpack terms you may hear in a design review.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Source</th>
 <th>Author or organization</th>
 <th>Date or version</th>
-<th>Evidence and limitation</th>
+<th>What to look for</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://martinfowler.com/bliki/MonolithFirst.html" rel="external">Monolith First</a></td>
-<td>Martin Fowler</td>
-<td>2015-06-03</td>
-<td>Experienced design argument about boundary uncertainty and service costs, with exceptions. Observational evidence.</td>
-</tr>
-<tr>
 <td><a href="https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity" rel="external">Deconstructing the monolith</a></td>
 <td>Kirsten Westeinde, Shopify Engineering</td>
-<td>2019-02-21</td>
-<td>First-party account of internal modularization at Shopify. Firm scale differs.</td>
-</tr>
-<tr>
-<td><a href="https://martinfowler.com/bliki/BoundedContext.html" rel="external">Bounded Context</a></td>
-<td>Martin Fowler</td>
-<td>2014-01-15</td>
-<td>Shows how models can assign different meanings to shared terms. Does not locate the firm’s boundaries.</td>
-</tr>
-<tr>
-<td><a href="https://martinfowler.com/articles/microservices.html" rel="external">Microservices</a></td>
-<td>James Lewis and Martin Fowler</td>
-<td>2014</td>
-<td>Describes service ownership, business capabilities and independent deployment. Descriptive characterization.</td>
-</tr>
-<tr>
-<td><a href="https://alistair.cockburn.us/hexagonal-architecture" rel="external">Hexagonal architecture</a></td>
-<td>Alistair Cockburn</td>
-<td>2005-09-04</td>
-<td>Original ports and adapters description. An architectural option.</td>
-</tr>
-<tr>
-<td><a href="https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html" rel="external">The Clean Architecture</a></td>
-<td>Robert C. Martin</td>
-<td>2012-08-13</td>
-<td>Author's dependency rule and boundaries. Prescriptive design viewpoint.</td>
-</tr>
-<tr>
-<td><a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/" rel="external">Architecture styles</a></td>
-<td>Microsoft Azure Architecture Center</td>
-<td>Living guide</td>
-<td>Contrasts deployment and communication styles. Cloud examples assume Azure capabilities.</td>
-</tr>
-<tr>
-<td><a href="https://www.w3.org/TR/ws-arch/" rel="external">Web Services Architecture</a></td>
-<td>W3C Web Services Architecture Working Group</td>
-<td>2004-02-11</td>
-<td>Historical working group note on service-oriented architecture. Does not prescribe today's transports.</td>
-</tr>
-<tr>
-<td><a href="https://www.postgresql.org/docs/current/ddl-priv.html" rel="external">Database privileges</a></td>
-<td>PostgreSQL Global Development Group</td>
-<td>Current manual</td>
-<td>Details grants, ownership and access rights. Syntax is engine-specific.</td>
+<td>February 21, 2019</td>
+<td>A real team's decision to reorganize one large application internally. Shopify had many more developers than a small consultancy.</td>
 </tr>
 <tr>
 <td><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox pattern</a></td>
 <td>Amazon Web Services</td>
 <td>Living guide</td>
-<td>Shows dual-write failure, atomic storage and duplicate delivery. Still needs application-specific reconciliation.</td>
+<td>Follow one save and one notification through a failure. The principle also applies outside AWS.</td>
+</tr>
+<tr>
+<td><a href="https://martinfowler.com/bliki/MonolithFirst.html" rel="external">Monolith First</a></td>
+<td>Martin Fowler</td>
+<td>June 3, 2015</td>
+<td>Why starting with one release can buy time to learn the business. A practitioner's argument with acknowledged exceptions.</td>
+</tr>
+<tr>
+<td><a href="https://martinfowler.com/bliki/BoundedContext.html" rel="external">Bounded Context</a></td>
+<td>Martin Fowler</td>
+<td>January 15, 2014</td>
+<td>How one word can acquire two valid business meanings. The people doing the work determine which meanings matter locally.</td>
+</tr>
+<tr>
+<td><a href="https://martinfowler.com/articles/microservices.html" rel="external">Microservices</a></td>
+<td>James Lewis and Martin Fowler</td>
+<td>March 2014</td>
+<td>What independent releases and separate data ownership cost. A description of common practice.</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/" rel="external">Architecture styles</a></td>
+<td>Microsoft Azure Architecture Center</td>
+<td>Updated November 4, 2026</td>
+<td>Compare different ways to organize work. The product examples come from Azure.</td>
+</tr>
+<tr>
+<td><a href="https://alistair.cockburn.us/hexagonal-architecture" rel="external">Hexagonal architecture</a></td>
+<td>Alistair Cockburn</td>
+<td>September 4, 2005</td>
+<td>The author's explanation of replacing a real outside connection with a test version.</td>
+</tr>
+<tr>
+<td><a href="https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html" rel="external">The Clean Architecture</a></td>
+<td>Robert C. Martin</td>
+<td>August 13, 2012</td>
+<td>The author's rule for keeping business decisions independent of screens and databases. One design approach.</td>
+</tr>
+<tr>
+<td><a href="https://www.w3.org/TR/ws-arch/" rel="external">Web Services Architecture</a></td>
+<td>W3C Web Services Architecture Working Group</td>
+<td>February 11, 2004</td>
+<td>Background on how separate programs agree to cooperate. A historical working group note.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/ddl-priv.html" rel="external">Database privileges</a></td>
+<td>PostgreSQL Global Development Group</td>
+<td>Current manual</td>
+<td>Concrete examples of who may read or write which data. The exact commands belong to PostgreSQL.</td>
 </tr>
 </tbody>
-</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="03-database-engineering.html">Database engineering</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
-<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="03-database-engineering.html">How should the app keep its records?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

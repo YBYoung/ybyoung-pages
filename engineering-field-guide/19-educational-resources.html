@@ -1,248 +1,233 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Learning to evaluate professional software | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="noindex, nofollow" name="robots"/><meta content="#143e38" name="theme-color"/><title>How to learn to review an app when you already know SEO | BetterQueries</title><link href="assets/guide.css" rel="stylesheet"/><script defer="" src="assets/guide.js"></script></head>
 <body class=""><a class="skip" href="#main">Skip to content</a>
-<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
-<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 19 of 25</p><h1>Learning to evaluate professional software</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#a-first-session-you-can-run-on-paper">A first session you can run on paper</a><a href="#foundational-concepts-and-why-this-matters">Foundational concepts and why this matters</a><a href="#recommended-sequence-tools-and-verification-of-learning">Recommended sequence, tools and verification of learning</a><a href="#courses-instructors-and-open-educational-material">Courses, instructors and open educational material</a><a href="#books-and-further-reading">Books and further reading</a><a href="#competing-approaches-failure-modes-and-a-real-case-for-rehearsal">Competing approaches, failure modes and a real case for rehearsal</a><a href="#check-your-understanding">Check your understanding</a><a href="#applicability-and-unresolved-questions">Applicability and unresolved questions</a><a href="#sources">Sources</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#a-first-session-you-can-run-on-paper">A first session you can run on paper</a><a href="#foundational-concepts-and-why-this-matters">Foundational concepts and why this matters</a><a href="#recommended-sequence-tools-and-verification-of-learning">Recommended sequence, tools and verification of learning</a><a href="#courses-instructors-and-open-educational-material">Courses, instructors and open educational material</a><a href="#books-and-further-reading">Books and further reading</a><a href="#competing-approaches-failure-modes-and-a-real-case-for-rehearsal">Competing approaches, failure modes and a real case for rehearsal</a><a href="#check-your-understanding">Check your understanding</a><a href="#applicability-and-unresolved-questions">Applicability and unresolved questions</a><a href="#sources">Sources</a></nav></details><article class="prose">
-<h2 id="executive-summary">Executive summary</h2>
-<p>Think back to learning to audit a website. Knowing every feature in a crawling tool came later. A more useful early skill was picking one URL, predicting what should happen and finding evidence that confirmed or contradicted your prediction. You can learn to evaluate software the same way. Start with one piece of work and one question you can answer yourself. A spreadsheet, paper and the free readings below are enough for the first exercise.</p>
-<p>The most directly relevant formal course is Carnegie Mellon's <strong>Software Architecture Design and Analysis</strong>. Participants practice evaluating an architecture against stakeholder scenarios. It requires an earlier course from Carnegie Mellon's Software Engineering Institute (SEI). A founder can begin immediately at no charge with Simon Brown's C4 diagrams (maps of a system at different levels of detail), MIT's testing material, verification requirements from the Open Worldwide Application Security Project (OWASP), and Google's site reliability engineering (SRE) workbook on keeping services dependable. The evidence of progress is the ability to review an unfamiliar design, identify a consequential gap, and commission or demonstrate a repeatable check. <strong>High confidence</strong> in the published curriculum and listed prerequisites. <strong>Moderate confidence</strong> in the learning order, which depends on code-reading fluency and time available. <a href="https://sei.cmu.edu/training/software-architecture-design-analysis/" rel="external">Software Architecture Design and Analysis</a> <a href="https://www.sei.cmu.edu/training/software-architecture-principles-practices-elearning/" rel="external">Software Architecture, Principles and Practices eLearning</a> <a href="https://c4model.com/diagrams" rel="external">C4 diagrams</a> <a href="https://ocw.mit.edu/ans7870/6/6.005/s16/classes/03-testing/" rel="external">Reading 3, Testing</a> <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://sre.google/workbook/table-of-contents/" rel="external">The Site Reliability Workbook</a></p>
-<h2 id="a-first-session-you-can-run-on-paper">A first session you can run on paper</h2>
-<p>Set aside about an hour. The times are suggestions. The exercise works before a the firm application exists.</p>
-<ol>
-<li>Spend ten minutes drawing three boxes labelled “employee”, “time record” and “project cost report”. Draw arrows for who enters the hours, who approves them and who reads the cost. Use Brown's free diagrams to compare the level of detail. <a href="https://c4model.com/diagrams" rel="external">C4 diagrams</a></li>
-<li>Spend fifteen minutes making a fictional record. An employee worked two approved hours at $40 per hour. Write “$80 direct labor cost” on paper, including what the amount means. Add a second example with zero approved hours and one with a pending correction. Write down which result needs an accountant's decision. <a href="https://ocw.mit.edu/ans7870/6/6.005/s16/classes/03-testing/" rel="external">MIT reading on testing</a></li>
-<li>Spend fifteen minutes reviewing someone else's result or a paper copy you can alter. Change $80 to $90 while keeping the “approved” label. Explain how you would discover the difference if the screen still loads correctly.</li>
-<li>Spend the remaining time writing a finding another person could check. Include the two input values, the rule, the expected $80, the observed $90, who can approve a correction and how to repeat the comparison. Keep the worked page to compare with a later exercise.</li>
-</ol>
-<p>If predicting the answer felt easy but finding the responsible person was hard, start with diagrams and decision ownership. If the boundary cases were hard, start with MIT's testing reading. If you understand the result but cannot tell when staff would be alerted to a wrong one, begin with the reliability workbook. These routes reflect different learning needs. <a href="https://c4model.com/diagrams" rel="external">C4 diagrams</a> <a href="https://ocw.mit.edu/ans7870/6/6.005/s16/classes/03-testing/" rel="external">MIT reading on testing</a> <a href="https://sre.google/workbook/table-of-contents/" rel="external">The Site Reliability Workbook</a></p>
-<h2 id="foundational-concepts-and-why-this-matters">Foundational concepts and why this matters</h2>
-<p>An <strong>architecture review</strong> evaluates how design decisions affect important qualities under realistic conditions. A <strong>quality-attribute scenario</strong> names the triggering event, conditions and observable response. A <strong>test oracle</strong> supplies the expected result independently of the program under review. These are different skills from writing an endpoint or recognizing terminology. Evaluate learning by asking whether the founder can identify the evidence needed, its limitations and the person qualified to resolve remaining risk. <a href="https://sei.cmu.edu/training/software-architecture-design-analysis/" rel="external">Software Architecture Design and Analysis</a> <a href="https://ocw.mit.edu/ans7870/6/6.005/s16/classes/03-testing/" rel="external">Reading 3, Testing</a> <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a></p>
-<h2 id="recommended-sequence-tools-and-verification-of-learning">Recommended sequence, tools and verification of learning</h2>
+<header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 19 of 25</p><h1>How to learn to review an app when you already know SEO</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#your-first-exercise-needs-one-number-and-a-pencil">Your first exercise needs one number and a pencil</a><a href="#what-to-learn-next-in-an-order-you-can-use">What to learn next, in an order you can use</a><a href="#courses-workshops-and-free-references">Courses, workshops and free references</a><a href="#books-worth-opening-for-a-particular-problem">Books worth opening for a particular problem</a><a href="#when-would-a-paid-course-or-mentor-help">When would a paid course or mentor help?</a><a href="#sources">Sources</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#your-first-exercise-needs-one-number-and-a-pencil">Your first exercise needs one number and a pencil</a><a href="#what-to-learn-next-in-an-order-you-can-use">What to learn next, in an order you can use</a><a href="#courses-workshops-and-free-references">Courses, workshops and free references</a><a href="#books-worth-opening-for-a-particular-problem">Books worth opening for a particular problem</a><a href="#when-would-a-paid-course-or-mentor-help">When would a paid course or mentor help?</a><a href="#sources">Sources</a></nav></details><article class="prose">
+<a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="foundational-concepts-and-why-this-matters"></a><a class="legacy-section" id="recommended-sequence-tools-and-verification-of-learning"></a><a class="legacy-section" id="competing-approaches-failure-modes-and-a-real-case-for-rehearsal"></a><a class="legacy-section" id="check-your-understanding"></a><a class="legacy-section" id="applicability-and-unresolved-questions"></a><h2 id="your-first-exercise-needs-one-number-and-a-pencil">Your first exercise needs one number and a pencil</h2>
+<p>Pick a report you could explain to a client. Imagine it shows twelve April clicks. Give yourself three daily records on paper, with five clicks April 1, seven April 30 and three May 1. Write the expected April total <em>before</em> opening the draft, download or PDF. If the PDF says 15, you can explain exactly which day's events appear to have slipped in. If all three say 15, you still know something is wrong. An engineer calls that independently obtained expected result a <strong>test oracle</strong>.</p>
+<p>For your next exercise, take a booking for four people that was cancelled. How many guests should the pre-service headcount include from that reservation? What if they actually arrived anyway? Write what you'd need the restaurant manager to settle. An SEO knows what “April clicks” means for a specific report. Another business owns the meaning of its numbers. Learning how to elicit that answer is part of reviewing its software. <a href="https://ocw.mit.edu/ans7870/6/6.005/s16/classes/03-testing/" rel="external">Reading 3, Testing</a></p>
+<a class="legacy-section" id="a-first-session-you-can-run-on-paper"></a><h2 id="what-to-learn-next-in-an-order-you-can-use">What to learn next, in an order you can use</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Stage</th>
-<th>What the founder can practice</th>
-<th>Independent review of the result</th>
+<th>When you want to answer this</th>
+<th>Read or try this first</th>
+<th>What to bring back as proof of learning</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1. Map the system, before a stack decision</td>
-<td>Draw a C4 context and container sketch for a synthetic timesheet and invoice. Give each source field an owner. Use paper or an editable diagram. Read Brown and a Fowler or Richards comparison.</td>
-<td>Ask an architect where data can be changed, who handles failure, and which boxes could be consolidated. Save the correction and its reasoning. <a href="https://c4model.com/diagrams" rel="external">C4 diagrams</a> <a href="https://martinfowler.com/architecture/" rel="external">Software Architecture Guide</a> <a href="https://www.developertoarchitect.com/lessons/" rel="external">Software Architecture Monday</a></td>
+<td>“Where does that number go?”</td>
+<td>Simon Brown's free C4 diagrams. C4 is a way to zoom from people and systems into the programs inside them. Draw the reporting app, its supplier and the client's download.</td>
+<td>Give the sketch to a colleague. Can they point to who calculates the total and who can change it? <a href="https://c4model.com/diagrams" rel="external">C4 diagrams</a></td>
 </tr>
 <tr>
-<td>2. Verify a financial result, before migration planning</td>
-<td>Use MIT's testing partitions, groups of inputs that should behave alike, such as unpaid, partially paid and fully paid invoices. Create an independently computed spreadsheet with partial payments, duplicates, reversals, missing records and period boundaries.</td>
-<td>Have an accountant check the expected figures and a second engineer introduce a deliberate mistake in an isolated example. Show which test detects it and why. <a href="https://ocw.mit.edu/ans7870/6/6.005/s16/classes/03-testing/" rel="external">Reading 3, Testing</a></td>
+<td>“Would this check catch a real mistake?”</td>
+<td>MIT's testing reading. Try a date inside April, just outside April and a missing measurement. Groups of inputs with similar behavior are called <strong>partitions</strong>.</td>
+<td>Give a colleague the expected results before they see the app. Let them change one rule in a practice copy and see which check fails. <a href="https://ocw.mit.edu/ans7870/6/6.005/s16/classes/03-testing/" rel="external">Reading 3, Testing</a></td>
 </tr>
 <tr>
-<td>3. Inspect authorization and operations, before production planning</td>
-<td>Map selected requirements from OWASP's Application Security Verification Standard (ASVS) to roles, records and exports. Study a restore and a failed job using Google SRE. Retain the role table and recovery exercise result.</td>
-<td>A security engineer reviews the authorization model. A separate operator explains how to reconcile records after restore. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://sre.google/workbook/table-of-contents/" rel="external">The Site Reliability Workbook</a></td>
+<td>“Who should be able to see which client?”</td>
+<td>Read one access section of OWASP's Application Security Verification Standard, a catalog of controls you can verify.</td>
+<td>Write expected permissions for two clients and two roles. Compare the actual downloads with the expected rows. A security engineer reviews your assumptions. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a></td>
 </tr>
 <tr>
-<td>4. Appraise an unfamiliar change, before accepting broader scope</td>
-<td>Trace an example web request using Helsinki or a book, review it against an independent test, and identify which failure is visible only in production. Farley's pipeline material can deepen release evaluation.</td>
-<td>Give the release record and an intentionally outdated procedure to another maintainer. Observe whether they identify the discrepancy. <a href="https://fullstackopen.com/en/about/" rel="external">Full Stack Open</a> <a href="https://courses.cd.training/courses/the-anatomy-of-a-deployment-pipeline" rel="external">Anatomy of a Deployment Pipeline</a></td>
+<td>“How would we know if the app stopped helping people?”</td>
+<td>Pick one chapter from Google's Site Reliability Workbook. Watch a delayed report or a failed booking confirmation.</td>
+<td>Tell a second operator what evidence reveals missing <em>work</em> when the website itself still loads. Have them recover one practice record. <a href="https://sre.google/workbook/table-of-contents/" rel="external">The Site Reliability Workbook</a></td>
 </tr>
 <tr>
-<td>5. Learn formal review and long-term stewardship</td>
-<td>Take SEI Principles and Practices, then Design and Analysis if architecture evaluation will be a recurring paid service. Examine a real incident for organizational causes and evidence.</td>
-<td>Prepare two credible designs and a scenario that discriminates between them. A senior architect challenges assumptions. Later, revisit whether the selected evidence predicted what mattered. <a href="https://www.sei.cmu.edu/training/software-architecture-principles-practices-elearning/" rel="external">Software Architecture, Principles and Practices eLearning</a> <a href="https://sei.cmu.edu/training/software-architecture-design-analysis/" rel="external">Software Architecture Design and Analysis</a> <a href="https://www.pragmaticengineer.com/" rel="external">The Pragmatic Engineer</a></td>
+<td>“Can I review a design I'm seeing for the first time?”</td>
+<td>After you've tried several small reviews, take Carnegie Mellon's prerequisite course and then consider its design and analysis course.</td>
+<td>Compare two designs using one realistic scenario. Bring a senior engineer who can challenge your interpretation of the evidence. <a href="https://www.sei.cmu.edu/training/software-architecture-principles-practices-elearning/" rel="external">Software Architecture, Principles and Practices eLearning</a> · <a href="https://sei.cmu.edu/training/software-architecture-design-analysis/" rel="external">Software Architecture Design and Analysis</a></td>
 </tr>
 </tbody>
 </table></div>
-<p>The ordering and suggested practice times below are BetterQueries research estimates for selected study plus a modest exercise, unless a provider duration is identified. They are not times to professional competence. Cost examples use provider-displayed currency on December 2, 2026. Open archived course materials are distinguished from live enrollment. Instructor review covers published pages and curricula. It did not include enrollment or course attendance. Instructional value is judged from exercises, solution feedback, prerequisite fit and the relevance of demonstrated methods. Student outcomes and teaching quality were not independently measured.</p>
-<h2 id="courses-instructors-and-open-educational-material">Courses, instructors and open educational material</h2>
-<p>Pick the part of a review you want to practice. For “Who can change this number?”, start with C4. For “How could I prove this number is wrong?”, start with MIT's testing reading. For “Can a project manager see another employee's wages?”, start with OWASP's role and access requirements and have a security practitioner review your proposed checks. Search the catalog by that question. Items described as selectable chapters or video lessons can be read independently.</p>
+<p><strong>One hour this week.</strong> Spend ten minutes drawing the path of a number and fifteen preparing its expected value. Ask another person to introduce one wrong answer. Spend fifteen minutes trying to locate where it changed. Use the remaining time to write a finding a third person could repeat. Save the example. In a month, give yourself a different business and see whether you can do the same job unprompted.</p>
+<a class="legacy-section" id="courses-instructors-and-open-educational-material"></a><h2 id="courses-workshops-and-free-references">Courses, workshops and free references</h2>
+<p>The middle column keeps provider prices and prerequisites separate from suggested study time. Times marked “allow” estimate selected study and a small exercise, not completion of an entire program. Prices and offerings were checked on December 2, 2026. Verify availability, currency and price before booking. Archived MIT material is available to read without enrolling. The curriculum and exercise descriptions are published evidence. We did not attend the paid courses or independently measure learning outcomes.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Resource</th>
-<th>Access, prerequisites, difficulty and time</th>
-<th>Practical value, exercises and limitations</th>
+<th>Difficulty, time and cost</th>
+<th>What to do with it</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>C4 diagrams</td>
+<td><a href="https://c4model.com/diagrams" rel="external">C4 diagrams</a></td>
 <td>Free reference. Beginner after a system walkthrough. Allow 2 to 3 hours.</td>
-<td>Sketch people, the the firm platform, accounting provider and trust boundaries, then explain a correction to a project manager. A diagram alone does not test the design. <a href="https://c4model.com/diagrams" rel="external">C4 diagrams</a></td>
+<td>Draw the route of an April report and ask a colleague where its total could change. Free, self-directed diagram reference.</td>
 </tr>
 <tr>
-<td>Software Architecture Guide</td>
+<td><a href="https://martinfowler.com/architecture/" rel="external">Software Architecture Guide</a></td>
 <td>Free essays. Beginner to intermediate. Allow 2 to 4 hours for selected readings.</td>
-<td>Compare two designs using change cost, consistency and operational burden. Self-directed, with no graded lab. <a href="https://martinfowler.com/architecture/" rel="external">Software Architecture Guide</a></td>
+<td>Read two essays that take different approaches to one change. Which design makes tracing a mistaken total easier? No graded lab.</td>
 </tr>
 <tr>
-<td>Software Architecture Monday</td>
+<td><a href="https://www.developertoarchitect.com/lessons/" rel="external">Software Architecture Monday</a></td>
 <td>Public video lessons. Intermediate after C4. Allow 2 to 3 hours for selected lessons.</td>
-<td>Use lessons 127 to 129 on assessing architectural risk to ask what breaks if a timesheet is corrected after month-end. Videos are not a graded course. <a href="https://www.developertoarchitect.com/lessons/" rel="external">Software Architecture Monday</a></td>
+<td>Try Mark Richards’ short lessons 127 to 129 on risk. Ask what might happen when someone reissues a closed report. The videos leave the practice exercise to you.</td>
 </tr>
 <tr>
-<td>Reading 3, Testing</td>
+<td><a href="https://ocw.mit.edu/ans7870/6/6.005/s16/classes/03-testing/" rel="external">Reading 3, Testing</a></td>
 <td>Free. Beginner to intermediate with basic code literacy. Allow 3 to 5 hours including the exercise.</td>
-<td>Partition a fee input into missing, zero, positive, negative, boundary and rounding cases. Write expected results before seeing implementation. Public material, no MIT credit implied. <a href="https://ocw.mit.edu/ans7870/6/6.005/s16/classes/03-testing/" rel="external">Reading 3, Testing</a></td>
+<td>Read the questions on groups of inputs. Make a month-end example that a mid-month test would miss. The Java examples assume some code familiarity.</td>
 </tr>
 <tr>
-<td>The Site Reliability Workbook</td>
+<td><a href="https://sre.google/workbook/table-of-contents/" rel="external">The Site Reliability Workbook</a></td>
 <td>Free online. Intermediate after learning HTTP and jobs. Allow 5 to 8 hours of selected chapters and a tabletop exercise.</td>
-<td>Set a proposed observation window for posting receipts, separate latency from missing postings, and explain what to do if accounting is unavailable. <a href="https://sre.google/workbook/table-of-contents/" rel="external">The Site Reliability Workbook</a></td>
+<td>Pick a missing receipt or delayed report. Write down how staff would notice, the acceptable delay and who acts. Work through one of the book’s cases.</td>
 </tr>
 <tr>
-<td>Secure Coding Dojo</td>
+<td><a href="https://devguide.owasp.org/en/07-training-education/02-secure-coding-dojo/" rel="external">Secure Coding Dojo</a></td>
 <td>Free public project. Intermediate after requests and sessions. Allow 3 to 6 hours on selected defensive review exercises.</td>
-<td>Review a supplied code example, explain its intended control and cross-reference the ASVS version. Treat specialist review as a separate decision. <a href="https://devguide.owasp.org/en/07-training-education/02-secure-coding-dojo/" rel="external">Secure Coding Dojo</a></td>
+<td>With a developer, review a provided example and identify which protective control it was meant to demonstrate. The project offers exercises. Setup and code familiarity take time.</td>
 </tr>
 <tr>
-<td>Full Stack Open</td>
+<td><a href="https://fullstackopen.com/en/about/" rel="external">Full Stack Open</a></td>
 <td>Free. Intermediate. Provider lists 5 to 14 credits, plus optional project. Allow 12 to 20 hours for selected API, test and database work.</td>
-<td>Trace validation from a form to server and database. Prefer relevant parts once comfortable writing small programs. Completing selected exercises is a narrower outcome than completing the course. <a href="https://fullstackopen.com/en/about/" rel="external">Full Stack Open</a></td>
+<td>Once you can write a small program, choose the sections on forms, requests and tests. The University of Helsinki provides hands-on exercises. Reading one section covers a fraction of the curriculum.</td>
 </tr>
 <tr>
-<td>Database Systems, 6.830</td>
+<td><a href="https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/pages/syllabus/" rel="external">Database Systems, 6.830</a></td>
 <td>Free open materials. Advanced, assumes algorithms, programming and systems background. Allow 6 to 10 hours for selected readings and problems.</td>
-<td>Explain what two concurrent edits can do to a fee, then distinguish a durability guarantee from a tested recovery. Save engine-building labs for later. <a href="https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/pages/syllabus/" rel="external">Database Systems, 6.830</a></td>
+<td>Use the archived problems after you can follow a storage discussion. Trace two simultaneous edits to the same record. The engine-building labs can wait.</td>
 </tr>
 <tr>
-<td>AI Coding Crash Course</td>
-<td>Provider states full price $299. Intermediate, assumes comfort coding and using agents. Allow 6 to 12 hours for selected workflow exercises.</td>
-<td>Assess whether a generated change preserves a stated rule. Have a human supply the expected answer. Optional after independent verification fundamentals. <a href="https://www.aihero.dev/workshops/ai-coding-crash-course" rel="external">AI Coding Crash Course</a></td>
+<td><a href="https://www.aihero.dev/workshops/ai-coding-crash-course" rel="external">AI Coding Crash Course</a></td>
+<td>The provider lists $299 as the full price and welcomes first-time coders. The exercises are self-paced. Budget 6 to 12 hours if you want to try a selection on your own app.</td>
+<td>Matt Pocock supplies exercises on using agents. Bring a business answer you computed independently so you can judge the result of the agent’s work.</td>
 </tr>
 <tr>
-<td>LLM Fundamentals</td>
+<td><a href="https://www.aihero.dev/llm-fundamentals" rel="external">LLM Fundamentals</a></td>
 <td>Free video tutorial. Beginner. Allow 1 to 2 hours plus an exercise of your own.</td>
-<td>Write down exactly which inputs an agent received and why agreement with a second agent can repeat the same mistaken premise. <a href="https://www.aihero.dev/llm-fundamentals" rel="external">LLM Fundamentals</a></td>
+<td>Matt Pocock’s introductory videos help explain what an AI receives and produces. Try explaining how two agents could agree on the same mistaken date rule.</td>
 </tr>
 <tr>
-<td>Anatomy of a Deployment Pipeline</td>
+<td><a href="https://courses.cd.training/courses/the-anatomy-of-a-deployment-pipeline" rel="external">Anatomy of a Deployment Pipeline</a></td>
 <td>£499. Intermediate, needs familiarity with builds, version control and tests. Provider lists 5 hours of video. Allow 7 to 10 hours with application.</td>
-<td>Draw a release from reviewed change to rollback, tell the reviewer where evidence comes from, and explain a database migration that survives rolling back an app version. <a href="https://courses.cd.training/courses/the-anatomy-of-a-deployment-pipeline" rel="external">Anatomy of a Deployment Pipeline</a></td>
+<td>Dave Farley follows a change from developer to release. Draw where a test can detect the wrong result and how you would recover a release with a database change.</td>
 </tr>
 <tr>
-<td>Architecture workshops</td>
+<td><a href="https://simonbrown.je/workshops/" rel="external">Architecture workshops</a></td>
 <td>Private quote. One day for the visualization workshop. Intermediate, best with a team and a sample design.</td>
-<td>Facilitated practice and feedback on communication. For an individual, begin with the free C4 material and consider a workshop when team alignment is the problem. <a href="https://simonbrown.je/workshops/" rel="external">Architecture workshops</a></td>
+<td>Simon Brown offers facilitated drawing practice. Bring a system your team disagrees about. You can try the free diagrams before paying for feedback.</td>
 </tr>
 <tr>
-<td>Software Architecture, Principles and Practices eLearning</td>
+<td><a href="https://www.sei.cmu.edu/training/software-architecture-principles-practices-elearning/" rel="external">Software Architecture, Principles and Practices eLearning</a></td>
 <td>$500 plus required Software Architecture in Practice, 4th edition. Provider minimum 18 hours. Intermediate, requires experience developing software-reliant systems.</td>
-<td>Use concrete scenarios such as correcting a closed period to compare design choices. Worked cases and solution guidance provide more feedback than a book alone. Appropriate paid foundation after basic hands-on work. <a href="https://www.sei.cmu.edu/training/software-architecture-principles-practices-elearning/" rel="external">Software Architecture, Principles and Practices eLearning</a></td>
+<td>Carnegie Mellon’s Software Engineering Institute introduces scenario-based design. Practice with a real business change and compare your answer with the worked guidance.</td>
 </tr>
 <tr>
-<td>Software Architecture Design and Analysis</td>
+<td><a href="https://sei.cmu.edu/training/software-architecture-design-analysis/" rel="external">Software Architecture Design and Analysis</a></td>
 <td>US industry $1,500, government/academic $1,200, international $2,250. Provider shows four live half-days and a January 25 to 28, 2027 offering. Principles and Practices is a prerequisite.</td>
-<td>Closest fit for auditing an unfamiliar architecture. Participants evaluate tradeoffs against scenarios. Use the prerequisite first. Published dates do not guarantee a seat. <a href="https://sei.cmu.edu/training/software-architecture-design-analysis/" rel="external">Software Architecture Design and Analysis</a></td>
+<td>Closest fit for a formal architecture review. Complete the prerequisite and bring a question about two credible designs. The course includes scenario-based evaluation.</td>
 </tr>
 <tr>
-<td>The Pragmatic Engineer</td>
+<td><a href="https://www.pragmaticengineer.com/" rel="external">The Pragmatic Engineer</a></td>
 <td>Free public articles and optional paid newsletter. Beginner to intermediate. Allow 1 to 2 hours for a relevant report.</td>
-<td>For an incident, identify the decision, organizational pressure and evidence. Compare with the team's own postmortem. Reading and analysis, no assessed lab. <a href="https://www.pragmaticengineer.com/" rel="external">The Pragmatic Engineer</a></td>
+<td>Gergely Orosz reports on engineering practice. For each incident, compare the reporting with the team’s own account. Independent reading with no assessed lab.</td>
 </tr>
 <tr>
-<td>Application Security Verification Standard</td>
+<td><a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a></td>
 <td>Free. Intermediate with knowledge of roles, sessions and request paths. Allow 2 to 4 hours for one access-control section.</td>
-<td>Translate selected requirements into a role-by-action evidence matrix for records, documents and exports. Ask a security engineer to critique a high-impact missing case. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a></td>
+<td>Use one requirement to check two users opening two reports. Have a security engineer challenge your coverage. This is a reference to apply rather than a class with grades.</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="books-and-further-reading">Books and further reading</h2>
-<p>Book study times cover relevant selections. “Paid book” means a retail or subscription product for which this review does not report a verified single-title price. Paid print, used, subscription, and library access have different costs. Check the cited edition and format when budgeting.</p>
+<a class="legacy-section" id="books-and-further-reading"></a><h2 id="books-worth-opening-for-a-particular-problem">Books worth opening for a particular problem</h2>
+<p>Start with a question and a chapter. An advanced book can serve as a reference for one unusually hard decision. There is little value in reading fourteen books before doing a first audit. The costs below are examples for the referenced edition and format.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Book</th>
-<th>When, prerequisites, time and cost</th>
-<th>How to use it and what it leaves open</th>
+<th>Resource</th>
+<th>Difficulty, time and cost</th>
+<th>What to do with it</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>The Pragmatic Programmer</td>
+<td><a href="https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/" rel="external">The Pragmatic Programmer</a></td>
 <td>Early. Beginner to intermediate. Allow 5 to 8 hours of selected chapters and exercises. Publisher ebook example $39.99.</td>
-<td>Use a reversible change and a deliberate broken assumption to see how the team detects failure. <a href="https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/" rel="external">The Pragmatic Programmer</a></td>
+<td>Try one reversible change and compare what the team expected with what actually happened. Includes exercises.</td>
 </tr>
 <tr>
-<td>Designing Data-Intensive Applications</td>
+<td><a href="https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/" rel="external">Designing Data-Intensive Applications</a></td>
 <td>Selective second pass. Intermediate to advanced. Allow 8 to 15 hours of relevant chapters. Paid book or O'Reilly access.</td>
-<td>Work through a duplicate payment notification and a slow reporting replica. Conceptual examples, no required project lab. <a href="https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/" rel="external">Designing Data-Intensive Applications</a></td>
+<td>Follow a duplicate booking notification through the chapters on storage and changes. Conceptual treatment with examples.</td>
 </tr>
 <tr>
-<td>Fundamentals of Software Architecture</td>
+<td><a href="https://www.oreilly.com/library/view/fundamentals-of-software/9781098175504/" rel="external">Fundamentals of Software Architecture</a></td>
 <td>Early selections. Intermediate after C4 and basic web requests. Allow 6 to 10 hours. Paid book or O'Reilly access.</td>
-<td>Compare the cost of a deployment boundary and a module boundary. Apply chapter questions to a specific business change. <a href="https://www.oreilly.com/library/view/fundamentals-of-software/9781098175504/" rel="external">Fundamentals of Software Architecture</a></td>
+<td>Choose one architecture comparison and apply its questions to the next report feature. You can work in selections.</td>
 </tr>
 <tr>
-<td>Software Architecture: The Hard Parts</td>
+<td><a href="https://www.oreilly.com/library/view/software-architecture-the/9781492086888/" rel="external">Software Architecture: The Hard Parts</a></td>
 <td>Later. Advanced, assumes modularity and transactions. Allow 6 to 12 hours selectively. Paid book or O'Reilly access.</td>
-<td>Read during an actual disagreement about data ownership or extracting a service. Case studies, no evaluated lab. <a href="https://www.oreilly.com/library/view/software-architecture-the/9781492086888/" rel="external">Software Architecture: The Hard Parts</a></td>
+<td>Keep for a real disagreement about who owns a record or whether to split a service. The book teaches through cases.</td>
 </tr>
 <tr>
-<td>A Philosophy of Software Design</td>
+<td><a href="https://web.stanford.edu/~ouster/cgi-bin/book.php" rel="external">A Philosophy of Software Design</a></td>
 <td>Early. Beginner to intermediate reading code. Allow 4 to 7 hours. Paid book, free comparative extract.</td>
-<td>Show whether a proposed interface hides complexity or merely forces the caller to understand more. Worked examples and an adaptation exercise. <a href="https://web.stanford.edu/~ouster/cgi-bin/book.php" rel="external">A Philosophy of Software Design</a></td>
+<td>Ask if a new interface lets you use a report without learning its internals. Try the examples on a change you know well.</td>
 </tr>
 <tr>
-<td>Clean Architecture</td>
+<td><a href="https://www.informit.com/store/clean-architecture-a-craftsmans-guide-to-software-structure-9780134494319" rel="external">Clean Architecture</a></td>
 <td>Optional. Intermediate, needs module and object-oriented literacy. Allow 5 to 8 hours. US ebook list $36.99.</td>
-<td>Read the invoicing module as a dependency map. Assess the benefit of isolating the accounting adapter. Design examples, no assessed lab. <a href="https://www.informit.com/store/clean-architecture-a-craftsmans-guide-to-software-structure-9780134494319" rel="external">Clean Architecture</a></td>
+<td>Try drawing which part knows the billing rules and which part talks to the accounting product. Design examples, independently applied.</td>
 </tr>
 <tr>
-<td>Clean Code</td>
+<td><a href="https://www.informit.com/store/clean-code-a-handbook-of-agile-software-craftsmanship-9780135398517" rel="external">Clean Code</a></td>
 <td>Optional. Intermediate, must follow code. Allow 5 to 9 hours of selections. US ebook list $59.99.</td>
-<td>Compare a long routine with a fragmented one using change effort and comprehension. Read both Martin and Ousterhout before treating either preference as a rule. <a href="https://www.informit.com/store/clean-code-a-handbook-of-agile-software-craftsmanship-9780135398517" rel="external">Clean Code</a></td>
+<td>Read Martin alongside Ousterhout. Which version of a calculation can a colleague safely correct? The authors’ preferences can differ.</td>
 </tr>
 <tr>
-<td>Release It!</td>
+<td><a href="https://pragprog.com/titles/mnee2/release-it-second-edition/" rel="external">Release It!</a></td>
 <td>Early selections. Intermediate after requests and background jobs. Allow 5 to 9 hours. Publisher ebook example $28.95.</td>
-<td>Trace which resources fill if accounting slows. Cases support a tabletop exercise, without an assessed lab. <a href="https://pragprog.com/titles/mnee2/release-it-second-edition/" rel="external">Release It!</a></td>
+<td>Use the failure stories to rehearse a slow supplier or stuck PDF export. This works as a discussion exercise.</td>
 </tr>
 <tr>
-<td>Site Reliability Engineering</td>
+<td><a href="https://sre.google/books/" rel="external">Site Reliability Engineering</a></td>
 <td>Early selections. Intermediate. Allow 5 to 8 hours. Free online.</td>
-<td>Translate user-facing service indicators and recovery evidence to a small firm's working hours. Use the companion workbook for exercises. <a href="https://sre.google/books/" rel="external">Site Reliability Engineering</a></td>
+<td>Choose one promise to a user, such as a report ready before the morning meeting. The companion workbook provides exercises.</td>
 </tr>
 <tr>
-<td>Building Secure and Reliable Systems</td>
+<td><a href="https://google.github.io/building-secure-and-reliable-systems/raw/toc.html" rel="external">Building Secure and Reliable Systems</a></td>
 <td>Early selections with a reviewer. Intermediate to advanced after identity and production basics. Allow 5 to 9 hours. Free online.</td>
-<td>Identify who can change an invoice, who can see salary rates and whether recovery access uses independent controls. Cases, no graded lab. <a href="https://google.github.io/building-secure-and-reliable-systems/raw/toc.html" rel="external">Building Secure and Reliable Systems</a></td>
+<td>With an engineer, trace who can authorize payroll and who can regain access after an outage. No assessed lab.</td>
 </tr>
 <tr>
-<td>Continuous Delivery</td>
+<td><a href="https://www.informit.com/store/continuous-delivery-reliable-software-releases-through-9780321770424" rel="external">Continuous Delivery</a></td>
 <td>Later selections. Intermediate after Git and test environments. Allow 5 to 9 hours. US ebook list $57.99.</td>
-<td>Follow a release artifact through acceptance to recovery. Use design examples and discuss where an external payment cannot be rolled back. <a href="https://www.informit.com/store/continuous-delivery-reliable-software-releases-through-9780321770424" rel="external">Continuous Delivery</a></td>
+<td>Follow one release from its test evidence to recovery. Ask what happens to a payment already sent when the code rolls back.</td>
 </tr>
 <tr>
-<td>Database Internals</td>
+<td><a href="https://www.databass.dev/" rel="external">Database Internals</a></td>
 <td>Defer. Advanced, requires data structures, disk operations and transactions. Allow 8 to 15 hours selectively. Paid book or platform access.</td>
-<td>Consult for a specific storage or replication question. Conceptual and algorithmic examples, no assessed lab. <a href="https://www.databass.dev/" rel="external">Database Internals</a></td>
+<td>Consult when a real question requires understanding disks, storage engines or replicas. This is advanced background.</td>
 </tr>
 <tr>
-<td>Working Effectively with Legacy Code</td>
+<td><a href="https://www.informit.com/store/working-effectively-with-legacy-code-9780132931779" rel="external">Working Effectively with Legacy Code</a></td>
 <td>When reviewing existing code. Intermediate to advanced with experience editing tests. Allow 6 to 10 hours. US ebook list $61.99.</td>
-<td>Capture a characterization test around an unknown import. Ask finance which current behaviors are defects before preserving them. Code examples, no graded lab. <a href="https://www.informit.com/store/working-effectively-with-legacy-code-9780132931779" rel="external">Working Effectively with Legacy Code</a></td>
+<td>Record what a strange old import actually does, then ask an operator which behavior is worth preserving. Code examples require test familiarity.</td>
 </tr>
 <tr>
-<td>Accelerate</td>
+<td><a href="https://www.simonandschuster.com/books/Accelerate/Nicole-Forsgren-PhD/9781942788355" rel="external">Accelerate</a></td>
 <td>Management reading. Beginner to intermediate. Allow 4 to 7 hours. US ebook list $12.99.</td>
-<td>Discuss delivery stability and speed together. Avoid individual performance scores. Research and diagnostic prompts, no technical lab. <a href="https://www.simonandschuster.com/books/Accelerate/Nicole-Forsgren-PhD/9781942788355" rel="external">Accelerate</a></td>
+<td>For a management discussion, ask whether the team both delivers regularly and recovers well from a mistake. Includes research and diagnostic prompts.</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="competing-approaches-failure-modes-and-a-real-case-for-rehearsal">Competing approaches, failure modes and a real case for rehearsal</h2>
-<p>A facilitated evaluation course gives formal methods, other perspectives and feedback. It costs more and assumes practice with real software. Free readings and synthetic examples fit a live discovery schedule, but omit an instructor who can challenge mistakes. A programming course develops the ability to inspect code while spending substantial time on a particular stack. Practitioner newsletters and books expose failures and disagreements but do not assess the learner. Agent training improves a workflow most effectively once the reviewer can supply a result independently. These tradeoffs are judgments about fit. The verified source pages establish curricula and access. <a href="https://sei.cmu.edu/training/software-architecture-design-analysis/" rel="external">Software Architecture Design and Analysis</a> <a href="https://fullstackopen.com/en/about/" rel="external">Full Stack Open</a> <a href="https://www.pragmaticengineer.com/" rel="external">The Pragmatic Engineer</a> <a href="https://www.aihero.dev/workshops/ai-coding-crash-course" rel="external">AI Coding Crash Course</a></p>
-<p>A useful published disagreement is Ousterhout's comparison with Martin's Clean Code advice. Give a reviewer two implementations of a project cost rule. Ask which one makes a change in the date a rate starts easier to audit and which has fewer hidden dependencies. Compare the answer with independently observed edits and test results. Disagreement becomes a question that can be tested locally. Both authors provide experience-based views. Neither book establishes a universal function length. <a href="https://web.stanford.edu/~ouster/cgi-bin/book.php" rel="external">A Philosophy of Software Design</a> <a href="https://www.informit.com/store/clean-code-a-handbook-of-agile-software-craftsmanship-9780135398517" rel="external">Clean Code</a></p>
-<h2 id="check-your-understanding">Check your understanding</h2>
-<p><strong>Choose a learning resource.</strong> An employee can download a project report. The report contains another project's staff costs. The developer shows you a passing test that checks for a successful download. Which free resource would help you ask the first useful review question? What evidence would demonstrate that the problem was fixed?</p>
-<p><strong>Worked answer.</strong> Use OWASP's access requirements to ask which project and which fields this employee is entitled to see. Use MIT's testing material to choose contrasting cases. In a fictitious two-project example, an authorized person should see the costs their job permits. A restricted employee's export should contain no other project's records or confidential fields. Request the role definition, the two expected outputs prepared in advance, and the actual exported files from the corrected version. The browser's successful download confirms delivery. Comparing the contents establishes what was delivered. An experienced security reviewer can assess other paths the demonstration may have missed. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://ocw.mit.edu/ans7870/6/6.005/s16/classes/03-testing/" rel="external">Reading 3, Testing</a></p>
-<h2 id="applicability-and-unresolved-questions">Applicability and unresolved questions</h2>
-<p>For the firm, <strong>critical before migration and production</strong> is obtaining competent financial, security and recovery review for consequential decisions. Taking a course is one route to literacy, not a substitute for those reviewers. <strong>Medium for ongoing development</strong> is building the founder's repeatable ability to scope and evaluate that work. Advanced engine internals and distributed decomposition are future study unless a live decision needs them. For future BetterQueries clients, reuse completed exercises as evidence of the founder's method, with synthetic data and client-specific permissions. <a href="https://sei.cmu.edu/training/software-architecture-design-analysis/" rel="external">Software Architecture Design and Analysis</a> <a href="https://www.databass.dev/" rel="external">Database Internals</a> <a href="https://sre.google/workbook/table-of-contents/" rel="external">The Site Reliability Workbook</a></p>
-<p>Which code can the founder read without agent interpretation? Is there a senior engineer willing to review an exercise and disagree in writing? Is the available budget better spent on formal training or on a mentored audit of the first financial workflow? How many study hours fit around discovery? The answer changes the pace and the choice of paid instruction.</p>
+<h2 id="when-would-a-paid-course-or-mentor-help">When would a paid course or mentor help?</h2>
+<p>A self-directed reading plus a well-chosen test will carry you a long way. The weak point is that you might never notice the question you forgot to ask. A mentor reviewing one real workflow can point out that all of your cases use the same login, date or business location. A facilitated course gives you repeated practice comparing how other people see the same design. A syntax course is a better fit once reading code is what's slowing you down. Budget and available feedback change the order. <a href="https://sei.cmu.edu/training/software-architecture-design-analysis/" rel="external">Software Architecture Design and Analysis</a> · <a href="https://fullstackopen.com/en/about/" rel="external">Full Stack Open</a> · <a href="https://www.pragmaticengineer.com/" rel="external">The Pragmatic Engineer</a></p>
+<p>Try this final exercise. A restaurant manager downloads a guest list and finds rows from a second location. A developer shows a passing test that the download worked. What still needs checking? Pick two locations and two accounts in a fictional example. Write down the guests each manager should receive. Check the contents of both downloaded files. Ask a security reviewer whether another report or link can reveal the same data. The skill you just practiced is defining what “worked” means to the business. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> · <a href="https://ocw.mit.edu/ans7870/6/6.005/s16/classes/03-testing/" rel="external">Reading 3, Testing</a></p>
+<p>For a professional services client, apply the same exercise to employee costs, approved hours and who can see a profitability report. Financial, security and recovery decisions still warrant qualified reviewers before migration or production. High confidence in the documented curricula and prerequisites, moderate in a specific learning order. Ask yourself which code you can already read, who can question your work, and whether your next budget buys more from a course or from a mentored audit.</p>
 <h2 id="sources">Sources</h2>
-<p>Publisher pages and editions were checked on December 2, 2026. Living means the source can change.</p>
+<p>These are the publisher, provider and instructor pages behind the catalog. “Living” means the page may be updated.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -434,5 +419,5 @@
 <td>Empirical organization-level delivery research. Associations across respondents do not predict a given team's causal outcome.</td>
 </tr>
 </tbody>
-</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="20-unknown-unknowns.html">Unknown unknowns</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
-<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="20-unknown-unknowns.html">What experienced people learn to ask after something goes wrong</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

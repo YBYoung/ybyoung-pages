@@ -1,190 +1,158 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>How to audit an unfamiliar application | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="noindex, nofollow" name="robots"/><meta content="#143e38" name="theme-color"/><title>How to audit an app you didn't build | BetterQueries</title><link href="assets/guide.css" rel="stylesheet"/><script defer="" src="assets/guide.js"></script></head>
 <body class=""><a class="skip" href="#main">Skip to content</a>
-<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
-<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 16 of 25</p><h1>How to audit an unfamiliar application</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#foundations-and-professional-frameworks">Foundations and professional frameworks</a><a href="#evidence-collection-and-outcome-interpretation">Evidence collection and outcome interpretation</a><a href="#walk-through-one-row-before-using-the-matrix">Walk through one row before using the matrix</a><a href="#category-by-category-audit-matrix">Category-by-category audit matrix</a><a href="#worked-finding-and-follow-up">Worked finding and follow-up</a><a href="#competing-approaches-tools-and-future-applicability">Competing approaches, tools and future applicability</a><a href="#unresolved-questions">Unresolved questions</a><a href="#sources">Sources</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#foundations-and-professional-frameworks">Foundations and professional frameworks</a><a href="#evidence-collection-and-outcome-interpretation">Evidence collection and outcome interpretation</a><a href="#walk-through-one-row-before-using-the-matrix">Walk through one row before using the matrix</a><a href="#category-by-category-audit-matrix">Category-by-category audit matrix</a><a href="#worked-finding-and-follow-up">Worked finding and follow-up</a><a href="#competing-approaches-tools-and-future-applicability">Competing approaches, tools and future applicability</a><a href="#unresolved-questions">Unresolved questions</a><a href="#sources">Sources</a></nav></details><article class="prose">
-<p>Imagine auditing a website whose inquiry form always displays “Thank you.” The page loads, the button works and the crawler finds no broken links. You would still want to see whether the right sales representative actually received the inquiry. In a business application, a green “Payment saved” message can be just as misleading. Start with a business promise someone can check, follow it through to the place it should take effect and collect evidence from both ends.</p>
-<h2 id="executive-summary">Executive summary</h2>
-<p>Choose a consequential business outcome, trace it from source to user and ask for evidence at each step. For the firm, take one project from authorized fee through approved time, one invoice, a partial payment, the executive summary and the evidence needed to recover it. Then sample a different role, a correction, an older record and a failed integration. Report what was demonstrated, where the evidence stops and who can judge the business outcome. This chapter describes an assessment design. No the firm implementation or client record was examined. <a href="https://sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">ATAM method for architecture evaluation</a> · <a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" rel="external">Assessing security and privacy controls</a> · <a href="https://sre.google/sre-book/evolving-sre-engagement-model/" rel="external">The evolving SRE engagement model</a> · <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></p>
-<h2 id="foundations-and-professional-frameworks">Foundations and professional frameworks</h2>
-<p>On a first reading, choose a single row from the audit matrix and follow its example. The other rows show where the same question leads later. <strong>Architecture</strong> is how the parts of the system fit together. A <strong>control</strong> is something intended to prevent or detect a mistake. A <strong>production system</strong> is the one staff use for real business. A <strong>release</strong> is the particular version put into use. A specialist's evidence is easier to evaluate if it names which release and which records were actually examined.</p>
-<p>An <strong>audit criterion</strong> states the expected outcome and its authority. <strong>Evidence</strong> is a dated observation, artifact, interview or test tied to a specific version and environment. <strong>Residual risk</strong> is the harm still possible after controls. <strong>Sampling</strong> buys depth at the cost of unexamined cases. A passing sample establishes confidence within its scope. Missing evidence yields an unverified finding with its own risk treatment. A failed observation identifies a discrepancy to reproduce and resolve. <a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" rel="external">Assessing security and privacy controls</a> · <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></p>
+<header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 16 of 25</p><h1>How to audit an app you didn't build</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#start-with-three-items-and-a-prediction">Start with three items and a prediction</a><a href="#borrow-a-framework-for-the-question-youre-asking">Borrow a framework for the question you're asking</a><a href="#build-an-audit-around-observable-promises">Build an audit around observable promises</a><a href="#how-to-hand-someone-an-actionable-finding">How to hand someone an actionable finding</a><a href="#if-you-have-two-numbers-in-front-of-you">If you have two numbers in front of you</a><a href="#sources">Sources</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#start-with-three-items-and-a-prediction">Start with three items and a prediction</a><a href="#borrow-a-framework-for-the-question-youre-asking">Borrow a framework for the question you're asking</a><a href="#build-an-audit-around-observable-promises">Build an audit around observable promises</a><a href="#how-to-hand-someone-an-actionable-finding">How to hand someone an actionable finding</a><a href="#if-you-have-two-numbers-in-front-of-you">If you have two numbers in front of you</a><a href="#sources">Sources</a></nav></details><article class="prose">
+<p>An SEO audit might start with “Why did organic traffic drop?” You choose the property and date range, find the affected URLs, compare source evidence, then test an explanation. Use that same habit with software. Start with a claim you can investigate. “The Friday export lists every approved article for this account” gives you a much better starting point than “Is this app any good?”</p>
+<a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="foundations-and-professional-frameworks"></a><a class="legacy-section" id="evidence-collection-and-outcome-interpretation"></a><a class="legacy-section" id="walk-through-one-row-before-using-the-matrix"></a><a class="legacy-section" id="competing-approaches-tools-and-future-applicability"></a><a class="legacy-section" id="unresolved-questions"></a><h2 id="start-with-three-items-and-a-prediction">Start with three items and a prediction</h2>
+<p>In a practice account, make three articles. Approve A on Thursday and B on Friday. Leave C as a draft. All belong to the same account. Suppose the export promises <em>all articles approved by the end of Friday</em>. Write down A and B before opening the export. Now compare the IDs. If B appears twice and A is missing, the file still has two rows. A test that checked only the row count would pass.</p>
+<p>Ask the engineer to trace A through the source record, the rule that selected it, the response the browser received, what the screen displayed and the downloaded file. Save the first difference, with the relevant version, account, role and time. This is <strong>evidence</strong> someone else can replay. A screenshot of the total gives them a starting point. The two IDs let them investigate.</p>
+<p><a href="booking-desk.html" rel="external">Try it yourself on the practice booking desk</a>. You can inspect each booking, then paste two lists of your own.</p>
+<h2 id="borrow-a-framework-for-the-question-youre-asking">Borrow a framework for the question you're asking</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Starting point</th>
-<th>What it contributes</th>
-<th>Where a different lens is needed</th>
+<th>If you need to decide…</th>
+<th>An established place to look</th>
+<th>What it leaves for you</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>SEI Architecture Tradeoff Analysis Method (ATAM)</td>
-<td>Stakeholder quality scenarios, sensitivity points and architectural tradeoffs. A small firm can hold a short scenario review.</td>
-<td>Evidence about implementation, operational recovery and accounting policy.</td>
+<td>Will this design handle the difficult cases?</td>
+<td>SEI's Architecture Tradeoff Analysis Method (ATAM) explores specific scenarios and competing qualities.</td>
+<td>Choose scenarios and stakeholders who know this app.</td>
 </tr>
 <tr>
-<td>US National Institute of Standards and Technology (NIST) control-assessment guide, SP 800-53A</td>
-<td>Examine artifacts, interview responsible people and test whether controls operate. Tailor breadth and depth.</td>
-<td>A full federal assessment demands resources and applicability analysis.</td>
+<td>Does a security or privacy control work?</td>
+<td>NIST SP 800-53A describes examining evidence, interviewing people and testing controls. OWASP ASVS offers web security requirements; NIST SSDF covers development practices.</td>
+<td>Agree scope and permissions with an experienced reviewer. A list of controls records what was reviewed.</td>
 </tr>
 <tr>
-<td>Open Worldwide Application Security Project (OWASP) Application Security Verification Standard and NIST Secure Software Development Framework</td>
-<td>Testable application-security requirements plus development lifecycle and supply-chain practices.</td>
-<td>Business semantics, completeness of books and usability.</td>
+<td>Can people operate this safely?</td>
+<td>Google's Site Reliability Engineering production-readiness work asks who runs the service and how they know it is healthy.</td>
+<td>Test your own recovery times and coverage with actual operators.</td>
 </tr>
 <tr>
-<td>Google Site Reliability Engineering (SRE) production-readiness review</td>
-<td>Identify service dependencies, capacity, instrumentation, operations responsibilities and failure behavior.</td>
-<td>A small firm may distribute responsibilities differently.</td>
+<td>Can people with different access needs do the job?</td>
+<td>WCAG defines accessibility criteria. W3C's Easy Checks can guide an initial inspection.</td>
+<td>Keyboard and screen-reader users or specialists assess realistic tasks beyond automated coverage.</td>
 </tr>
 <tr>
-<td>World Wide Web Consortium (W3C) Web Content Accessibility Guidelines (WCAG) and human evaluation</td>
-<td>Testable accessibility criteria and manual review techniques.</td>
-<td>A preliminary screen review cannot establish full conformance or legal compliance.</td>
-</tr>
-<tr>
-<td>UK AQuA Book</td>
-<td>Independent analytical review proportional to the consequence of an incorrect calculation.</td>
-<td>Financial reporting rules and assumptions need the client's accountant.</td>
+<td>Can people trust an important calculation?</td>
+<td>The UK AQuA Book covers analytical quality assurance, independent challenge and uncertainty.</td>
+<td>Obtain the correct local rule from a qualified owner and an independent reference case.</td>
 </tr>
 </tbody>
 </table></div>
-<p>These frameworks complement one another. None supplies an overall software quality percentage suitable for releasing this business system. <a href="https://sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">ATAM method for architecture evaluation</a> · <a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" rel="external">Assessing security and privacy controls</a> · <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> · <a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework</a> · <a href="https://sre.google/sre-book/evolving-sre-engagement-model/" rel="external">The evolving SRE engagement model</a> · <a href="https://www.w3.org/TR/WCAG22/" rel="external">Web Content Accessibility Guidelines 2.2</a> · <a href="https://www.w3.org/WAI/test-evaluate/preliminary/" rel="external">Easy checks for web accessibility</a> · <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></p>
-<h2 id="evidence-collection-and-outcome-interpretation">Evidence collection and outcome interpretation</h2>
-<ol>
-<li><strong>Agree scope and authority.</strong> Identify business owner, permissions, version, environment, time window, provider settings and exclusions. Ask the client what would force the firm to stop using the system. Define sensitive evidence handling and a synthetic exercise environment.</li>
-<li><strong>Build an inventory.</strong> List user journeys, data owners, integrations, stored files, worker processes, scheduled jobs, environments and recovery dependencies. Select both common and high-consequence cases. Preserve read-only snapshots of relevant configuration with passwords and access tokens removed.</li>
-<li><strong>Trace a complete transaction.</strong> Collect the source record, approved rule, what staff see on the screen, what the programmatic interface (API) returns, the lasting change to the underlying record, the activity log, the resulting report and an independently calculated total. Split wrong calculation, missing input, out-of-date summary and rounding on screen into different findings.</li>
-<li><strong>Rate consequence and confidence separately.</strong> Critical covers incorrect money, disclosure, permanent loss, major disruption or significant contractual exposure. High covers unreliable behavior, substantial delay or repeated operational cost. Medium covers accumulating debt, usability or avoidable complexity. Low covers future optimization. A high-impact unknown deserves investigation even with weak evidence. Consider likelihood, exposure, detectability, recovery time and compensating controls.</li>
-<li><strong>Verify repair.</strong> Record the pre-fix observation, trusted expectation, change revision, post-fix observation, adjacent cases and responsible reviewer. Preserve an evidence link and next review date. A closed ticket is weak evidence without a repeatable observation.</li>
-</ol>
-<p>These choices adapt NIST's assessment model and SEI's scenario reasoning. The workload, comparison tolerance, recovery window and accessibility target require a documented source such as a client agreement, qualified specialist or measured user need. <a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" rel="external">Assessing security and privacy controls</a> · <a href="https://sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">ATAM method for architecture evaluation</a> · <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></p>
-<h2 id="walk-through-one-row-before-using-the-matrix">Walk through one row before using the matrix</h2>
-<p><strong>Try the data integrity row.</strong> A practice import has two projects. The original file contains a $500 receipt for River Studio and another $500 receipt for Library Annex. After import the new report also shows $1,000. Would you accept the import?</p>
-<p><strong>Answer.</strong> Ask for the two individual receipt IDs and the linked project for each. If River Studio's receipt was entered twice under two new internal IDs and Library Annex's was dropped, the two reports still agree at $1,000. Record that as a failed check. If the importer kept no link back to the original IDs, the result is unverified and the limitation belongs in the audit.</p>
-<p><strong>How to use the columns.</strong> The first names the promise, that records survive an import with their identities intact. The second tells you to request the original and imported lists. The third describes the difference you would actually observe. The fourth tells you who can settle it, here the accountant or data owner. The last tells you when the issue matters and how to prove it is fixed. Have the developer repeat the same import in a separate test environment, match both receipt IDs and projects, and recheck the total. Keep the results for the exact version tested.</p>
-<p><strong>Words you may hear at the review.</strong> A <strong>schema</strong> describes the fields and rules in a database. A <strong>query</strong> is a request for particular data. A <strong>migration</strong> changes a database's structure or moves existing data. A <strong>rollback</strong> returns a system to a previous version or state. A <strong>fixture</strong> is prepared test data. A <strong>manifest</strong> lists what a build, release or data import contains. A <strong>service-level objective</strong> is a measurable target such as the time staff can tolerate waiting. A <strong>release artifact</strong> is the actual packaged software the team installed. <strong>Lineage</strong> is the trail from a reported number back to its source. Keep these definitions alongside the matrix as you work.</p>
-<h2 id="category-by-category-audit-matrix">Category-by-category audit matrix</h2>
-<p>Each row specifies what is being evaluated and why, evidence and collection tools, example pass/fail observations, manual and specialist responsibilities, a provisional severity/timing, and a verification step. “Pass” here means the stated sampled criterion held under the recorded conditions.</p>
+<p><a href="https://sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">ATAM method for architecture evaluation</a> <a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" rel="external">Assessing security and privacy controls</a> <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://sre.google/sre-book/evolving-sre-engagement-model/" rel="external">The evolving SRE engagement model</a> <a href="https://www.w3.org/TR/WCAG22/" rel="external">Web Content Accessibility Guidelines 2.2</a> <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></p>
+<a class="legacy-section" id="category-by-category-audit-matrix"></a><h2 id="build-an-audit-around-observable-promises">Build an audit around observable promises</h2>
+<p>Each row below gives you an opening question for a review meeting. “Pass” means the specific example behaved as expected under the agreed conditions. If nobody can produce appropriate evidence, record the result as <strong>unknown</strong>. Distinguish priority from confidence. Losing client data could be critical even when the initial report is unconfirmed.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Category and business consequence</th>
-<th>Evidence and tools</th>
-<th>Example passing / failing result</th>
-<th>Manual review and specialist</th>
-<th>Priority, timing and remediation verification</th>
+<th>What you are evaluating and why</th>
+<th>Evidence and tools you can ask for</th>
+<th>Example pass or failure</th>
+<th>Human judgment and verification after a repair</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Architecture. Module ownership, coupling and isolation determine whether one change corrupts another area.</td>
-<td>Context diagram, decision records, import graph, write-path trace and scenario interview.</td>
-<td>Pass: one authority can approve a fee change and dependent views consume it. Fail: a report silently edits the approved fee.</td>
-<td>Trace actual calls and compare with diagram. Architect reviews competing consistency and cost models.</td>
-<td>High before broader deployment, Critical for wrong amounts. Repeat the approved change, including a downstream outage.</td>
+<td>Architecture. Can two products use the same report definition without quietly diverging?</td>
+<td>A decision record, list of callers and one traced sample from source to client view.</td>
+<td>Both paths use the approved rule. One screen recalculating dates differently fails.</td>
+<td>A senior engineer reviews ownership and tradeoffs. High before expansion. Repeat with month-end dates on both views.</td>
 </tr>
 <tr>
-<td>Production readiness. A working demo can lack an owner when a billing run stops.</td>
-<td>Release artifact, configuration inventory, readiness review, operational roster, fallback and stop conditions.</td>
-<td>Pass: named responder handles an agreed pilot failure and business work resumes. Fail: only a contractor's unshared account can restore service.</td>
-<td>Ask the backup responder to demonstrate handover. Operations lead and client authorize launch.</td>
-<td>Critical before production for critical-path gaps. Rehearse on candidate revision with alternate responder.</td>
+<td>Production readiness. Can a person respond to a stalled publication?</td>
+<td>A simulated failed job, alert receipt, release version, runbook and named backup operator.</td>
+<td>The operator finds and resolves the correct job. Paging an unattended inbox fails.</td>
+<td>Operations lead assesses support coverage. High or critical before release. Repeat while the usual operator is away.</td>
 </tr>
 <tr>
-<td>Security. Staff and third parties must see only authorized records.</td>
-<td>Threat model, a list of applicable OWASP security checks, sample users and records, identity and storage policies, sanitized event records.</td>
-<td>Pass: permitted fixture works and denied fixture yields no sensitive fields or side effects. Fail: a restricted field appears in a background export.</td>
-<td>Inspect exceptional, admin, offboarding and integration paths. Security specialist assesses exposure and residual risk.</td>
-<td>Critical before client data enters any environment. Retest role, object, field, list, export and background effects.</td>
+<td>Security. Can an editor see only the permitted client's work?</td>
+<td>Role map and authorized allow/deny evidence at the screen, server and export for two synthetic accounts.</td>
+<td>Each account sees its own records. A cross-account export is a critical failure.</td>
+<td>Security specialist reviews boundaries. Recheck every affected path and intended sharing exception before release.</td>
 </tr>
 <tr>
-<td>Database design. Schema, transactions, concurrency and migrations protect records under conflicting edits.</td>
-<td>Actual schema and grants, constraint catalog, query plans, migration replay and competing transactions on a representative test store.</td>
-<td>Pass: proposed orphan entry is refused and a stale write cannot silently overwrite the newer approval. Fail: two workers can post the same payment.</td>
-<td>Assess semantics of keys, locks and legacy data. A database administrator reviews large migrations or conflicting simultaneous changes.</td>
-<td>Critical before migration for integrity. Replay upgrade, collision and approved restore path.</td>
+<td>Database. Do simultaneous edits preserve what was approved?</td>
+<td>Schema (stored fields and rules), transaction behavior and a safe rehearsal of two editors saving the same record.</td>
+<td>Conflict is handled as agreed. One editor silently erasing the other's approval fails.</td>
+<td>Database specialist reviews concurrency and migrations. Re-run overlapping writes and restore after the change.</td>
 </tr>
 <tr>
-<td>API. All consumers depend on stable, bounded and authorized contracts.</td>
-<td>A written description of the API (such as OpenAPI), checks against that agreement, sample responses and results for multi-page lists and retries.</td>
-<td>Pass: provider success followed by a lost response leaves one durable posting. Fail: retry creates another, or a list leaks another job.</td>
-<td>Review error meanings, paging order, access and version compatibility. Integration and security specialists for payment/identity boundaries.</td>
-<td>Critical for money/access before production, otherwise High. Replay the same request identity and inspect durable outcome.</td>
+<td>API. Can a second program fetch all the promised records?</td>
+<td>API contract and test around multi-page results, errors and permissions.</td>
+<td>All authorized IDs arrive once. The last page vanishes with a success response.</td>
+<td>Integration owner decides compatibility. High before new consumers. Replay through an actual supported consumer.</td>
 </tr>
 <tr>
-<td>Code quality. Changeability affects future errors and delivery cost.</td>
-<td>Rule-to-code map, diff history, type and lint output, complexity leads, tests and peer-change exercise.</td>
-<td>Pass: an engineer locates and updates the approved rule and verifies all consumers. Fail: three incompatible copies drive reports.</td>
-<td>Review hotspots, coupling and code clarity. Senior engineer evaluates boundaries and tradeoffs.</td>
-<td>High for repeated errors, Medium for maintainability alone. Repeat the representative change with an independent reviewer.</td>
+<td>Code quality. How hard is it to change one counting rule?</td>
+<td>Code review, planned locations of change, tests and history of repeated fixes.</td>
+<td>All callers follow a reviewed definition. Three hidden copies produce different counts after editing one.</td>
+<td>Experienced maintainer evaluates design. Medium or high with recurrence. Repeat a small change across consumers.</td>
 </tr>
 <tr>
-<td>Infrastructure. Credentials, release identity, network and configuration control data exposure and recovery.</td>
-<td>Deployment manifest, infrastructure diff, identity grants, secret references, service/network inventory and environment separation evidence.</td>
-<td>Pass: test identity cannot access production resources and a known artifact can be restored. Fail: preview deploy carries a production database credential.</td>
-<td>Inspect service roles and exceptions. Cloud security or platform engineer reviews trust boundaries.</td>
-<td>Critical before migration or production. Repeat a read-only policy evaluation, revoke exposed credential and inspect access history.</td>
+<td>Infrastructure. Is the practice environment truly isolated?</td>
+<td>Account, domain, credential and release inventory. Rehearsal with a test email recipient.</td>
+<td>Practice sends only to its test recipient. An actual customer message indicates exposure.</td>
+<td>Platform engineer inspects identity and routing. Critical where external effects exist. Rehearse with evidence from the receiver.</td>
 </tr>
 <tr>
-<td>Performance. Latency and contention can prevent staff completing work on time.</td>
-<td>Defined tasks, a recording of the browser's work, the wait experienced by the slowest part of the user group, the steps the database took, the mix of tasks, the errors and which resources filled up.</td>
-<td>Pass: agreed peak workload completes within the client-agreed objective with no lost writes. Fail: an export blocks time entry beyond the agreed window.</td>
-<td>Verify representative data, cold paths, devices, concurrency and sample sizes. Performance/DB specialist for sustained contention.</td>
-<td>High before broader deployment when business work stalls. Repeat identical workload, compare distributions and verify business totals.</td>
+<td>Performance. Can a user finish a large export during normal concurrent work?</td>
+<td>Representative workload, browser waterfall, query plan and response time distribution.</td>
+<td>An agreed time and completeness target is met. Another account's exports time out.</td>
+<td>Product owner sets the useful target. Engineer interprets bottlenecks. Compare the same workload after repair.</td>
 </tr>
 <tr>
-<td>Reliability and recovery. Restart, dependencies and backups determine whether service and data survive.</td>
-<td>Worker states, queue age, alert history, restore receipts, clocked recovery and file-level checks.</td>
-<td>Pass: old work resumes or is clearly recoverable, and restored records plus drawings meet agreed time/loss bounds. Fail: restore lacks attachments or silently reissues payments.</td>
-<td>Observe a recovery from clean access and reconcile afterward. Operations, database and finance reviewers for posting recovery.</td>
-<td>Critical before migration/production. Rehearse the same failure and check derived state plus external side effects.</td>
+<td>Reliability and recovery. Can a stopped import or lost file be recovered?</td>
+<td>Restart and restore rehearsals, monitoring times, stored IDs, attachment checks and backup dates.</td>
+<td>A restored file opens for the allowed role. One restored database row with a broken link fails.</td>
+<td>Operator and source owner confirm completeness. Critical for irreplaceable data. Repeat into an isolated space.</td>
 </tr>
 <tr>
-<td>Dependencies. Libraries and providers can introduce vulnerabilities, license exposure and abandonment.</td>
-<td>Versioned software bill of materials (SBOM), lockfiles, scanner advisories, license metadata, deployed artifact inventory.</td>
-<td>Pass: affected version and reachability decisions have owners and the fixed version is in the deployed artifact. Fail: unsupported public-facing component has no mitigation or owner.</td>
-<td>Triage exposure and provenance manually. Security specialist evaluates material risk. Counsel evaluates license obligations.</td>
-<td>Critical for exposed material risk, High for unsupported critical dependency. Rebuild from lockfile and inspect released inventory.</td>
+<td>Dependencies. What third-party software and services does the release rely on?</td>
+<td>Inventory of exact versions, security advisory, licenses, account owners and update history.</td>
+<td>Each important component has a supported route and owner. A necessary abandoned service has none.</td>
+<td>Engineer reviews impact. Counsel reviews license or contractual obligations. Update and rerun the real workflow.</td>
 </tr>
 <tr>
-<td>Documentation. A successor needs accurate instructions and business definitions.</td>
-<td>Current diagrams, step-by-step operating instructions (a runbook), a list defining the data fields, a description of interfaces and a record of an independent setup or handover.</td>
-<td>Pass: another operator restores a sandbox, locates the owner and distinguishes actuals from projections. Fail: credentials or essential steps live only in the founder's account.</td>
-<td>Observe the successor using only approved handover material. Domain owner reviews meaning.</td>
-<td>High before handover, Critical if recovery is blocked. Have a fresh reader repeat the task on the current version.</td>
+<td>Documentation. Could someone else take over?</td>
+<td>Ask someone new to follow the guide, reproduce a sample result and complete a handover task.</td>
+<td>Independent completion. Repeated calls to the original developer reveal missing instructions.</td>
+<td>Staff judge usability. High when there is no second operator. Rerun with the revised instructions.</td>
 </tr>
 <tr>
-<td>Data integrity. Completeness and lineage can fail despite valid rows.</td>
-<td>Import manifest, source and destination IDs, rejects, independent totals by period/currency and field-level diffs.</td>
-<td>Pass: every source row maps or has a reason and approved disposition. Fail: equal totals conceal a missing $500 receipt and extra $500 receipt.</td>
-<td>Review ID collisions, null meaning and legacy exceptions. Data owner and finance approver resolve differences.</td>
-<td>Critical before migration. Repeat dry import and reconcile IDs both ways, then review absences independently.</td>
+<td>Data integrity. Did records survive a move with the right identities and meanings?</td>
+<td>Two exports matched by stable ID, group counts, source dates, exceptions and an independently prepared known answer.</td>
+<td>A and B arrive exactly once. A second B replacing A fails at the same grand total.</td>
+<td>Business owner settles ambiguous identity. Critical before migration. Reconcile records and totals after repair.</td>
 </tr>
 <tr>
-<td>Accessibility. Staff must complete work with keyboard, assistive technology and zoom.</td>
-<td>Chosen WCAG criteria, automated checks, keyboard journey, screen reader findings and documented device/browser scope.</td>
-<td>Pass: sampled user submits time, perceives errors, corrects them and receives confirmation. Fail: dialog traps focus or validation feedback is silent.</td>
-<td>Manual assistive-technology testing is essential. Involve users and an accessibility specialist for a conformance assessment.</td>
-<td>High before broader deployment for blocked work, potentially Critical on contractual grounds. Repeat entire task and check adjacent flows.</td>
+<td>Accessibility. Can someone complete an approval with a keyboard and assistive technology?</td>
+<td>Keyboard walkthrough, focus order, zoom and screen-reader evidence alongside a scanner report.</td>
+<td>A reviewer can reach and confirm the correct item. A hidden error or unreachable control fails.</td>
+<td>Accessibility specialist assesses representative users and scope. Repeat complete journeys after changes.</td>
 </tr>
 <tr>
-<td>Financial calculations. Incorrect costs, revenue, receivables or cash can change management decisions.</td>
-<td>Approved formula/version, independently authored fixtures, dated accounting export, correction history and parallel-run ledger.</td>
-<td>Pass: rows and subtotals reconcile on the accountant's stated basis within approved rules. Fail: issuing an invoice increases the cash balance before payment.</td>
-<td>Trace selected transactions to original documents. Accountant approves financial meaning. The engineer checks repeatability.</td>
-<td>Critical before migration/production use. Replay closed period and reversal, tie to source and obtain dated owner disposition.</td>
+<td>Financial accuracy. Does the app count the same payment twice?</td>
+<td>Independent receipts with IDs, signed rule, typed amount, currency, rounding rule and allocation.</td>
+<td>One $70 payment notice delivered twice credits $70. Crediting $140 fails.</td>
+<td>Financial professional validates accounting treatment. Critical before posting or migration. Reconcile the original and adjacent cases.</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="worked-finding-and-follow-up">Worked finding and follow-up</h2>
-<p><strong>Observation.</strong> In a hypothetical pilot, project A's opening receivable is $2,000. A $700 applied payment is delivered twice. The app shows $600 due. The accountant's independent expectation is $1,300. The error understates receivables by $700. <strong>Evidence</strong> includes the two notification identities, one provider payment ID, local posting IDs, scoped export and formula version. <strong>Assessment</strong> is Critical before relying on balances. The engineer traces duplicate application across retries. The accountant decides how to correct the posted copy. <strong>Closure</strong> repeats duplicate, out-of-order, late and legitimate same-amount different-payment cases, verifies balances and logs, and reconciles affected historical periods. <strong>Residual uncertainty</strong> may remain for previously imported payments without external IDs. The example applies provider retry and independent-oracle principles. <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/learn-basic-field-definitions.html" rel="external">QuickBooks request and entity identifiers</a> · <a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">QuickBooks webhook best practices</a> · <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></p>
-<h2 id="competing-approaches-tools-and-future-applicability">Competing approaches, tools and future applicability</h2>
-<p>A standards-first review catches broad omissions and scales to multiple clients. A scenario-first review reveals interacting defects with fewer artifacts. A scanner-first inventory is inexpensive to repeat but poorly equipped to evaluate business semantics. For the firm, use scenarios for depth, the matrix for coverage and selected scanners for measurable leads. For a future public or multi-tenant platform, add external specialist review and a larger permissions and isolation sample. Retain signed evidence and dispositions with an access policy. <strong>Confidence is high</strong> in triangulating evidence and <strong>medium</strong> in these provisional priorities until the application and contracts exist. Read further in ATAM, NIST assessment methods and the AQuA Book. <a href="https://sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">ATAM method for architecture evaluation</a> · <a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" rel="external">Assessing security and privacy controls</a> · <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></p>
-<h2 id="unresolved-questions">Unresolved questions</h2>
-<p>What release, environment and integrations are actually in scope? What client obligations govern access, availability, accessibility and financial assurance? Which evidence can leave the client environment? Who may accept each residual risk, and which risks require the insurer, accountant, counsel or independent security engineer?</p>
+<a class="legacy-section" id="worked-finding-and-follow-up"></a><h2 id="how-to-hand-someone-an-actionable-finding">How to hand someone an actionable finding</h2>
+<p>Record the promised outcome, environment and version, exact safe reproduction, expected and actual results, consequence, owner and retest. For the export, write “article A is missing, article B appears twice, and the file has two rows” and attach the two lists. After the repair, add a fourth article from another client. Verify A and B arrive exactly once, the draft stays out and the other client's article stays private. This both checks the repair and guards a nearby boundary.</p>
+<p>A broad inventory helps you discover entire areas nobody owns. A scenario audit uncovers defects spanning several areas. Automated scanners can repeat particular checks cheaply. Human specialists are particularly valuable for security boundaries, accounting judgments, accessibility and irreversible data moves. A client must choose the scope, risk tolerance, permission to gather evidence and who may accept unresolved risks. <a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework</a> <a href="https://www.w3.org/WAI/test-evaluate/preliminary/" rel="external">Easy checks for web accessibility</a> <a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">QuickBooks webhook best practices</a></p>
+<p><strong>Further reading and open questions.</strong> Start with the framework that matches the decision and one real failure case, then widen the review. Before a migration, prioritize identity, permissions, independent reconciliation and recovery. Before broader rollout, repeat at meaningful scale with another operator. Confidence is high that tracing a known case finds specific defects. A clean sample alone cannot establish the quality of an entire app.</p>
+<h2 id="if-you-have-two-numbers-in-front-of-you">If you have two numbers in front of you</h2>
+<p>Start with two exports for the same report, client and dates. Match each row on a label both exports share, such as an office and day. A list missing June 30 can explain a difference immediately. Whole lists can also disagree even when their totals match. Excel's Power Query can line up the two lists and keep the unmatched rows. <a href="https://learn.microsoft.com/en-us/power-query/merge-queries-full-outer" rel="external">Match both lists in Power Query</a></p>
+<p>If a download contains 137 and a page says 140, Chrome's Network panel lets you see the reply the page received. Finding 140 in the relevant field tells you to look earlier in the calculation. Receiving 137 and displaying 140 gives you a reason to inspect how the screen picked or calculated its number. Once you know the right answer, ask for a browser test that opens both views and checks the number a person actually sees. <a href="https://developer.chrome.com/docs/devtools/network/" rel="external">Chrome's Network tutorial</a> · <a href="https://playwright.dev/docs/test-assertions" rel="external">Checking visible results in Playwright</a> · <a href="https://playwright.dev/docs/trace-viewer" rel="external">Reading a recorded browser test</a></p>
 <h2 id="sources">Sources</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -257,5 +225,5 @@
 <td>Notifications may be missed and arrive out of order. Advice applies to supported QuickBooks Online entities.</td>
 </tr>
 </tbody>
-</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="17-engineering-tooling.html">Engineering tooling</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
-<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="17-engineering-tooling.html">Which tool would help me answer this question?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

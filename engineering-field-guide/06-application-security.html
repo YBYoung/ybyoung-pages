@@ -1,162 +1,120 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Application security | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/guide.js"></script></head>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="noindex, nofollow" name="robots"/><meta content="#143e38" name="theme-color"/><title>Who can see another client’s report? | BetterQueries</title><link href="assets/guide.css" rel="stylesheet"/><script defer="" src="assets/guide.js"></script></head>
 <body class=""><a class="skip" href="#main">Skip to content</a>
-<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
-<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 06 of 25</p><h1>Application security</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#executive-summary">Executive summary</a><a href="#foundational-concepts-and-business-consequences">Foundational concepts and business consequences</a><a href="#identity-sessions-and-competing-authorization-designs">Identity, sessions and competing authorization designs</a><a href="#failure-modes-and-defensive-evidence">Failure modes and defensive evidence</a><a href="#infrastructure-privacy-and-operations">Infrastructure, privacy and operations</a><a href="#a-short-access-exercise">A short access exercise</a><a href="#threat-modeling-tools-and-audit-verification">Threat modeling, tools and audit verification</a><a href="#firm-future-projects-and-further-reading">The firm, future projects and further reading</a><a href="#unresolved-questions">Unresolved questions</a><a href="#sources">Sources</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#executive-summary">Executive summary</a><a href="#foundational-concepts-and-business-consequences">Foundational concepts and business consequences</a><a href="#identity-sessions-and-competing-authorization-designs">Identity, sessions and competing authorization designs</a><a href="#failure-modes-and-defensive-evidence">Failure modes and defensive evidence</a><a href="#infrastructure-privacy-and-operations">Infrastructure, privacy and operations</a><a href="#a-short-access-exercise">A short access exercise</a><a href="#threat-modeling-tools-and-audit-verification">Threat modeling, tools and audit verification</a><a href="#firm-future-projects-and-further-reading">The firm, future projects and further reading</a><a href="#unresolved-questions">Unresolved questions</a><a href="#sources">Sources</a></nav></details><article class="prose">
-<p>A badge gets an architect through the front door. A locked drawing cabinet limits which project files they can see once inside. Logging in works like the badge. The application still needs a decision at each cabinet, including the digital equivalents of a photocopier and a mailroom. A spreadsheet export or an emailed drawing can expose the very information a screen protected.</p>
-<p>An <strong>API</strong> is a way for one program to ask another for data or an action. The screen uses it, and other software can too. A <strong>fixture</strong> is a made-up record or account prepared for testing. A <strong>background job</strong> runs a task such as exporting a report after the person who requested it leaves the screen. The examples below use fictional accounts and records.</p>
-<h2 id="executive-summary">Executive summary</h2>
-<p>Start with a confidential project. Give two synthetic employees the same job title and assign only one to it. Ask to see which project fields, attachments, searches, exports and background reports each identity receives. Repeat after the first employee leaves. A hidden button proves very little about the data returned to a user. Evidence should include the API decision and the absence of protected data or side effects. <strong>Critical before importing client data or enabling real users.</strong> High confidence in server-enforced authorization and least privilege. The firm must define the actual permissions. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> · <a href="https://api-security.owasp.org/editions/2023/en/0x11-t10/" rel="external">API Security Top 10</a></p>
-<h2 id="foundational-concepts-and-business-consequences">Foundational concepts and business consequences</h2>
-<p><strong>Authentication</strong> establishes who is acting. <strong>Authorization</strong> decides whether that actor may perform an action on this record, field and business state. A <strong>trust boundary</strong> is a point where authority or data handling changes, such as the crossing from a browser to an API or from a worker to a payment provider. A leaked employee rate is a confidentiality failure. A secretly changed invoice is an integrity failure. Inability to reach drawings on a deadline is an availability failure. The Open Worldwide Application Security Project (OWASP) publishes the Top 10, a guide to risk categories. Its Application Security Verification Standard (ASVS) provides numbered requirements that can be mapped to evidence. Record the selected ASVS version and individual requirement identifiers in a future assessment. Coverage and impact determine depth. <a href="https://top10.owasp.org/2025/" rel="external">Top 10 web application risks</a> · <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a></p>
-<h2 id="identity-sessions-and-competing-authorization-designs">Identity, sessions and competing authorization designs</h2>
-<p><strong>Single sign-on (SSO)</strong> delegates login to an identity provider. If the firm already manages staff there, SSO can consolidate onboarding, multi-factor authentication (MFA) and offboarding. It shares the provider's availability and creates an obligation to map the correct organization and roles. App-managed accounts offer independence and create password, recovery, revocation and monitoring responsibilities. MFA combines distinct factors. Phishing-resistant authenticators such as supported public-key authenticators bind the authentication to the intended service. Recovery and emergency administration need comparable protection and accountable owners. If passwords are held locally, use a maintained, salted adaptive password-hashing implementation, with reviewed work factors and migration of old hashes. Avoid credential disclosure in logs or recovery messages. <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="external">Digital identity guidelines for authentication</a> · <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a></p>
-<p>A <strong>session</strong> lets later requests use the established identity. Decide lifetime, idle expiry, token storage, secure cookie settings, rotation and revocation. Recheck authorization after a job change, loss of a device, password reset or disabled account. Test whether existing browsers, refresh tokens, queued exports and previously issued file links expire within the policy window. Short-lived self-contained tokens reduce lookups but may keep stale rights until expiry. Server-managed sessions ease immediate revocation and introduce state. High confidence in lifecycle verification, context-dependent choice of token/session mechanism. <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="external">Digital identity guidelines for authentication</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a></p>
+<header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 06 of 25</p><h1>Who can see another client’s report?</h1></div></div>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#two-clients-two-report-links">Two clients, two report links</a><a href="#write-the-permission-rules-in-ordinary-language">Write the permission rules in ordinary language</a><a href="#from-sign-in-to-offboarding">From sign-in to offboarding</a><a href="#security-terms-translated-into-business-problems">Security terms translated into business problems</a><a href="#where-the-data-goes-after-the-browser">Where the data goes after the browser</a><a href="#which-review-can-answer-which-question">Which review can answer which question?</a><a href="#sources">Sources</a></nav><a class="aside-end" href="23-engineering-glossary.html">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#two-clients-two-report-links">Two clients, two report links</a><a href="#write-the-permission-rules-in-ordinary-language">Write the permission rules in ordinary language</a><a href="#from-sign-in-to-offboarding">From sign-in to offboarding</a><a href="#security-terms-translated-into-business-problems">Security terms translated into business problems</a><a href="#where-the-data-goes-after-the-browser">Where the data goes after the browser</a><a href="#which-review-can-answer-which-question">Which review can answer which question?</a><a href="#sources">Sources</a></nav></details><article class="prose">
+<a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="identity-sessions-and-competing-authorization-designs"></a><a class="legacy-section" id="failure-modes-and-defensive-evidence"></a><a class="legacy-section" id="infrastructure-privacy-and-operations"></a><a class="legacy-section" id="a-short-access-exercise"></a><a class="legacy-section" id="threat-modeling-tools-and-audit-verification"></a><a class="legacy-section" id="firm-future-projects-and-further-reading"></a><a class="legacy-section" id="unresolved-questions"></a><h2 id="two-clients-two-report-links">Two clients, two report links</h2>
+<p>Make up two clients, Elm and Ash. Give each a report with a distinctive made-up campaign name. An Elm account should be able to see Elm’s report. What about search suggestions, an export emailed later, an advertising spend figure in a tooltip, or a file link that survives the end of the contract? Many apps have more doors into a record than the navigation menu suggests.</p>
+<p>Start an access review by drawing those ordinary routes. <strong>Authentication</strong> answers “who signed in?” <strong>Authorization</strong> answers “may this person do this with this particular record now?” An employee moving off Elm’s account can remain a perfectly legitimate employee and immediately lose access to Elm. Define what happens to open tabs, pending exports and previously issued links. A file somebody downloaded yesterday is already an independent copy. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> <a href="https://api-security.owasp.org/editions/2023/en/0x11-t10/" rel="external">API Security Top 10</a> <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="external">Digital identity guidelines for authentication</a></p>
+<h2 id="write-the-permission-rules-in-ordinary-language">Write the permission rules in ordinary language</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Candidate permission</th>
-<th>Evidence of allowed action</th>
-<th>Evidence of denied or constrained action</th>
+<th>Person in a fictional agency</th>
+<th>A legitimate job</th>
+<th>A useful boundary</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Employee assigned to project A</td>
-<td>Read A's permitted documents and submit own time to an open period</td>
-<td>Project B's list, search, attachment and export contain no unauthorized record or metadata. Payroll rates stay excluded.</td>
+<td>Editor assigned to Elm</td>
+<td>Update an assigned draft</td>
+<td>Read their own assignment without seeing Ash’s content or employee pay rates.</td>
 </tr>
 <tr>
-<td>Project manager of A</td>
-<td>Edit the approved budget fields while the project is editable</td>
-<td>Assignment to another project and a closed period are independent constraints. Check no change to actual costs or payment status.</td>
+<td>Account lead for Elm</td>
+<td>Approve a calendar or amend a future campaign budget</td>
+<td>Keep approval within assigned clients and open periods.</td>
 </tr>
 <tr>
-<td>Accountant</td>
-<td>Reconcile, credit or post according to the approved financial workflow</td>
-<td>Record maker/checker separation if the firm requires two people for a payment or correction.</td>
+<td>Bookkeeper</td>
+<td>Reconcile invoices, credits and payments</td>
+<td>Decide who can initiate a correction and who can approve it.</td>
 </tr>
 <tr>
-<td>Executive</td>
-<td>Read firm-wide, appropriately detailed financial summaries</td>
-<td>Executive visibility alone confers no administrator or money-movement permission.</td>
+<td>Owner or executive</td>
+<td>Review margin across clients</td>
+<td>Reading a summary and changing bank details are separate permissions.</td>
 </tr>
 <tr>
-<td>Support administrator or integration worker</td>
-<td>Use time-limited support access or narrowly scoped system credentials</td>
-<td>Offboarded support, a reused export link or a reporting worker cannot initiate a transfer. Privileged use leaves an attributable audit event.</td>
+<td>Support person or integration worker</td>
+<td>Temporarily resolve a named support problem or fetch a defined data set</td>
+<td>Use narrowly scoped access that expires. Record who authorized it and how to revoke it.</td>
 </tr>
 </tbody>
 </table></div>
-<p>These are illustrative rules for the client to validate. <strong>Role-based access control (RBAC)</strong> maps job roles to common permissions. <strong>Attribute-based access control (ABAC)</strong> adds facts such as employment status, assignment, sensitivity and period state. Roles are easier to explain initially. Conditions reduce role proliferation but can conflict or fail on missing data. Model the combination in one policy vocabulary, default to denial where authority is absent and check every path. Browser controls guide work. API and backend services enforce object, action and field scope, including batch operations. A database's row policies can narrow damage from a missed filter. For example, PostgreSQL owners and roles with bypass privileges ordinarily bypass row security. Verify the actual runtime/service roles and pooled request context. Database row policies alone do not express every business transition or restrict an already issued file URL. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> · <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" rel="external">Row security policies</a> · <a href="https://api-security.owasp.org/editions/2023/en/0x11-t10/" rel="external">API Security Top 10</a></p>
-<h2 id="failure-modes-and-defensive-evidence">Failure modes and defensive evidence</h2>
-<p><strong>SQL</strong> is a language for asking a database to read or change records. An <strong>injection</strong> flaw lets supplied text interfere with intended instructions. Three verbs help in reading this table. <strong>Validate</strong> means check that an input meets the rules. <strong>Encode</strong> means represent user-supplied text so the browser displays it as text. <strong>Authorize</strong> means verify that the particular person may do the particular thing. A project named O'Brien is valid ordinary text. A database can receive that name as a separate <strong>parameter</strong>, keeping it distinct from the instructions used to search. <strong>Outbound network traffic</strong>, also called egress, means connections the app opens to other systems. A <strong>webhook</strong> is a message that another service sends automatically when something changes.</p>
+<p>A <strong>role</strong> bundles common duties. A role-based system is easy to explain while people do similar jobs. Attribute-based checks add facts such as assigned client, record status and engagement dates. Combining them often keeps the policy readable. <strong>Least privilege</strong> means granting the access required to do the job. <strong>Privilege escalation</strong> means gaining authority beyond that grant. Have the interface explain restrictions, the API enforce them, and file delivery, workers and exports enforce the same decision. Database row policies can add a layer of protection. Consider the roles that can bypass those policies and the identity a pooled database connection actually carries. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" rel="external">Row security policies</a></p>
+<p>An appropriate demonstration uses fictional staff, two distinct clients and an approved test environment. Ask a developer to show the allowed result and the denied result from the service itself, alongside the absence of protected records or side effects. For an export, verify both the decision to create it and who can retrieve it. Repeat after removing an assignment and after disabling an account. This exercise applies to coauthors in a CMS, suppliers in a store or employees in a payroll system. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> <a href="https://api-security.owasp.org/editions/2023/en/0x11-t10/" rel="external">API Security Top 10</a></p>
+<h2 id="from-sign-in-to-offboarding">From sign-in to offboarding</h2>
+<p><strong>Single sign-on</strong> lets the app use an existing identity provider. This can simplify hiring, departures and multi-factor authentication, while making the provider and staff-to-account mapping important dependencies. Local accounts give the app operator responsibility for passwords, recovery and disabling access. <strong>Multi-factor authentication</strong> uses distinct kinds of evidence. For high-value accounts, ask which supported authenticators resist phishing and how a lost device is handled. If an app manages passwords, a maintained salted password-hashing system verifies a password without keeping the original text. Discuss its work factor and how older records will be upgraded with a specialist. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="external">Digital identity guidelines for authentication</a></p>
+<p>A <strong>session</strong> lets the app remember an established identity between requests. A centrally tracked session can be revoked promptly. A self-contained credential may stay usable until expiry unless the design provides a revocation mechanism. Test the approved cutoff in existing browsers and background processes. Review recovery, emergency administrator access, changes of role, secure cookie settings and accounts belonging to vendors or former staff. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="external">Digital identity guidelines for authentication</a></p>
+<a class="legacy-section" id="foundational-concepts-and-business-consequences"></a><h2 id="security-terms-translated-into-business-problems">Security terms translated into business problems</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Risk and business example</th>
-<th>Preventive control to inspect</th>
-<th>Evidence from an isolated fixture or configuration</th>
+<th>What an engineer may call it</th>
+<th>What the business experiences</th>
+<th>Defensive evidence to request</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>SQL injection in a project search</td>
-<td>Bound parameters for values and allowlisted sort fields or query structure</td>
-<td>Code review on every search path and data-access contract tests with ordinary punctuation in names.</td>
+<td>SQL injection</td>
+<td>Search input changes the meaning of a database instruction.</td>
+<td>Confirm user values and database instructions are kept separate and the database credential has limited permissions.</td>
 </tr>
 <tr>
-<td>Cross-site scripting (XSS) in imported comments</td>
-<td>Context-sensitive output encoding, safe templates and reviewed sanitization for rich text</td>
-<td>Check data remains inert through editing, preview, PDF and shared presentation paths.</td>
+<td>Cross-site scripting, or XSS</td>
+<td>Imported titles or comments are interpreted as instructions by someone’s browser.</td>
+<td>Review how untrusted text is encoded for each display context and how rich text is cleaned.</td>
 </tr>
 <tr>
-<td>Cross-site request forgery (CSRF) in a cookie-authenticated budget edit</td>
-<td>Framework CSRF protections, origin validation where applicable and appropriate cookie settings</td>
-<td>Authenticated state-changing request lacking required origin/token evidence is rejected with no mutation.</td>
+<td>Cross-site request forgery, or CSRF</td>
+<td>A signed-in person’s browser is induced to submit an unintended change.</td>
+<td>The identity and request protections for state-changing actions have been reviewed together.</td>
 </tr>
 <tr>
-<td>Broken access control or insecure direct object reference (IDOR) in exports</td>
-<td>Project-scoped queries, object and field checks and scoped download authorization</td>
-<td>Two fixture identities above get only authorized rows and columns through the normal service interface.</td>
+<td>Broken access control, including direct object references or IDOR</td>
+<td>A valid user receives someone else’s record through a report, attachment, API or export.</td>
+<td>A permission matrix covers object, field and action. Approved test evidence includes denied access and resulting business state.</td>
 </tr>
 <tr>
-<td>Server-side request forgery (SSRF) in document previews</td>
-<td>Limit expected origins and destinations, enforce network egress policy, validate redirect destinations</td>
-<td>Verify network rules and use controlled test doubles to show disallowed destinations are never contacted.</td>
+<td>Server-side request forgery, or SSRF</td>
+<td>A preview or URL-fetching feature asks the server to contact an unintended destination.</td>
+<td>Review permitted destinations, redirect handling and network restrictions, particularly for a crawler or screenshot service.</td>
 </tr>
 <tr>
-<td>Untrusted uploads or archives</td>
-<td>Size/type allowlist, independent file checks, generated storage keys, private object storage, safe download, quarantine and scanning suited to accepted types</td>
-<td>Inspect storage policy and verify wrong type, oversized or pending files remain inaccessible. An antivirus success does not prove a drawing safe.</td>
+<td>Untrusted uploads</td>
+<td>An attachment is served as active content, consumes excessive resources or becomes available to another client.</td>
+<td>Limit type, size and processing. Isolate storage and processing, scan as appropriate and authorize downloads.</td>
 </tr>
 <tr>
-<td>Authentication and business logic faults</td>
-<td>Recovery checks, bounded attempts, state transitions, single-use approvals, transaction identity</td>
-<td>Disabled employee, expired approval and repeated financial request have documented outcomes and no duplicate posting.</td>
+<td>Business-logic, identity and API faults</td>
+<td>Someone approves their own restricted payment or retains an assignment after leaving. A bulk API can expose more than the screen.</td>
+<td>Review workflow transitions, ownership on each operation, recovery and the effect of queues or repeated actions.</td>
 </tr>
 <tr>
-<td>API and dependency vulnerabilities</td>
-<td>Endpoint and dependency inventories, least-privileged credentials, scoped response schemas, quotas, signed webhook verification, version/patch tracking</td>
-<td>Compare generated routes to inventory and resolve known affected versions with evidence of actual deployed replacement.</td>
+<td>Vulnerable dependency</td>
+<td>Third-party code built into the release contains a known weakness.</td>
+<td>Show deployed versions, advisories, which paths use them and the process for replacing them.</td>
 </tr>
 </tbody>
 </table></div>
-<p>The threat categories and upload guidance come from OWASP. The examples and fixture checks are project-specific applications. High confidence in layered controls. Their completeness depends on the actual paths, data classes and deployment. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> · <a href="https://top10.owasp.org/2025/" rel="external">Top 10 web application risks</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html" rel="external">File upload cheat sheet</a> · <a href="https://api-security.owasp.org/editions/2023/en/0x11-t10/" rel="external">API Security Top 10</a></p>
-<p><strong>Observed incident.</strong> In its Chegg complaint the US Federal Trade Commission alleged that a former contractor used a broadly privileged storage credential and that shared credentials weakened access protection. The regulator subsequently finalized an order. The question for the firm is whether offboarding invalidates each route to a confidential drawing, including service and storage access outside the application. Have the identity administrator trace one synthetic departure across those boundaries. <a href="https://www.ftc.gov/legal-library/browse/cases-proceedings/chegg" rel="external">FTC complaint and order in Chegg</a></p>
-<h2 id="infrastructure-privacy-and-operations">Infrastructure, privacy and operations</h2>
-<p><strong>HTTPS</strong> is the protected version of a web connection. It uses <strong>TLS</strong>, which protects information moving between identified endpoints. <strong>Encryption at rest</strong> protects stored copies using keys. A <strong>credential</strong> is proof a person or program may sign in, such as a password or a short-lived service token. A <strong>grant</strong> is the permission it receives. <strong>Rotation</strong> replaces a credential and retires the old one. Keeping a stolen credential valid after issuing a replacement leaves an access route open.</p>
-<p>Inspect certificate and TLS configuration for browser, service and integration links. Verify encryption at rest for the database, document objects, exports and backups separately. Record who can obtain the decryption keys and recover them after an incident. Distinguish network limits (who can connect) from identity and database grants (what a connected process can read). Use separate production and test credentials, service roles, hosts and storage. Restrict inbound traffic to required services and bound outbound destinations. Configuration files and environment variables deliver settings. A secrets manager can additionally control access, audit retrieval, rotate values and invalidate old credentials. A copied environment, crash report, preview build or test log can expose a secret regardless of its original store. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="external">Secrets management cheat sheet</a></p>
-<p>Prepare a data inventory and retention schedule, including backups, support exports and logs. Limit log content to identifiers, decisions, event time and correlation information needed for investigation. Restrict log readers and protect records from alteration by the actor being audited. Exercise rotation, patch deployment, emergency access and retention expiry. Secure deletion of media depends on its properties and the provider's actual procedures. Deleting a database row leaves outstanding copies to manage. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="external">Secrets management cheat sheet</a> · <a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final" rel="external">Guidelines for media sanitization</a> · <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a></p>
-<h2 id="a-short-access-exercise">A short access exercise</h2>
-<p><strong>Try it on paper.</strong> An employee leaves the River Studio project at noon and stays employed by the firm. At 12:10 their old project tab is still open. The agreed rule says access to live project data ends immediately upon removal. Should they be able to refresh a drawing, start a new export, or retrieve a fresh copy from an earlier export link?</p>
-<p><strong>Answer.</strong> Under that rule, all three requests should be denied. The employee may still sign in and use their other projects. A PDF they downloaded before noon is a separate copy, so remote access controls alone cannot recall it. If a link remains usable for an hour, the design and the agreed rule disagree.</p>
-<p><strong>Ask to see</strong> the removal time, the three checks from a fictional account and the resulting file and export activity. The useful evidence is the absence of a new disclosure after noon. A screenshot of a missing menu item covers only the menu.</p>
-<h2 id="threat-modeling-tools-and-audit-verification">Threat modeling, tools and audit verification</h2>
-<p>Inventory entry points and trust boundaries, classify assets, and draw the path from staff browser to API, document store, accounting provider and recovery operator. STRIDE prompts six questions about impersonation, alteration, disputed actions, disclosure, loss of service and elevated privileges. Record the consequence, control owner and evidence for each material threat. A risk review for the firm should add business abuse such as changing an approved rate or silently relabeling a draft as paid. <a href="https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats" rel="external">STRIDE threats</a> · <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a></p>
-<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th>Method</th>
-<th>Evidence it can produce</th>
-<th>Where human review matters</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Static application security testing (SAST)</td>
-<td>Pattern or data-flow findings in source, with rule and revision.</td>
-<td>An engineer confirms reachability, business impact and false positives.</td>
-</tr>
-<tr>
-<td>Dynamic application security testing (DAST)</td>
-<td>Runtime behavior in a specifically authorized test environment.</td>
-<td>Coverage depends on authentication, paths exercised and application state. Screens, jobs and documents may be missed.</td>
-</tr>
-<tr>
-<td>Software composition analysis (SCA), dependency and vulnerability scanning</td>
-<td>Component versions, advisory matches, affected deployed artifact.</td>
-<td>Known vulnerabilities and advisory matches differ from actual exposure.</td>
-</tr>
-<tr>
-<td>Secret scanning</td>
-<td>Suspected credentials in changed files and history.</td>
-<td>A reviewer checks validity using authorized account records and coordinates revocation.</td>
-</tr>
-<tr>
-<td>Security regression and independent penetration review</td>
-<td>Repeatable allow/deny evidence, specialist findings and retest disposition.</td>
-<td>A qualified security engineer reviews privilege transitions, data flows, identity setup, cryptography and complex payment or tenant boundaries under a written scope.</td>
-</tr>
-</tbody>
-</table></div>
-<p>NIST recommends complementary development verification methods. Illustrative tool families appear in <a href="17-engineering-tooling.html">Engineering tooling</a>. For acceptance, ask a different reviewer to check the exact deployed role configuration, repeat the representative permission matrix with synthetic accounts and review the signed-off residual risks. Require evidence for both denied reads and immediate or deferred effects of denied writes. Absence of scanner findings cannot establish security. <a href="https://csrc.nist.gov/pubs/ir/8397/final" rel="external">Guidelines on developer verification</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a></p>
-<h2 id="firm-future-projects-and-further-reading">The firm, future projects and further reading</h2>
-<p>A first the firm review could focus on one drawing, one employee rate and one invoice through list, API, notification, search, export and restore. Future BetterQueries projects can reuse the asset-to-evidence structure. Outsourced or multi-client platforms warrant a fresh isolation review. Read the ASVS requirements alongside a threat diagram and the authorization guidance. A specialist should review identity integration, external exposure and payment design before production, and investigate any material incident. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> · <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="external">Digital identity guidelines for authentication</a></p>
-<h2 id="unresolved-questions">Unresolved questions</h2>
-<p>Which roles, contractors and subsidiaries exist? Does the firm have an identity provider and documented departure procedure? Can staff see other employees' loaded cost rates? What external file links are permitted, for how long, and who can revoke them? Who monitors privileged actions and approves emergency access? Which payment and insurance obligations change the review scope?</p>
-<p>A <strong>software supply chain</strong> includes the outside code, build tools, providers and release process used to deliver an application. Imagine checking a construction specification and then discovering a different material was delivered. A list of approved packages is the specification. The installed versions in the release are the delivery. Ask to see how a new dependency was approved, how the delivered version was identified, and who can replace it when a serious defect is reported. <a href="18-ai-assisted-engineering.html">Agent and dependency controls</a> · <a href="16-professional-software-auditing.html">Dependency audit</a></p>
+<p>OWASP’s <strong>Top 10</strong> is a map of common risks. Its <strong>Application Security Verification Standard</strong>, or ASVS, offers specific requirements to link to review evidence. Pick the version and requirements relevant to the app. A vendor saying “we follow OWASP” leaves open which behaviors anyone checked. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> <a href="https://api-security.owasp.org/editions/2023/en/0x11-t10/" rel="external">API Security Top 10</a> <a href="https://top10.owasp.org/2025/" rel="external">Top 10 web application risks</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html" rel="external">File upload cheat sheet</a></p>
+<h2 id="where-the-data-goes-after-the-browser">Where the data goes after the browser</h2>
+<p>Trace one item of unreleased campaign copy through the network, database, attachment store, logs, backups and third-party services. HTTPS uses TLS to protect traffic in transit. Encryption at rest protects stored media, with access to the keys still consequential. Keep production separate from development, limit network routes and grant database credentials only their necessary permissions. A firewall restricts connections. It cannot determine which client an authorized employee should see. Store secrets in a controlled system, rotate them and discuss how the running process receives them. An environment variable alone establishes neither access control nor revocation. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="external">Secrets management cheat sheet</a></p>
+<p>Plan patching and inventory the <strong>software supply chain</strong>, the outside packages, build tools and services used to ship the app. Limit sensitive detail in logs while keeping an accountable record of privileged changes. Decide data retention, secure deletion, encrypted backups, key recovery and what happens to old copies after a deletion request. Review applicable contracts with qualified people. The FTC’s Chegg case provides a documented example of credential and data-handling failures. It cannot predict a particular app’s risk. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="external">Secrets management cheat sheet</a> <a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final" rel="external">Guidelines for media sanitization</a> <a href="https://csrc.nist.gov/pubs/ir/8397/final" rel="external">Guidelines on developer verification</a> <a href="https://www.ftc.gov/legal-library/browse/cases-proceedings/chegg" rel="external">FTC complaint and order in Chegg</a></p>
+<h2 id="which-review-can-answer-which-question">Which review can answer which question?</h2>
+<p><strong>Threat modeling</strong> walks through what you are protecting, who can reach it and where control changes hands. Those handoffs are <strong>trust boundaries</strong>. <strong>STRIDE</strong> prompts questions about impersonation, tampering, disputed actions, disclosure, loss of service and excessive privileges. For a crawler, add the shared export and imported URL list. For an invoicing app, add changing a payee and correcting an issued invoice. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats" rel="external">STRIDE threats</a></p>
+<ul>
+<li><strong>Static testing (SAST)</strong> examines source code. <strong>Dynamic testing (DAST)</strong> observes a running system in a specifically authorized environment. Neither discovers every business rule or tells you what a former employee should still see. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://csrc.nist.gov/pubs/ir/8397/final" rel="external">Guidelines on developer verification</a></li>
+<li><strong>Software composition analysis (SCA)</strong> matches installed components against known advisories. Vulnerability and secret scanners highlight leads in deployed systems, packages or source history. A human confirms impact, owners, patching and credential rotation. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="external">Secrets management cheat sheet</a> <a href="https://csrc.nist.gov/pubs/ir/8397/final" rel="external">Guidelines on developer verification</a></li>
+<li>A <strong>regression test</strong> repeats a known allow/deny case after changes. A scoped independent <strong>penetration review</strong> brings experienced human judgment to high-risk authentication, tenancy, payment and administrative boundaries. Ask who reviewed the design, what fell outside the review and which findings were retested. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://csrc.nist.gov/pubs/ir/8397/final" rel="external">Guidelines on developer verification</a></li>
+</ul>
+<p><strong>Critical before real client data or real accounts.</strong> High confidence in enforcing and testing permissions at each point that serves a protected record. The owner decides who may see pay rates, how soon a departed user loses access, which links may outlive a session and who authorizes emergency support. Start with ASVS and the authorization guide, then ask a qualified security engineer to review the design specific to your users. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="external">Digital identity guidelines for authentication</a></p>
+<p>For a whole-app review, follow one access decision into the audit, the tool evidence and the permissions an AI assistant receives. <a href="16-professional-software-auditing.html">Software auditing</a> · <a href="17-engineering-tooling.html">Engineering tools</a> · <a href="18-ai-assisted-engineering.html">AI-assisted engineering</a></p>
 <h2 id="sources">Sources</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -241,5 +199,5 @@
 <td>Regulator provides complaint, order and case chronology. Allegations concern a particular organization.</td>
 </tr>
 </tbody>
-</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="07-application-performance.html">Application performance</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
-<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>
+</table></div></article><div class="next"><span><span class="meta">Continue reading</span><a href="07-application-performance.html">What makes an app feel slow?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+<footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>
