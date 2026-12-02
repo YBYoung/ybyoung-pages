@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>Copy the full audiobook text | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><script defer src="assets/audiobook.js"></script><style>
+.audio-copy { max-width: 47rem; padding-block: clamp(2rem,5vw,4rem); }
+.audio-copy h1 { font-size: clamp(2.5rem,6vw,4.5rem); line-height: 1.03; letter-spacing: -.05em; margin: .65rem 0; }
+.audio-copy p { max-width: 64ch; margin: .75rem 0 1rem; }
+.audio-copy details { border-block: 1px solid var(--line); margin-block: 1.5rem; padding: .75rem 0; }
+.audio-copy summary { color: var(--teal); font-weight: 600; cursor: pointer; min-height: 2.75rem; display: list-item; align-content: center; }
+.audio-copy button { min-height: 2.75rem; cursor: pointer; }
+.audio-copy button:disabled { opacity: .55; cursor: default; }
+.audio-copy .row { display: flex; align-items: center; gap: .6rem 1rem; flex-wrap: wrap; }
+.audio-copy .quiet { font: inherit; color: var(--teal); background: white; border: 1px solid var(--line); padding: .55rem .85rem; border-radius: 4px; }
+.audio-copy label { display: block; font-weight: 600; margin-block: .8rem .3rem; }
+.audio-copy textarea { display: block; width: 100%; color: var(--ink); background: white; border: 1px solid #84968c; font: 1rem/1.5 var(--sans); padding: .8rem; border-radius: 3px; resize: vertical; }
+.audio-copy #notice { font-weight: 600; }
+.audio-copy #notice:empty,.audio-copy #track-notice:empty { display: none; }
+</style></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main class="wrap audio-copy" id="main">
+<a class="breadcrumb" href="index.html">Engineering field guide</a>
+<h1>Copy the full audiobook text</h1>
+<p>The complete guide includes the overview, 25 chapters and two practice exercises. Tap Copy, open ChatGPT, then touch and hold in the message box and choose Paste.</p>
+<div class="row"><button class="button dark" type="button" id="copy-full" disabled>Copy full text</button><a href="audiobook.txt">Open plain text</a></div>
+<p id="notice" role="status" aria-live="polite">Loading the guide…</p>
+<noscript><p>Open the plain text above. Touch and hold a word, then choose Select All and Copy.</p></noscript>
+<details id="tracks" hidden><summary>Copy one listening track at a time</summary>
+<p>If the full guide is too large for one message, start here. After you paste a track in ChatGPT, come back for the next one.</p>
+<p id="track-name"></p>
+<div class="row"><button class="button dark" type="button" id="copy-track">Copy this track</button><button class="quiet" type="button" id="previous">Previous</button><button class="quiet" type="button" id="next">Next</button></div>
+<p id="track-notice" role="status" aria-live="polite"></p></details>
+<div id="preview" hidden><label for="passage" id="passage-label">Full audiobook text</label><textarea rows="9" readonly id="passage" spellcheck="false"></textarea></div>
+</main><footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>
