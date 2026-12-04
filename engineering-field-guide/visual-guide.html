@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#143e38"><title>See inside an app | BetterQueries</title><link rel="stylesheet" href="assets/guide.css"><link rel="stylesheet" href="assets/visual-guide.css"><script defer src="assets/visual-guide.js"></script></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-inner"><a class="brand" href="index.html" aria-label="BetterQueries field guide home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
+<main id="main"><div class="visual-mast"><div class="wrap"><a href="index.html">Engineering field guide</a><h1>See inside an app</h1></div></div>
+<div class="visual-shell"><aside class="visual-side"><nav class="visual-nav" aria-label="Visual lessons"><strong>Start with a discrepancy</strong><a href="#follow">Follow one number</a><strong>Open the database</strong><a href="#tables">Tables, rows and columns</a><a href="#keys">IDs, keys and relationships</a><a href="#queries">Queries, joins and totals</a><strong>Open the code</strong><a href="#files">Files, functions and modules</a><a href="#debugger">Variables, objects and lists</a><a href="#versions">Changes, versions and migrations</a><strong>Inspect the running app</strong><a href="#network">Browser, API and response</a><a href="#copies">Live, cached and frozen data</a><a href="#jobs">Queues, jobs and retries</a><a href="#access">Identity, permissions and audit history</a><strong>Find out what went wrong</strong><a href="#trace">Logs and timing traces</a><a href="#tests">Tests and expected results</a><a href="#recovery">Backups and restores</a></nav></aside><div class="visual-main"><details class="visual-mobile"><summary>Choose a visual lesson</summary><nav class="visual-nav" aria-label="Select a lesson"><strong>Start with a discrepancy</strong><a href="#follow">Follow one number</a><strong>Open the database</strong><a href="#tables">Tables, rows and columns</a><a href="#keys">IDs, keys and relationships</a><a href="#queries">Queries, joins and totals</a><strong>Open the code</strong><a href="#files">Files, functions and modules</a><a href="#debugger">Variables, objects and lists</a><a href="#versions">Changes, versions and migrations</a><strong>Inspect the running app</strong><a href="#network">Browser, API and response</a><a href="#copies">Live, cached and frozen data</a><a href="#jobs">Queues, jobs and retries</a><a href="#access">Identity, permissions and audit history</a><strong>Find out what went wrong</strong><a href="#trace">Logs and timing traces</a><a href="#tests">Tests and expected results</a><a href="#recovery">Backups and restores</a></nav></details>
+<section class="exhibit featured" id="follow" data-exhibit>
+<p class="exhibit-kind">Worked investigation</p>
+<h2 tabindex="-1">Follow one number</h2>
+<p class="setup">You’re about to send an April SEO report. The dashboard and the spreadsheet disagree. Both use the same database. Open each step to find the first place their answers split.</p>
+<figure class="specimen trail-figure">
+<figcaption><span>Client C17 · Report R42</span><span>April 2026</span></figcaption>
+<div class="headline-pair"><div><span>Dashboard</span><p><strong id="dash-number">12</strong> clicks</p></div><div><span>Spreadsheet</span><p><strong id="export-number">15</strong> clicks</p></div></div>
+<div class="trace-tabs" role="group" aria-label="Inspect the path of the number">
+<button type="button" data-station="records" aria-pressed="true">1. Records</button><button type="button" data-station="code" aria-pressed="false">2. Code</button><button type="button" data-station="query" aria-pressed="false">3. Query</button><button type="button" data-station="reply" aria-pressed="false">4. Reply</button><button type="button" data-station="screen" aria-pressed="false">5. Screen</button></div>
+<div id="station-view" class="station-view">
+<div class="tool"><div class="tool-bar">Database viewer / daily_clicks</div><div class="scroll-table"><table><thead><tr><th>row_id</th><th>day</th><th>clicks</th></tr></thead><tbody><tr><td>D701</td><td>2026-04-01</td><td>5</td></tr><tr><td>D702</td><td>2026-04-30</td><td>7</td></tr><tr><td>D703</td><td>2026-05-01</td><td>3</td></tr></tbody></table></div></div>
+<p class="annotation">Start with the dates. The first two rows add to 12. The three clicks on May 1 belong to May.</p>
+</div></figure>
+<div class="actions trace-controls"><button type="button" id="repair-export" aria-pressed="false" disabled>Try the corrected export</button><a href="assets/visual-lab/practice-files.zip" download>Download the practice database and code</a></div>
+<p class="result" id="trace-status" role="status"></p>
+<details class="reading-note"><summary>What you can inspect yourself</summary><p>The three rows are stored in a real SQLite file, a database you can open in a database viewer. The Python script ran the two queries and generated the replies this page loads. In your browser’s Network panel, filter for <code>.json</code> to find them. Open the spreadsheet to check the rows yourself.</p><p><a href="assets/visual-lab/compare.sql">Read the SQL</a> · <a href="assets/visual-lab/make_reports.py">Read the report code</a> · <a href="assets/visual-lab/export.csv" download>Download the original spreadsheet as a CSV</a></p></details>
+<details class="reading-note"><summary>Try this on a discrepancy in your own app</summary><p>Think of a title tag you see in a crawl. You already know to check the HTML the server sent and the page the browser rendered. You can make that same comparison with a dashboard number.</p><ol><li>Write down what both numbers claim to count. Match the client, metric, dates, time zone and filters. Check whether one figure was frozen when the client received it.</li><li>On a desktop browser, open Developer Tools, choose Network, then repeat the action that loads the number. Select a request and look at its Response. In this exercise the replies are called <code>dashboard.json</code> and <code>export.json</code>. Your app will use its own names.</li><li>If the reply says 12 and the screen shows 15, you’ve narrowed the search to what happens between that reply and the display. If the replies already disagree, find out which records and rules produced each one. An export might be a file download or a background job with its own record of what ran.</li><li>Keep one small, private example. Ask the developer to identify the first extra or missing row, show the rule that admitted or excluded it, and demonstrate a check that fails with the old rule and passes with the correction.</li></ol></details>
+<noscript><p>The two April records add to 12. The export also included the three clicks on May 1 because its end-date check allowed that day. Use the practice files to compare the saved answers.</p></noscript>
+<details class="v-resources"><summary>See the original tool documentation</summary><p><a href="https://developer.chrome.com/docs/devtools/network/">Look at a real browser response</a></p> <p><a href="https://sqlite.org/whentouse.html">Read about SQLite database files</a></p></details><p class="return-reading"><a href="02-software-architecture.html">Read the related chapter</a></p></section><section class="exhibit" id="tables" data-exhibit>
+  <h2>Read a database table</h2>
+  <p class="setup">Find the seven Search Console clicks recorded for April 30. Select a cell, a numbered row, or a column heading to see what each one represents.</p>
+  <figure class="specimen">
+    <figcaption>pgAdmin 4 · View/Edit Data · public.daily_clicks</figcaption>
+    <div class="tool">
+      <div class="tool-bar"><strong>View/Edit Data</strong> <span>reporting_demo</span></div>
+      <div class="tool-grid">
+        <aside class="tool-side" aria-label="Database object tree">
+          <strong>Object Explorer</strong>
+          <ul><li>reporting_demo<ul><li>Schemas<ul><li>public<ul><li>Tables<ul><li>clients</li><li><strong>daily_clicks</strong></li><li>reports</li></ul></li></ul></li></ul></li></ul></li></ul>
+        </aside>
+        <div class="tool-main">
+          <div class="tool-bar"><strong>Data Output</strong> <span>3 rows</span></div>
+          <div class="scroll-table" role="region" aria-label="Daily clicks data, horizontally scrollable" tabindex="0">
+            <table aria-label="Daily clicks for client C17">
+              <thead><tr>
+                <th scope="col">Row</th>
+                <th scope="col"><button type="button" data-cell-column="row_id" aria-pressed="false" aria-label="Inspect column row_id, type text [PK]"><code>row_id</code><br><small>text [PK]</small></button></th>
+                <th scope="col"><button type="button" data-cell-column="client_id" aria-pressed="false" aria-label="Inspect column client_id, type text"><code>client_id</code><br><small>text</small></button></th>
+                <th scope="col"><button type="button" data-cell-column="day" aria-pressed="false" aria-label="Inspect column day, type date"><code>day</code><br><small>date</small></button></th>
+                <th scope="col"><button type="button" data-cell-column="clicks" aria-pressed="false" aria-label="Inspect column clicks, type integer"><code>clicks</code><br><small>integer</small></button></th>
+                <th scope="col"><button type="button" data-cell-column="prior_clicks" aria-pressed="false" aria-label="Inspect column prior_clicks, type integer"><code>prior_clicks</code><br><small>integer</small></button></th>
+              </tr></thead>
+              <tbody>
+              <tr data-daily-id="D701">
+                <th scope="row"><button type="button" data-daily-row="D701" aria-pressed="false" aria-label="Inspect row 1, D701">1</button></th>
+                <td><button type="button" data-cell-field="row_id" aria-pressed="false" aria-label="Inspect row ID for D701: D701">D701</button></td>
+                <td><button type="button" data-cell-field="client_id" aria-pressed="false" aria-label="Inspect client ID for D701: C17">C17</button></td>
+                <td><button type="button" data-cell-field="day" aria-pressed="false" aria-label="Inspect day for D701: 2026-04-01">2026-04-01</button></td>
+                <td><button type="button" data-cell-field="clicks" aria-pressed="false" aria-label="Inspect clicks for D701: 5">5</button></td>
+                <td><button type="button" data-cell-field="prior_clicks" aria-pressed="false" aria-label="Inspect prior clicks for D701: 0">0</button></td>
+              </tr>
+              <tr data-daily-id="D702">
+                <th scope="row"><button type="button" data-daily-row="D702" aria-pressed="false" aria-label="Inspect row 2, D702">2</button></th>
+                <td><button type="button" data-cell-field="row_id" aria-pressed="false" aria-label="Inspect row ID for D702: D702">D702</button></td>
+                <td><button type="button" data-cell-field="client_id" aria-pressed="false" aria-label="Inspect client ID for D702: C17">C17</button></td>
+                <td><button type="button" data-cell-field="day" aria-pressed="false" aria-label="Inspect day for D702: 2026-04-30">2026-04-30</button></td>
+                <td><button type="button" data-cell-field="clicks" aria-pressed="true" aria-label="Inspect clicks for D702: 7">7</button></td>
+                <td><button type="button" data-cell-field="prior_clicks" aria-pressed="false" aria-label="Inspect prior clicks for D702: NULL">NULL</button></td>
+              </tr>
+              <tr data-daily-id="D703">
+                <th scope="row"><button type="button" data-daily-row="D703" aria-pressed="false" aria-label="Inspect row 3, D703">3</button></th>
+                <td><button type="button" data-cell-field="row_id" aria-pressed="false" aria-label="Inspect row ID for D703: D703">D703</button></td>
+                <td><button type="button" data-cell-field="client_id" aria-pressed="false" aria-label="Inspect client ID for D703: C17">C17</button></td>
+                <td><button type="button" data-cell-field="day" aria-pressed="false" aria-label="Inspect day for D703: 2026-05-01">2026-05-01</button></td>
+                <td><button type="button" data-cell-field="clicks" aria-pressed="false" aria-label="Inspect clicks for D703: 3">3</button></td>
+                <td><button type="button" data-cell-field="prior_clicks" aria-pressed="false" aria-label="Inspect prior clicks for D703: 2">2</button></td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="annotation">The explorer locates the table inside <code>public</code>, a named group of tables. Across the top, pgAdmin puts the kind of value directly below each field name. Read across a row to keep one date's facts together.</p>
+  </figure>
+  <div class="actions" role="group" aria-label="Compare stored values">
+    <button type="button" data-inspect-preset="D701">Inspect the recorded zero</button>
+    <button type="button" data-inspect-preset="D702">Inspect the missing value</button>
+  </div>
+  <p class="result" data-daily-result role="status">Row D702 · clicks · integer. The entry for client C17 on April 30 contains 7 clicks. The integer type stores whole numbers.</p>
+  <p class="callout">Ask which field supplied a number in a report. Here <code>clicks</code> is the current count. <code>prior_clicks</code> is an optional comparison with the same date a year earlier, added by the reporting team.</p>
+<details class="v-resources"><summary>See the original tool documentation</summary><p><a href="https://www.pgadmin.org/docs/pgadmin4/latest/editgrid.html">Open the data grid in pgAdmin</a></p> <p><a href="https://www.postgresql.org/docs/current/functions-comparison.html">How PostgreSQL treats NULL</a></p></details><p class="return-reading"><a href="03-database-engineering.html">Read the related chapter</a></p></section><section class="exhibit" id="keys" data-exhibit>
+  <h2>Follow a client ID across two tables</h2>
+  <p class="setup">Report R42 has no site address in its row. Select its client ID to find the site it belongs to, then follow the other client's ID to see which reports change.</p>
+  <figure class="specimen">
+    <figcaption>pgAdmin 4 · Data Output for public.clients and public.reports</figcaption>
+    <div class="tool">
+      <div class="tool-bar"><strong>public.clients</strong> <span>Data Output</span></div>
+      <div class="tool-main">
+        <div class="scroll-table" role="region" aria-label="Client records, horizontally scrollable" tabindex="0">
+          <table aria-label="Clients">
+            <thead><tr><th scope="col"><code>client_id</code><br><small>text [PK]</small></th><th scope="col"><code>site</code><br><small>text</small></th></tr></thead>
+            <tbody>
+              <tr data-client-record="C17"><td><button type="button" data-follow-client="C17" aria-pressed="false" aria-label="Trace client C17 from clients">C17</button></td><td>atelier.example</td></tr>
+              <tr data-client-record="C28"><td><button type="button" data-follow-client="C28" aria-pressed="false" aria-label="Trace client C28 from clients">C28</button></td><td>harbor.example</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tool-bar"><strong>public.reports</strong> <span>Data Output</span></div>
+      <div class="tool-main">
+        <div class="scroll-table" role="region" aria-label="Report records, horizontally scrollable" tabindex="0">
+          <table aria-label="Reports and their linked clients">
+            <thead><tr><th scope="col"><code>report_id</code><br><small>text [PK]</small></th><th scope="col"><code>client_id</code><br><small>text</small></th><th scope="col"><code>title</code><br><small>text</small></th></tr></thead>
+            <tbody>
+              <tr data-report-record="R42"><th scope="row">R42</th><td><button type="button" data-follow-client="C17" data-from-report="R42" aria-pressed="false" aria-label="Trace client C17 from report R42">C17</button></td><td>April clicks</td></tr>
+              <tr data-report-record="R43"><th scope="row">R43</th><td><button type="button" data-follow-client="C17" data-from-report="R43" aria-pressed="false" aria-label="Trace client C17 from report R43">C17</button></td><td>May clicks</td></tr>
+              <tr data-report-record="R61"><th scope="row">R61</th><td><button type="button" data-follow-client="C28" data-from-report="R61" aria-pressed="false" aria-label="Trace client C28 from report R61">C28</button></td><td>April clicks</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="annotation"><code>[PK]</code> marks a primary key, the identifier for exactly one row in that table. The foreign key runs from <code>reports.client_id</code> to <code>clients.client_id</code>. Several reports can point to one client.</p>
+  </figure>
+  <p class="result" data-key-result role="status">R42 stores C17 in its client_id field. Follow the matching value in the clients table to read the site address.</p>
+  <p class="callout">R42 and R61 both say “April clicks.” Their client IDs lead to different sites. To audit the rule, ask to see the foreign key in the table definition. Matching values in a few sample rows only show that those examples line up.</p>
+<details class="v-resources"><summary>See the original tool documentation</summary><p><a href="https://www.postgresql.org/docs/current/ddl-constraints.html">See how primary and foreign keys work</a></p></details><p class="return-reading"><a href="03-database-engineering.html">Read the related chapter</a></p></section><section class="exhibit" id="queries" data-exhibit>
+  <h2>Read the rows behind a query total</h2>
+  <p class="setup">Client C17 expects 12 clicks for April. Run each example and compare the returned dates and row IDs. What makes the total change to 15 in one case and 24 in another?</p>
+  <figure class="specimen">
+    <figcaption>pgAdmin 4 · Query Tool · SQL editor and Data Output</figcaption>
+    <div class="tool">
+      <div class="tool-bar"><strong>Query Tool</strong> <span>reporting_demo</span></div>
+      <div class="tool-main">
+        <pre class="code" tabindex="0" aria-label="SQL in the query editor"><code data-query-sql>SELECT d.row_id, d.day, d.clicks
+FROM daily_clicks AS d
+WHERE d.client_id = 'C17'
+  AND d.day &gt;= '2026-04-01'
+  AND d.day &lt; '2026-05-01'
+ORDER BY d.day, d.row_id;</code></pre>
+        <div class="tool-bar"><strong>Data Output</strong> <span data-query-count>2 rows</span></div>
+        <div class="scroll-table" tabindex="0" role="region" aria-label="Query result rows, horizontally scrollable">
+          <table aria-label="Returned daily click records">
+            <thead><tr data-query-head><th scope="col">row_id</th><th scope="col">day</th><th scope="col">clicks</th></tr></thead>
+            <tbody data-query-rows>
+              <tr><td>D701</td><td>2026-04-01</td><td>5</td></tr>
+              <tr><td>D702</td><td>2026-04-30</td><td>7</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="annotation">SQL means Structured Query Language. Read <code>SELECT</code> for the columns requested, <code>FROM</code> for the table and <code>WHERE</code> for the records included. <code>AS d</code> gives the daily clicks table a short name inside this query.</p>
+  </figure>
+  <div class="actions" role="group" aria-label="Run a sample query">
+    <button type="button" data-run-query="april" aria-pressed="true">Run April only</button>
+    <button type="button" data-run-query="may" aria-pressed="false">Run through May 1</button>
+    <button type="button" data-run-query="joined" aria-pressed="false">Run April with reports joined</button>
+  </div>
+  <p class="result" data-query-result role="status">12 clicks from 2 rows. April 1 contributes 5 and April 30 contributes 7. The less-than sign before May 1 keeps the next month out.</p>
+  <p class="callout">First check the date window. Then count how often each original row ID appears. If adding a report title doubles the total, ask the developer to show which rows the join matched before anyone uses the number.</p>
+<details class="v-resources"><summary>See the original tool documentation</summary><p><a href="https://www.pgadmin.org/docs/pgadmin4/latest/query_tool.html">See the SQL editor and results grid in pgAdmin</a></p> <p><a href="https://www.postgresql.org/docs/current/queries-table-expressions.html">How a join selects rows</a></p></details><p class="return-reading"><a href="03-database-engineering.html">Read the related chapter</a></p></section><section class="exhibit" id="files" data-exhibit>
+  <h2>Which file actually counts the clicks?</h2>
+  <p class="setup">The dashboard shows 12 Search Console clicks for C17 in April. Its PDF shows 15. Open the files to see where each number comes from.</p>
+  <figure class="specimen">
+    <figcaption>Code editor · Explorer, source editor and references in a fictional reporting project</figcaption>
+    <div class="tool">
+      <div class="tool-bar">Explorer <span aria-hidden="true"> / </span> reporting-app</div>
+      <div class="tool-grid">
+        <nav class="tool-side" aria-label="Reporting project files">
+          <strong>Project files</strong>
+          <ul style="list-style:none;padding:0">
+            <li>reports/<ul style="list-style:none;padding-left:.7rem"><li><button type="button" data-file="monthly" aria-pressed="true">monthly.js</button></li></ul></li>
+            <li>screens/<ul style="list-style:none;padding-left:.7rem"><li><button type="button" data-file="dashboard" aria-pressed="false">dashboard.js</button></li></ul></li>
+            <li>exports/<ul style="list-style:none;padding-left:.7rem"><li><button type="button" data-file="pdf" aria-pressed="false">pdf.js</button></li></ul></li>
+            <li>reviews/<ul style="list-style:none;padding-left:.7rem"><li><button type="button" data-file="review" aria-pressed="false">check.js</button></li></ul></li>
+            <li>fixtures/<ul style="list-style:none;padding-left:.7rem"><li><button type="button" data-file="rows" aria-pressed="false">c17.json</button></li></ul></li>
+          </ul>
+        </nav>
+        <div class="tool-main">
+          <p><strong data-file-path>reports/monthly.js</strong></p>
+          <pre class="code" tabindex="0" aria-label="Selected file with line numbers" data-file-code>1  export function monthlyClicks(rows, start, next) {
+2    let total = 0;
+3    for (const row of rows) {
+4      if (start &lt;= row.day &amp;&amp; row.day &lt; next) {
+5        total += row.clicks;
+6      }
+7    }
+8    return total;
+9  }</pre>
+          <p class="annotation" data-file-note>Line 4 includes the first day and stops just before the next month starts. For April, next means May 1.</p>
+          <p><strong>References</strong></p>
+          <div class="actions" data-file-refs>
+            <button type="button" data-open-file="dashboard">Caller in dashboard.js</button>
+            <button type="button" data-open-file="review">Caller in check.js</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+  <p class="result" aria-live="polite" data-file-result>The shared calculation receives the three C17 rows and returns 5 + 7 = 12 for April. Open a caller to see who uses it.</p>
+  <p class="callout"><strong>Read the references.</strong> A caller is a file that directly asks this function to do work. A second file can copy the same idea and never appear in the list of callers. Inspect the PDF export to check for that possibility.</p>
+<details class="v-resources"><summary>See the original tool documentation</summary><p><a href="https://code.visualstudio.com/docs/editing/editingevolved">Find a definition and its references in VS Code</a></p></details><p class="return-reading"><a href="10-code-quality.html">Read the related chapter</a></p></section><section class="exhibit" id="debugger" data-exhibit>
+  <h2>Step through the date check</h2>
+  <p class="setup">Follow the PDF calculation for three dated rows. Watch the running total when the current row becomes May 1, then try the other end-date rule.</p>
+  <figure class="specimen">
+    <figcaption>Browser developer tools · Sources → exports/pdf.js, with a paused line and local variables</figcaption>
+    <div class="tool">
+      <div class="tool-bar">Sources <span aria-hidden="true"> / </span> exports/pdf.js <span aria-hidden="true"> / </span> <span data-debug-state>Paused before line 2</span></div>
+      <div class="tool-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))">
+        <div class="tool-main">
+          <strong>Source</strong>
+          <pre class="code" tabindex="0" data-debug-code aria-label="JavaScript source. The arrow shows the next line.">  1  function exportClicks(rows, start, next) {
+→ 2    let total = 0;
+  3    for (const row of rows) {
+  4      const inMonth = start &lt;= row.day &amp;&amp; row.day &lt;= next;
+  5      if (inMonth) total += row.clicks;
+  6    }
+  7    return total;
+  8  }</pre>
+        </div>
+        <div class="tool-side">
+          <strong>Scope · local variables</strong>
+          <pre class="code" tabindex="0" data-debug-scope>start   "2026-04-01"
+next    "2026-05-01"
+row     (no current row)
+inMonth (not evaluated)
+total   (not initialized)</pre>
+          <details>
+            <summary>Inspect rows · Array(3)</summary>
+            <pre class="code" tabindex="0" data-debug-input>0  { day: "2026-04-01", clicks: 5 }
+1  { day: "2026-04-30", clicks: 7 }
+2  { day: "2026-05-01", clicks: 3 }</pre>
+          </details>
+        </div>
+      </div>
+    </div>
+  </figure>
+  <div class="actions" aria-label="Debugger controls">
+    <fieldset class="actions">
+      <legend>End-date rule</legend>
+      <label><input type="radio" name="debug-end-rule" data-debug-rule value="inclusive" checked> PDF version · include May 1</label>
+      <label><input type="radio" name="debug-end-rule" data-debug-rule value="exclusive"> Revised version · stop before May 1</label>
+    </fieldset>
+    <button type="button" data-debug-next>Step one line</button>
+    <button type="button" data-debug-may>Jump to May 1 check</button>
+    <button type="button" data-debug-reset>Restart</button>
+  </div>
+  <p class="result" aria-live="polite" data-debug-result>Paused before the total is initialized. Step once to execute the highlighted line and see its effect in Scope.</p>
+  <p class="callout"><strong>What to watch.</strong> An array is the ordered list of three rows. The variable row holds one object from that list, a date and its clicks. The arrow marks the next line to execute. Compare the value of inMonth immediately after the May 1 check.</p>
+<details class="v-resources"><summary>See the original tool documentation</summary><p><a href="https://developer.chrome.com/docs/devtools/javascript/reference/">See the paused debugger in Chrome</a></p></details><p class="return-reading"><a href="10-code-quality.html">Read the related chapter</a></p></section><section class="exhibit" id="versions" data-exhibit>
+  <h2>Read a change and follow an old record</h2>
+  <p class="setup">First compare the two versions of the PDF exporter. Then open the database change and follow one report saved before the new field existed.</p>
+  <div class="actions" aria-label="Choose what to compare">
+    <button type="button" data-version-view="code" aria-pressed="true">Compare source code</button>
+    <button type="button" data-version-view="schema" aria-pressed="false">Rehearse a database change</button>
+  </div>
+  <figure class="specimen">
+    <figcaption>Version review · Git file comparison and a database migration rehearsal on fictional records</figcaption>
+    <div class="tool" data-version-code>
+      <div class="tool-bar">Changed file <span aria-hidden="true"> / </span> exports/pdf.js</div>
+      <div class="tool-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))">
+        <div class="tool-main">
+          <p><strong>Before · saved version 1</strong></p>
+          <pre class="code" tabindex="0" aria-label="Original PDF function">export function exportClicks(rows, start, next) {
+  let total = 0;
+  for (const row of rows) {
+    const inMonth =
+      start &lt;= row.day &amp;&amp; row.day &lt;= next;
+    if (inMonth) total += row.clicks;
+  }
+  return total;
+}</pre>
+          <p class="annotation">Removed: the PDF's own date check includes the first day of May.</p>
+        </div>
+        <div class="tool-main">
+          <p><strong>After · proposed version 2</strong></p>
+          <pre class="code" tabindex="0" aria-label="Proposed PDF function">import { monthlyClicks }
+  from "../reports/monthly.js";
+
+export function exportClicks(rows, start, next) {
+  return monthlyClicks(rows, start, next);
+}</pre>
+          <p class="annotation">Added: the PDF calls the same function as the dashboard. That function stops before the next month.</p>
+        </div>
+      </div>
+      <div class="actions"><button type="button" data-version-test>Run both on the April rows</button></div>
+      <p class="result" aria-live="polite" data-version-test-result>Predict each result using the April 1, April 30 and May 1 rows.</p>
+    </div>
+    <div class="tool" data-version-schema hidden>
+      <div class="tool-bar">Database preview <span aria-hidden="true"> / </span> saved_reports <span aria-hidden="true"> / </span> <span data-version-stage-label>Before the migration</span></div>
+      <div class="tool-main">
+        <p><strong>Schema change</strong> · a schema describes the fields a database can store.</p>
+        <pre class="code" tabindex="0" data-version-sql aria-label="Database instruction for this stage">SELECT id, client, month, total
+FROM saved_reports;</pre>
+        <div class="scroll-table" tabindex="0" role="region" aria-label="Saved report before and after the migration">
+          <table><caption>Contents of saved_reports</caption><thead data-version-head><tr><th scope="col">id</th><th scope="col">client</th><th scope="col">month</th><th scope="col">total</th></tr></thead><tbody data-version-body><tr><td>R42</td><td>C17</td><td>2026-04</td><td>12</td></tr></tbody></table>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" data-version-back disabled>Previous stage</button>
+        <button type="button" data-version-next>Apply next stage</button>
+      </div>
+      <p class="result" aria-live="polite" data-version-schema-result>Stage 1 of 4. R42 was saved for April. The earlier database stored the number 12 with no field identifying the measure.</p>
+    </div>
+  </figure>
+  <p class="callout"><strong>Two different review questions.</strong> A code comparison shows how future calculations change. A database migration changes the structure that already holds saved records. In the rehearsal, check R42 after every step and explain what evidence identifies its 12 as Search Console clicks.</p>
+<details class="v-resources"><summary>See the original tool documentation</summary><p><a href="https://git-scm.com/docs/git-diff">Read a Git diff</a></p> <p><a href="https://www.postgresql.org/docs/current/ddl-alter.html">How PostgreSQL changes a table</a></p></details><p class="return-reading"><a href="12-infrastructure-and-deployment.html">Read the related chapter</a></p></section><section class="exhibit" id="network" data-exhibit>
+  <h2>Follow a month change through the browser</h2>
+  <p class="setup">Change the reporting month, then inspect the request your choice produced. Compare the server's reply with the number on the dashboard.</p>
+  <figure class="specimen">
+    <figcaption>Fictional reporting dashboard and browser developer tools · Network → Fetch/XHR → request details</figcaption>
+    <div class="tool">
+      <div class="tool-bar">Reporting dashboard <span aria-hidden="true"> / </span> client C17</div>
+      <div class="tool-main">
+        <div class="actions">
+          <fieldset class="actions">
+            <legend>Reporting month</legend>
+            <label><input type="radio" name="network-report-month" data-network-month value="2026-04" checked> April 2026</label>
+            <label><input type="radio" name="network-report-month" data-network-month value="2026-05"> May 2026</label>
+          </fieldset>
+        </div>
+        <p class="annotation">Search Console clicks · <span data-network-period>April 2026</span></p>
+        <p><strong style="font-size:2rem" data-network-value>12</strong> clicks</p>
+      </div>
+      <div class="tool-bar">Developer tools <span aria-hidden="true"> / </span> Network <span aria-hidden="true"> / </span> Fetch/XHR</div>
+      <div class="scroll-table" role="region" tabindex="0" aria-label="Captured browser requests">
+        <table><caption>Request log · select a row to inspect its details</caption>
+          <thead><tr><th scope="col">Name</th><th scope="col">Method</th><th scope="col">Status</th><th scope="col">Initiator</th></tr></thead>
+          <tbody data-network-log><tr><td><button type="button" data-network-request="0" aria-pressed="true">clicks · April</button></td><td>GET</td><td>200</td><td>dashboard.js</td></tr></tbody>
+        </table>
+      </div>
+      <div class="tool-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))">
+        <div class="tool-main"><p><strong>Headers · request</strong></p>
+          <pre class="code" tabindex="0" data-network-headers>GET /api/reports/clicks
+client = C17
+from   = 2026-04-01
+before = 2026-05-01</pre>
+        </div>
+        <div class="tool-main"><p><strong>Response · JSON</strong></p>
+          <pre class="code" tabindex="0" data-network-response>{
+  "client": "C17",
+  "month": "2026-04",
+  "clicks": 12
+}</pre>
+        </div>
+      </div>
+    </div>
+  </figure>
+  <p class="result" aria-live="polite" data-network-result>April asked for dates from April 1 up to, but excluding, May 1. The response contains 12 and the current dashboard shows 12.</p>
+  <p class="callout"><strong>Use the three pieces of evidence.</strong> GET asks the server to return data. HTTP status 200 records a successful reply. The request shows which dates were asked for, the response shows the value sent back, and the tile shows what the employee saw. Select an older request to see its reply while the current dashboard stays in view.</p>
+<details class="v-resources"><summary>See the original tool documentation</summary><p><a href="https://developer.chrome.com/docs/devtools/network/reference/">Inspect a request in Chrome</a></p></details><p class="return-reading"><a href="04-backend-engineering.html">Read the related chapter</a></p></section><section class="exhibit" id="copies" data-exhibit>
+  <h2>Which copy is the client reading?</h2>
+  <p class="setup">Import seven late-arriving April 30 clicks. Watch the working total, the dashboard’s saved copy and the report already sent to the client.</p>
+  <figure class="specimen">
+    <figcaption>Report inspector · C17 · April 2026 Search Console clicks</figcaption>
+    <div class="tool">
+      <div class="tool-bar">Reports / April traffic / Copies</div>
+      <div class="tool-main">
+        <p>May 2, 2026 · All times Eastern. The first import contains five clicks from April 1.</p>
+        <div class="scroll-table">
+          <table>
+            <thead><tr><th scope="col">Record</th><th scope="col">Clicks</th><th scope="col">Last written</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Live working total</th><td data-read="live">5</td><td data-read="live-time">09:00</td></tr>
+              <tr><th scope="row">Dashboard cache</th><td data-read="cache">5</td><td data-read="cache-time">09:00</td></tr>
+              <tr><th scope="row">Sent report · v1</th><td>5</td><td>09:00 · frozen</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </figure>
+  <div class="actions">
+    <button type="button" data-act="import">Import April 30 clicks</button>
+    <button type="button" data-act="refresh" disabled>Refresh dashboard copy</button>
+    <button type="button" data-act="reset">Start over</button>
+  </div>
+  <p class="result" aria-live="polite" data-read="result">All three show 5. The report the client received records what the firm knew at 09:00.</p>
+  <p class="annotation">A cache is a temporary saved answer used to load a screen quickly. A frozen report preserves what someone received. Its version and timestamp explain why it can differ from today’s total.</p>
+<details class="v-resources"><summary>See the original tool documentation</summary><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching">How cached responses are reused</a></p></details><p class="return-reading"><a href="05-frontend-engineering.html">Read the related chapter</a></p></section><section class="exhibit" id="jobs" data-exhibit>
+  <h2>Can a failed export be retried safely?</h2>
+  <p class="setup">Run the queued export for C17. The worker will stop after saving the file. Retry and check how many files the client receives.</p>
+  <figure class="specimen">
+    <figcaption>Background jobs · Export queue · May 2, 2026</figcaption>
+    <div class="tool">
+      <div class="tool-bar">Jobs / April traffic report / EXP-17</div>
+      <div class="tool-main">
+        <div class="scroll-table">
+          <table>
+            <thead><tr><th scope="col">Queue entry</th><th scope="col">State</th><th scope="col">Worker attempts</th></tr></thead>
+            <tbody><tr><th scope="row">EXP-17 · PDF</th><td data-read="state">Waiting</td><td data-read="attempts">0</td></tr></tbody>
+          </table>
+        </div>
+        <p class="code">Request key <strong>APR-C17-PDF</strong></p>
+        <p><strong>Worker log</strong></p>
+        <ol data-read="log"><li>09:15:00 · The export request entered the queue.</li></ol>
+        <p><strong>Files in delivery folder</strong> · <span data-read="file">0 files</span></p>
+      </div>
+    </div>
+  </figure>
+  <div class="actions">
+    <button type="button" data-act="run">Run the worker</button>
+    <button type="button" data-act="retry" disabled>Retry the same export</button>
+    <button type="button" data-act="reset">Start over</button>
+  </div>
+  <p class="result" aria-live="polite" data-read="result">One job is waiting. A queued request and a finished client file are two different records.</p>
+  <p class="annotation">The queue is a to-do list. The worker does the work. A stable request key lets this worker recognize the same export and reuse the finished file on a retry.</p>
+<details class="v-resources"><summary>See the original tool documentation</summary><p><a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html">Why a queue can deliver a message again</a></p></details><p class="return-reading"><a href="04-backend-engineering.html">Read the related chapter</a></p></section><section class="exhibit" id="access" data-exhibit>
+  <h2>Who can change a report title?</h2>
+  <p class="setup">Two staff members can sign in and open the same April report. Try saving the same title as each person, then inspect the server’s decision and the dated record of changes.</p>
+  <figure class="specimen">
+    <figcaption>Access inspector · C17 · Working report</figcaption>
+    <div class="tool">
+      <div class="tool-bar">Reports / C17 / April 2026</div>
+      <div class="tool-main">
+        <p><strong>Page both users opened</strong><br><code>/reports/C17/2026-04</code></p>
+        <p><strong>Signed in as</strong> · <span data-read="who">Ari · report viewer</span></p>
+        <p><strong>Saved title</strong> · <span data-read="title">April traffic</span><br><strong>Requested change</strong> · April search clicks</p>
+        <p class="code" data-read="decision">Server · Reading this report is allowed. No edit requested.</p>
+        <p><strong>Record of saved changes</strong></p>
+        <ol data-read="log"><li>No edits in this exercise.</li></ol>
+      </div>
+    </div>
+  </figure>
+  <div class="actions" role="group" aria-label="Choose a signed-in person">
+    <button type="button" data-act="viewer" aria-pressed="true">Use Ari’s viewer account</button>
+    <button type="button" data-act="editor" aria-pressed="false">Use Jo’s editor account</button>
+  </div>
+  <div class="actions">
+    <button type="button" data-act="save">Request title change</button>
+    <button type="button" data-act="reset">Start over</button>
+  </div>
+  <p class="result" aria-live="polite" data-read="result">Ari can read this report. Try the edit to see where permission is enforced.</p>
+  <p class="annotation">Login proves identity. The server checks whether that person may perform this action on this report. A record of who changed what and when is called an audit log.</p>
+<details class="v-resources"><summary>See the original tool documentation</summary><p><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">Where to check authorization</a></p></details><p class="return-reading"><a href="06-application-security.html">Read the related chapter</a></p></section><section class="exhibit" id="trace" data-exhibit>
+  <h2>Where did the four seconds go?</h2>
+  <p class="setup">A staff member opened C17’s April report and waited four seconds. Follow request RQ-17 through the activity log. Select a timing bar to see how much of the wait it explains.</p>
+  <figure class="specimen">
+    <figcaption>Request trace · Report service · May 2, 2026, 10:20 Eastern</figcaption>
+    <div class="tool">
+      <div class="tool-bar">Trace inspector / RQ-17 / Total 4.00 s</div>
+      <div class="tool-main">
+        <p><strong>Service activity log</strong></p>
+        <div class="scroll-table"><table>
+          <thead><tr><th scope="col">Time</th><th scope="col">Request</th><th scope="col">Event</th></tr></thead>
+          <tbody>
+            <tr><td>10:20:00.000</td><td>RQ-17</td><td>April report requested</td></tr>
+            <tr data-other><td>10:20:00.200</td><td>RQ-61</td><td>Another user opened settings</td></tr>
+            <tr><td>10:20:00.500</td><td>RQ-17</td><td>Permission checked. Read clicks.</td></tr>
+            <tr><td>10:20:03.500</td><td>RQ-17</td><td>Click records available</td></tr>
+            <tr><td>10:20:04.000</td><td>RQ-17</td><td>Report response sent</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>Timing waterfall</strong> · RQ-17 · Left to right from 0 to 4 seconds</p>
+        <div data-read="timings">
+          <button type="button" data-act="permission" aria-pressed="false" style="display:block;width:100%;text-align:left">Check permission · 0 to 0.5 s<span aria-hidden="true" style="display:block;height:6px;background:currentColor;width:12.5%"></span></button>
+          <button type="button" data-act="data" aria-pressed="false" style="display:block;width:100%;text-align:left">Read click records · 0.5 to 3.5 s<span aria-hidden="true" style="display:block;height:6px;background:currentColor;width:75%;margin-left:12.5%"></span></button>
+          <button type="button" data-act="send" aria-pressed="false" style="display:block;width:100%;text-align:left">Prepare and send response · 3.5 to 4 s<span aria-hidden="true" style="display:block;height:6px;background:currentColor;width:12.5%;margin-left:87.5%"></span></button>
+        </div>
+      </div>
+    </div>
+  </figure>
+  <div class="actions"><button type="button" data-act="filter" aria-pressed="false">Show only RQ-17 in the log</button></div>
+  <p class="result" aria-live="polite" data-read="result">Every row with RQ-17 belongs to this page request. Which step would you investigate first?</p>
+  <p class="annotation">A log records individual events. A trace connects the steps of one request. The bar’s starting position tells when a step began, and its length shows how long it lasted.</p>
+<details class="v-resources"><summary>See the original tool documentation</summary><p><a href="https://opentelemetry.io/docs/concepts/signals/traces/">Recognize the parts of a trace</a></p></details><p class="return-reading"><a href="13-reliability-and-observability.html">Read the related chapter</a></p></section><section class="exhibit" id="tests" data-exhibit>
+  <h2>Can a test catch the extra day?</h2>
+  <p class="setup">Count April’s clicks by hand from the three source rows. Compare your number with the old report, then run the corrected date rule on the same records.</p>
+  <figure class="specimen">
+    <figcaption>Test runner · Monthly Search Console clicks · Client C17</figcaption>
+    <div class="tool">
+      <div class="tool-bar">Report checks / Monthly date boundary</div>
+      <div class="tool-main">
+        <div class="scroll-table"><table>
+          <thead><tr><th scope="col">Source date</th><th scope="col">Search Console clicks</th></tr></thead>
+          <tbody>
+            <tr data-date="2026-04-01" data-clicks="5"><td>April 1, 2026</td><td>5</td></tr>
+            <tr data-date="2026-04-30" data-clicks="7"><td>April 30, 2026</td><td>7</td></tr>
+            <tr data-date="2026-05-01" data-clicks="3"><td>May 1, 2026</td><td>3</td></tr>
+          </tbody>
+        </table></div>
+        <p class="code" data-read="rule">Old rule · Include the first day of the next month.</p>
+        <div class="scroll-table"><table>
+          <thead><tr><th scope="col">Test</th><th scope="col">Hand count</th><th scope="col">Report</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">April</th><td>12</td><td data-read="april">15</td><td data-read="april-state">FAIL</td></tr>
+            <tr><th scope="row">May</th><td>3</td><td data-read="may">3</td><td data-read="may-state">PASS</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </figure>
+  <div class="actions">
+    <button type="button" data-act="old" aria-pressed="true">Run old date rule</button>
+    <button type="button" data-act="fixed" aria-pressed="false">Run corrected date rule</button>
+  </div>
+  <p class="result" aria-live="polite" data-read="result">The old report counts May 1 twice, once in April and once in May. Looking at May alone would miss the error.</p>
+  <p class="annotation">The expected numbers come from the source rows. Keeping those expectations fixed lets you tell whether changing the report really repaired it.</p>
+<details class="v-resources"><summary>See the original tool documentation</summary><p><a href="https://testing.googleblog.com/2014/07/testing-on-toilet-dont-put-logic-in.html">Why to count the expected answer independently</a></p></details><p class="return-reading"><a href="09-testing-and-verification.html">Read the related chapter</a></p></section><section class="exhibit" id="recovery" data-exhibit>
+  <h2>Can someone open the restored report?</h2>
+  <p class="setup">The backup console says “Completed.” Restore the April report in the isolated practice workspace, then check whether both its saved record and the attached PDF came back.</p>
+  <figure class="specimen">
+    <figcaption>Backup console · C17 · Recovery point May 2, 2026 at 10:00 Eastern</figcaption>
+    <div class="tool">
+      <div class="tool-bar">Recovery / Practice workspace / Drill DR-07</div>
+      <div class="tool-main">
+        <p><strong>Backup jobs</strong> · Records completed · Document files completed</p>
+        <p><strong>Restore destination</strong> · Isolated workspace DR-07</p>
+        <div class="scroll-table"><table>
+          <thead><tr><th scope="col">What staff need</th><th scope="col">Result in the practice workspace</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Database record</th><td data-read="db">Awaiting restore. Expected C17 · April · 12 clicks.</td></tr>
+            <tr><th scope="row">Linked attachment</th><td data-read="pdf">Awaiting restore. Expected april-clicks.pdf.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="code" data-read="receipt">Drill record · No recovery checks passed yet.</p>
+      </div>
+    </div>
+  </figure>
+  <div class="actions">
+    <button type="button" data-act="records">Restore records and inspect</button>
+    <button type="button" data-act="files" disabled>Restore file and open it</button>
+    <button type="button" data-act="reset">Start over</button>
+  </div>
+  <p class="result" aria-live="polite" data-read="result">The backup jobs ran. The recovery exercise has not yet demonstrated that someone can open the report.</p>
+  <p class="annotation">The database holds the report’s details and a link to its file. The file itself lives in document storage. A recovery drill checks both at a stated point in time.</p>
+<details class="v-resources"><summary>See the original tool documentation</summary><p><a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html">What a restore test actually checks</a></p></details><p class="return-reading"><a href="14-backups-and-disaster-recovery.html">Read the related chapter</a></p></section>
+<nav class="visual-next" aria-label="Move between visual lessons" hidden><a href="#follow" class="visual-previous"></a><a class="v-next" href="#tables"></a></nav>
+<details class="reading-note"><summary>About these visuals</summary><p>These are simplified, interactive views of the kinds of database grids, editors and inspectors you’ll encounter while building an app. The client, records and incidents are fictional. The first investigation uses results generated from the downloadable SQLite file. The other lessons let you rehearse one tool or decision at a time. Each lesson links to the original documentation.</p><p><a href="sources.html">Browse the field guide’s reading library</a></p></details></div></div></main><footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z"/><ellipse cx="28" cy="28" rx="17" ry="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"/></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

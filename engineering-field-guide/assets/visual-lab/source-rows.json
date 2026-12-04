@@ -1,0 +1,23 @@
+[
+  {
+    "row_id": "D701",
+    "client_id": "C17",
+    "day": "2026-04-01",
+    "clicks": 5,
+    "prior_clicks": 0
+  },
+  {
+    "row_id": "D702",
+    "client_id": "C17",
+    "day": "2026-04-30",
+    "clicks": 7,
+    "prior_clicks": null
+  },
+  {
+    "row_id": "D703",
+    "client_id": "C17",
+    "day": "2026-05-01",
+    "clicks": 3,
+    "prior_clicks": 2
+  }
+]
