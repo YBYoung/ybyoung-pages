@@ -96,7 +96,7 @@
     return loadSQL(say).then(function(SQL){return loadDb(box,say).then(function(u8){
       var me=exec(SQL,u8,ed.value,box.dataset.verify),ref=box.dataset.ref,html='';
       if(me.error){out.innerHTML=errorHtml(me.error);return me}
-      if(ref!==undefined&&box.classList.contains('is-try')){
+      if(ref!==undefined&&box.classList.contains('is-try')&&box.dataset.task){
         var want=exec(SQL,u8,ref,box.dataset.verify),why=want.error?'The reference query failed here: '+want.error:compare(me,want,box.dataset.ordered==='1');
         html='<p class="tb-verdict '+(why?'no':'ok')+'">'+(why?'Not yet. <span>'+esc(why)+'</span>':'Matches the answer.')+'</p>';
         var baked=box.querySelector('.tb-baked');if(baked)baked.hidden=false;

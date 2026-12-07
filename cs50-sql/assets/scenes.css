@@ -142,7 +142,8 @@ strong{font-weight:600}
 .lb-ex{margin-top:14px}
 
 /* credits */
-.credits{display:grid;gap:14px}
+.credits{display:grid;gap:14px;min-width:0;overflow-wrap:anywhere}
+.credits>*{min-width:0}
 .credits .card .label{display:block;margin-bottom:6px}
 .credits p+p{margin-top:.7em}
 
@@ -168,4 +169,6 @@ strong{font-weight:600}
   .cheat .step{font-size:10.5pt;line-height:1.35;columns:2}
   .t-cheatsheet .h2s{font-size:20pt;margin:0 0 8px}
   .cheat .tb-out,.cheat .tb-ctl{display:none}
+  .cheat code{border:0;padding:0;background:none}
+  .cheat li,.cheat p{margin:0 0 2px}
 }
