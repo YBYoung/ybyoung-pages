@@ -1,0 +1,47 @@
+.prose > p, .prose > section, .prose > .course-activity { max-width: 66ch; }
+.prose > p { margin-block: 0 1.05em; }
+.prose .practice, .prose .course-activity {
+  margin: 1.65rem 0 2rem;
+  padding: clamp(1rem, 2.2vw, 1.65rem);
+  background: #eff4ef;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.prose .practice h3, .prose .course-activity h3 { margin: 0 0 .55rem; font-size: 1.45rem; }
+.prose .practice .prompt-hint { margin: .4rem 0 .8rem; font-size: 1rem; color: var(--muted); }
+.practice .choice { border-top: 1px solid var(--line); }
+.practice .choice summary, .course-reference > summary {
+  padding: .7rem 0;
+  color: var(--deep);
+  cursor: pointer;
+  font-weight: 600;
+}
+.prose .choice p { margin: 0 0 .9rem; }
+.course-reference { margin: 2rem 0 0; border-block: 1px solid var(--line); }
+.course-reference .reference-body { padding-block: .5rem 1rem; }
+.course-activity .activity-records { display: flex; flex-wrap: wrap; margin: 1.15rem 0; gap: 1px; background: var(--line); padding: 1px; }
+.course-activity .activity-records > div { flex: 1 1 9rem; padding: .65rem .85rem; background: var(--paper); }
+.activity-records dt { font-size: .93rem; color: var(--muted); }
+.activity-records dd { font: 600 1.18rem/1.45 var(--sans); margin: .25rem 0 0; }
+.prose .activity-status { margin: .8rem 0 1.1rem; }
+.activity-controls { display: flex; gap: .6rem; flex-wrap: wrap; }
+.activity-controls button {
+  border: 1px solid var(--teal);
+  border-radius: .32rem;
+  background: var(--deep);
+  color: #fff;
+  padding: .58rem .86rem;
+  line-height: 1.3;
+}
+.activity-controls button + button { color: var(--deep); background: transparent; }
+.activity-controls button:disabled { border-color: var(--line); color: var(--muted); cursor: default; }
+.library-course { max-width: 48rem; margin-top: 1.6rem; }
+.reader-head .library-course p { color: var(--ink); font: inherit; }
+@media (max-width: 38rem) {
+  .activity-records { flex-direction: column; }
+  .course-activity .activity-records > div { flex: auto; display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+  .activity-records dd { text-align: right; }
+}
+@media print {
+  .activity-controls, .prompt-hint { display: none; }
+}
