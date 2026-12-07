@@ -4,20 +4,23 @@
 <body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
 <main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 02 of 25</p><h1>How does a client approval reach your writer?</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Follow one click</a><a href="#lesson-2">Now follow the email</a><a href="#lesson-3">Draw it for another job</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Follow one click</a><a href="#lesson-2">Now follow the email</a><a href="#lesson-3">Draw it for another job</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>Your writer finishes the first draft of a dental implant article. You send the client a link. The writer wants to know when she can schedule the article. To answer her, follow what happens when the client opens that link.</p>
-<h2 id="lesson-1">Follow one click</h2>
-<p>The client reads the draft on her phone and taps <strong>Approve</strong>. Her phone sends the article number and her choice to the agency app. A program running on your hosting provider’s computer receives them. That computer is called a <strong>server</strong>. Its first job here is to check that she is allowed to approve this article.</p>
-<p>Once that check passes, the program records her approval in a table. Only after the save succeeds does it tell the phone to show “Approved.” An hour later the writer opens the article on her laptop. Her laptop asks for the saved status and shows the same approval. The two devices agree because they both read the same record.</p>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Follow one tap on Approve</a><a href="#lesson-2">Now follow the email</a><a href="#lesson-3">Draw it for another button</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Follow one tap on Approve</a><a href="#lesson-2">Now follow the email</a><a href="#lesson-3">Draw it for another button</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>Your writer has finished the first draft of a dental implant article, and you’ve sent the client a link to review it. The writer asks when she can schedule the article. To answer her, follow what happens after the client opens that link.</p>
+<h2 id="lesson-1">Follow one tap on Approve</h2>
+<p>The client reads the draft on her phone and taps <strong>Approve</strong>. Her phone sends two pieces of information to the agency app: the article’s number and her choice. They travel over the internet to a computer at your hosting provider, the company that runs the app for you. A program on that computer receives them. A computer that waits for requests like this one and answers them is called a <strong>server</strong>. The server’s first job here is to check that this client is allowed to approve this article.</p>
+<p>Once that check passes, the server saves her approval in the app’s database, in a <strong>table</strong>: a grid of rows and columns, a bit like one tab of a spreadsheet, with a row for each article. Only after the save has worked does the server tell her phone to show “Approved.”</p>
+<p>An hour later, the writer opens the article on her laptop. The laptop asks the server for the article’s saved status and shows the same approval. The phone and the laptop agree because they both read the same saved row.</p>
 <h2 id="lesson-2">Now follow the email</h2>
-<p>You also promised the writer an email when the client approves. Suppose the approval saves, then the email provider is temporarily unavailable. The writer opens the app and sees “Approved,” but her inbox is empty. Both observations can be true. The email took a separate trip after the approval.</p>
-<p>One way to keep that promise is to save a reminder to send the email at the same time as the approval. A program checks for unsent reminders and tries again when email is available. This picture of which part does each job is what an engineer means by the app’s <strong>architecture</strong>.</p>
-<section aria-label="Check your understanding" class="practice"><h3>The writer sees “Approved” on her laptop but has no email. Which step would you check first?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Whether the email is still waiting to be sent</summary><p><strong>Yes.</strong> The writer’s fresh view already gives you evidence that the approval was saved. The email is the next step in this particular sequence.</p></details><details class="choice"><summary>Whether the client needs to approve again</summary><p><strong>Look again.</strong> Asking for a second approval repeats an action you already have a record of. It also leaves the missing email unexplained.</p></details></section>
-<h2 id="lesson-3">Draw it for another job</h2>
-<p>Choose a button in your CMS. On paper, finish these sentences in order: “When the client clicks it, their browser sends <strong><em>. The app saves </em></strong>. Later, the next person opens ___ and sees ___.” Add an email only if somebody actually needs one.</p><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
+<p>You also promised the writer an email when the client approves. Suppose the approval saves, and then the email service the app uses is down for a few minutes. The writer opens the app and sees “Approved,” but her inbox is empty. Both things are true at once. Saving the approval and sending the email are two separate trips, and only the first one finished.</p>
+<p>One way to keep your promise: when the app saves the approval, it also saves a reminder that says “email the writer about this,” as part of the same save. A separate program keeps checking for reminders that haven’t been sent yet, and tries again once the email service is working. If the email fails, the reminder is still there, so the email gets another try instead of being forgotten.</p>
+<p>You’ve now traced which part of the app does each job and how each job hands off to the next. That picture is what an engineer means by the app’s <strong>architecture</strong>.</p>
+<section aria-label="Check your understanding" class="practice"><h3>The writer opens the article on her laptop and sees “Approved,” but she has no email. Which would you check first?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Whether the email reminder is still waiting to be sent</summary><p><strong>Yes.</strong> Her laptop just asked the server for the saved status and got “Approved,” so the save already worked. The email is the next step, and it travels separately. Look in the database for this article’s email reminder: if it’s still marked as unsent, the email is waiting for another try.</p></details><details class="choice"><summary>Whether the approval was actually saved</summary><p><strong>Look again.</strong> It’s a sensible first instinct, but the writer’s laptop has already answered it. The laptop shows what the server has saved, and it says “Approved.”</p></details></section>
+<h2 id="lesson-3">Draw it for another button</h2>
+<p>Pick a button in your CMS (the content management system your team uses to edit websites). On paper, fill in these sentences in order: “When the client clicks it, their browser sends <strong><em>. The app saves </em></strong>. Later, the next person opens ___ and sees ___.” Add an email step only if somebody actually needs one.</p>
+<p><strong>Try it in your own database.</strong> Find who approved a real calendar item, and when, in your own database. Approval leaves marks in three tables, and the workbook shows each one. <a href="https://claude.ai/artifact/YWkasyZZ9wgkVZm6i2gJQD#ex2">Workbook exercise 3: find who approved it</a> (private workbook).</p><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
 <p><a id="executive-summary"></a></p>
 <h2 id="what-belongs-in-the-client-email">What belongs in the client email?</h2>
-<p>You're about to send a client their April SEO report. The dashboard says the site got <strong>12 clicks from Google Search</strong>. The spreadsheet you just downloaded says <strong>15</strong>. Both say “April.” Which would you put in the email?</p>
-<p>You probably know what you'd do next. Check that you've got the same site, the same dates and the same filters. Then open the daily figures and add them yourself. Suppose this is the complete set of days with any clicks in our practice example. All other days had zero.</p>
+<p>You’re about to send a client their April SEO report. The dashboard says the site got <strong>12 clicks from Google Search</strong>. The spreadsheet you just downloaded says <strong>15</strong>. Both say “April.” Which number would you put in the email?</p>
+<p>You probably already know the next step. Check that both are looking at the same website, the same dates and the same filters. Then open the daily figures and add them up yourself. In this practice example, these are the only days with any clicks; every other day had zero.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -40,117 +43,118 @@
 </tr>
 </tbody>
 </table></div>
-<p>April gets 5 + 7 = <strong>12</strong>. In this example the person who built the download gave it its own date rule and accidentally included May 1. The dashboard and the download can read the very same three rows and still disagree.</p>
-<p>Now ask a bigger question. If someone adds a PDF version next month, where will its April total come from? They could write a third formula. Or they could ask the part of the app that already knows how to produce an April report. <strong>Deciding where that responsibility lives, and how the other parts reach it, is software architecture.</strong> You can evaluate that decision by tracing one number you understand.</p>
+<p>April is 5 + 7 = <strong>12</strong>. In this example, whoever built the download wrote a separate date rule for it, and that rule accidentally included May 1. So the dashboard and the download read the very same three rows and still came up with different totals.</p>
+<p>Now a bigger question. If someone adds a PDF version of the report next month, where will its April total come from? They could write a third formula. Or the PDF could ask the part of the app that already knows how to work out an April total. <strong>Deciding which part of the app is responsible for each job, and how the other parts get what they need from it, is software architecture.</strong> You can judge that decision by tracing one number you understand from start to finish.</p>
 <p><a id="foundations-and-why-the-boundaries-matter"></a></p>
 <h2 id="follow-the-number-from-google-to-the-client">Follow the number from Google to the client</h2>
-<p>Imagine you're looking over a developer's shoulder. Ask them to show you four things.</p>
-<figure class="chapter-visual" data-visual="follow"><a aria-label="Follow the extra three clicks" href="visual-guide.html#follow"><picture><source height="649" media="(max-width:600px)" srcset="assets/visual-plates/follow-phone.webp" width="460"/><img alt="Two lines from the report code, one using a less-than sign and one using less-than-or-equal." height="551" loading="lazy" src="assets/visual-plates/follow-wide.webp" width="1138"/></picture></a><figcaption>The dashboard says 12 and the spreadsheet says 15. In the highlighted line, the extra equals sign tells the spreadsheet to count May 1. <a href="visual-guide.html#follow">Follow the extra three clicks</a></figcaption></figure>
+<p>Here are four places to look as you follow the April number, and what you should find at each one in this example.</p>
+<figure class="chapter-visual" data-visual="follow"><a aria-label="Follow the extra three clicks" href="visual-guide.html#follow"><picture><source height="649" media="(max-width:600px)" srcset="assets/visual-plates/follow-phone.webp" width="460"/><img alt="Two lines from the report code, one using a less-than sign and one using less-than-or-equal." height="551" loading="lazy" src="assets/visual-plates/follow-wide.webp" width="1138"/></picture></a><figcaption>The dashboard says 12 and the spreadsheet says 15. In the highlighted line of code, one extra equals sign (“less than or equal to” instead of “less than”) makes the spreadsheet count May 1. <a href="visual-guide.html#follow">Follow the extra three clicks</a></figcaption></figure>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>What you ask to see</th>
-<th>What you'd expect in this example</th>
+<th>The question</th>
+<th>What you should find in this example</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>“Where did we get the figures?”</td>
-<td>The import keeps the daily counts and which Search Console site, dates and filters they describe.</td>
+<td>In the database, the imported daily rows for this site. Each row should hold one day’s click count and say which Search Console site, date and filters it describes. You should find the three rows above and nothing else with clicks.</td>
 </tr>
 <tr>
 <td>“Who decides what ‘April clicks’ means?”</td>
-<td>The reporting code applies the agreed date rule to those daily figures for that site.</td>
+<td>The reporting code, which applies the agreed date rule to those daily rows. This one lives in the code, so it’s a fair question for the developer: ask them to point you to the rule.</td>
 </tr>
 <tr>
 <td>“Where do the dashboard and download get their numbers?”</td>
-<td>Both ask for the same report result. One displays 12 on screen. The other writes 12 into a spreadsheet.</td>
+<td>Both should get them from the same report result. Open the dashboard and download the spreadsheet: both should say 12.</td>
 </tr>
 <tr>
 <td>“Can I find out what we actually sent?”</td>
-<td>An issued report keeps a dated copy, called a <strong>snapshot</strong>. If the underlying figures change later, you can still open the version the client received.</td>
+<td>When a report is sent, the app keeps a dated copy of it, called a <strong>snapshot</strong>. In the database, find the snapshot for this client’s April report: it should hold 12 and the date it was sent. If the underlying figures change later, you can still open the exact version the client received.</td>
 </tr>
 </tbody>
 </table></div>
-<p>A <strong>module</strong> is a part of the code with a particular job. In this example, one module imports measurements and another produces reports. An <strong>interface</strong> is the agreed way to ask a module to do its job. You could describe the reporting interface by asking, “Give me the approved April results for this site and this report version.” The dashboard can use the answer without knowing the formula. A spreadsheet and a PDF can use it too. For a given report version, that approved result is the <strong>single source of truth</strong>. The importer still owns the daily measurements behind it.</p>
-<p>Sometimes the same word really does mean two things. “Page” might mean an address the crawler discovered, or an address included in a particular Search Console report. A page can be live and receive zero clicks. If a developer tells you “we have no page,” you'd ask which list they looked at. <strong>Domain-driven design</strong> starts with that kind of conversation. A <strong>domain</strong> is an area of work. A <strong>bounded context</strong> is the area in which an agreed meaning applies. You can use a permanent ID, a label that stays with a record, to connect the two records while preserving what each one means. <a href="https://martinfowler.com/bliki/BoundedContext.html" rel="external">Martin Fowler on bounded contexts</a></p>
+<p>A <strong>module</strong> is a section of the code with one particular job. In this example, one module imports the measurements from Google and another produces reports. An <strong>interface</strong> is the agreed way to ask a module to do its job. The reporting interface might be a request like “Give me the approved April results for this site and this report version.” The dashboard can use the answer without knowing the formula behind it, and so can a spreadsheet or a PDF. For a given report version, that approved result is the <strong>single source of truth</strong>: the one place every screen and file gets the number from. The importer still owns the daily measurements the result is built from.</p>
+<p>Sometimes the same word really does mean two different things. “Page” might mean an address the site crawler found, or an address listed in a particular Search Console report. A page can be live on the site and still get zero clicks, so it can be on one list and missing from the other. If a developer tells you “we have no page,” ask which list they looked at. <strong>Domain-driven design</strong> is an approach to building software that starts with this kind of conversation about what words mean. A <strong>domain</strong> is an area of work, such as reporting or billing. A <strong>bounded context</strong> is the part of the work where one agreed meaning of a word applies. To connect the two kinds of “page” without mixing up their meanings, link the two records with a permanent ID: a label that stays with a record for good. <a href="https://martinfowler.com/bliki/BoundedContext.html" rel="external">Martin Fowler on bounded contexts</a></p>
 <p><a id="auditing-and-verification"></a></p>
 <h2 id="how-would-you-check-the-next-version">How would you check the next version?</h2>
-<p>Give the developer the three rows above and keep your own expected answer. Ask someone to open the dashboard, export the spreadsheet and generate the PDF for the same report version. All three should say 12. Could the app also get May right? Change the selected month to May. This time the answer is 3. An app that simply prints “12” everywhere would fail that second check.</p>
-<p>Then add a wrinkle. Suppose a correction arrives for April after you've sent the report. Ask to see the original report again and the newly calculated April result, each labeled with its version or date. Those two figures can legitimately differ. Whether an issued report can be replaced, and who can issue the replacement, is a decision for the business.</p>
-<p>For a code review, you can ask, <strong>“Show me the rule all three outputs use, where the raw rows came from, and a test that would fail if the download included May 1 again.”</strong> Engineers call that last check a <strong>regression test</strong>. It catches the return of a known mistake. An <strong>import graph</strong> is a map of which pieces of code use each other. It can help a reviewer find other callers of the shared rule. Searching for other date calculations still matters because a screen that copied the formula may never call that rule.</p>
-<p>You can ask for a permission check in the same demonstration. Can a staff member who serves one client open that client's report? Can the same person open a different client's report? Repeat those checks through the download and the PDF. A reviewer can inspect the database permissions and test the actual screens. Each kind of evidence answers a different question. <a href="https://www.postgresql.org/docs/current/ddl-priv.html" rel="external">PostgreSQL's guide to database permissions</a></p>
+<p>Have the developer load the three rows above into a practice copy of the app; setting that up is their job. Keep your expected answer to yourself. Then do the check yourself: open the dashboard, export the spreadsheet and generate the PDF, all for the same report version. All three should say 12. Next, check that the app gets May right too: change the selected month to May. This time the answer should be 3. An app that simply printed “12” everywhere would pass the first check and fail this one.</p>
+<p>Now add a complication. Suppose a correction to April’s figures arrives after you’ve sent the report. Open the original report’s snapshot and the newly calculated April result side by side. Each should be labeled with its version or date. The two figures can legitimately differ. Whether a report that’s already been sent can be replaced, and who is allowed to send the replacement, is a decision for the business to make.</p>
+<p>Some of the evidence lives in the code, and there you do need the developer. In a code review (reading a developer’s changes before they go live), ask: <strong>“Show me the rule all three outputs use, where the raw rows came from, and a test that would fail if the download included May 1 again.”</strong> That last check is a <strong>regression test</strong>: it catches a known mistake if it ever comes back. An <strong>import graph</strong> is a map of which pieces of code use which other pieces. A reviewer can use it to find everything else that relies on the shared date rule. They should still search the code for other date calculations, because a screen that copied the formula, instead of using the shared rule, won’t show up on that map.</p>
+<p>You can check permissions in the same session. Sign in as a test staff member who works on one client. Can they open that client’s report? Can they open a different client’s report? Try both through the download and the PDF too. A reviewer can also read the database’s permission settings. Each kind of evidence answers a different question: the settings show what the database allows, and your sign-in test shows what a person can actually reach. <a href="https://www.postgresql.org/docs/current/ddl-priv.html" rel="external">PostgreSQL's guide to database permissions</a></p>
 <p><a id="one-app-or-several"></a></p>
 <h2 id="would-you-build-one-app-or-several">Would you build one app or several?</h2>
-<p>For the April report, you could organize the code in each of the ways below. Think of a <strong>release</strong> as putting a new version into use. A <strong>service</strong> is a program that other programs can ask to do a job. These terms tell you who can change and release what.</p>
+<p>For the April report, the code could be organized in any of the ways below. Two terms first. A <strong>release</strong> is putting a new version of the software into use. A <strong>service</strong> is a program that other programs can ask to do a job. The options below mostly differ in who can change and release which parts.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>What the developer proposes</th>
 <th>Why you might choose it</th>
-<th>What you'd ask before agreeing</th>
+<th>What to ask before agreeing</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Monolith.</strong> One app handles the import, the report and the download. They go live together.</td>
+<td><strong>Monolith.</strong> One app handles the import, the report and the download, and all three go live together.</td>
 <td>A small team can follow the whole calculation in one place.</td>
-<td>“What stops the next download from growing its own April formula?” One app can still have several versions of the same rule.</td>
+<td>“What stops the next download from getting its own April formula?” Being one app doesn’t prevent several copies of the same rule.</td>
 </tr>
 <tr>
-<td><strong>Modular monolith.</strong> It's still one release. Imports, Reports and Exports each have a defined job and an agreed way to work together.</td>
-<td>A small team can share the report calculation and keep a straightforward release process.</td>
-<td>“Can Exports quietly bypass Reports and read the raw rows?” Also, a failed release can still take all three offline.</td>
+<td><strong>Modular monolith.</strong> Still one app, released all at once. Inside it, Imports, Reports and Exports each have a defined job and an agreed way to work with each other.</td>
+<td>A small team can share one report calculation and keep releases simple.</td>
+<td>“Can Exports quietly skip Reports and read the raw rows directly?” Also, one bad release can still take all three offline at once.</td>
 </tr>
 <tr>
-<td><strong>Service-oriented architecture.</strong> Several programs offer agreed business services. An existing reporting system might supply approved reports to a client portal and an accounting system.</td>
-<td>Useful when independently managed systems already need to exchange results.</td>
-<td>“If one side changes the meaning of ‘approved,’ who notices?” Teams can test the agreement with sample requests and answers. This is a <strong>contract test</strong>.</td>
+<td><strong>Service-oriented architecture.</strong> Several separate programs each offer an agreed business service. For example, an existing reporting system might supply approved reports to both a client portal and an accounting system.</td>
+<td>Useful when systems run by different people already need to swap results.</td>
+<td>“If one side changes what ‘approved’ means, who notices?” Teams can check the agreement by running sample requests and answers against both sides. This is called a <strong>contract test</strong>.</td>
 </tr>
 <tr>
-<td><strong>Microservices.</strong> The team divides the work into services it can release independently. One might run just the reporting work.</td>
-<td>Worth considering if that work needs its own capacity, release schedule or security controls.</td>
-<td>“If Reporting stops answering, what does the portal do?” Separate services add network calls and monitoring. They can still fail together if each waits on the next.</td>
+<td><strong>Microservices.</strong> The team splits the work into small services, each of which it can release on its own. One might do only the reporting.</td>
+<td>Worth considering if that work needs its own computing capacity, its own release schedule or its own security controls.</td>
+<td>“If Reporting stops answering, what does the portal do?” Separate services talk over the network, which means more network calls and more to monitor. They can still all fail together if each one is waiting on the next.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Two words often come up in this conversation. <strong>Cohesion</strong> asks whether the jobs grouped together belong together. Keeping “calculate April” and “apply April's correction policy” close makes sense. <strong>Coupling</strong> asks how much one change forces another. If renaming a column in the import breaks all three outputs, they depend heavily on the import's internal layout.</p>
-<p>Shopify faced a version of that problem. Its engineers put clearer boundaries inside a large app. Their account shows what that choice looked like at Shopify. Martin Fowler describes why many teams prefer one release while they are still learning where the boundaries belong, and acknowledges teams that succeed with services from the start. Which choice fits depends on the work and the people available to operate it. <a href="https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity" rel="external">Shopify's experience</a> · <a href="https://martinfowler.com/bliki/MonolithFirst.html" rel="external">Monolith First</a> · <a href="https://martinfowler.com/articles/microservices.html" rel="external">Microservices</a> · <a href="https://www.w3.org/TR/ws-arch/" rel="external">W3C on service-oriented architecture</a></p>
+<p>Two more words come up in this conversation. <strong>Cohesion</strong> asks whether the jobs grouped together in one place really belong together. Keeping “calculate April” next to “apply April’s correction policy” makes sense, because both are about the April total. <strong>Coupling</strong> asks how much a change in one place forces changes elsewhere. If renaming a column in the import breaks all three outputs, those outputs depend heavily on how the import stores its data internally.</p>
+<p>Shopify, the online store platform, faced a version of this problem. Its engineers kept one large app but drew clearer boundaries between the parts inside it. Their write-up shows what that choice looked like at Shopify. Martin Fowler, a well-known software author, explains why many teams prefer to start with one app while they are still learning where the boundaries belong, and he acknowledges teams that succeed with separate services from the start. Which choice fits depends on the work and on the people available to run it. <a href="https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity" rel="external">Shopify's experience</a> · <a href="https://martinfowler.com/bliki/MonolithFirst.html" rel="external">Monolith First</a> · <a href="https://martinfowler.com/articles/microservices.html" rel="external">Microservices</a> · <a href="https://www.w3.org/TR/ws-arch/" rel="external">W3C on service-oriented architecture</a></p>
 <h3 id="could-the-parts-share-one-database">Could the parts share one database?</h3>
-<p>A shared database makes it easier to save related changes together. The app can give Reports permission to read the daily counts while reserving permission to change those counts for the importer. A database <strong>role</strong> is a set of permissions assigned to a login or group. If every part uses the same all-powerful login, the database has little basis for telling those parts apart. The app must also check which client the person at the keyboard may see.</p>
-<p>Separate databases give each service control over its records. The portal then needs a way to get the approved total from Reports. It can ask for it when you open the screen, or keep a local copy that updates later. If it keeps a copy, ask how you can tell when it was last updated and how someone discovers a missed update. PostgreSQL is one database that supports roles. The choice of database and the choice of who owns the report calculation are separate decisions. <a href="https://www.postgresql.org/docs/current/ddl-priv.html" rel="external">Database privileges</a> · <a href="https://martinfowler.com/articles/microservices.html" rel="external">Microservices and data ownership</a></p>
+<p>When all the parts share one database, it’s easier to save related changes together. The database can still keep the parts apart: Reports can be allowed to read the daily counts, while only the importer is allowed to change them. A database <strong>role</strong> is a named set of permissions given to a login or a group of logins. If every part of the app signs in with the same all-powerful login, the database has no way to tell the parts apart. Separately, the app itself must check which clients the person using it is allowed to see.</p>
+<p>With separate databases, each service controls its own records. The portal then needs some way to get the approved total from Reports. It can ask Reports each time you open the screen, or keep its own copy that gets updated later. If it keeps a copy, find out how you can tell when that copy was last updated, and how anyone would notice that an update was missed. PostgreSQL is one database that supports roles. Choosing a database and deciding which part of the app owns the report calculation are two separate decisions. <a href="https://www.postgresql.org/docs/current/ddl-priv.html" rel="external">Database privileges</a> · <a href="https://martinfowler.com/articles/microservices.html" rel="external">Microservices and data ownership</a></p>
 <h3 id="what-if-someone-suggests-layers-hexagonal-or-clean-architecture">What if someone suggests “layers,” “hexagonal,” or “Clean Architecture”?</h3>
-<p>These ideas describe how to organize code <em>inside</em> an app or service. You can use any of them while releasing one app.</p>
+<p>These ideas describe how to organize the code <em>inside</em> one app or service. You can use any of them and still release everything as one app.</p>
 <ul>
-<li><strong>Layered design</strong> separates the screen, the business rules and the code that reads stored data. A designer can change the report layout without touching April's date rule. Too many layers can turn a small change into a tour of nearly identical files.</li>
-<li><strong>Hexagonal architecture</strong>, also called <strong>ports and adapters</strong>, starts with what the report needs. It needs daily clicks for a site. An <strong>adapter</strong> translates that request into something the chosen data source understands. A test can supply the three practice rows instead. This can pay off when sources change. Someone still needs to check that the real import works.</li>
-<li><strong>Clean Architecture</strong> has a specific rule about dependencies. The April calculation can describe what data it needs. The code for a specific database or screen can depend on that rule, while the rule itself can run without either. Ask what change this extra structure would make easier. A second copy of the date formula wrapped in extra folders still gives you two formulas.</li>
+<li><strong>Layered design</strong> keeps three things apart: the screens, the business rules, and the code that reads and writes stored data. A designer can then change the report layout without touching April’s date rule. Too many layers can turn a small change into a tour through several nearly identical files.</li>
+<li><strong>Hexagonal architecture</strong>, also called <strong>ports and adapters</strong>, starts from what the report needs: daily clicks for one site. An <strong>adapter</strong> is a small piece of code that turns that need into a request the actual data source understands. Because the report only talks to the adapter, a test can plug in the three practice rows instead of real data. This pays off when data sources change. Someone still needs to check that the real import works.</li>
+<li><strong>Clean Architecture</strong> has one specific rule about which code may depend on which. The April calculation describes the data it needs. The code for a particular database or screen may depend on that calculation, but the calculation never depends on them, so it can run without either. Ask the developer what change this extra structure would make easier. Two copies of the date formula are still two formulas, however neatly they’re filed into folders.</li>
 </ul>
 <p><a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/" rel="external">Microsoft's guide to architecture styles</a> · <a href="https://alistair.cockburn.us/hexagonal-architecture" rel="external">Alistair Cockburn on ports and adapters</a> · <a href="https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html" rel="external">Robert C. Martin on Clean Architecture</a></p>
 <p><a id="transaction-and-failure-decisions"></a></p>
 <h2 id="what-if-the-app-saves-the-report-and-the-next-step-fails">What if the app saves the report and the next step fails?</h2>
-<p>You click <strong>Approve April report</strong>. The client portal should eventually offer the approved version as a PDF. If the app crashes just after saving your approval, what will remind it to make the PDF?</p>
-<p>One approach is to do everything while you wait. A module can ask another module directly. When programs talk across a network, they often use an agreed set of requests and responses called an <strong>application programming interface (API)</strong>. An immediate answer is useful when you must know whether approval succeeded before doing anything else. A slow PDF generator can make everyone wait.</p>
-<p>Another approach is to save the approval and a “PDF still needed” entry together. A database <strong>transaction</strong> can make those two changes succeed together or leave both undone. A <strong>background worker</strong> is a program that picks up jobs later. If the worker is offline, the approval and reminder are still there. The portal can say “Approved, PDF pending.” Engineers call the saved reminder a <strong>transactional outbox</strong> when a worker uses it to send a message after the transaction succeeds. <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">AWS's illustrated outbox example</a></p>
-<p>A <strong>queue</strong> holds jobs for workers to pick up. An <strong>event</strong> is a message that something happened, such as “version 3 was approved.” An <strong>event bus</strong> can deliver that news to several interested parts, perhaps the PDF maker and the reporting dashboard. This is <strong>event-driven architecture</strong>. If the dashboard catches up later, it can briefly show version 2 while the report already shows version 3. <strong>Eventual consistency</strong> is a promise that both will reach the same version once updates have been delivered and processed. A message may arrive twice, or version 3 may arrive before version 2. Ask how the dashboard spots an old message so it keeps the newer version. <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/" rel="external">Microsoft's architecture styles</a> · <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">AWS on duplicate deliveries</a></p>
-<p><strong>Try the audit.</strong> Ask the developer to pause the PDF worker on a practice copy, approve the report, then restart the worker and deliver the same approval twice. You should be able to find one approved version with one current PDF, identify any delays, and see which approval the PDF used. The worker can recognize a previously handled version by its ID. It needs to record the ID and its completed work together wherever that can be done in one transaction. Across separate systems, the team may need to record each step and reconcile the results afterward. Before planning more infrastructure, ask who would notice tomorrow morning if yesterday's report were still pending.</p>
+<p>You click <strong>Approve April report</strong>. After that, the client portal should offer the approved version as a PDF. If the app crashes right after saving your approval, what will remind it to make the PDF?</p>
+<p>One approach is to do everything while you wait: one module asks another to make the PDF and waits for the answer. When programs talk to each other across a network, they usually use an agreed set of requests and responses called an <strong>application programming interface (API)</strong>. Getting an answer straight away is useful when you must know whether the approval worked before anything else can happen. The downside is that a slow PDF generator makes everyone wait.</p>
+<p>Another approach is to save two things together: the approval, and a note saying “PDF still needed.” A database <strong>transaction</strong> groups changes so they either all succeed or are all undone. A <strong>background worker</strong> is a program that picks up jobs and does them later. If the worker is offline, the approval and the note are both still saved, and the portal can say “Approved, PDF pending.” When a worker uses a saved note like this to send a message after the transaction succeeds, engineers call it a <strong>transactional outbox</strong>, like an outbox tray of messages still waiting to go. <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">AWS's illustrated outbox example</a></p>
+<p>A <strong>queue</strong> is a waiting line of jobs for workers to pick up. An <strong>event</strong> is a message saying something happened, such as “version 3 of the report was approved.” An <strong>event bus</strong> delivers that message to every part of the app that wants to know, perhaps the PDF maker and the reporting dashboard. Building an app around messages like these is called <strong>event-driven architecture</strong>. Because each part catches up on its own schedule, the dashboard might briefly still show version 2 while the report already shows version 3. <strong>Eventual consistency</strong> is the promise that both will show the same version once all the messages have been delivered and handled. A message can also arrive twice, or version 3 can arrive before version 2. Ask the developer how the dashboard recognizes an old message, so that it keeps the newer version. <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/" rel="external">Microsoft's architecture styles</a> · <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">AWS on duplicate deliveries</a></p>
+<p><strong>Try the audit.</strong> On a practice copy of the app, have the developer pause the PDF worker. Approve the report, then have them restart the worker and deliver the same approval message twice. Now check the result yourself. In the database, the report should have one approved version, and there should be one current PDF that names that version’s ID. The “PDF still needed” note should be marked done, and its timestamps show how long the PDF was delayed. A second PDF, or a PDF tied to an older version, means the repeat wasn’t caught.</p>
+<p>The worker can recognize a version it has already handled by its ID. To make that reliable, it needs to save the ID and the finished work together, in one transaction, wherever that’s possible. When the work spans separate systems, one transaction can’t cover both, so the team may need to record each step and compare the results afterward. Before planning more machinery, ask a simpler question: who would notice tomorrow morning if yesterday’s report were still pending?</p>
 <p>
 <a id="what-owns-what-at-firm"></a>
 <a id="applicability-further-work-and-unresolved-questions"></a></p>
 <h2 id="how-does-the-same-idea-work-in-a-billing-app">How does the same idea work in a billing app?</h2>
-<p>Take one approved hour on a project. Ask the same questions you asked about April's clicks. Who records it? Who can approve it? Which invoice and profitability report count it? If someone corrects it after an invoice goes out, what should a person reopening that invoice see?</p>
-<p>Here is a starting point to discuss with the example architecture firm. The contact directory could own the current client name and address. Projects could own tasks, dates, assignments and approved fees. Time could own the approved entry. Billing could refer to that entry by its permanent ID when preparing an invoice. Documents could keep the issued version and check the reader's access on download. A dashboard could read the permitted totals and show when it last updated. The accountant and the firm would still need to agree which system can post a final invoice, record a payment or issue a correction.</p>
-<p><strong>Critical before moving client data, high confidence.</strong> For one billable hour, have staff name the official record, show who can change it and demonstrate how to correct it. Try billing the same hour twice in a practice system. Trace one approved hour through the invoice and report, and ask for the evidence just as you would for April. This exercise applies to future BetterQueries projects wherever a number travels between screens. <a href="https://martinfowler.com/bliki/BoundedContext.html" rel="external">Bounded Context</a> · <a href="https://www.postgresql.org/docs/current/ddl-priv.html" rel="external">Database privileges</a> · <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox pattern</a></p>
-<p><strong>A candidate design, medium confidence.</strong> One app with clear internal responsibilities is worth comparing first for a small team. Decide how long a report may stay out of date, whether anyone must release or operate Billing separately, and what happens to another team if the accounting service goes offline. A separate worker might earn its keep early if preparing large documents slows everyone down. Giving every feature its own service adds cost now and looks like a future option until there's a specific problem it would solve. <a href="https://martinfowler.com/bliki/MonolithFirst.html" rel="external">Monolith First</a> · <a href="https://martinfowler.com/articles/microservices.html" rel="external">Microservices</a></p>
+<p>Take one approved hour of work on a project. Ask the same questions you asked about April’s clicks. Who records the hour? Who can approve it? Which invoice and which profitability report count it? If someone corrects it after the invoice has gone out, what should a person who reopens that invoice see?</p>
+<p>Here’s a starting point to discuss with the example architecture firm, where each part of the app owns one kind of record. The contact directory could own each client’s current name and address. Projects could own tasks, dates, who is assigned and the approved fees. Time could own the approved hour. Billing could refer to that hour by its permanent ID when preparing an invoice. Documents could keep the version of each invoice that was sent, and check the reader’s access before allowing a download. A dashboard could read the totals it’s allowed to see and show when it last updated. The accountant and the firm would still need to agree which system is allowed to post a final invoice to the books, record a payment or issue a correction.</p>
+<p><strong>Do this before moving any client data. Confidence: high.</strong> Pick one billable hour and find its record in the database: note its ID, who approved it and its hours. Find the invoice line that refers to that ID, and check the profitability report counts the same hours. In a practice system, try to bill the same hour twice; the second attempt should be refused, or leave the invoice unchanged. Then correct the hour and reopen the invoice that was sent to see which version it shows. This exercise works on future BetterQueries projects too, wherever a number travels between screens. <a href="https://martinfowler.com/bliki/BoundedContext.html" rel="external">Bounded Context</a> · <a href="https://www.postgresql.org/docs/current/ddl-priv.html" rel="external">Database privileges</a> · <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox pattern</a></p>
+<p><strong>A design worth considering. Confidence: medium.</strong> For a small team, one app with clearly separated responsibilities inside it is the option to compare first. Decide how long a report may be out of date, whether anyone needs to release or run Billing separately, and what happens to another team if the accounting service goes offline. A separate worker might be worth adding early if preparing large documents slows everyone down. Giving every feature its own service adds cost now; treat it as a future option until there’s a specific problem it would solve. <a href="https://martinfowler.com/bliki/MonolithFirst.html" rel="external">Monolith First</a> · <a href="https://martinfowler.com/articles/microservices.html" rel="external">Microservices</a></p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
-<p>If you want one more example, start with Shopify. Read the part about what happened when developers tried to make a change. Then read the AWS diagrams about what happens when only half a job succeeds. The remaining sources unpack terms you may hear in a design review.</p>
+<p>If you want one more real example, start with Shopify. Read the part about what happened when developers tried to make a change. Then look at the AWS diagrams showing what happens when only half a job succeeds. The other sources explain terms you may hear in a design review.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Source</th>
 <th>Author or organization</th>
 <th>Date or version</th>
-<th>What to look for</th>
+<th>What to read it for, and its limits</th>
 </tr>
 </thead>
 <tbody>
@@ -158,61 +162,61 @@
 <td><a href="https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity" rel="external">Deconstructing the monolith</a></td>
 <td>Kirsten Westeinde, Shopify Engineering</td>
 <td>February 21, 2019</td>
-<td>A real team's decision to reorganize one large application internally. Shopify had many more developers than a small consultancy.</td>
+<td>A real team’s decision to reorganize one large app from the inside. Keep in mind that Shopify had far more developers than a small consultancy.</td>
 </tr>
 <tr>
 <td><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox pattern</a></td>
 <td>Amazon Web Services</td>
 <td>Living guide</td>
-<td>Follow one save and one notification through a failure. The principle also applies outside AWS.</td>
+<td>Follows one save and one notification through a failure. The idea works outside AWS too.</td>
 </tr>
 <tr>
 <td><a href="https://martinfowler.com/bliki/MonolithFirst.html" rel="external">Monolith First</a></td>
 <td>Martin Fowler</td>
 <td>June 3, 2015</td>
-<td>Why starting with one release can buy time to learn the business. A practitioner's argument with acknowledged exceptions.</td>
+<td>Why starting with one app can give you time to learn how the business works. One experienced practitioner’s argument, and he names the exceptions.</td>
 </tr>
 <tr>
 <td><a href="https://martinfowler.com/bliki/BoundedContext.html" rel="external">Bounded Context</a></td>
 <td>Martin Fowler</td>
 <td>January 15, 2014</td>
-<td>How one word can acquire two valid business meanings. The people doing the work determine which meanings matter locally.</td>
+<td>How one word can have two valid business meanings. The people doing the work decide which meaning applies where.</td>
 </tr>
 <tr>
 <td><a href="https://martinfowler.com/articles/microservices.html" rel="external">Microservices</a></td>
 <td>James Lewis and Martin Fowler</td>
 <td>March 2014</td>
-<td>What independent releases and separate data ownership cost. A description of common practice.</td>
+<td>What separate releases and separate ownership of data cost. Describes common practice rather than setting rules.</td>
 </tr>
 <tr>
 <td><a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/" rel="external">Architecture styles</a></td>
 <td>Microsoft Azure Architecture Center</td>
 <td>Updated November 4, 2026</td>
-<td>Compare different ways to organize work. The product examples come from Azure.</td>
+<td>Compares different ways to organize an app. The product examples are Microsoft Azure’s.</td>
 </tr>
 <tr>
 <td><a href="https://alistair.cockburn.us/hexagonal-architecture" rel="external">Hexagonal architecture</a></td>
 <td>Alistair Cockburn</td>
 <td>September 4, 2005</td>
-<td>The author's explanation of replacing a real outside connection with a test version.</td>
+<td>The author’s own explanation of swapping a real outside connection for a test version.</td>
 </tr>
 <tr>
 <td><a href="https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html" rel="external">The Clean Architecture</a></td>
 <td>Robert C. Martin</td>
 <td>August 13, 2012</td>
-<td>The author's rule for keeping business decisions independent of screens and databases. One design approach.</td>
+<td>The author’s rule for keeping business decisions independent of screens and databases. One design approach among several.</td>
 </tr>
 <tr>
 <td><a href="https://www.w3.org/TR/ws-arch/" rel="external">Web Services Architecture</a></td>
 <td>W3C Web Services Architecture Working Group</td>
 <td>February 11, 2004</td>
-<td>Background on how separate programs agree to cooperate. A historical working group note.</td>
+<td>Background on how separate programs agree to work together. An older working group note, useful as history.</td>
 </tr>
 <tr>
 <td><a href="https://www.postgresql.org/docs/current/ddl-priv.html" rel="external">Database privileges</a></td>
 <td>PostgreSQL Global Development Group</td>
 <td>Current manual</td>
-<td>Concrete examples of who may read or write which data. The exact commands belong to PostgreSQL.</td>
+<td>Concrete examples of who may read or change which data. The exact commands are specific to PostgreSQL.</td>
 </tr>
 </tbody>
 </table></div></div></details></article><div class="next"><span><span class="meta">Continue reading</span><a href="03-database-engineering.html">What happens when two people edit the same calendar?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>

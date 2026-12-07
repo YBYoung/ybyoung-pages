@@ -4,106 +4,110 @@
 <body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
 <main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 15 of 25</p><h1>How does a request become something the team accepts?</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Agree on one example before building</a><a href="#lesson-2">Give the reviewer the same starting point</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Agree on one example before building</a><a href="#lesson-2">Give the reviewer the same starting point</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>A project manager says, “I need to change the fee when a client adds work.” You could build a box labeled <strong>New fee</strong> today. Before you do, ask her to walk through the last such change using made-up numbers. She describes an invoice that had already gone to a client before the fee changed.</p>
-<h2 id="lesson-1">Agree on one example before building</h2>
-<p>You write down the sequence together. The firm agreed a $1,000 fee. It already sent an invoice for $400. The client later approved $200 of extra work. The manager wants to see a current fee of $1,200 and $800 left to bill. The sent $400 invoice must still read $400 when she opens it.</p>
-<p>Now you can ask the team for a working demonstration. Start with the original fee and sent invoice, record the approved extra work, then reopen the invoice and the project. Those observable results are <strong>acceptance criteria</strong>: they say what the manager will check before she accepts the change.</p>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Agree on one example before anything is built</a><a href="#lesson-2">Give the reviewer the same starting point</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Agree on one example before anything is built</a><a href="#lesson-2">Give the reviewer the same starting point</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>A project manager tells you, “I need to change the fee when a client adds work.” You could have a box labeled <strong>New fee</strong> built today. Before you do, ask her to walk you through the last time this happened, using made-up numbers. She describes a case where an invoice had already gone to the client before the fee changed.</p>
+<h2 id="lesson-1">Agree on one example before anything is built</h2>
+<p>You write the steps down together. The firm agreed a fee of $1,000. It sent the client an invoice for $400. Later, the client approved $200 of extra work.</p>
+<p>After that, the manager wants to see a current fee of $1,200 and $800 still left to bill. And the $400 invoice the client already received must still say $400 when she opens it.</p>
+<p>That one written example tells the team what to build and tells you what to check. Start from the original fee and the sent invoice, record the approved extra work, then reopen the invoice and the project. The results you’ll be able to see at the end are the <strong>acceptance criteria</strong>: the specific things the manager will check before she accepts the change.</p>
 <h2 id="lesson-2">Give the reviewer the same starting point</h2>
-<p>When the review copy is ready, give the manager the original project and the actions she agreed to try. Let her enter the change herself. If the app recalculates the old invoice, write down what she saw, correct it and give her the same example again. Once it passes, record her decision before putting the change in daily use.</p>
-<section aria-label="Check your understanding" class="practice"><h3>A screenshot shows the new fee of $1,200. Which part of the request still needs checking?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Reopen the sent invoice and compare its amount</summary><p><strong>Yes.</strong> A correct current fee could coexist with an incorrect change to an old invoice.</p></details><details class="choice"><summary>Ask whether the fee box has the right color</summary><p><strong>Look again.</strong> The manager’s example was about preserving a bill the client had already received.</p></details></section><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
-<p>A client asks for a content approval portal. Three people tell you they already approve drafts by email. Watch them approve the same piece. One marks it “fine with edits.” One treats silence as approval. One authorizes the words but expects someone else to schedule publication. You could build a polished Approve button and discover these differences on launch day. <strong>Discovery</strong> is the part of a project that lets you find them while a change is still cheap.</p>
+<p>When the team has a review copy ready (a separate copy of the app for trying changes before they go live), set it up with the original project: the $1,000 fee and the $400 invoice already sent. Give the manager the steps she agreed to try and let her record the extra work herself. Then she reopens the sent invoice. You can also look at that invoice’s saved record in the database: its amount should still be $400.</p>
+<p>If the app has changed the old invoice, write down exactly what she saw. Once the team has corrected it, run the same example again from the same starting point. When it passes, write down that she accepted it, and only then put the change into everyday use.</p>
+<section aria-label="Check your understanding" class="practice"><h3>A screenshot of the review copy shows the new fee of $1,200. What still needs checking, and how?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Ask the developer to confirm the old invoice wasn’t touched</summary><p><strong>Look again.</strong> Their word isn’t a check, and they may not know about the side effect. You can see the answer yourself in a minute.</p></details><details class="choice"><summary>Reopen the sent invoice and check it still says $400</summary><p><strong>Yes.</strong> The current fee can be right while the change has quietly rewritten an old bill. Reopening the invoice, or reading its saved amount in the database, shows whether the bill the client already has was left alone.</p></details></section><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
+<p>A client asks you for a portal where they can approve content. Three of their people tell you they already approve drafts by email. Watch each of them approve the same piece, and you find they mean three different things. One replies “fine with edits.” One treats no reply as a yes. One approves the wording but expects someone else to decide when it gets published. You could build a polished Approve button and only find these differences on launch day. <strong>Discovery</strong> is the early stage of a project where you find them, while changing course is still cheap.</p>
 <a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="foundational-concepts-and-why-they-matter"></a><a class="legacy-section" id="competing-engagements-and-tradeoffs"></a><a class="legacy-section" id="failure-modes-and-practical-example"></a><a class="legacy-section" id="check-your-understanding"></a><a class="legacy-section" id="tools-auditing-and-verification"></a><a class="legacy-section" id="applicability-further-reading-and-unresolved-questions"></a><h2 id="follow-one-piece-of-work-through-a-project">Follow one piece of work through a project</h2>
+<p>A project is a series of decisions. Each one has people who can answer it and evidence you can look at.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Decision</th>
-<th>Who can answer it?</th>
-<th>Evidence you can ask to see</th>
+<th>Who can answer it</th>
+<th>What to look at</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Is there a problem worth solving?</td>
-<td>People doing the work and the person funding it.</td>
-<td>Observe one real process with permission, including delays, workarounds and exceptions. Ask what they would keep about email. Define the outcome and what is outside scope.</td>
+<td>The people doing the work, and the person paying for the project.</td>
+<td>With permission, watch one real approval from start to finish, including the delays, the workarounds and the exceptions. Ask what they would want to keep about doing it by email. Write down the result you’re aiming for and what is outside the project.</td>
 </tr>
 <tr>
-<td>Can the app do it within the constraints?</td>
-<td>A developer, the client administrator and the business owner.</td>
-<td>A <strong>feasibility check</strong> tries the riskiest assumption early. Can the client distinguish approvers and editors? Does the source system supply a stable content ID? Log unknowns separately from assumptions and facts.</td>
+<td>Can the app do it within the limits we have?</td>
+<td>A developer, the client’s administrator (the person who manages their accounts and settings) and the business owner.</td>
+<td>A <strong>feasibility check</strong> tests the riskiest assumption first. Can the client tell apart the people who approve from the people who edit? Does the system the content comes from give each piece an ID that never changes? Keep a list of unknowns, separate from the things you’re assuming and the things you know.</td>
 </tr>
 <tr>
-<td>What design would meet the promise?</td>
-<td>The technical lead and the person responsible for the workflow.</td>
-<td>A technical design review walks through a normal approval, a rejection and a piece edited after approval. Compare alternatives and record why one was chosen.</td>
+<td>What design would deliver what we promised?</td>
+<td>The technical lead and the person responsible for the approval process.</td>
+<td>In a technical design review, the team walks through a normal approval, a rejection and a piece that was edited after it was approved. They compare other ways of doing it and write down why they chose this one.</td>
 </tr>
 <tr>
-<td>Can we build and check a small useful piece?</td>
-<td>The implementer, reviewer and named client acceptor.</td>
-<td>A change others can review and specific <strong>acceptance criteria</strong>, the outcomes the client will use to decide. For example, approval applies to revision 6. Uploading revision 7 should visibly require a new decision if that is client policy.</td>
+<td>Can we build a small, useful piece and check it?</td>
+<td>The person building it, the person reviewing the work and the named client contact who will accept it.</td>
+<td>A change small enough for others to review, plus specific <strong>acceptance criteria</strong>: the results the client will use to decide. For example, an approval applies to version 6 of a draft. If that is the client’s policy, uploading version 7 should visibly ask for a new decision. You can check this yourself: approve version 6, upload version 7, and the piece should no longer show as approved.</td>
 </tr>
 <tr>
 <td>Are staff ready to rely on it?</td>
-<td>The people who approve, publish, and support it.</td>
-<td><strong>User acceptance testing</strong> means users rehearse their actual work with realistic cases. Observe a new reviewer, a returning reviewer and a revoked reviewer. A demonstration run by the person who built the feature answers a different question.</td>
+<td>The people who approve, publish and support it.</td>
+<td><strong>User acceptance testing</strong> means the real users rehearse their actual work with realistic examples. Watch a first-time reviewer, a returning reviewer and a reviewer whose access has been removed. A demonstration by the person who built the feature answers a different question, so it can’t stand in for this.</td>
 </tr>
 <tr>
 <td>Who can release it and support it?</td>
-<td>Release owner and someone able to cover their absence.</td>
-<td>Release version, recovery rehearsal, active jobs, monitoring, support hours, escalation route and the client's handover acceptance.</td>
+<td>The person in charge of the release, and someone who can cover when they’re away.</td>
+<td>Which version is being released, a rehearsed recovery in case it goes wrong, any background jobs running at the time, monitoring, support hours, who to escalate problems to, and the client’s acceptance of the handover.</td>
 </tr>
 <tr>
-<td>When should it change or retire?</td>
-<td>Service owner and client administrator.</td>
-<td>Review repeated incidents, vendor changes, maintenance cost and continued value. Before retirement verify export, retention obligations, transfer of accounts, user notice and revocation of access.</td>
+<td>When should it change or be retired?</td>
+<td>The person who owns the service, and the client’s administrator.</td>
+<td>Look at repeated incidents, changes from outside suppliers, the cost of upkeep and whether it’s still worth having. Before retiring it, confirm the data can be exported, any duty to keep records is met, accounts have been moved, users have been told and access has been switched off.</td>
 </tr>
 </tbody>
 </table></div>
-<p>A <strong>software development lifecycle</strong> is the set of decisions from discovery through retirement. These steps can overlap. A high-uncertainty migration justifies a rehearsal even when ordinary features ship in short cycles. <a href="https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works" rel="external">Discovery phase</a> <a href="https://www.gov.uk/service-manual/agile-delivery/how-the-beta-phase-works" rel="external">Beta phase</a> <a href="https://www.gov.uk/service-manual/agile-delivery/retiring-your-service" rel="external">Retiring a service</a> <a href="https://sre.google/workbook/engagement-model/" rel="external">SRE engagement model</a></p>
+<p>Together these decisions, from discovery all the way to retirement, make up the <strong>software development lifecycle</strong>. The steps can overlap. Most features can go out in short, quick rounds. A risky job with many unknowns, such as moving all of a client’s records out of an old system (a <strong>migration</strong>), is still worth a full rehearsal first. <a href="https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works" rel="external">Discovery phase</a> <a href="https://www.gov.uk/service-manual/agile-delivery/how-the-beta-phase-works" rel="external">Beta phase</a> <a href="https://www.gov.uk/service-manual/agile-delivery/retiring-your-service" rel="external">Retiring a service</a> <a href="https://sre.google/workbook/engagement-model/" rel="external">SRE engagement model</a></p>
 <h2 id="how-much-should-you-promise">How much should you promise?</h2>
-<p>A fixed fee and fixed scope can work for a known export with agreed examples. Time-and-materials lets you learn as the work develops. The client needs a budget view and opportunities to stop. A capped discovery phase can buy an answer to “can we reliably identify the approver?” before you estimate the full portal. An ongoing service arrangement makes it easier to fund post-launch work, but clarify response times, ownership and exit terms. Estimate a range, state what the range assumes, and identify the observation that would change it. Actual agreement terms need the appropriate commercial or legal review. <a href="https://www.gov.uk/government/publications/the-digital-data-and-technology-playbook/contracting-for-agile-guidance-note-html" rel="external">Contracting for Agile</a> <a href="https://www.gao.gov/products/gao-20-195g" rel="external">Cost Estimating and Assessment Guide</a></p>
-<p>Imagine the client asks halfway through to let reviewers automatically approve all future edits. That changes what approval means. A <strong>change request</strong> captures the intended result, affected people, schedule and cost range, options, and who accepted the trade. Try a dated example with an old, already-approved article. Ask explicitly what should happen to that article's history.</p>
+<p>How you price the work depends on how much is already known. A <strong>fixed fee for a fixed scope</strong> can work when the job is well understood, such as an export where you’ve agreed on example files. <strong>Time and materials</strong> (billing for the hours actually worked) lets you learn as the work goes. The client then needs to see how the budget is being spent, and to have clear points where they can stop. A <strong>capped discovery phase</strong>, a short paid investigation with a price limit, can answer a key question such as “can we reliably tell who the approver is?” before you estimate the whole portal. An <strong>ongoing service arrangement</strong> makes it easier to pay for work after launch, but agree on response times, who owns what and how either side can end it.</p>
+<p>Whatever the arrangement, give estimates as a range, say what the range assumes, and name what you’d need to see before changing it. The actual contract terms need review by someone qualified on the commercial or legal side. <a href="https://www.gov.uk/government/publications/the-digital-data-and-technology-playbook/contracting-for-agile-guidance-note-html" rel="external">Contracting for Agile</a> <a href="https://www.gao.gov/products/gao-20-195g" rel="external">Cost Estimating and Assessment Guide</a></p>
+<p>Imagine that halfway through, the client asks for reviewers to approve all future edits automatically. That changes what “approved” means. A <strong>change request</strong> is a short written record of a change like this: the result they want, who it affects, the effect on schedule, the cost range, the options and who accepted the tradeoff. Test it with a dated example, such as an article approved months ago, and ask directly what should happen to that article’s history.</p>
 <h2 id="track-the-risks-someone-can-act-on">Track the risks someone can act on</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Risk and trigger</th>
-<th>Who decides?</th>
-<th>What would reduce uncertainty?</th>
+<th>The risk, and what sets it off</th>
+<th>Who decides</th>
+<th>What would tell you more</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Two authors share a display name in the legacy export. Imported approvals could go to the wrong person.</td>
-<td>Migration lead and client administrator before import.</td>
-<td>Count ambiguous IDs on an authorized sample. Show the proposed mapping to the owner and keep the unassigned records identifiable.</td>
+<td>In the export from the old system, two authors have the same display name. Imported approvals could be credited to the wrong person.</td>
+<td>The person running the migration and the client’s administrator, before the import.</td>
+<td>On a sample you’re allowed to use, count how many records can’t be matched to one specific person. Show the owner how you plan to match names to people, and keep the unmatched records easy to find.</td>
 </tr>
 <tr>
-<td>The publisher rejects duplicate requests, but the provider's test account behaves differently.</td>
-<td>Integration owner before a broad release.</td>
-<td>Observe the supported behavior on a permitted test account. Rehearse an interrupted acknowledgment and check the receiving system.</td>
+<td>The publishing service refuses repeated requests, but its test account behaves differently from the real one.</td>
+<td>The person who owns the connection to that service, before a wide release.</td>
+<td>On a test account you’re allowed to use, see how the service actually behaves. Rehearse a request where the confirmation never comes back, then check the receiving system to see what actually arrived.</td>
 </tr>
 <tr>
 <td>Only the founder knows how to stop a scheduled publication.</td>
-<td>Service owner before live use.</td>
-<td>Have a second operator stop a synthetic scheduled item under their own access and show what the next scheduled run does.</td>
+<td>The service owner, before real use.</td>
+<td>Have a second person, using their own login, stop a made-up scheduled item. Then watch what happens at the next scheduled run.</td>
 </tr>
 </tbody>
 </table></div>
-<p>A <strong>risk register</strong> remembers the exposure, trigger, likely consequence, owner and next evidence. Revisit it when assumptions change. A consultancy can keep this in the same short record as its estimates and approvals. A second AI agent can critique the wording. The client still decides what permission to publish means. <a href="https://www.sei.cmu.edu/library/architecture-tradeoff-analysis-method-collection/" rel="external">Architecture Tradeoff Analysis Method collection</a> <a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework v1.1</a> <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a></p>
+<p>A <strong>risk register</strong> is a running list of risks like these. For each one it records what could go wrong, what would set it off, the likely result, who owns it and what evidence you’ll gather next. Look at it again whenever an assumption changes. A consultancy can keep it in the same short document as its estimates and approvals. A second AI can review the wording, but only the client can decide what permission to publish means. <a href="https://www.sei.cmu.edu/library/architecture-tradeoff-analysis-method-collection/" rel="external">Architecture Tradeoff Analysis Method collection</a> <a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework v1.1</a> <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a></p>
 <a class="legacy-section" id="professional-practices-by-decision"></a><h2 id="a-decision-you-can-rehearse">A decision you can rehearse</h2>
-<p>An editor swaps an image after the client approves the draft. The screen still says Approved. Is that a bug? First ask which version the client agreed to: words only, words and images together, or everything as of a time. Write down that version, exercise the proposed rule in a practice workspace, and have the real approver confirm the outcome. The same exercise works for a rental agreement, a budget or a catalog listing. The business owner supplies the meaning.</p>
-<p>The UK court reform programme's published response to an audit offers a real case of delivery risks across stakeholders and a changing service. Its scale differs from a consultancy build. The transferable question is who is able to accept an outcome in real use. <a href="https://www.gov.uk/government/news/hmcts-response-to-national-audit-office-report-on-reform" rel="external">HMCTS response to the National Audit Office</a> <a href="https://www.gov.uk/service-manual/agile-delivery/how-the-live-phase-works" rel="external">Live phase</a> <a href="https://sre.google/sre-book/postmortem-culture/" rel="external">Postmortem culture</a></p>
-<p><strong>Priority and open questions.</strong> Before production, establish who owns acceptance, recovery, and incident communication. Before migration, decide who signs off the source mapping and exceptions. Confidence is high in rehearsing real workflows and tracking changed assumptions. Contract shape, estimates and support coverage require local agreement.</p>
+<p>An editor swaps an image after the client approves the draft. The screen still says Approved. Is that a bug? It depends on what the client approved: just the words, the words and images together, or everything exactly as it stood at a certain time. Write down which one. Then try the rule yourself in a practice workspace: approve a draft, swap its image and see what the status shows. Have the real approver confirm that the result is what they meant. The same exercise works for a rental agreement, a budget or a catalog listing. In each case, the business owner decides what “approved” means.</p>
+<p>For a real example, the UK courts service (HMCTS) published a response to an official audit of its reform programme. It shows delivery risks spread across many groups of people while the service itself kept changing. That programme is far bigger than a consultancy project. The question worth borrowing from it is: who is actually able to accept the result once it’s in real use? <a href="https://www.gov.uk/government/news/hmcts-response-to-national-audit-office-report-on-reform" rel="external">HMCTS response to the National Audit Office</a> <a href="https://www.gov.uk/service-manual/agile-delivery/how-the-live-phase-works" rel="external">Live phase</a> <a href="https://sre.google/sre-book/postmortem-culture/" rel="external">Postmortem culture</a></p>
+<p><strong>How urgent is this, and what’s still open?</strong> Before the app goes live, settle who accepts the work, who handles recovery and who tells people when something goes wrong. Before a migration, decide who signs off on how old records map to new ones and how exceptions are handled. Rehearsing real work and keeping track of changed assumptions are well-established practices. The shape of the contract, the estimates and the support hours have to be agreed with each client.</p>
 <h2 id="sources">Sources</h2>
-<p>Publisher pages and editions were checked on December 2, 2026. Living means the source can change.</p>
+<p>The publishers’ pages and editions were checked on December 2, 2026. “Living” means the source is updated over time and may have changed since.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Source</th>
 <th>Author or organization</th>
 <th>Publication or version</th>
-<th>Evidence and limitation</th>
+<th>What it covers, and its limits</th>
 </tr>
 </thead>
 <tbody>
@@ -111,73 +115,73 @@
 <td><a href="https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works" rel="external">Discovery phase</a></td>
 <td>UK Government Digital Service</td>
 <td>Living Service Manual</td>
-<td>Investigate problems, users, constraints and success before building. Public-sector context.</td>
+<td>Looking into the problem, the users, the limits and what success means before building anything. Written for the UK public sector.</td>
 </tr>
 <tr>
 <td><a href="https://www.gov.uk/service-manual/agile-delivery/how-the-beta-phase-works" rel="external">Beta phase</a></td>
 <td>UK Government Digital Service</td>
 <td>Living Service Manual</td>
-<td>Limited and expanded beta phases gather real feedback. No project-specific accounting acceptance method.</td>
+<td>Releasing to a small group, then a larger one, to gather real feedback. It gives no method for accepting financial features on a specific project.</td>
 </tr>
 <tr>
 <td><a href="https://www.gov.uk/government/publications/the-digital-data-and-technology-playbook/contracting-for-agile-guidance-note-html" rel="external">Contracting for Agile</a></td>
 <td>UK Cabinet Office</td>
 <td>2023 guidance</td>
-<td>Compares agile pricing, roles and phased contracts. UK procurement guidance is not US contractual advice.</td>
+<td>Compares ways of pricing, dividing roles and staging contracts for flexible projects. It is UK government purchasing guidance, not advice on US contracts.</td>
 </tr>
 <tr>
 <td><a href="https://www.sei.cmu.edu/library/architecture-tradeoff-analysis-method-collection/" rel="external">Architecture Tradeoff Analysis Method collection</a></td>
 <td>Carnegie Mellon Software Engineering Institute</td>
 <td>Research collection</td>
-<td>Evaluates architecture against scenarios and quality tradeoffs. A formal evaluation can exceed a small engagement's needs.</td>
+<td>Tests a software design against realistic situations and the tradeoffs between competing qualities. A full formal evaluation can be more than a small project needs.</td>
 </tr>
 <tr>
 <td><a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework v1.1</a></td>
 <td>NIST</td>
 <td>2022-02 final</td>
-<td>Security practices can be integrated into different lifecycles. Local evidence and expertise still matter.</td>
+<td>Security practices that fit into many different ways of running a project. You still need evidence and expertise from your own project.</td>
 </tr>
 <tr>
 <td><a href="https://www.gao.gov/products/gao-20-195g" rel="external">Cost Estimating and Assessment Guide</a></td>
 <td>US Government Accountability Office</td>
 <td>2020-03</td>
-<td>Emphasizes scope, assumptions, data, risk and updates. Government program estimating has much greater scale.</td>
+<td>Stresses clear scope, stated assumptions, data, risk and keeping estimates up to date. Written for government programs far larger than an app project.</td>
 </tr>
 <tr>
 <td><a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a></td>
 <td>Google Engineering Practices</td>
 <td>Living</td>
-<td>Documents human review responsibilities. Code review alone cannot authorize financial assumptions.</td>
+<td>What a human code reviewer is responsible for. Reviewing code can’t approve assumptions about money; the business has to do that.</td>
 </tr>
 <tr>
 <td><a href="https://sre.google/workbook/engagement-model/" rel="external">SRE engagement model</a></td>
 <td>Google SRE</td>
 <td>2018 workbook</td>
-<td>Links development, launch preparation and sustained operational ownership. Staffing must be adapted.</td>
+<td>Connects building a service, preparing to launch it and looking after it over time. The staffing has to be adapted to your team.</td>
 </tr>
 <tr>
 <td><a href="https://www.gov.uk/service-manual/agile-delivery/how-the-live-phase-works" rel="external">Live phase</a></td>
 <td>UK Government Digital Service</td>
 <td>Living Service Manual</td>
-<td>Operational support and iteration remain after launch. Team structure may differ at the firm.</td>
+<td>Support and improvement continue after launch. The firm’s team may be organized differently.</td>
 </tr>
 <tr>
 <td><a href="https://www.gov.uk/service-manual/agile-delivery/retiring-your-service" rel="external">Retiring a service</a></td>
 <td>UK Government Digital Service</td>
 <td>Living Service Manual</td>
-<td>Addresses users, data and service transition. Local retention law and contracts govern deletion.</td>
+<td>Handling the users, the data and the move to whatever replaces the service. Local law on keeping records, and your contracts, decide what may be deleted.</td>
 </tr>
 <tr>
 <td><a href="https://sre.google/sre-book/postmortem-culture/" rel="external">Postmortem culture</a></td>
 <td>Google SRE</td>
 <td>2016 book</td>
-<td>Blameless incident learning and tracked actions. Does not assign contractual liability.</td>
+<td>Learning from incidents without blaming people, and tracking the follow-up actions. It doesn’t decide who is legally responsible under a contract.</td>
 </tr>
 <tr>
 <td><a href="https://www.gov.uk/government/news/hmcts-response-to-national-audit-office-report-on-reform" rel="external">HMCTS response to the National Audit Office</a></td>
 <td>HM Courts and Tribunals Service</td>
 <td>2023-02-23</td>
-<td>The operator identifies issues with the pace of change. Single public-sector program and management account.</td>
+<td>The organization running the programme names problems with the pace of change. It covers one public-sector programme, as told by its own management.</td>
 </tr>
 </tbody>
 </table></div></div></details></article><div class="next"><span><span class="meta">Continue reading</span><a href="16-professional-software-auditing.html">How would you check a report you didn’t build?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>

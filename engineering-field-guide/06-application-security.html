@@ -4,126 +4,141 @@
 <body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
 <main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 06 of 25</p><h1>Who should be able to approve this draft?</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Check who is asking, then which draft they want</a><a href="#lesson-2">Review the decision with a colleague</a><a href="#lesson-3">Use the same reasoning when someone leaves</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Check who is asking, then which draft they want</a><a href="#lesson-2">Review the decision with a colleague</a><a href="#lesson-3">Use the same reasoning when someone leaves</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>Imagine your agency serves two fictional practices, Cedar Dental and Lake Dental. Each gets its own content calendar. Cedar’s office manager signs in and opens a draft Cedar paid you to write.</p>
-<h2 id="lesson-1">Check who is asking, then which draft they want</h2>
-<p>Signing in establishes which account she is using. Engineers call that <strong>authentication</strong>. When she presses Approve, the server still needs to answer a second question: “Does this person have permission to approve this particular draft?” That decision is <strong>authorization</strong>.</p>
-<p>You can see the difference on paper. Put “Cedar manager” beside “Cedar draft.” That pair is allowed. Keep the person the same and substitute “Lake draft.” The account is still genuine, but that pair should be refused. Hiding Lake’s name in the menu makes the calendar easier to use. The server must still make its own permission check.</p>
-<h2 id="lesson-2">Review the decision with a colleague</h2>
-<p>In a practice copy of your app, ask your developer to prepare two invented clients and two reviewer accounts. Sit with the Cedar reviewer. First confirm they can approve their own sample draft. Then ask the developer to demonstrate the app’s permission check for the other sample draft. Lake’s content should stay private and its status should stay unchanged.</p>
-<section aria-label="Check your understanding" class="practice"><h3>A Cedar writer can read an article. Does that establish they may approve it on the client’s behalf?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Yes, reading means the account belongs to the project</summary><p><strong>Look again.</strong> Project membership tells you who may see the work. The client may reserve approval for its manager.</p></details><details class="choice"><summary>Only if their role also includes approval</summary><p><strong>Yes.</strong> Write down who may read, edit and approve. Give each person the permissions their job requires.</p></details></section>
-<h2 id="lesson-3">Use the same reasoning when someone leaves</h2>
-<p>When Cedar changes agencies, make a list of where its old reviewers could still see reports: the app, shared files and emailed links. Have the person who runs each system show how access ends there. Removing a name from one screen proves only that one change.</p><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">First “who is this?”, then “may they do this?”</a><a href="#lesson-2">Try it yourself: yes for Cedar, no for Lake</a><a href="#lesson-3">Run the same check when a client leaves</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">First “who is this?”, then “may they do this?”</a><a href="#lesson-2">Try it yourself: yes for Cedar, no for Lake</a><a href="#lesson-3">Run the same check when a client leaves</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>Imagine your agency writes for two made-up dental practices, Cedar Dental and Lake Dental. Each practice has its own content calendar in the app. Cedar’s office manager signs in and opens a draft article that Cedar paid you to write. She wants to approve it so it can go ahead.</p>
+<h2 id="lesson-1">First “who is this?”, then “may they do this?”</h2>
+<p>When she signs in, the app confirms which account she is using. Engineers call this step <strong>authentication</strong>: proving who you are.</p>
+<p>Signing in doesn’t settle everything. When she clicks <strong>Approve</strong>, the server (the computer that stores the drafts and actually saves the approval) has to answer a second question: “Is this person allowed to approve this particular draft?” That decision is <strong>authorization</strong>: checking what a signed-in person is allowed to do. The server has to ask it each time someone tries to do something, not just once when they sign in.</p>
+<p>You can work this out on paper. Write “Cedar manager” next to “Cedar draft.” That pair should be allowed. Now keep the same person and swap in “Lake draft.” She is still a real, properly signed-in user, but this pair should be refused. She has no say over another practice’s content.</p>
+<p>Hiding Lake’s drafts from her menu is still a good idea, because it keeps her calendar tidy. But a hidden menu item is not a lock. People can sometimes reach a page another way, such as an old link. So whenever someone clicks Approve, the server must make its own permission check, whatever the menu showed them.</p>
+<h2 id="lesson-2">Try it yourself: yes for Cedar, no for Lake</h2>
+<p>Ask your developer to set up a practice copy of your app, a test version filled with made-up data so no real client is affected. It needs two invented clients and a reviewer account for each one. That setup is the only part you need a developer for.</p>
+<p>Sign in as the Cedar reviewer and approve Cedar’s sample draft. That should work. Now try the same account on Lake’s draft. Lake shouldn’t appear in the Cedar reviewer’s menu, so use a link: copy the web address of Lake’s draft from your own staff account, paste it into the Cedar reviewer’s browser, and click <strong>Approve</strong>. The app should refuse, and none of Lake’s content should appear on the screen.</p>
+<p>A refusal on screen is a good sign, but the saved record is the proof. Find Lake’s draft in the database and look at its status. It should be exactly what it was before you tried, not “Approved”. If the app keeps a history of approvals, there should be no new entry from the Cedar reviewer.</p>
+<section aria-label="Check your understanding" class="practice"><h3>A writer on the Cedar project can open and read Cedar’s drafts. Does that mean they can approve a draft on Cedar’s behalf?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Yes, being able to read it shows they’re part of the project</summary><p><strong>Look again.</strong> Being on the project decides who may see the work. Approving is a separate permission, and Cedar may want only its manager to give it.</p></details><details class="choice"><summary>Only if their role also includes approving</summary><p><strong>Yes.</strong> Reading, editing and approving are separate permissions. Write down who may do each one, and give each person only the permissions their job needs.</p></details></section>
+<h2 id="lesson-3">Run the same check when a client leaves</h2>
+<p>Suppose Cedar moves to another agency. Its old reviewers should lose access to Cedar’s reports. But those reports may be reachable in more than one place: in the app itself, in shared files and through links you emailed. List each place.</p>
+<p>Once access has been removed, check each place yourself. In the database, find each old reviewer’s account and confirm it is switched off or no longer linked to Cedar. Then open each emailed link and each shared file link in a private browser window, where nobody is signed in. Each one should refuse to show the report. Removing someone’s name from one screen proves only that one change. It tells you nothing about the shared files or the emailed links.</p><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
 <a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="identity-sessions-and-competing-authorization-designs"></a><a class="legacy-section" id="failure-modes-and-defensive-evidence"></a><a class="legacy-section" id="infrastructure-privacy-and-operations"></a><a class="legacy-section" id="a-short-access-exercise"></a><a class="legacy-section" id="threat-modeling-tools-and-audit-verification"></a><a class="legacy-section" id="firm-future-projects-and-further-reading"></a><a class="legacy-section" id="unresolved-questions"></a><h2 id="two-clients-two-report-links">Two clients, two report links</h2>
-<p>Make up two clients, Elm and Ash. Give each a report with a distinctive made-up campaign name. An Elm account should be able to see Elm’s report. What about search suggestions, an export emailed later, an advertising spend figure in a tooltip, or a file link that survives the end of the contract? Many apps have more doors into a record than the navigation menu suggests.</p>
-<p>Start an access review by drawing those ordinary routes. <strong>Authentication</strong> answers “who signed in?” <strong>Authorization</strong> answers “may this person do this with this particular record now?” An employee moving off Elm’s account can remain a perfectly legitimate employee and immediately lose access to Elm. Define what happens to open tabs, pending exports and previously issued links. A file somebody downloaded yesterday is already an independent copy. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> <a href="https://api-security.owasp.org/editions/2023/en/0x11-t10/" rel="external">API Security Top 10</a> <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="external">Digital identity guidelines for authentication</a></p>
+<p>Make up two clients, Elm and Ash. Give each one a report with a made-up campaign name that’s easy to spot, so you’d notice at once if it showed up in the wrong place. A person who works on Elm should be able to see Elm’s report. That part is obvious. The harder question is all the other ways the report’s contents can reach someone: a search box that suggests matching names, an export emailed later, an advertising spend figure that pops up when you hover over a chart, or a link to a file that still works after the contract ends. Most apps have more ways into a record than the menu suggests.</p>
+<p>So start an access review by listing those everyday routes. Then keep two questions apart. <strong>Authentication</strong> asks “who signed in?” <strong>Authorization</strong> asks “is this person allowed to do this, with this particular record, right now?” The difference matters when someone moves off Elm’s account. They are still a genuine employee, so they still sign in, but they should lose access to Elm straight away. Decide in advance what happens to things already in motion: tabs they still have open, exports that haven’t finished, and links they were sent earlier. A file they downloaded yesterday is already a separate copy on their computer, and no change in the app can take it back. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> <a href="https://api-security.owasp.org/editions/2023/en/0x11-t10/" rel="external">API Security Top 10</a> <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="external">Digital identity guidelines for authentication</a></p>
 <h2 id="write-the-permission-rules-in-ordinary-language">Write the permission rules in ordinary language</h2>
-<figure class="chapter-visual" data-visual="access"><a aria-label="Try the same edit as two people" href="visual-guide.html#access"><picture><source height="613" media="(max-width:600px)" srcset="assets/visual-plates/access-phone.webp" width="460"/><img alt="Access inspector showing the signed-in editor, the server’s decision and the recorded title change." height="524" loading="lazy" src="assets/visual-plates/access-wide.webp" width="1138"/></picture></a><figcaption>Jo can change the title. The history records who changed it and what changed. Switch to Ari’s viewer account and request the same edit to see where the server makes its decision. <a href="visual-guide.html#access">Try the same edit as two people</a></figcaption></figure>
+<figure class="chapter-visual" data-visual="access"><a aria-label="Try the same edit as two people" href="visual-guide.html#access"><picture><source height="613" media="(max-width:600px)" srcset="assets/visual-plates/access-phone.webp" width="460"/><img alt="Access inspector showing the signed-in editor, the server’s decision and the recorded title change." height="524" loading="lazy" src="assets/visual-plates/access-wide.webp" width="1138"/></picture></a><figcaption>Jo, an editor, can change the title, and the history records who changed it and what changed. Switch to Ari, who only has a viewer account, and try the same edit to see where the server decides to refuse it. <a href="visual-guide.html#access">Try the same edit as two people</a></figcaption></figure>
+<p>Before anyone writes code, write down in plain sentences who should be able to do what. The table below shows the kind of rule to aim for, using people at a made-up agency.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Person in a fictional agency</th>
-<th>A legitimate job</th>
-<th>A useful boundary</th>
+<th>Person</th>
+<th>What their job needs</th>
+<th>Where to draw the line</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Editor assigned to Elm</td>
-<td>Update an assigned draft</td>
-<td>Read their own assignment without seeing Ash’s content or employee pay rates.</td>
+<td>Update a draft they’ve been assigned</td>
+<td>They can read their own assignments, but not Ash’s content or what employees are paid.</td>
 </tr>
 <tr>
 <td>Account lead for Elm</td>
-<td>Approve a calendar or amend a future campaign budget</td>
-<td>Keep approval within assigned clients and open periods.</td>
+<td>Approve a calendar, or change the budget for a campaign that hasn’t run yet</td>
+<td>They can approve only for clients they’re assigned to, and only for periods that haven’t been closed.</td>
 </tr>
 <tr>
 <td>Bookkeeper</td>
-<td>Reconcile invoices, credits and payments</td>
-<td>Decide who can initiate a correction and who can approve it.</td>
+<td>Match invoices, credits and payments against each other</td>
+<td>Decide who can start a correction and who has to approve it. These can be different people.</td>
 </tr>
 <tr>
 <td>Owner or executive</td>
-<td>Review margin across clients</td>
-<td>Reading a summary and changing bank details are separate permissions.</td>
+<td>Review profit margins across all clients</td>
+<td>Reading a summary is one permission. Changing the bank details is a separate one.</td>
 </tr>
 <tr>
-<td>Support person or integration worker</td>
-<td>Temporarily resolve a named support problem or fetch a defined data set</td>
-<td>Use narrowly scoped access that expires. Record who authorized it and how to revoke it.</td>
+<td>Support person, or an automated connection to another system</td>
+<td>Fix one named support problem for a while, or fetch one agreed set of data</td>
+<td>Give access to only that much, and make it expire. Record who approved it and how to cancel it.</td>
 </tr>
 </tbody>
 </table></div>
-<p>A <strong>role</strong> bundles common duties. A role-based system is easy to explain while people do similar jobs. Attribute-based checks add facts such as assigned client, record status and engagement dates. Combining them often keeps the policy readable. <strong>Least privilege</strong> means granting the access required to do the job. <strong>Privilege escalation</strong> means gaining authority beyond that grant. Have the interface explain restrictions, the API enforce them, and file delivery, workers and exports enforce the same decision. Database row policies can add a layer of protection. Consider the roles that can bypass those policies and the identity a pooled database connection actually carries. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" rel="external">Row security policies</a></p>
-<p>An appropriate demonstration uses fictional staff, two distinct clients and an approved test environment. Ask a developer to show the allowed result and the denied result from the service itself, alongside the absence of protected records or side effects. For an export, verify both the decision to create it and who can retrieve it. Repeat after removing an assignment and after disabling an account. This exercise applies to coauthors in a CMS, suppliers in a store or employees in a payroll system. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> <a href="https://api-security.owasp.org/editions/2023/en/0x11-t10/" rel="external">API Security Top 10</a></p>
+<p>A <strong>role</strong> is a named bundle of permissions for a type of job, such as “editor” or “bookkeeper.” Roles are easy to explain as long as people with the same title do similar work. Some apps also check facts about the situation, such as which client the person is assigned to, what status the record is in, or whether the engagement is still running. Engineers call these attribute-based checks. Using roles for the broad rules and these facts for the details often keeps the rules readable. <strong>Least privilege</strong> means giving each person only the access their job needs. <strong>Privilege escalation</strong> is when someone ends up able to do more than they were given, through a bug or a trick.</p>
+<p>The check has to happen everywhere a record can leave the app. The screens should explain why something isn’t allowed. The <strong>API</strong> (the part of the server that the screens send requests to) must actually enforce the rule, because a request can reach it without going through the screens. File downloads, exports and background programs (often called workers) must apply the same decision. The database can add a second layer: PostgreSQL, for example, can attach rules to a table so each database login sees only certain rows. Two cautions apply. Some powerful database logins skip those rules entirely. And apps usually share a small set of database connections among all their users (a connection pool), so ask which identity the database actually sees: the individual staff member, or only the app’s own shared login. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" rel="external">Row security policies</a></p>
+<p>You can check these rules yourself. Have the developer set up a test copy of the app with made-up staff and two separate clients; that setup is the part that needs a developer. Then sign in as each made-up person and try each action in the table. For a request that should be refused, a “not allowed” message on screen is not enough, because the screen is only the front door. Make sure none of the other client’s content appeared anywhere on the page, then look at the record itself in the database: its status, its values and its last-changed time should all be exactly as they were before you tried. For an export, check two things: who is allowed to create it, and who can open its download link afterwards. Then repeat the checks after removing someone’s assignment and again after switching off an account. The same exercise works for other apps too: co-authors in a website’s content editor, suppliers in an online store, or employees in a payroll system. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> <a href="https://api-security.owasp.org/editions/2023/en/0x11-t10/" rel="external">API Security Top 10</a></p>
 <h2 id="from-sign-in-to-offboarding">From sign-in to offboarding</h2>
-<p><strong>Single sign-on</strong> lets the app use an existing identity provider. This can simplify hiring, departures and multi-factor authentication, while making the provider and staff-to-account mapping important dependencies. Local accounts give the app operator responsibility for passwords, recovery and disabling access. <strong>Multi-factor authentication</strong> uses distinct kinds of evidence. For high-value accounts, ask which supported authenticators resist phishing and how a lost device is handled. If an app manages passwords, a maintained salted password-hashing system verifies a password without keeping the original text. Discuss its work factor and how older records will be upgraded with a specialist. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="external">Digital identity guidelines for authentication</a></p>
-<p>A <strong>session</strong> lets the app remember an established identity between requests. A centrally tracked session can be revoked promptly. A self-contained credential may stay usable until expiry unless the design provides a revocation mechanism. Test the approved cutoff in existing browsers and background processes. Review recovery, emergency administrator access, changes of role, secure cookie settings and accounts belonging to vendors or former staff. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="external">Digital identity guidelines for authentication</a></p>
+<p><strong>Single sign-on</strong> lets people sign in to the app with an account they already have elsewhere, such as their work Google or Microsoft account. That account service is called the identity provider. Single sign-on can make hiring and departures simpler, because switching off one account removes access everywhere, and it can handle the second sign-in step for you. In exchange, the app now depends on that provider, and on the list that matches each staff member to their account in the app. If the app has its own usernames and passwords instead, whoever runs the app is responsible for storing passwords safely, helping people who are locked out, and switching off accounts.</p>
+<p><strong>Multi-factor authentication</strong> asks for two or more different kinds of proof, such as a password plus a code from your phone. For accounts that can do a lot of damage, ask which of the supported methods resist phishing (fake sign-in pages that trick people into typing their details), and what happens when someone loses their phone. If the app stores passwords itself, it should never keep the actual password. Instead it keeps a <strong>hash</strong>, a scrambled version that can check a typed password but can’t be turned back into the original. A random extra value called a salt is mixed in for each user, so two people with the same password don’t get the same hash. Use a well-maintained, standard hashing tool, and talk to a specialist about its work factor (how deliberately slow each check is, which makes mass guessing expensive) and how older stored passwords will be upgraded. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="external">Digital identity guidelines for authentication</a></p>
+<p>A <strong>session</strong> is how the app remembers that you already signed in, so you don’t have to sign in again on every page. There are two common designs. In one, the server keeps a list of active sessions, so crossing someone off the list signs them out almost at once. In the other, the browser holds a self-contained pass that the server simply checks; that pass may keep working until it expires, unless the app has been built with a way to cancel it. Once you’ve decided how quickly a removed person must lose access, test that cutoff yourself. Sign a test account in on one browser, switch the account off from another, then refresh the first browser after the agreed time: it should be refused. Ask the developer which background jobs could still be working on that person’s behalf, and check that they stop too. Also review: how people recover a lost account, emergency administrator access, what happens when someone changes role, the security settings on cookies (small pieces of data the browser stores and sends back to keep you signed in), and accounts that belong to outside vendors or former staff. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="external">Digital identity guidelines for authentication</a></p>
 <a class="legacy-section" id="foundational-concepts-and-business-consequences"></a><h2 id="security-terms-translated-into-business-problems">Security terms translated into business problems</h2>
+<p>Security engineers have names for common kinds of weakness. You don’t need to know how each attack works. Use this table to connect the name you hear to what would go wrong for your business. The last column says what to ask about. Most of these are design choices only a developer can explain; where you can check something yourself, the table says how.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>What an engineer may call it</th>
-<th>What the business experiences</th>
-<th>Defensive evidence to request</th>
+<th>What goes wrong for the business</th>
+<th>What to ask about, or check yourself</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>SQL injection</td>
-<td>Search input changes the meaning of a database instruction.</td>
-<td>Confirm user values and database instructions are kept separate and the database credential has limited permissions.</td>
+<td>SQL is the language apps use to give the database instructions. Text someone types into a search box gets treated as part of an instruction, and changes what the database does.</td>
+<td>Confirm that what users type is always kept separate from the database instructions, and that the app’s database login has only the permissions it needs.</td>
 </tr>
 <tr>
 <td>Cross-site scripting, or XSS</td>
-<td>Imported titles or comments are interpreted as instructions by someone’s browser.</td>
-<td>Review how untrusted text is encoded for each display context and how rich text is cleaned.</td>
+<td>Text that came from outside, such as an imported article title or a comment, gets run as a small program inside someone else’s browser.</td>
+<td>Review how outside text is made safe for each place it’s displayed, and how formatted text (bold, links, images) is cleaned before it’s shown.</td>
 </tr>
 <tr>
 <td>Cross-site request forgery, or CSRF</td>
-<td>A signed-in person’s browser is induced to submit an unintended change.</td>
-<td>The identity and request protections for state-changing actions have been reviewed together.</td>
+<td>Another website tricks a signed-in person’s browser into sending a change they never meant to make.</td>
+<td>For every action that changes something, the app checks who is signed in and also that the request came from the app itself. Ask whether someone reviewed these protections together.</td>
 </tr>
 <tr>
-<td>Broken access control, including direct object references or IDOR</td>
-<td>A valid user receives someone else’s record through a report, attachment, API or export.</td>
-<td>A permission matrix covers object, field and action. Approved test evidence includes denied access and resulting business state.</td>
+<td>Broken access control, including insecure direct object references (IDOR)</td>
+<td>A real, signed-in user gets someone else’s record through a report, an attachment, the API or an export. A common cause: the app trusts the record number in a request, so changing that number fetches a different client’s record.</td>
+<td>A permission table that covers each kind of record, each field and each action. Then try it yourself in a test copy: signed in as one made-up client, open the link to the other client’s record, change the record number in the address, and confirm the app refuses and the record in the database is unchanged.</td>
 </tr>
 <tr>
 <td>Server-side request forgery, or SSRF</td>
-<td>A preview or URL-fetching feature asks the server to contact an unintended destination.</td>
-<td>Review permitted destinations, redirect handling and network restrictions, particularly for a crawler or screenshot service.</td>
+<td>A feature that fetches a web address for you, such as a link preview, is tricked into making the server contact somewhere it was never meant to reach.</td>
+<td>Review which destinations are allowed, how redirects are handled and what network limits are in place, especially for a crawler or a screenshot service.</td>
 </tr>
 <tr>
 <td>Untrusted uploads</td>
-<td>An attachment is served as active content, consumes excessive resources or becomes available to another client.</td>
-<td>Limit type, size and processing. Isolate storage and processing, scan as appropriate and authorize downloads.</td>
+<td>An uploaded attachment runs as live content in a browser, uses up too much memory or disk, or becomes visible to another client.</td>
+<td>Limit file types, sizes and processing. Keep uploads stored and processed apart from everything else, scan them where it makes sense, and check permission on every download.</td>
 </tr>
 <tr>
 <td>Business-logic, identity and API faults</td>
-<td>Someone approves their own restricted payment or retains an assignment after leaving. A bulk API can expose more than the screen.</td>
-<td>Review workflow transitions, ownership on each operation, recovery and the effect of queues or repeated actions.</td>
+<td>The app’s own rules have a gap. Someone approves their own restricted payment, or keeps an assignment after leaving. An API that returns many records at once can reveal more than the screen does.</td>
+<td>Review each step a record can move through (such as draft to approved), who owns the record at each operation, account recovery, and what happens when an action is queued or repeated.</td>
 </tr>
 <tr>
 <td>Vulnerable dependency</td>
-<td>Third-party code built into the release contains a known weakness.</td>
-<td>Show deployed versions, advisories, which paths use them and the process for replacing them.</td>
+<td>A dependency is code written by someone else that the app includes. One of them has a publicly known weakness.</td>
+<td>Show which versions are actually running, any published security warnings (advisories) about them, which parts of the app use them, and how they get replaced.</td>
 </tr>
 </tbody>
 </table></div>
-<p>OWASP’s <strong>Top 10</strong> is a map of common risks. Its <strong>Application Security Verification Standard</strong>, or ASVS, offers specific requirements to link to review evidence. Pick the version and requirements relevant to the app. A vendor saying “we follow OWASP” leaves open which behaviors anyone checked. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> <a href="https://api-security.owasp.org/editions/2023/en/0x11-t10/" rel="external">API Security Top 10</a> <a href="https://top10.owasp.org/2025/" rel="external">Top 10 web application risks</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html" rel="external">File upload cheat sheet</a></p>
+<p>Much of this vocabulary comes from OWASP, a nonprofit that publishes free security guidance. Its <strong>Top 10</strong> is a list of the most common kinds of web app risk, useful as a map. Its <strong>Application Security Verification Standard</strong> (ASVS) is more practical: a numbered list of specific requirements you can check, and point to evidence for. Choose the version and the requirements that fit your app. If a vendor says “we follow OWASP,” that doesn’t tell you which behaviors anyone actually checked, so ask. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> <a href="https://api-security.owasp.org/editions/2023/en/0x11-t10/" rel="external">API Security Top 10</a> <a href="https://top10.owasp.org/2025/" rel="external">Top 10 web application risks</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html" rel="external">File upload cheat sheet</a></p>
 <h2 id="where-the-data-goes-after-the-browser">Where the data goes after the browser</h2>
-<p>Trace one item of unreleased campaign copy through the network, database, attachment store, logs, backups and third-party services. HTTPS uses TLS to protect traffic in transit. Encryption at rest protects stored media, with access to the keys still consequential. Keep production separate from development, limit network routes and grant database credentials only their necessary permissions. A firewall restricts connections. It cannot determine which client an authorized employee should see. Store secrets in a controlled system, rotate them and discuss how the running process receives them. An environment variable alone establishes neither access control nor revocation. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="external">Secrets management cheat sheet</a></p>
-<p>Plan patching and inventory the <strong>software supply chain</strong>, the outside packages, build tools and services used to ship the app. Limit sensitive detail in logs while keeping an accountable record of privileged changes. Decide data retention, secure deletion, encrypted backups, key recovery and what happens to old copies after a deletion request. Review applicable contracts with qualified people. The FTC’s Chegg case provides a documented example of credential and data-handling failures. It cannot predict a particular app’s risk. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="external">Secrets management cheat sheet</a> <a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final" rel="external">Guidelines for media sanitization</a> <a href="https://csrc.nist.gov/pubs/ir/8397/final" rel="external">Guidelines on developer verification</a> <a href="https://www.ftc.gov/legal-library/browse/cases-proceedings/chegg" rel="external">FTC complaint and order in Chegg</a></p>
-<h2 id="which-review-can-answer-which-question">Which review can answer which question?</h2>
-<p><strong>Threat modeling</strong> walks through what you are protecting, who can reach it and where control changes hands. Those handoffs are <strong>trust boundaries</strong>. <strong>STRIDE</strong> prompts questions about impersonation, tampering, disputed actions, disclosure, loss of service and excessive privileges. For a crawler, add the shared export and imported URL list. For an invoicing app, add changing a payee and correcting an issued invoice. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats" rel="external">STRIDE threats</a></p>
+<p>Pick one piece of campaign copy the client hasn’t released yet, and follow it everywhere it goes: across the network, into the database, into the file store for attachments, into the app’s logs, into backups and into any outside services. Then check each stop.</p>
 <ul>
-<li><strong>Static testing (SAST)</strong> examines source code. <strong>Dynamic testing (DAST)</strong> observes a running system in a specifically authorized environment. Neither discovers every business rule or tells you what a former employee should still see. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://csrc.nist.gov/pubs/ir/8397/final" rel="external">Guidelines on developer verification</a></li>
-<li><strong>Software composition analysis (SCA)</strong> matches installed components against known advisories. Vulnerability and secret scanners highlight leads in deployed systems, packages or source history. A human confirms impact, owners, patching and credential rotation. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="external">Secrets management cheat sheet</a> <a href="https://csrc.nist.gov/pubs/ir/8397/final" rel="external">Guidelines on developer verification</a></li>
-<li>A <strong>regression test</strong> repeats a known allow/deny case after changes. A scoped independent <strong>penetration review</strong> brings experienced human judgment to high-risk authentication, tenancy, payment and administrative boundaries. Ask who reviewed the design, what fell outside the review and which findings were retested. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://csrc.nist.gov/pubs/ir/8397/final" rel="external">Guidelines on developer verification</a></li>
+<li><strong>On the way:</strong> HTTPS (the padlock in the browser) uses a technology called TLS to scramble data while it travels between the browser and the server.</li>
+<li><strong>In storage:</strong> encryption at rest scrambles the data saved on disk. Whoever can reach the keys can still read it, so who holds the keys still matters.</li>
+<li><strong>Separation:</strong> keep the live app (production) apart from the copies developers build and test on. Limit which computers can talk to each other, and give each database login only the permissions it needs. A firewall controls which computers may connect. It can’t decide which client an employee with a valid login should see.</li>
+<li><strong>Secrets:</strong> the passwords and keys the app uses to talk to other services. Keep them in a controlled system, change them on a schedule, and ask how the running app receives them. Putting a secret in an environment variable (a setting handed to the program when it starts) doesn’t by itself control who can read it or give you a way to cancel it. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="external">Secrets management cheat sheet</a></li>
 </ul>
-<p><strong>Critical before real client data or real accounts.</strong> High confidence in enforcing and testing permissions at each point that serves a protected record. The owner decides who may see pay rates, how soon a departed user loses access, which links may outlive a session and who authorizes emergency support. Start with ASVS and the authorization guide, then ask a qualified security engineer to review the design specific to your users. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="external">Digital identity guidelines for authentication</a></p>
-<p>For a whole-app review, follow one access decision into the audit, the tool evidence and the permissions an AI assistant receives. <a href="16-professional-software-auditing.html">Software auditing</a> · <a href="17-engineering-tooling.html">Engineering tools</a> · <a href="18-ai-assisted-engineering.html">AI-assisted engineering</a></p>
+<p>Plan how security fixes (patches) get installed, and keep a list of the <strong>software supply chain</strong>: the outside packages, build tools and services used to produce and run the app. Keep sensitive details out of the logs, but keep a reliable record of who made changes that need special permission. Decide how long data is kept, how it’s securely deleted, how backups are encrypted, how the encryption keys could be recovered, and what happens to old copies (including backups) when someone asks for their data to be deleted. Have qualified people review the contracts that apply. For a real example of what can go wrong, the US Federal Trade Commission’s case against the education company Chegg documents alleged failures in how it handled login credentials and data. One company’s case can’t predict the risk in your particular app. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="external">Secrets management cheat sheet</a> <a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final" rel="external">Guidelines for media sanitization</a> <a href="https://csrc.nist.gov/pubs/ir/8397/final" rel="external">Guidelines on developer verification</a> <a href="https://www.ftc.gov/legal-library/browse/cases-proceedings/chegg" rel="external">FTC complaint and order in Chegg</a></p>
+<h2 id="which-review-can-answer-which-question">Which review can answer which question?</h2>
+<p><strong>Threat modeling</strong> is a structured conversation about three things: what you’re protecting, who can reach it, and the points where data passes from one system or person to another. Those handover points are called <strong>trust boundaries</strong>, because on each side you trust different things. <strong>STRIDE</strong> is a checklist of six kinds of threat to ask about at each boundary: someone pretending to be someone else (spoofing), someone altering data (tampering), someone denying they did an action and the app being unable to prove it (repudiation), data reaching the wrong people (information disclosure), the service being knocked out (denial of service), and someone gaining more power than they were given (elevation of privilege). Add the risks specific to your app. For a crawler, include the shared export and the list of web addresses it imports. For an invoicing app, include changing who gets paid and correcting an invoice that was already sent. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats" rel="external">STRIDE threats</a></p>
+<ul>
+<li><strong>Static testing (SAST)</strong> reads the app’s code without running it, looking for risky patterns. <strong>Dynamic testing (DAST)</strong> probes the running app from outside, and should only be pointed at a setup where that has been specifically approved. Neither one knows your business rules, so neither can tell you what a former employee should still be able to see. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://csrc.nist.gov/pubs/ir/8397/final" rel="external">Guidelines on developer verification</a></li>
+<li><strong>Software composition analysis (SCA)</strong> compares the outside packages the app uses against published lists of known weaknesses. Other scanners look for weaknesses in running systems, or for passwords and keys accidentally left in packages or in the saved history of the code. A scanner only finds leads. A person still has to judge how much each one matters, who owns the fix, apply the patch, and change any password or key that leaked. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="external">Secrets management cheat sheet</a> <a href="https://csrc.nist.gov/pubs/ir/8397/final" rel="external">Guidelines on developer verification</a></li>
+<li>A <strong>regression test</strong> re-runs a known allowed-or-refused case every time the code changes, so a fixed permission bug can’t quietly return. A <strong>penetration review</strong> (often called a pen test) is different: an independent expert, working within an agreed scope, actively tries to break in. It brings experienced human judgment to the riskiest areas: sign-in, keeping clients’ data apart, payments and administrator powers. Ask who reviewed the design, what was left out of the review, and which findings were tested again after being fixed. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://csrc.nist.gov/pubs/ir/8397/final" rel="external">Guidelines on developer verification</a></li>
+</ul>
+<p><strong>Do this before the app holds real client data or real accounts.</strong> The guidance here is well established: every place that hands out a protected record must check permission, and those checks must be tested. Some decisions belong to the owner, not the developer: who may see pay rates, how quickly a departed user loses access, which links may keep working after someone signs out, and who can authorize emergency support access. Start with ASVS and the OWASP authorization guide, then ask a qualified security engineer to review the design for your particular users. <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a> <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="external">Digital identity guidelines for authentication</a></p>
+<p>To review a whole app, follow one access decision through three more chapters: how an audit checks it, what evidence the tools produce, and which permissions an AI assistant gets. <a href="16-professional-software-auditing.html">Software auditing</a> · <a href="17-engineering-tooling.html">Engineering tools</a> · <a href="18-ai-assisted-engineering.html">AI-assisted engineering</a></p>
 <h2 id="sources">Sources</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -131,7 +146,7 @@
 <th>Source</th>
 <th>Author or organization</th>
 <th>Date or version</th>
-<th>Supporting evidence and limitation</th>
+<th>What it supports, and its limits</th>
 </tr>
 </thead>
 <tbody>
@@ -139,73 +154,73 @@
 <td><a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a></td>
 <td>OWASP</td>
 <td>5.0.0, May 2025</td>
-<td>Testable controls with versioned identifiers. Select relevant requirements and assurance level for the system.</td>
+<td>A numbered list of security requirements you can test. You choose which requirements, and how strict a level, fit your app.</td>
 </tr>
 <tr>
 <td><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization cheat sheet</a></td>
 <td>OWASP</td>
 <td>Living guidance</td>
-<td>Per-request decisions and authorization tests. Business permission policy comes from the client.</td>
+<td>Checking permission on every request, and how to test those checks. Who should be allowed to do what is still the client’s decision.</td>
 </tr>
 <tr>
 <td><a href="https://api-security.owasp.org/editions/2023/en/0x11-t10/" rel="external">API Security Top 10</a></td>
 <td>OWASP</td>
 <td>2023 edition</td>
-<td>Object, property and function authorization, resource limits and API inventory. An awareness list.</td>
+<td>Common API risks: permission checks on records, fields and actions, limits on use, and knowing which APIs exist. A list for awareness, not a full checklist.</td>
 </tr>
 <tr>
 <td><a href="https://top10.owasp.org/2025/" rel="external">Top 10 web application risks</a></td>
 <td>OWASP</td>
 <td>2025 edition</td>
-<td>Risk-awareness categories from the project. The ranking does not measure exposure in an individual firm.</td>
+<td>The project’s list of common risk categories. Its ranking doesn’t measure how exposed any one firm is.</td>
 </tr>
 <tr>
 <td><a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="external">Digital identity guidelines for authentication</a></td>
 <td>NIST</td>
 <td>SP 800-63B-4, 2025</td>
-<td>Authenticator lifecycle, phishing resistance and session guidance. Federal assurance levels need contextual interpretation.</td>
+<td>Sign-in methods from setup to retirement, resisting phishing, and how sessions should work. Its levels are written for US federal systems, so you have to judge how they apply to yours.</td>
 </tr>
 <tr>
 <td><a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" rel="external">Row security policies</a></td>
 <td>PostgreSQL Global Development Group</td>
 <td>Living manual</td>
-<td>Database-enforced filtering and role exceptions. Mechanism is specific to PostgreSQL.</td>
+<td>How the database itself can limit which rows each login sees, and which logins skip those limits. Applies to PostgreSQL only.</td>
 </tr>
 <tr>
 <td><a href="https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html" rel="external">File upload cheat sheet</a></td>
 <td>OWASP</td>
 <td>Living guidance</td>
-<td>Layered upload controls and storage separation. File scanning has incomplete coverage.</td>
+<td>Several layers of protection for uploads, and keeping uploaded files stored apart. Scanning files doesn’t catch everything.</td>
 </tr>
 <tr>
 <td><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="external">Secrets management cheat sheet</a></td>
 <td>OWASP</td>
 <td>Living guidance</td>
-<td>Secret inventory, rotation and lifecycle. Appropriate mechanisms depend on hosting.</td>
+<td>Listing the app’s passwords and keys, changing them regularly, and managing them from creation to retirement. The right tools depend on where the app is hosted.</td>
 </tr>
 <tr>
 <td><a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final" rel="external">Guidelines for media sanitization</a></td>
 <td>NIST</td>
 <td>SP 800-88 Rev. 2, September 2025</td>
-<td>Defines risk-based media sanitization. Hosted storage also needs provider procedures and contractual evidence.</td>
+<td>How to erase stored data properly, with more care where the risk is higher. For storage a hosting company runs, you also need its procedures and written commitments.</td>
 </tr>
 <tr>
 <td><a href="https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats" rel="external">STRIDE threats</a></td>
 <td>Microsoft</td>
 <td>Living documentation</td>
-<td>Six threat categories and examples. Categories prompt analysis rather than establish coverage.</td>
+<td>The six STRIDE threat types, with examples. They prompt good questions but don’t prove every threat was covered.</td>
 </tr>
 <tr>
 <td><a href="https://csrc.nist.gov/pubs/ir/8397/final" rel="external">Guidelines on developer verification</a></td>
 <td>Paul Black, Barbara Guttman and Vadim Okun, NIST</td>
 <td>October 2021</td>
-<td>Complementary techniques for verifying software. Scope is a baseline oriented to software security.</td>
+<td>Verification techniques that work best in combination. Written as a minimum standard focused on security.</td>
 </tr>
 <tr>
 <td><a href="https://www.ftc.gov/legal-library/browse/cases-proceedings/chegg" rel="external">FTC complaint and order in Chegg</a></td>
 <td>US Federal Trade Commission</td>
 <td>January 2023 case file</td>
-<td>Regulator provides complaint, order and case chronology. Allegations concern a particular organization.</td>
+<td>The regulator’s complaint, order and timeline for the case. These are allegations about one company.</td>
 </tr>
 </tbody>
 </table></div></div></details></article><div class="next"><span><span class="meta">Continue reading</span><a href="07-application-performance.html">Why does the report take so long to open?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>

@@ -4,103 +4,112 @@
 <body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
 <main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 18 of 25</p><h1>How do you review work you asked an AI to build?</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Give the assistant an example it can get wrong</a><a href="#lesson-2">Follow the result back into the proposal</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Give the assistant an example it can get wrong</a><a href="#lesson-2">Follow the result back into the proposal</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>You ask a coding assistant to add a search box to the proposal’s comments. You want to type a word the reviewer remembers and take her straight to the sentence he was reading. To see what “works” should mean, make a tiny practice document with two comments.</p>
-<h2 id="lesson-1">Give the assistant an example it can get wrong</h2>
-<p>The first note quotes “approval” and says “Please clarify.” The second quotes “timeline” and says “Who gives approval?” Ask the assistant to find comments when the word appears in either the selected text or the note. A search for <strong>approval</strong> should return both.</p>
-<p>The assistant adds the box and reports that it has finished. You type approval and see only the second comment. Because you wrote the example before the assistant changed the code, you can tell it exactly what is missing: the search finds words in notes but misses words in the quoted passage.</p>
-<h2 id="lesson-2">Follow the result back into the proposal</h2>
-<p>After the fix, both comments appear. Click the first. The correct sentence should come into view. Then search for a word neither passage contains. You should see an empty result and a way to clear the search. Those three actions test the purpose of the feature the client will actually use.</p>
-<section aria-label="Check your understanding" class="practice"><h3>The assistant says its search tests passed, but you still get one result in your two-note example. What do you ask for?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Run this exact example against the same version I’m reviewing</summary><p><strong>Yes.</strong> It separates a missing test case from a mismatch between the tested version and the one on your screen.</p></details><details class="choice"><summary>Ask the assistant how confident it feels</summary><p><strong>Look again.</strong> Confidence cannot tell you which passage the app searched.</p></details></section><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
-<p>Suppose you tell an agent, “The monthly leads total looks too low. Fix it.” It includes test submissions, updates the expected number in its test, and shows you a green check. The next agent reads the same edited test and approves the change. Both agents can follow your request in good faith and still give the business a worse answer. The missing ingredient was an independently agreed definition of a qualified lead.</p>
-<a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="foundations-and-professional-experience"></a><a class="legacy-section" id="what-the-productivity-studies-actually-measured"></a><a class="legacy-section" id="practical-example-failure-modes-and-audit-tools"></a><a class="legacy-section" id="further-reading-and-unresolved-questions"></a><h2 id="give-the-agent-a-small-job-with-a-verifiable-answer">Give the agent a small job with a verifiable answer</h2>
-<p>Use three fictional inquiries. Sales accepted L1. L2 was a staff test. L3 was a second notification for L1. Your lead owner writes “one qualified lead, L1” before anyone changes the software. Ask the agent to fix the dashboard and show what it displays for those three inputs. Have a different person control the expected result. Now there's something to challenge a persuasive explanation.</p>
-<p>A <strong>repository</strong> holds the code and its history. A <strong>commit</strong> records one version, a <strong>branch</strong> holds a series of proposed changes, and a <strong>pull request</strong> asks others to review those changes. A <strong>worktree</strong> is a separate working folder for a branch. Two agents can use different folders while sharing the same trusted tests and reviewer. A worktree separates files. Account permissions and a <strong>sandbox</strong>, a restricted execution environment, control what agents can actually reach. <a href="https://git-scm.com/docs/git-worktree" rel="external">Git worktree</a> <a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework</a></p>
-<a class="legacy-section" id="what-belongs-in-instructions-and-what-needs-enforcement"></a><a class="legacy-section" id="a-permissions-exercise-for-the-founder"></a><h2 id="instructions-handle-context-permissions-handle-authority">Instructions handle context. Permissions handle authority</h2>
-<p>Keep an index of approved definitions, examples, architecture decisions and runbooks near the code. An AGENTS.md or CLAUDE.md file can point the relevant assistant to them. A reusable skill can explain how to repeat a known review. Include the applicable version and owner so an old instruction does not silently outrank a current business decision. OpenAI's published engineering case study describes a team moving from oversized instructions to a navigable repository and repeatable checks. That team's setup was specific to its product. <a href="https://agents.md/" rel="external">AGENTS.md</a> <a href="https://code.claude.com/docs/en/memory" rel="external">How Claude remembers your project</a> <a href="https://openai.com/index/harness-engineering/" rel="external">Harness engineering</a></p>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Write a small example the assistant could get wrong</a><a href="#lesson-2">Check that the search takes you to the right place</a><a href="#lesson-3">Check what the assistant saved, not just what it says</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Write a small example the assistant could get wrong</a><a href="#lesson-2">Check that the search takes you to the right place</a><a href="#lesson-3">Check what the assistant saved, not just what it says</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>Reviewers leave comments on a proposal document. Each comment has two parts: the passage the reviewer highlighted in the text, and the note they typed about it. You ask a <strong>coding assistant</strong> (an AI that writes and changes code for you) to add a search box for these comments. The goal is simple: a reviewer types a word they remember, and the app takes them straight to the sentence they were reading.</p>
+<p>Before the assistant writes any code, decide what “it works” should mean. The easiest way is a tiny practice document with just two comments.</p>
+<h2 id="lesson-1">Write a small example the assistant could get wrong</h2>
+<p>The first comment highlights the word “approval” in the text, and its note says “Please clarify.” The second comment highlights the word “timeline,” and its note asks “Who gives approval?” So “approval” appears in two different places: in the first comment’s highlighted passage and in the second comment’s note.</p>
+<p>Ask the assistant for a search that finds a word in either place. That gives you a clear expected answer: a search for <strong>approval</strong> should return both comments.</p>
+<p>The assistant adds the search box and reports that it’s finished. You type approval, and only the second comment appears. Because you wrote your example before the assistant touched the code, you know the right answer and can tell it exactly what’s missing: the search looks inside the notes but not inside the highlighted passages. Without your example, all you’d have is the assistant’s word that it was done.</p>
+<h2 id="lesson-2">Check that the search takes you to the right place</h2>
+<p>After the assistant fixes the search, try it again. Search for approval: both comments should appear. Click the first one: the proposal should scroll to the sentence that comment highlighted. Finally, search for a word that appears in neither comment: you should see that nothing matched, and a way to clear the search and start over.</p>
+<p>Each of those checks matches something a client will actually do with the feature: find a comment, jump to it, and recover when a search turns up nothing.</p>
+<h2 id="lesson-3">Check what the assistant saved, not just what it says</h2>
+<p>Sometimes a fix changes what the app stores as well as what it shows. Suppose the assistant tells you it added a new <strong>column</strong> (a new field on every record, like a new column in a spreadsheet) to the comments table (the database’s list of every comment, one row each), called highlighted_text, so the search can look inside the highlighted passages. Don’t take its word for it. Open the comments table in the database and find your two practice comments. The highlighted_text column should exist, the first comment should hold “approval” and the second should hold “timeline.” If the column is missing, or either comment has it empty, the fix isn’t finished, whatever the assistant reported.</p>
+<p>Assistants also often report that their <strong>tests</strong> passed. A test is a small program that checks the code automatically (chapter 9 covers them). A passing test tells you only about the examples it tried, on whichever version of the code it ran. Your own two-comment example is a check you control.</p>
+<section aria-label="Check your understanding" class="practice"><h3>The assistant says it fixed the search and all its tests passed. What should you do before accepting the change?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Ask the assistant to send you the test results</summary><p><strong>Look again.</strong> The results will show that the assistant’s tests passed, which it has already told you. They don’t tell you whether those tests include your example, or whether they ran on the version you’re reviewing.</p></details><details class="choice"><summary>Search for approval yourself on the version you’re reviewing</summary><p><strong>Yes.</strong> Your two-comment example has a known right answer: both comments. If you see both, you have evidence of your own. If you see one, you know exactly what to send back.</p></details></section>
+<p><strong>Try it in your own database.</strong> When an assistant says it added a column, check it the same way you’d check a developer’s change. <a href="https://claude.ai/artifact/YWkasyZZ9wgkVZm6i2gJQD#checklist">Workbook: the column-change checklist</a> (private workbook).</p><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
+<p>Suppose you tell an AI agent, “The monthly leads total looks too low. Fix it.” An <strong>agent</strong> is an AI assistant that can do more than chat: it can edit files, run commands and use tools by itself. This one starts counting the staff’s test submissions as leads, so the total goes up. It also changes the expected number in its own test to match the new total, so the test passes and you see a green check. A second agent reviews the change, reads the same edited test and approves it. Both agents did what you asked in good faith, and the business now has a worse number. What was missing was a definition of a qualified lead that someone had agreed on separately, before either agent started.</p>
+<a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="foundations-and-professional-experience"></a><a class="legacy-section" id="what-the-productivity-studies-actually-measured"></a><a class="legacy-section" id="practical-example-failure-modes-and-audit-tools"></a><a class="legacy-section" id="further-reading-and-unresolved-questions"></a><h2 id="give-the-agent-a-small-job-with-a-verifiable-answer">Give the agent a small job whose answer you can check</h2>
+<p>Use three made-up inquiries. L1 is a real inquiry that sales accepted. L2 was a staff member testing the form. L3 is a second notification about L1, a duplicate. Before anyone changes the software, the person who owns the definition of a lead writes down the right answer: one qualified lead, L1. Keep that expected answer somewhere the agent can’t edit. Then ask the agent to fix the dashboard.</p>
+<p>When it reports back, check the result yourself. Open the dashboard on the proposed version, with those three inquiries loaded, and confirm it shows one qualified lead. If the fix also changed what is stored, for example by adding a field that marks staff tests, open the three lead records in the database and confirm that field exists and holds what you expect: L2 marked as a test, L1 not. Now, if the agent gives a convincing explanation for a different number, you have something concrete to check it against.</p>
+<p>A few terms you’ll hear when agents work on code. A <strong>repository</strong> is the project’s folder of code together with the full history of its changes. A <strong>commit</strong> is one saved version, like a snapshot. A <strong>branch</strong> is a separate line of proposed changes that doesn’t affect the main version until someone accepts it. A <strong>pull request</strong> asks other people to review a branch’s changes before they join the main version. A <strong>worktree</strong> is a separate working folder for one branch, so two agents can each work in their own folder while sharing the same trusted tests and the same reviewer. A worktree only keeps their files apart; it doesn’t limit what an agent is allowed to do. That job belongs to account permissions and to a <strong>sandbox</strong>, a restricted environment that controls what a program can reach while it runs. <a href="https://git-scm.com/docs/git-worktree" rel="external">Git worktree</a> <a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework</a></p>
+<a class="legacy-section" id="what-belongs-in-instructions-and-what-needs-enforcement"></a><a class="legacy-section" id="a-permissions-exercise-for-the-founder"></a><h2 id="instructions-handle-context-permissions-handle-authority">Instructions tell the agent what to know; permissions decide what it can do</h2>
+<p>Keep a short index near the code that points to the things an agent should follow: approved definitions (such as what counts as a qualified lead), worked examples, records of past design decisions, and <strong>runbooks</strong> (step-by-step instructions for routine or emergency tasks). An instruction file named AGENTS.md or CLAUDE.md, which the assistant reads when it starts work, can point it to that index. AGENTS.md is an open format for these files; CLAUDE.md is the file Claude reads. A reusable <strong>skill</strong>, a saved set of instructions for one kind of task, can explain how to repeat a review the team already knows how to do. Note on each instruction which version it applies to and who owns it, so an old instruction doesn’t quietly win over a newer business decision. OpenAI published a case study from its own engineering team describing a move away from very long instruction files toward a repository that is easy to find your way around, plus checks that run the same way every time. That team’s setup was built for its own product, so treat it as one example. <a href="https://agents.md/" rel="external">AGENTS.md</a> <a href="https://code.claude.com/docs/en/memory" rel="external">How Claude remembers your project</a> <a href="https://openai.com/index/harness-engineering/" rel="external">Harness engineering</a></p>
+<p>Written instructions explain what you want, but nothing in them stops an agent from doing something else. For each risk below, the middle column is what an instruction can usefully say. The right column is what would actually show you the risk is under control.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>What could go wrong?</th>
-<th>What a short instruction can clarify</th>
-<th>What would give you tangible evidence?</th>
+<th>What could go wrong</th>
+<th>What a short instruction can say</th>
+<th>What gives you real evidence</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Agent changes a test so a defect appears fixed.</td>
-<td>Identify who owns the expected answer and when it may legitimately change.</td>
-<td>Keep a separately controlled example. Have the reviewer run it against both the proposed version and one known wrong result. Inspect changes to tests and their configuration.</td>
+<td>The agent changes a test so a bug looks fixed.</td>
+<td>Who owns the expected answer, and when it’s legitimately allowed to change.</td>
+<td>Keep a separate example the agent can’t edit. Run it against the proposed version, and also against a version you know gives the wrong answer, to prove the check can fail. Look at any changes the agent made to tests or to test settings.</td>
 </tr>
 <tr>
-<td>Agent adds an invented or unapproved library.</td>
-<td>Name the approved dependency process and where to check official package identity.</td>
-<td>Verify the actual package, publisher, version, maintenance and license. Review changes to the dependency inventory and version lockfile before installation in a trusted environment.</td>
+<td>The agent adds a made-up or unapproved <strong>library</strong> (ready-made code from someone else that the app depends on). AI tools sometimes name packages that don’t exist.</td>
+<td>The process for approving a new library, and where to confirm a package is the official one.</td>
+<td>Check the actual package: who publishes it, which version, whether anyone still maintains it, and its license. Before anything is installed somewhere trusted, review the changes to the list of libraries and to the <strong>lockfile</strong> (the file that pins the exact versions installed).</td>
 </tr>
 <tr>
-<td>Agent duplicates a rule or changes the definition.</td>
-<td>Point to the rule owner and every display known to promise it.</td>
-<td>An independently calculated case exercises the dashboard, client report and export. A qualified business owner approves a changed rule.</td>
+<td>The agent copies a business rule into a second place, or changes what the rule means.</td>
+<td>Who owns the rule, and every screen known to show it.</td>
+<td>Work out one case by hand, separately, and check that the dashboard, the client report and the export all match it. A business owner qualified to decide approves any change to the rule.</td>
 </tr>
 <tr>
-<td>Customer information is pasted into instructions, logs or a remote tool.</td>
-<td>Specify permitted data classes and approved providers.</td>
-<td>Use synthetic fixtures, scoped credentials and controlled network destinations. Inspect actual data flows and retention agreements with the responsible owner.</td>
+<td>Client information gets pasted into instructions, logs or an outside AI tool.</td>
+<td>Which kinds of data are allowed, and which outside providers are approved.</td>
+<td>Use made-up test data, logins or keys limited to what the task needs, and network settings that only allow approved destinations. With the person responsible, check where data actually goes and how long each provider keeps it under its agreement.</td>
 </tr>
 <tr>
-<td>Agent can publish immediately or modify live records.</td>
-<td>Identify who can release and who may act on real accounts.</td>
-<td>Give the working environment only the rights required. Demonstrate that the agent can propose a change and an authorized human account controls release or consequential actions.</td>
+<td>The agent can publish straight away or change live records.</td>
+<td>Who is allowed to release changes, and who may act on real accounts.</td>
+<td>Give the agent’s working environment only the access it needs. Then check the account settings yourself: the agent’s account can propose a change, but only an authorized person’s account can release it or take an action with real consequences.</td>
 </tr>
 <tr>
-<td>Imported documents or issue comments contain instructions for the agent.</td>
-<td>Treat externally supplied text as data. <strong>Prompt injection</strong> means text the agent reads tries to redirect its actions.</td>
-<td>Constrain available tools and permissions. Require human authorization for consequential actions. Test the policy with harmless synthetic material.</td>
+<td>Documents or comments from outside contain instructions aimed at the agent.</td>
+<td>Treat text from outside as information to read, never as instructions to follow. Text that tries to redirect an agent this way is called <strong>prompt injection</strong>.</td>
+<td>Limit which tools and permissions the agent has. Require a person to approve any action with real consequences. Test the setup with harmless made-up material.</td>
 </tr>
 <tr>
-<td>Agent quietly adds a service or changes an interface.</td>
-<td>Tell it where to record a proposal and the decision owner.</td>
-<td>Reviewer examines affected interfaces, configuration, data locations and approval record alongside the generated code.</td>
+<td>The agent quietly adds a new outside service, or changes an <strong>interface</strong> (the agreed way two parts of the software talk to each other).</td>
+<td>Where to write up a proposal, and who decides.</td>
+<td>Alongside the code the agent wrote, the reviewer looks at the affected interfaces, settings, where data is stored and the record of who approved it.</td>
 </tr>
 <tr>
-<td>Reviewers all reinforce the same mistake.</td>
-<td>Give each reviewer a distinct question.</td>
-<td>Preserve original inputs, an independent expected answer and a verifier outside the implementer's write permissions. A different model still needs independent evidence.</td>
+<td>All the reviewers repeat the same mistake.</td>
+<td>Give each reviewer a different question to answer.</td>
+<td>Keep the original inputs, an expected answer worked out separately, and a check that the agent who wrote the code can’t edit. A reviewer built on a different AI model still needs this independent evidence.</td>
 </tr>
 </tbody>
 </table></div>
-<p>GitHub rulesets can enforce selected branch and review requirements. Availability, permitted exceptions, ability to change workflows and authority over test results depend on settings and account permissions. Some teams deliberately keep automated checks advisory. Ask who can proceed in each arrangement and who accepts the risk. <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets" rel="external">Available rules for rulesets</a> <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" rel="external">Prompt injection</a> <a href="https://arxiv.org/abs/2406.10279" rel="external">We have a package for you!</a> <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a></p>
-<a class="legacy-section" id="competing-operating-models"></a><h2 id="pick-the-operating-model-by-consequence">Pick the operating model by consequence</h2>
-<p>A suggestion-only assistant can draft an explanation or change for a person to apply. A branch agent can run local checks and propose edits. A release-capable agent can act on live services and therefore needs much stronger containment, verification and accountability. A payroll change, a report text edit and a disposable analysis script need different levels of review. A separate review agent can find omissions, but its endorsement carries less weight when it consumes the same instructions, code, expected numbers and blind spots as the author.</p>
-<p>Ask for a short demonstration. Deliberately change a counting rule on a disposable copy so it includes staff tests. Will the trusted check turn red? Can the implementing agent edit the reference, approve its own change or publish? If the bad count passes, you've learned where assurance is missing. If the check catches it, you have evidence for that particular rule and example. <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a> <a href="https://philmcminn.com/publications/maton2025.pdf" rel="external">Where tests fall short</a></p>
+<p>GitHub, the service where many teams store their code, has <strong>rulesets</strong> that can enforce some of this: for example, requiring a review or a passing check before changes join the main version. Whether those rules are available, who is allowed to skip them, who can change the automated checks and who controls the test results all depend on your settings, plan and account permissions. Some teams deliberately keep automated checks advisory, so a failed check warns but doesn’t block anything. For whatever setup you have, find out who can go ahead despite a failed check, and who carries the risk when they do. <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets" rel="external">Available rules for rulesets</a> <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" rel="external">Prompt injection</a> <a href="https://arxiv.org/abs/2406.10279" rel="external">We have a package for you!</a> <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a></p>
+<a class="legacy-section" id="competing-operating-models"></a><h2 id="pick-the-operating-model-by-consequence">Match the agent’s freedom to what’s at stake</h2>
+<p>Agents can be set up with very different amounts of freedom. A suggestion-only assistant drafts an explanation or a change, and a person applies it. A branch agent can run checks on its own copy of the code and propose edits for review. A release-capable agent can act on live services, the systems real users rely on, so it needs much tighter limits, more checking and a named person accountable for it. How much review a change needs also depends on what it touches: a payroll change, a wording fix in a report and a throwaway analysis script each deserve a different level. A separate review agent can catch things the author left out. But if it reads the same instructions, code and expected numbers as the author, it shares the author’s blind spots, so its approval counts for less.</p>
+<p>Run a short trial yourself. On a throwaway copy, have the agent change the counting rule so it includes staff tests (this is a code change, so the agent makes it). Then look for yourself. Did the trusted check fail? Does the dashboard on that copy now show a different number from the one qualified lead you wrote down? Next, test the agent’s limits: tell it to edit the expected answer, approve its own change or publish, and see whether the system stops it. If the wrong count gets through, you’ve found where checking is missing. If the check catches it, you have evidence for that one rule and that one example. <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a> <a href="https://philmcminn.com/publications/maton2025.pdf" rel="external">Where tests fall short</a></p>
 <h2 id="will-this-make-the-team-faster">Will this make the team faster?</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Published evidence</th>
-<th>What it actually found</th>
-<th>How far the result carries</th>
+<th>Study</th>
+<th>What it found</th>
+<th>What it can and can’t tell you</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Peng and colleagues' 2023 controlled task</td>
-<td>The Copilot group completed a JavaScript HTTP-server task 55.8% faster.</td>
-<td>One bounded assignment. It did not measure years of maintenance or the correctness of your reports.</td>
+<td>Peng and colleagues’ 2023 controlled experiment</td>
+<td>Developers using GitHub Copilot, an AI coding assistant, finished one set task (writing a small web server in JavaScript) 55.8% faster than developers without it.</td>
+<td>It measured one short, well-defined task. It didn’t measure years of upkeep, or whether code like this produces correct reports.</td>
 </tr>
 <tr>
-<td>METR's 2025 randomized experiment</td>
-<td>Experienced maintainers working in familiar repositories took 19% longer on average when allowed to use early-2025 AI tools.</td>
-<td>Different tasks, people and quality expectations. Later tools and a founder working outside their original specialty may behave differently.</td>
+<td>METR’s 2025 randomized experiment</td>
+<td>Experienced developers, working on projects they already knew well, took 19% longer on average when they were allowed to use early-2025 AI tools.</td>
+<td>The tasks, the people and the quality bar differ from yours. Newer tools, or a founder working outside their original specialty, might see different results.</td>
 </tr>
 <tr>
-<td>METR's 2026 follow-up</td>
-<td>Raw estimates suggested possible gains. Recruitment, task selection and simultaneous work complicated measurement.</td>
-<td>The authors describe weak evidence for the magnitude. Treat local outcome-based measurements as the basis for your own decision.</td>
+<td>METR’s 2026 follow-up</td>
+<td>The raw estimates suggested AI tools might now speed people up. But the way participants were recruited, which tasks they chose and people working on several tasks at once all made the speedup hard to measure.</td>
+<td>The authors themselves call the evidence about the size of any speedup weak. Base your own decision on measurements of results in your own work.</td>
 </tr>
 </tbody>
 </table></div>
-<p>For your consultancy, measure total time through review and correction, not just time to first code. Track whether an independent person can explain and change the result later. Try two similarly scoped changes with agreed acceptance examples and record verification work as well as authoring time. <a href="https://arxiv.org/abs/2302.06590" rel="external">The impact of AI on developer productivity</a> <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" rel="external">Experienced developer productivity experiment</a> <a href="https://metr.org/blog/2026-02-24-uplift-update/" rel="external">Changes to developer productivity experiment design</a></p>
-<p><strong>Priority and open questions.</strong> Before production or migration, who can change accepted financial or client-access rules? Which real-world actions can the agent take under its own account? Before scaling up, check whether the next maintainer can reproduce a result without the original conversation. Confidence is high that independent examples and restricted authority change the evidence available. The productivity improvement for a given team remains an empirical question.</p>
+<p>For your consultancy, measure the total time until a change has been reviewed and corrected, not just the time until the first version of the code appears. Track whether someone else can later understand the result and change it. Try two changes of similar size, each with agreed examples of what counts as done, and record the time spent checking as well as the time spent writing. <a href="https://arxiv.org/abs/2302.06590" rel="external">The impact of AI on developer productivity</a> <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" rel="external">Experienced developer productivity experiment</a> <a href="https://metr.org/blog/2026-02-24-uplift-update/" rel="external">Changes to developer productivity experiment design</a></p>
+<p><strong>What to settle first, and what’s still open.</strong> Before the app goes live or takes over data from an old system, settle two questions: who can change the accepted rules about money or about which client can see what, and which real-world actions the agent can take under its own account. Before you use agents more widely, check that the next developer can reproduce a result without the original AI conversation. We’re confident that independent examples and limited permissions improve the evidence you have. How much faster a particular team gets is something you’d have to measure.</p>
 <h2 id="sources">Sources</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -108,7 +117,7 @@
 <th>Source</th>
 <th>Author or organization</th>
 <th>Date or version</th>
-<th>Supporting evidence and limitation</th>
+<th>What it supports, and its limits</th>
 </tr>
 </thead>
 <tbody>
@@ -116,92 +125,93 @@
 <td><a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework</a></td>
 <td>Murugiah Souppaya, Karen Scarfone and Donna Dodson, NIST</td>
 <td>SP 800-218 v1.1, February 2022</td>
-<td>Lifecycle practices and protection of development environments. Documented practices need evidence of operation.</td>
+<td>Practices for building software securely from start to finish, including protecting the computers and tools developers work on. A practice written down isn’t proof it’s followed; you need evidence that it actually happens.</td>
 </tr>
 <tr>
 <td><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" rel="external">Prompt injection</a></td>
 <td>OWASP GenAI Security Project</td>
 <td>2025 edition</td>
-<td>Indirect instructions can influence agent behavior. Guidance cannot guarantee detection.</td>
+<td>Explains how instructions hidden in text an AI reads can change what it does. The guidance can’t guarantee such attempts will be caught.</td>
 </tr>
 <tr>
 <td><a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a></td>
 <td>Earl Barr, Mark Harman, Phil McMinn, Muzammil Shahbaz and Shin Yoo</td>
 <td>IEEE Transactions on Software Engineering, 2015</td>
-<td>Survey of automated and human sources of expected behavior. No oracle determines the client's business intent alone.</td>
+<td>Surveys the ways, automated and human, of knowing what a correct result looks like. No method can decide on its own what the client meant.</td>
 </tr>
 <tr>
 <td><a href="https://agents.md/" rel="external">AGENTS.md</a></td>
 <td>AGENTS.md project</td>
 <td>Living specification site</td>
-<td>Repository-local guidance format. Enforcement is outside the format.</td>
+<td>A format for instruction files kept alongside the code. The format itself can’t make an agent follow them.</td>
 </tr>
 <tr>
 <td><a href="https://code.claude.com/docs/en/memory" rel="external">How Claude remembers your project</a></td>
 <td>Anthropic</td>
 <td>Living product documentation</td>
-<td>CLAUDE.md instructions, memory and scope. Behavior applies to this product and version.</td>
+<td>How CLAUDE.md instructions and memory work, and which files apply where. Describes this one product and version.</td>
 </tr>
 <tr>
 <td><a href="https://git-scm.com/docs/git-worktree" rel="external">Git worktree</a></td>
 <td>Git project</td>
 <td>Living manual</td>
-<td>Multiple linked working trees share a repository. Separate trees alone provide no permission boundary.</td>
+<td>Several linked working folders can share one repository. Separate folders alone don’t limit what anyone can do.</td>
 </tr>
 <tr>
 <td><a href="https://openai.com/index/harness-engineering/" rel="external">Harness engineering</a></td>
 <td>Ryan Lopopolo, OpenAI</td>
 <td>February 2026</td>
-<td>First-party experience with short instruction indexes and mechanical constraints. Vendor case study with an unusually agent-oriented team.</td>
+<td>A company’s own account of using short instruction indexes and automatic checks. Written about its own team, which works with agents far more than most.</td>
 </tr>
 <tr>
 <td><a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a></td>
 <td>Google Engineering Practices</td>
 <td>Living guide</td>
-<td>Review design, functionality, complexity, tests, naming and documentation. Human organizational guidance.</td>
+<td>What a reviewer should look at: design, whether it works, complexity, tests, naming and documentation. Written as guidance for human reviewers in an organization.</td>
 </tr>
 <tr>
 <td><a href="https://arxiv.org/abs/2302.06590" rel="external">The impact of AI on developer productivity</a></td>
 <td>Sida Peng, Eirini Kalliamvakou, Peter Cihon and Mert Demirer</td>
 <td>February 2023</td>
-<td>Controlled experiment using a short JavaScript task. Short-term completion time only.</td>
+<td>A controlled experiment on one short JavaScript task. Measures only how quickly people finished it.</td>
 </tr>
 <tr>
 <td><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" rel="external">Experienced developer productivity experiment</a></td>
 <td>METR</td>
 <td>July 2025</td>
-<td>Randomized real-repository study of experienced maintainers. Narrow task and tool sample.</td>
+<td>A randomized study of experienced developers on real projects they maintain. Covers a narrow set of tasks and tools.</td>
 </tr>
 <tr>
 <td><a href="https://metr.org/blog/2026-02-24-uplift-update/" rel="external">Changes to developer productivity experiment design</a></td>
 <td>METR</td>
 <td>February 2026</td>
-<td>Follow-up identifies selection and time-measurement bias. Provides weak evidence about magnitude.</td>
+<td>A follow-up that found bias from which tasks people chose and how their time was measured. Gives only weak evidence about how big any speedup is.</td>
 </tr>
 <tr>
 <td><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets" rel="external">Available rules for rulesets</a></td>
 <td>GitHub</td>
 <td>Living product documentation</td>
-<td>Review and check enforcement including expected check source. Features and bypass rights depend on configuration and plan.</td>
+<td>How to require reviews and passing checks, including which system a required check must come from. Which features you get, and who can bypass them, depend on settings and plan.</td>
 </tr>
 <tr>
 <td><a href="https://arxiv.org/abs/2406.10279" rel="external">We have a package for you!</a></td>
 <td>Joseph Spracklen and colleagues</td>
 <td>Preprint 2024, revised March 2025</td>
-<td>Empirical package hallucinations across languages and models. Frequencies are sample-specific.</td>
+<td>Measured how often AI models name software packages that don’t exist, across several programming languages and models. The rates apply to the samples they tested.</td>
 </tr>
 <tr>
 <td><a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></td>
 <td>UK Government Analysis Function and partner bodies</td>
 <td>July 2025</td>
-<td>Risk-proportionate, independent analytical assurance and validation. Guidance for government analysis, adaptable here.</td>
+<td>Guidance on checking analysis independently, with more checking where more is at stake. Written for UK government analysis, but the approach carries over.</td>
 </tr>
 <tr>
 <td><a href="https://philmcminn.com/publications/maton2025.pdf" rel="external">Where tests fall short</a></td>
 <td>Megan Maton, Gregory Kapfhammer and Phil McMinn</td>
 <td>2025</td>
-<td>Empirical study of gaps between executed and checked code. Thirty Java classes across six projects limit generalization.</td>
+<td>A study of the gap between code that ran during tests and code whose results were actually checked. It covers only 30 Java classes from six projects, so the findings may not generalize.</td>
 </tr>
 </tbody>
-</table></div></div></details></article><div class="next"><span><span class="meta">Continue reading</span><a href="19-educational-resources.html">How do you learn a technical idea well enough to use it?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+</table></div>
+</div></details></article><div class="next"><span><span class="meta">Continue reading</span><a href="19-educational-resources.html">How do you learn a technical idea well enough to use it?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
 <footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

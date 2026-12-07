@@ -15,9 +15,9 @@ Open the four-call example .
 
 Chapter 1. How did four calls become three leads?
 
-It’s the first Monday in May. You’re putting together April’s report for a dental practice. The office manager wants to know how many people called about becoming patients. You open April’s call list. It has four rows. You start to type “four new patient inquiries” into the report, then you notice the same caller appears twice.
+It’s the first Monday in May, and you’re putting together April’s report for a dental practice. The office manager wants to know how many people called about becoming patients. You open April’s call list and count four rows. You start to type “four new patient inquiries” into the report. Then you notice that the same caller’s name appears twice.
 
-Read April’s four calls
+Look at April’s four calls
 
 When: Monday. Caller: Ana. Why they called: Asked about a first visit.
 
@@ -27,287 +27,359 @@ When: Tuesday. Caller: Ana. Why they called: Called back about insurance.
 
 When: Wednesday. Caller: Dee. Why they called: Asked about a first visit.
 
-Each time the phone rang, the app added one row to this list. It did exactly that when Ana called again. You can use all four rows to answer “How many calls did we get?” To answer the office manager’s question, read down the caller column. Ana, Ben and Dee make three people. In this example you know who each caller is because the office has identified them.
+The app adds one row to this list every time the phone rings. That’s exactly what it did when Ana called back. So each row stands for one call, not one person.
+
+That means the list can answer two different questions. If you want to know “How many calls did we get?”, count the rows: four. The office manager asked something else: how many people called. For that, read down the Caller column and count each name once. Ana, Ben and Dee make three people.
+
+Counting names only works because the office knows who each caller is. In this example the office has identified every caller, so you know both of Ana’s calls came from the same Ana.
 
 Write the report the office asked for
 
-You send the manager this sentence: “Three people called about becoming patients. One of them called twice.” She can look at the same four rows and see how you got there. You now have something you can give the person building the reporting app: these four example calls and the number the finished report should show.
+You send the manager this sentence: “Three people called about becoming patients. One of them called twice.” She can look at the same four rows and see how you got from four calls to three people.
 
-You find one more call from that same April. Ben called back on Thursday to choose a time. What should the report now say?
-Five inquiries from five people Or: Five calls from three people.
-Answer: Five calls from three people. You added one call. The list of people is still Ana, Ben and Dee.
+You also now have a way to check the reporting app. You know the four example calls, and you know the number the report should show for them: three people. If the app’s report says four, it is counting calls when the question was about people.
 
-Use this on your own report
+A few days later you find one more April call. Ben called back on Thursday to choose an appointment time. What should the report say now?
+Four people called about becoming patients Or: Five calls from three people.
+Answer: Five calls from three people. You added one call, so the call count goes up to five. The people are still Ana, Ben and Dee, so the people count stays at three.
 
-Pick one number you already send to a client. Write out what one row in the list underneath it represents. Then make up a second row from the same person and decide whether the number should go up. You have just written an example someone can use to check the app.
+Try it on a report you already send
+
+Pick one number you already send to a client. Write down what one row in the list behind that number stands for: one call, one person, one visit or one form? Then invent a second row from the same person and decide whether the number should go up. You’ve just written an example you can use to check the app yourself: a few rows, plus the answer you expect the app to give for them.
 
 
 Chapter 2. How does a client approval reach your writer?
 
-Your writer finishes the first draft of a dental implant article. You send the client a link. The writer wants to know when she can schedule the article. To answer her, follow what happens when the client opens that link.
+Your writer has finished the first draft of a dental implant article, and you’ve sent the client a link to review it. The writer asks when she can schedule the article. To answer her, follow what happens after the client opens that link.
 
-Follow one click
+Follow one tap on Approve
 
-The client reads the draft on her phone and taps Approve . Her phone sends the article number and her choice to the agency app. A program running on your hosting provider’s computer receives them. That computer is called a server . Its first job here is to check that she is allowed to approve this article.
+The client reads the draft on her phone and taps Approve . Her phone sends two pieces of information to the agency app: the article’s number and her choice. They travel over the internet to a computer at your hosting provider, the company that runs the app for you. A program on that computer receives them. A computer that waits for requests like this one and answers them is called a server . The server’s first job here is to check that this client is allowed to approve this article.
 
-Once that check passes, the program records her approval in a table. Only after the save succeeds does it tell the phone to show “Approved.” An hour later the writer opens the article on her laptop. Her laptop asks for the saved status and shows the same approval. The two devices agree because they both read the same record.
+Once that check passes, the server saves her approval in the app’s database, in a table : a grid of rows and columns, a bit like one tab of a spreadsheet, with a row for each article. Only after the save has worked does the server tell her phone to show “Approved.”
+
+An hour later, the writer opens the article on her laptop. The laptop asks the server for the article’s saved status and shows the same approval. The phone and the laptop agree because they both read the same saved row.
 
 Now follow the email
 
-You also promised the writer an email when the client approves. Suppose the approval saves, then the email provider is temporarily unavailable. The writer opens the app and sees “Approved,” but her inbox is empty. Both observations can be true. The email took a separate trip after the approval.
+You also promised the writer an email when the client approves. Suppose the approval saves, and then the email service the app uses is down for a few minutes. The writer opens the app and sees “Approved,” but her inbox is empty. Both things are true at once. Saving the approval and sending the email are two separate trips, and only the first one finished.
 
-One way to keep that promise is to save a reminder to send the email at the same time as the approval. A program checks for unsent reminders and tries again when email is available. This picture of which part does each job is what an engineer means by the app’s architecture .
+One way to keep your promise: when the app saves the approval, it also saves a reminder that says “email the writer about this,” as part of the same save. A separate program keeps checking for reminders that haven’t been sent yet, and tries again once the email service is working. If the email fails, the reminder is still there, so the email gets another try instead of being forgotten.
 
-The writer sees “Approved” on her laptop but has no email. Which step would you check first?
-Whether the email is still waiting to be sent Or: Whether the client needs to approve again.
-Answer: Whether the email is still waiting to be sent. The writer’s fresh view already gives you evidence that the approval was saved. The email is the next step in this particular sequence.
+You’ve now traced which part of the app does each job and how each job hands off to the next. That picture is what an engineer means by the app’s architecture .
 
-Draw it for another job
+The writer opens the article on her laptop and sees “Approved,” but she has no email. Which would you check first?
+Whether the email reminder is still waiting to be sent Or: Whether the approval was actually saved.
+Answer: Whether the email reminder is still waiting to be sent. Her laptop just asked the server for the saved status and got “Approved,” so the save already worked. The email is the next step, and it travels separately. Look in the database for this article’s email reminder: if it’s still marked as unsent, the email is waiting for another try.
 
-Choose a button in your CMS. On paper, finish these sentences in order: “When the client clicks it, their browser sends . The app saves . Later, the next person opens ___ and sees ___.” Add an email only if somebody actually needs one.
+Draw it for another button
+
+Pick a button in your CMS (the content management system your team uses to edit websites). On paper, fill in these sentences in order: “When the client clicks it, their browser sends . The app saves . Later, the next person opens ___ and sees ___.” Add an email step only if somebody actually needs one.
+
+Try it in your own database. Find who approved a real calendar item, and when, in your own database. Approval leaves marks in three tables, and the workbook shows each one. Workbook exercise 3: find who approved it (private workbook).
 
 
 Chapter 3. What happens when two people edit the same calendar?
 
-It’s Monday. You open the agency content calendar to move a dental implant article from Friday to Thursday. Mia, the writer, also plans to hand the article to Sam. Here is what the calendar shows before either of you opens the article.
+It’s Monday. You open the agency’s content calendar to move an article about dental implants from Friday to Thursday. Around the same time, Mia, the writer assigned to it, plans to hand the article over to Sam, another writer. Here is what the calendar looks like before either of you opens the article.
 
-Start with the row you can see
+Each row is one article
 
 Article number: 42. Title: Dental implant costs. Scheduled day: Friday. Writer: Mia.
 
 Article number: 43. Title: Your first visit. Scheduled day: Monday. Writer: Sam.
 
-Each row describes one article. You can change its title, day or writer and it is still the same article. The app uses the article number to find that row again. Engineers call that number a primary key . Later, if Mia writes a comment about article 42, the app can put 42 beside the comment. That number connects her comment to the right article even if you rename it.
+The calendar lives in a database , the part of the app that stores its records and hands them back when asked. Each row in this table describes one article. You can change an article’s title, day or writer, and it is still the same article.
+
+To find the right row again later, the app uses the article number, not the title. Engineers call a number like this a primary key : a permanent ID that belongs to one row. If Mia leaves a comment on article 42, the app stores 42 next to her comment. That number keeps her comment attached to the right article, even if you rename the article later.
 
 You move the article while Mia has it open
 
-At 9:00 you open article 42. The day is Friday and the writer is Mia. At 9:01 Mia opens it too. She sees exactly what you saw. At 9:02 you change Friday to Thursday and click Save . The saved row now says Thursday. Mia’s screen still shows Friday because she opened it before you made the change.
+At 9:00 you open article 42. It says Friday, with Mia as the writer. At 9:01 Mia opens the same article on her own computer and sees exactly what you see. At 9:02 you change Friday to Thursday and click Save . The saved row in the database now says Thursday.
 
-At 9:03 Mia hands the article to Sam. She changes only the writer on her screen and clicks Save . Imagine the editor sends back every box on her screen , including the day she never touched. Her screen still said Friday, so your Thursday edit disappears. Both of you did your jobs correctly. The order of the two saves changed the result. That kind of timing problem is called a race condition .
+Mia’s screen still says Friday. It shows the article as it was when she opened it at 9:01, and nothing has updated it since. Engineers call a screen like this stale : it shows an old copy of something that has since changed.
 
-Give Mia a way to keep both edits
+At 9:03 Mia hands the article to Sam. On her screen she changes only the writer, then clicks Save . Now suppose the app is built so that Save sends back every box on her screen , including the day she never touched. Her screen still said Friday, so the app writes Friday back into the row. The row now says Friday and Sam, and your move to Thursday is gone.
 
-Suppose the app puts a revision number on the saved row. Mia opened revision 1. Your save made revision 2. When Mia clicks Save, the app checks her revision number against the saved one as part of the update. They differ, so the app keeps Thursday and asks her to review the newer row. She now sees why it changed. She chooses Sam again and saves. The row finally says Thursday, Sam .
+Neither of you made a mistake. What decided the result was the order in which your two saves happened. A problem caused by that kind of timing is called a race condition .
 
-You can ask the developer for this exact demonstration in two tabs. Open the same article twice before either person saves. If you open the second tab after your save, you have skipped the condition that caused the problem.
+How a revision number keeps both edits
+
+One common fix is a revision number : a counter stored on the row that goes up each time someone saves it. When Mia opened the article at 9:01, the row was at revision 1, and her screen remembers that. Your save at 9:02 made it revision 2.
+
+When Mia clicks Save, the app checks whether the row is still at revision 1, in the same step that writes her change. It isn’t, so the app refuses to copy her old screen over the newer row. It keeps Thursday and shows Mia the current version of the article, so she can see that the day changed. She chooses Sam again and saves. The row finally says Thursday, Sam , and both edits survive.
+
+You can check this yourself with two browser tabs, one playing you and one playing Mia. Open article 42 in both tabs before either one saves. In the first tab, move the day to Thursday and save. In the second, change the writer to Sam and save. The second tab should warn you that the article changed and show you Thursday. Pick Sam again there and save.
+
+Then find article 42’s row in the database and look at two fields: the scheduled day and the revision number. If the fix works, the row says Thursday and Sam, and the revision number has gone up once for each save that was accepted: from 1 to 2 with your save, then to 3 with Mia’s second try. If the day says Friday, the old problem is still there. One trap: if you open the second tab only after your first save, it already shows Thursday, and you’ve skipped the exact situation that caused the problem.
 
 What if a save stops halfway?
 
-A week later, the client approves this article. You want the calendar to show “Approved” and the activity list to say who approved it. Imagine the app saves the first change, then stops before it writes the second. You now have an approval nobody can trace.
+A week later, the client approves this article. Two things should be recorded: the calendar should show “Approved”, and the article’s activity list (its history of who did what) should say who approved it. Now imagine the app saves the first change and then fails before it writes the second. The article says Approved, but nothing shows who approved it.
 
-A database can treat those two changes as one unit. If both succeed, it keeps both. If the second fails, it undoes the first. Engineers call that unit a transaction . It answers a different question from Mia’s stale screen: here you are deciding which changes must stay together even when one person clicks once.
+A database can treat several changes as a single unit. If they all succeed, it keeps them all. If one fails, it undoes the ones already made, as if none of them had happened. Engineers call that unit a transaction .
 
-The approval could not be written to the activity list. If the two writes belong to one transaction, what should the writer see after refreshing?
-Approved, with the name filled in later Or: The previous status, ready for another attempt.
-Answer: The previous status, ready for another attempt. The second write failed, so the first one was undone. The app should tell the client the approval did not finish.
+This solves a different problem from Mia’s stale screen. There, two people’s saves collided. Here, one click makes two changes, and you’re deciding which changes must be kept together or not kept at all.
 
-When you hear “lock” in a meeting
+The client clicks Approve. The status change is written, but writing the activity-list entry fails. Both changes belong to one transaction. What should the calendar show when you refresh it?
+“Approved”, with the approver’s name added once the activity list catches up Or: The previous status, so the client can try again.
+Answer: The previous status, so the client can try again. The second change failed, so the database undid the first one too. Nothing from that click was kept, and the app should tell the client the approval didn’t go through.
 
-The client now wants to feature your article in Thursday’s newsletter. There’s room for one featured article. You open the newsletter calendar to claim that space. At the same time, Mia opens it to feature a different article. To both of you, the space looks empty.
+What a “lock” means when developers mention one
 
-You click first. The database can hold the Thursday space for the moment it takes to check that it’s still empty and record your choice. That temporary hold is a lock . When Mia’s request gets its turn, the app checks the space again. It can now tell her which article has already been chosen. Ask to see this from Mia’s screen. What should she do next if her article still needs a date?
+The client now wants to feature your article in Thursday’s newsletter, which has room for one featured article. You open the newsletter calendar to claim that space. At the same moment, Mia opens it to feature a different article. On both screens, the space looks empty.
+
+You click first. The database can hold the Thursday space just long enough to check that it’s still empty and record your article in it. That short, temporary hold is called a lock . When Mia’s request gets its turn, the app checks the space again, finds your article there, and can tell her which article has already been chosen.
+
+You can try this with Mia in a practice calendar. Both of you open the newsletter calendar and wait until you both see the Thursday space empty. You claim it first; then Mia tries to claim it from her screen, which still shows the space as free. Look at what her screen tells her. Then find the Thursday newsletter record in the database: its featured article should be yours, and Mia’s article should not have replaced it. Finally, decide what Mia should do next if her article still needs a date.
+
+Try it in your own database. Follow a real calendar item through its tables to its client, one key at a time, the same way article 42 links to its comments. Workbook exercise 2: follow an item to its client (private workbook).
 
 
 Chapter 4. What should happen if a client clicks Approve twice?
 
-Your client has opened the April content plan on her phone. She taps Approve just as her train goes into a tunnel. The phone keeps spinning. She has no way to tell whether the agency received her answer.
+Your client has opened the April content plan on her phone. She taps Approve just as her train goes into a tunnel. The phone keeps spinning. She has no way to tell whether the agency got her answer.
 
-What happened while the screen was spinning?
+What happened while the screen was spinning
 
-In this example, the first message reached the agency app. The app checked her permission, saved the approval and queued a notification for the writer. The train lost signal before the answer made it back to the phone. The client sees a spinner even though the writer already has an approval.
+In this example, her tap did reach the agency app. The app checked that she was allowed to approve the plan, saved her approval and put a notification for the writer in line to be sent. Then it sent a reply to her phone to say the approval was done. By then the train had lost signal, so the reply never arrived. The writer already has an approval, and the client is still looking at a spinner.
 
-The part of the app that received the message, checked it and saved the decision is called the backend . The reply it sends back lets the phone tell the client what happened. Losing that reply leaves the client guessing.
+The part of the app that received her message, checked it and saved her decision is called the backend . It runs on the agency’s server (the computer at the hosting company that answers requests), not on her phone. The phone only finds out what happened from the backend’s reply. When the reply is lost, the client is left guessing, even though the work is already done.
 
 Make the second tap safe
 
-The train comes out of the tunnel. The client taps Try again . To help the agency app recognize the repeat, the phone can send the same request number it used the first time. The app finds the approval already recorded under that number. It sends back the saved result and leaves the writer with one notification. Engineers call an action with that repeat-safe effect idempotent .
+The train comes out of the tunnel and the client taps Try again . If the app treated this as a brand-new approval, it could save a second approval and send the writer a second notification.
 
-When you test this, where would you look after the second tap?
-Only at the green approval message on the phone Or: At the article’s history and the writer’s notifications.
-Answer: At the article’s history and the writer’s notifications. One completed approval and one notification show what the two attempts actually did.
+The fix starts on the phone. The first time she tapped, the phone gave the request a number. When she tries again, the phone sends that same number. The app looks it up, finds an approval already saved under that number and sends back the saved result instead of doing the work again. The writer still has one notification. An action that’s safe to repeat in this way, because doing it twice has the same effect as doing it once, is called idempotent .
 
-Try the paper version
+You’re testing this fix. The client taps Approve, loses signal, then taps Try again. Where should you look to see whether the fix worked?
+At the plan’s status, which should say Approved Or: At the saved approvals and the writer’s notifications.
+Answer: At the saved approvals and the writer’s notifications. These show what the two taps actually did. In the database, this plan should have exactly one saved approval, and the writer should have exactly one notification about it.
 
-Draw the client on the left and the agency app on the right. Draw a line for the tap and a line for the answer. Cross out only the answer. You can now explain why “the client didn’t hear back” and “the app didn’t save” are two different things.
+Try it on paper
+
+Draw the client on the left and the agency app on the right. Draw one arrow from the client to the app for the tap, and one arrow back for the reply. Now cross out only the reply arrow. The tap arrived and the app did the work; only the news didn’t make it back. That drawing shows why “the client didn’t hear back” and “the app didn’t save” are two different problems, and why it pays to check what the app already did before anyone tries again.
 
 
 Chapter 5. What does the client see while a change is saving?
 
-You’re approving a headline in your CMS. You change “Implant options” to “What does a dental implant cost?” and press Save . The title immediately changes in the box. You want to move on to the next article, but you still need to know whether this edit reached the app.
+You’re approving a headline in your CMS (content management system: the tool where your site’s articles are written and edited). You change “Implant options” to “What does a dental implant cost?” and press Save . The new title appears in the box right away. You want to move on to the next article, but first you need to know whether this edit actually reached the app.
 
-Watch the button as well as the words
+What “Saving…” and “Draft saved” each tell you
 
-While the new title is only in the box, the browser has your typing. Once you press Save, the browser sends it to the server. Until the server answers, the screen can say “Saving…” and keep your words in place. When the server confirms the save, the screen can say “Draft saved.” These messages help you decide when you can safely leave the editor. The controls and messages you see are part of the frontend .
+While the new title is only in the box, it exists only in your browser , the program (such as Chrome or Safari) that shows you web pages. When you press Save, the browser sends the title over the internet to the server , the computer that runs the app and keeps its saved records.
 
-Give the writer a useful failure message
+Until the server answers, the screen can say “Saving…” and keep your words in place. When the server replies that the save worked, the screen can say “Draft saved.” These two messages tell you when it’s safe to leave the editor.
 
-Now imagine Wi-Fi drops while the request is in flight. The editor gets no answer. The helpful message is “Couldn’t confirm the save. Your headline is still here. Try again.” That tells you exactly what the editor knows. A message that says “Saved” would give you a reason to close the tab and possibly lose your work.
+Everything you see and use on the screen, including these buttons and messages, is part of the app’s frontend .
 
-The app is waiting for a reply. Which message would you put beside the Save button?
-Saving your draft… Or: Draft saved.
-Answer: Saving your draft…. The click happened. Confirmation is the next event the screen is waiting for.
+When the save can’t be confirmed
 
-Watch somebody use it
+Now imagine your Wi-Fi drops while the title is on its way to the server. The browser never gets an answer, so it can’t know whether the server received the title.
 
-Ask a writer to save a draft while you watch. Give them only one instruction: “Tell me when you would feel safe closing this tab.” If they have to guess, you have found a screen that needs clearer feedback.
+A helpful message says exactly that: “Couldn’t confirm the save. Your headline is still here. Try again.” You know where you stand, and your words are still on the screen. A message that said “Saved” would give you a reason to close the tab, and you could lose your work.
+
+Your browser has sent the new headline and is still waiting for the server’s reply. Which message should appear beside the Save button?
+Draft saved Or: Saving your draft….
+Answer: Saving your draft…. You pressed Save and the headline is on its way. The screen is now waiting for the server to confirm it, so the message should say the save is still in progress.
+
+Watch someone use it
+
+Ask a writer to save a draft while you watch. Give them just one instruction: “Tell me when you would feel safe closing this tab.” If they have to guess, you’ve found a screen that needs clearer feedback.
 
 
 Chapter 6. Who should be able to approve this draft?
 
-Imagine your agency serves two fictional practices, Cedar Dental and Lake Dental. Each gets its own content calendar. Cedar’s office manager signs in and opens a draft Cedar paid you to write.
+Imagine your agency writes for two made-up dental practices, Cedar Dental and Lake Dental. Each practice has its own content calendar in the app. Cedar’s office manager signs in and opens a draft article that Cedar paid you to write. She wants to approve it so it can go ahead.
 
-Check who is asking, then which draft they want
+First “who is this?”, then “may they do this?”
 
-Signing in establishes which account she is using. Engineers call that authentication . When she presses Approve, the server still needs to answer a second question: “Does this person have permission to approve this particular draft?” That decision is authorization .
+When she signs in, the app confirms which account she is using. Engineers call this step authentication : proving who you are.
 
-You can see the difference on paper. Put “Cedar manager” beside “Cedar draft.” That pair is allowed. Keep the person the same and substitute “Lake draft.” The account is still genuine, but that pair should be refused. Hiding Lake’s name in the menu makes the calendar easier to use. The server must still make its own permission check.
+Signing in doesn’t settle everything. When she clicks Approve , the server (the computer that stores the drafts and actually saves the approval) has to answer a second question: “Is this person allowed to approve this particular draft?” That decision is authorization : checking what a signed-in person is allowed to do. The server has to ask it each time someone tries to do something, not just once when they sign in.
 
-Review the decision with a colleague
+You can work this out on paper. Write “Cedar manager” next to “Cedar draft.” That pair should be allowed. Now keep the same person and swap in “Lake draft.” She is still a real, properly signed-in user, but this pair should be refused. She has no say over another practice’s content.
 
-In a practice copy of your app, ask your developer to prepare two invented clients and two reviewer accounts. Sit with the Cedar reviewer. First confirm they can approve their own sample draft. Then ask the developer to demonstrate the app’s permission check for the other sample draft. Lake’s content should stay private and its status should stay unchanged.
+Hiding Lake’s drafts from her menu is still a good idea, because it keeps her calendar tidy. But a hidden menu item is not a lock. People can sometimes reach a page another way, such as an old link. So whenever someone clicks Approve, the server must make its own permission check, whatever the menu showed them.
 
-A Cedar writer can read an article. Does that establish they may approve it on the client’s behalf?
-Yes, reading means the account belongs to the project Or: Only if their role also includes approval.
-Answer: Only if their role also includes approval. Write down who may read, edit and approve. Give each person the permissions their job requires.
+Try it yourself: yes for Cedar, no for Lake
 
-Use the same reasoning when someone leaves
+Ask your developer to set up a practice copy of your app, a test version filled with made-up data so no real client is affected. It needs two invented clients and a reviewer account for each one. That setup is the only part you need a developer for.
 
-When Cedar changes agencies, make a list of where its old reviewers could still see reports: the app, shared files and emailed links. Have the person who runs each system show how access ends there. Removing a name from one screen proves only that one change.
+Sign in as the Cedar reviewer and approve Cedar’s sample draft. That should work. Now try the same account on Lake’s draft. Lake shouldn’t appear in the Cedar reviewer’s menu, so use a link: copy the web address of Lake’s draft from your own staff account, paste it into the Cedar reviewer’s browser, and click Approve . The app should refuse, and none of Lake’s content should appear on the screen.
+
+A refusal on screen is a good sign, but the saved record is the proof. Find Lake’s draft in the database and look at its status. It should be exactly what it was before you tried, not “Approved”. If the app keeps a history of approvals, there should be no new entry from the Cedar reviewer.
+
+A writer on the Cedar project can open and read Cedar’s drafts. Does that mean they can approve a draft on Cedar’s behalf?
+Yes, being able to read it shows they’re part of the project Or: Only if their role also includes approving.
+Answer: Only if their role also includes approving. Reading, editing and approving are separate permissions. Write down who may do each one, and give each person only the permissions their job needs.
+
+Run the same check when a client leaves
+
+Suppose Cedar moves to another agency. Its old reviewers should lose access to Cedar’s reports. But those reports may be reachable in more than one place: in the app itself, in shared files and through links you emailed. List each place.
+
+Once access has been removed, check each place yourself. In the database, find each old reviewer’s account and confirm it is switched off or no longer linked to Cedar. Then open each emailed link and each shared file link in a private browser window, where nobody is signed in. Each one should refuse to show the report. Removing someone’s name from one screen proves only that one change. It tells you nothing about the shared files or the emailed links.
 
 
 Chapter 7. Why does the report take so long to open?
 
-You’re on a call with a practice manager. She opens her April marketing report so you can discuss the drop in calls. The page title appears immediately. You both wait for the table of calls. By the time it appears, she’s already asked if her internet is down.
+You’re on a video call with a dental practice’s manager. She opens her April marketing report so the two of you can talk about why phone calls dropped. The report’s title appears straight away. Then you both wait for the table of calls underneath it. By the time the table shows up, she has already asked whether her internet is down.
 
-Time what the manager waited for
+Time the part she was waiting for
 
-After the call, you ask a developer to open a practice copy of that same report. Start a timer when she clicks April. Stop it when she can read the first call. In this example that takes eight seconds. Then ask her to show you what the app did during those eight seconds.
+After the call, open a practice copy of the same report: a test version with sample data, so you aren’t working in the real client’s account. Start a timer when you click April. Stop it when you can read the first call in the table. In this example, that takes eight seconds.
 
-The browser asked the server for the practice’s calls. The server spent seven seconds finding them. Once it sent them back, the browser drew the table in less than a second. You now know where most of the wait happened. Making the table prettier would leave those seven seconds untouched.
+Now find out where those eight seconds went. Your browser keeps its own record of every request it sends to the server and how long each one took to come back. Engineers read this in the browser’s built-in developer tools. Look at the request that fetched April’s calls.
 
-Find April’s calls a second way
+That record shows the wait had three parts. First, the browser (the program showing the page, such as Chrome) asks the server (the computer that stores the app’s data) for this practice’s calls. Next, the server spends seven seconds finding them. Last, once the server sends them back, the browser draws the table in under a second.
 
-The developer shows you the records. Calls from every month and every practice are mixed together. To find this practice’s April calls, the database has been checking the list from top to bottom. She adds an index , a lookup list organized by practice and date. The database can use it to find the right stretch of records.
+So most of the wait happened on the server, while it searched. That tells you where to look. Making the table look nicer, or draw faster, would leave those seven seconds untouched.
 
-You open the same report again, with the same sample data. This time it takes two seconds to read the first call. Before you tell the manager it’s fixed, compare the rows and totals from both runs. Dropping calls from the result would also make the report faster.
+Help the database find April’s calls faster
 
-A demo with ten calls loads instantly. The manager’s report contains several years of calls. Which test tells you more about her wait?
-Time a fictional report with a similar number of records Or: Time how quickly the page title appears.
-Answer: Time a fictional report with a similar number of records. The amount of work affects the wait. Keep the month, screen and device comparable when you repeat the test.
+Look at the call records in the database. Calls from every month and every practice sit together in one long table. With nothing to guide it, the database finds this practice’s April calls by reading that whole table from top to bottom and checking every record.
+
+This is a job for the developer. She adds an index : a separate lookup list, sorted by practice and then by date. It works like the index at the back of a book. Instead of reading every page, the database looks up the practice and month and jumps straight to the stretch of records it needs.
+
+You open the same report again with the same sample data. This time the first call is readable after two seconds. Before you tell the manager it’s fixed, check that the report still shows the same calls. Compare the number of calls and the totals from the slow run with those from the fast run. Then count this practice’s April rows in the calls table yourself: the report should show exactly that many. A report that accidentally left out some calls would also open faster, and that isn’t a fix.
+
+A demo with ten calls loads instantly. The manager’s real report holds several years of calls. Which test tells you more about how long she’ll wait?
+Time a made-up report with about as many records as hers Or: Time the ten-call demo on her own laptop and internet connection.
+Answer: Time a made-up report with about as many records as hers. Most of her wait was the server searching through records, and that search takes longer when there are more of them. Keep the month, the screen and the device the same each time you repeat the test, so the results compare fairly.
 
 
 Chapter 8. Why do the invoice and the bank show different amounts?
 
-Imagine you’re helping an architecture firm build a billing screen. The firm sends a client an invoice for $1,000. On Friday, the client pays $600 toward it. The project manager opens the app on Monday and asks, “How much do I still need to collect?”
+Imagine you’re helping an architecture firm build a billing screen for its projects. The firm sends a client an invoice for $1,000. On Friday, the client pays $600 toward it. On Monday, the project manager opens the app and asks, “How much do I still need to collect?” The invoice says $1,000 and the bank says $600, but neither number answers that question on its own.
 
-Put each event on its own row
+Give each event its own row
 
 What happened: The firm invoiced the client. Amount: $1,000.
 
 What happened: The firm received a payment from the client. Amount: $600.
 
-The invoice records what the firm asked to be paid. The payment records money it actually received. Start with $1,000 and subtract $600. The manager still needs to collect $400. The bank shows $600 because that is how much arrived. Both numbers answer real questions.
+The two rows record different things. The invoice row records what the firm asked to be paid. The payment row records money that actually arrived. To answer the manager’s question, start with $1,000 and subtract $600: the firm still needs to collect $400. The bank shows $600 because that is how much has arrived so far. Both numbers are correct. They answer different questions.
 
-The consultant sends the firm a bill
+A consultant sends the firm a bill
 
-Later on Monday, a consultant sends the firm a $200 bill for work on the project. The project manager wonders whether the client now owes $600. Look at who owes whom. The client still owes the firm $400. The consultant’s bill says the firm owes the consultant $200. Receiving that bill does not change the amount on the client’s invoice.
+Later on Monday, a consultant sends the firm a $200 bill for work on the same project. The project manager wonders whether the client now owes $600. To answer, look at who owes whom. The client still owes the firm $400. The consultant’s bill means the firm owes the consultant $200. That money flows the other way, to a different person, so the bill doesn’t change what the client owes on the invoice.
 
-Now you can name the columns in the app so the next person can read them: Billed to client , Received from client , Still due from client , and Owed to consultants . Checking the app against the original invoice and payment is called reconciliation . If the numbers disagree, keep both records long enough to find the difference.
+Now you can label the app’s columns so the next person reads them correctly: Billed to client ($1,000), Received from client ($600), Still due from client ($400) and Owed to consultants ($200).
+
+Check the app against the paperwork
+
+Comparing the app’s numbers with the original records (here, the invoice and the bank statement) is called reconciliation . You can do it yourself. In the database, find the row for this invoice: its amount should be $1,000. Then find the payments recorded against that invoice. There should be exactly one, for $600, dated Friday, and it should match the $600 deposit on the bank statement. The amount still due should be $400.
+
+If the numbers disagree, for example the app shows two $600 payments but the bank shows one deposit, you’ve found a difference to explain. Leave both records as they are until you know why. Deleting or correcting one of them first would destroy the evidence you need.
 
 On Tuesday the client pays the final $400. How much does the client still owe on the invoice?
 $200, because of the consultant’s bill Or: $0, because the two payments add up to $1,000.
-Answer: $0, because the two payments add up to $1,000. The firm has collected the entire invoice. The consultant’s bill is still a separate obligation.
+Answer: $0, because the two payments add up to $1,000. The client has paid the whole invoice. The firm still owes the consultant $200, but that is a separate debt.
 
-What if the split produces half a cent?
+What if a split leaves part of a cent?
 
-Suppose you need to split a $10 fee into three equal shares. The app can’t pay a third of a cent. Ask the person who owns billing which share should receive the extra cent. With one agreed rule, the result can be $3.34, $3.33 and $3.33. Add the three amounts before showing the total. That last check catches an apparently tidy split that lost a cent.
+Suppose you need to split a $10 fee into three equal shares. A third of $10 is $3.333…, and the app can’t pay a third of a cent. Someone has to decide which share gets the extra cent. That is a billing decision, so ask the person who owns billing. With one agreed rule, the shares can be $3.34, $3.33 and $3.33.
+
+Then check the result yourself: add up the three saved shares before the total is shown anywhere. They must come to exactly $10.00. If they come to $9.99, every share was rounded down and a cent went missing, even though each share looked tidy on its own.
 
 
 Chapter 9. How would you prove the calendar fix worked?
 
-Remember the calendar where Mia accidentally moved your article back to Friday? The developer says she fixed it. You want to see whether Thursday survives the same sequence of events that caused the problem.
+Back in chapter 3, you moved an article from Friday to Thursday while Mia, the writer, still had it open. Her screen still showed Friday. When she saved a different change (handing the article to Sam), the app saved everything on her screen, including the old Friday, and your Thursday quietly disappeared. The developer now says this is fixed. Your job is to check: repeat the same steps in the same order and see whether Thursday survives.
 
-Start the two people in the right place
+Recreate the exact moment it went wrong
 
-In a practice calendar, put a sample article on Friday and assign it to Mia. Open the article in your browser. Ask Mia to open it in hers. Wait until you both see Friday. Now change the day to Thursday and save. Ask Mia what her screen says before she touches anything. It still says Friday.
+Use a test calendar, not a real client’s. Put a sample article on Friday and assign it to Mia. Open the article on your screen and have Mia open it on hers. Wait until you both see Friday. Then change the day to Thursday and save. Before Mia touches anything, ask her what her screen shows. It should still say Friday. That out-of-date screen is the whole point: the bug only happened when someone saved from an old copy.
 
-Mia changes the writer to Sam and presses Save. This is the moment you came to test. The app should show Mia the newer row before it accepts an outdated day. After Mia confirms Sam on the newer row, close both editors. Open the article again. You should both see Thursday and Sam. Reading from a newly opened editor checks what the next person will inherit.
+Now Mia changes the writer to Sam and clicks Save . This is the moment you’re testing. A fixed app won’t let her save over your change without warning. It should tell her the article changed since she opened it and show her the current version, with Thursday. Mia picks Sam again on that current version and saves.
 
-Give the next developer the same test
+Finally, both of you close the article and open it again. You should both see Thursday and Sam. Reopening matters. The screen you just saved from can still show what you typed even if something different was stored. A freshly opened article shows what was actually saved, which is what the next person will see.
 
-Write down the starting row, what each person did in order and the final row you expected. You’ve written a test case . A developer can have software repeat it after future changes. A test kept because a particular mistake once happened is a regression test .
+Write it down so anyone can repeat it
 
-Someone repeats the demonstration but only opens Mia’s browser after you’ve saved Thursday. What did they miss?
-Mia never held an old copy Or: They needed a larger calendar.
-Answer: Mia never held an old copy. The failure required Mia’s Friday screen to stay open while you saved Thursday.
+Write down three things: what the article looked like at the start (Friday, Mia), what each person did and in what order, and what it should look like at the end (Thursday, Sam). That written recipe is a test case . A developer can turn it into an automated test, a small program that repeats those steps by itself every time the app changes. When a bug that was fixed comes back, engineers call it a regression. A test you keep because a specific bug once happened is a regression test : it makes sure that bug can’t sneak back in.
+
+Someone else repeats your check, but Mia opens the article only after you’ve already saved Thursday. She changes the writer, and Thursday survives. Why doesn’t this prove the fix works?
+Mia’s screen was never out of date Or: Mia should have changed the day instead of the writer.
+Answer: Mia’s screen was never out of date. She opened the article after your save, so her screen already showed Thursday. The bug needs Mia to still be looking at Friday when you save. Without that, the check passes whether or not the bug is fixed.
+
+Try it in your own database. Make a change in a practice table, then prove it with the database’s own list of columns and a look at the rows. Workbook exercise 4: add a column and prove it worked (private workbook).
 
 
 Chapter 10. Why do two screens disagree about new leads?
 
-At the end of the month, the dental practice sees three new inquiries in its emailed report. Its dashboard says four. You ask the office manager for the calls behind those numbers. Once again, the list contains Ana, Ben, Ana and Dee.
+It’s the end of the month. The dental practice’s emailed report says three new inquiries. Its dashboard (the screen the office checks inside the app) says four. You ask the office manager for the calls behind those numbers, and it’s the same list from chapter 1: Ana, Ben, Ana and Dee. Ana called twice, once to ask about a first visit and once to call back about insurance. So there were four calls from three people.
 
-Follow the same person through both reports
+Follow the same calls through both screens
 
-The developer opens the code that fills the email. It counts each identified caller once. Next she opens the code that fills the dashboard. It adds one for every call. The app is answering two questions under the same label. No amount of refreshing will make the numbers agree.
+The developer opens the code that builds the email report. It counts each caller once, however many times they called: Ana, Ben and Dee make three. Then she opens the code that builds the dashboard. It adds one for every call: four. Both screens say “new inquiries,” but each one is answering a different question. Refreshing the page won’t make them agree, because each screen is doing exactly what its code tells it to.
 
-You ask the manager what “new inquiries” should mean on both screens. For this exercise she chooses “different people who asked about a first appointment this month.” The developer puts that calculation in one place and has both screens use it. She leaves a separate total labeled “Calls” for anyone who wants all four.
+So the first question goes to a person, not to the code. You ask the manager what “new inquiries” should mean on both screens. For this exercise she chooses “different people who asked about a first appointment this month.” The developer writes that calculation once, in one place, and changes both screens to use it. She also keeps a separate number labeled “Calls” for anyone who wants the full count of four.
 
-Make the rule easy to find again
+Make the rule easy to find next time
 
-A future developer should be able to open either report and find where “new inquiries” is calculated. Ask yours to show you that path and repeat the four-call example. Improving the way code is organized while preserving the behavior you already want is called refactoring . Correcting the dashboard number is a behavior change. Keeping those steps distinct helps you see which change corrected the mistake.
+Months from now, another developer may need to change how inquiries are counted. Because the rule now lives in one place, they only have to change it once, and both screens follow.
 
-The email and dashboard now both say four inquiries. Is agreement enough?
-Yes, the two screens use the same rule Or: Check the result against the manager’s example.
-Answer: Check the result against the manager’s example. Her rule gives three identified people. The fourth call came from Ana again.
+You can check the result yourself without reading any code. Open the email report and the dashboard for the month with Ana, Ben, Ana and Dee. Both should now say three new inquiries, and “Calls” should say four. If either screen still shows four new inquiries, the fix didn’t reach it. You can also look underneath, at the saved call records in the database: there should be four rows, one per call, and Ana’s two rows should point to the same caller. That’s why three is right.
+
+Two different kinds of change happened here, and it helps to keep them apart. Fixing the dashboard so it says three instead of four is a behavior change : the app now gives a different answer. Moving the calculation into one shared place, without changing any answer, is called refactoring . It means reorganizing code so it’s easier to understand and change, while everything it shows stays the same. Ask the developer to make these as two separate steps. Then, if a number moves, you can tell which step moved it.
+
+After the change, the email and the dashboard both say four new inquiries. Does that mean the fix worked?
+Yes, because both screens now use the same rule Or: No, check it against the manager’s example first.
+Answer: No, check it against the manager’s example first. Her rule counts different people: Ana, Ben and Dee make three. The fourth call was Ana calling back, so “four” means the shared rule is still counting calls.
 
 
 Chapter 11. What would your colleague need to finish the job tomorrow?
 
-It’s Thursday afternoon. You’ve set up the client’s approval flow. You’ll be away Friday, so your writer will schedule any article the client approves. She asks, “Where do I look if I don’t get the email?”
+It’s Thursday afternoon. You’ve just set up the way a client approves articles in the app. You’ll be away on Friday, so your writer will schedule any article the client approves while you’re gone. She asks, “If I don’t get the approval email, where do I look?”
 
-Write the note while you do it
+Write down what you’d decide without thinking
 
-You open the practice calendar together. The client has approved the dental implant article. You click its title and show the writer the approval status and activity history. She sees the client’s name beside the approval and can now schedule the article. The inbox was one way of hearing about the decision. The calendar holds the saved decision.
+Take the dental implant article the client approved this afternoon. You know where to look, because you check this in the app every day: the approval is saved on the article itself, in its history, with the client’s name beside it. The email is only a notification, one way of hearing that the client decided. If the email goes missing, the saved approval is still there.
 
-Write those same steps for Friday: “Open the client’s calendar. Choose the article by title. Look for the client’s approval in its history. If the article still says Awaiting approval, leave it unscheduled and contact the account manager.” Include a sample title and the name of the person who can help. This kind of short, practical document is often called a runbook .
+The writer doesn’t need a lesson in using the calendar. She uses it all the time. What she’s missing are the things you know so well you’d never think to say them. Which record counts as the approval. What to do when it isn’t there. Who to call. Those go in the note, because on Friday you won’t be around to answer.
 
-Hand the note to someone who missed the meeting
+So the note is short: “The email isn’t the approval. The approval is in the article’s history, with the client’s name next to it. If the article still says Awaiting approval, don’t schedule it, even if you remember the client agreeing. Ask the account manager instead.” Add one article title as an example, and the account manager’s name. A short, practical note like this, written for whoever has to handle a task when you’re not there, is often called a runbook .
 
-Ask another writer to use the note on a different practice article. Stay quiet while she works. If she asks which of three calendars to open, add the client selector to the note. When the second writer can finish from the note alone, you’ve tested the instructions another person will actually depend on.
+Test the note on someone who wasn’t there
 
-The writer sees “Awaiting approval” and finds an old approval email for a different article. What should the note tell her to do?
-Leave this article unscheduled and ask the account manager Or: Schedule it because the client has approved work before.
-Answer: Leave this article unscheduled and ask the account manager. The approval needs to belong to the article she is about to schedule.
+Ask another writer, someone who missed your Thursday walkthrough, to use the note on a different article for the same practice. Stay quiet while she works. If she has to ask you which of three clients’ calendars this note is about, it’s missing something you took for granted: add the client’s name. When a second writer can finish the job using only the note, you know it works for the person who will actually depend on it.
+
+On Friday, the writer opens an article that says “Awaiting approval.” In her inbox she finds an older approval email from the same client, but it was for a different article. What should the note tell her to do?
+Leave this article unscheduled and ask the account manager Or: Schedule it, because this client has already approved work.
+Answer: Leave this article unscheduled and ask the account manager. An approval only counts for the article it was given for. The calendar says this one is still waiting, so it isn’t approved yet.
 
 
 Chapter 12. How can a client try a change before it goes live?
 
-You’re changing what happens after a client approves an article. Your client wants to try the new button before her writers depend on it. Start with the screen the writers already use every day. That is the live app. Engineers call it production .
+You’re changing what happens after a client approves an article. Your client wants to try the new button herself before her writers rely on it. Start with the version of the app her writers already use every day. That’s the live app, the one real work happens in. Engineers call it production .
 
 Follow one change from your laptop to the client
 
-First you draw a mockup . It shows where the button will go. The client reads the wording and asks you to change “Accept” to “Approve article.” You can make that change before building anything.
+First you draw a mockup : a picture of the screen that shows where the button will go, before anything works. The client reads the wording and asks you to change “Accept” to “Approve article.” Because it’s only a picture, that change costs you almost nothing. Nothing has been built yet.
 
-Next you make the button work on your laptop. This is your local copy. You click it on a made-up article and see the approval recorded. Closing your laptop ends that demonstration. The client now needs somewhere she can visit from hers.
+Next you make the button actually work, but only on your own laptop. Engineers call this your local copy, because it runs on your computer and nowhere else. You click the button on a made-up article and see the approval get recorded. But when you close your laptop, that copy stops running. The client needs a version she can open from her own computer.
 
-You put the same change on a private review site with its own practice data. This is staging . It might have its own address, such as review.example.com. You send the client the review address. She signs in and approves the practice article. A writer on the live site still sees their real articles exactly as before. That separation depends on the review site having its own records and routing test emails to a safe inbox. A different address alone does neither.
+So you put the same change on a private review site that has its own practice data. Engineers call this staging : a rehearsal copy of the app, kept separate from production. It might have its own web address, such as review.example.com. You send the client that address. She signs in and approves the practice article. Meanwhile, a writer on the live site still sees their real articles, exactly as before.
+
+Two things keep the review site separate, and both have to be set up on purpose. It needs its own records, so practice approvals never touch real articles. And its emails need to go to a safe test inbox, so a practice click never notifies a real person. Giving the site a different web address does neither of those things.
 
 Make the approved change available to writers
 
-After the client approves the behavior, you install that tested version on the live site. Engineers call that step a deployment . You open the live calendar and confirm it loads. Your client’s practice article belongs on the review site, so the live calendar should contain only its real work.
+Once the client is happy with how the button behaves, you install that same tested version on the live site. Engineers call this step a deployment . Afterwards, open the live calendar as you normally would and check that it loads. The practice article your client approved belongs to the review site, so it shouldn’t appear there. If you want to be sure, search the live database’s articles for the practice article’s title. There should be no row for it. If there is one, the review site was writing to live records all along.
 
-The review site has a different address but uses the live email list. Is it ready for the client’s practice approval?
-Yes, the word “review” in the address keeps the action private Or: Route the practice emails to a test inbox first.
-Answer: Route the practice emails to a test inbox first. Then the client can try the entire action without sending an approval notice to a real writer.
+The review site has its own address, but it still uses the live app’s email list. Is it ready for the client’s practice approval?
+Yes, because the word “review” in the address keeps the practice private Or: No. Send its emails to a test inbox first.
+Answer: No. Send its emails to a test inbox first. Then the client can try the whole approval, start to finish, without a real writer getting an approval notice for a practice article.
 
 
 Chapter 13. Where did the Monday report get stuck?
 
-The office manager expects her weekly call report on Monday morning. At 10 she calls you. There’s nothing in her inbox. You can open the reporting app, so you know the website is available. You still need to find out what happened to her report.
+Every Monday morning, the office manager at the dental practice expects her weekly call report in her inbox. At 10 she phones you: it hasn’t arrived. You can open the reporting app, so you know the website itself is working. That tells you the app is up. It tells you nothing about what happened to her report.
 
-Trace this one report in order
+Follow this one report, step by step
 
-When the app prepares a report, it can write a short record of each step. Such a record is a log . The developer opens the entries for the practice’s Monday report. In this fictional run you see:
+While the app prepares a report, it can write a short note each time it finishes a step: what it did and when. That running record of notes is called a log , and the app saves it alongside the report. In the database, find the record for the practice’s Monday report and read its log entries. In this made-up example, they show:
 
 Time: 8:00. What the app recorded: Started preparing the practice’s report.
 
@@ -315,60 +387,70 @@ Time: 8:01. What the app recorded: Finished preparing the report.
 
 Time: 8:02. What the app recorded: Tried to send the email. Email provider unavailable..
 
-The report finished. Sending it failed. Instead of preparing the numbers all over again, the developer checks whether the email is still waiting to be sent. Once the provider is available, the app sends that report again. The manager confirms it arrived.
+Read it from top to bottom. The report was finished at 8:01, so the numbers in it are fine. The problem came a minute later. To send email, the app hands each message to an email provider , an outside company whose service does the actual delivering. At 8:02 that service wasn’t available, so the email never left.
 
-Notice the next failure before the client calls
+Because the report itself was finished, nobody needs to rebuild it. Look at the same record’s status and the time it was last updated. A status that still says the report is waiting to be emailed, last updated at 8:02, tells you it is still sitting in line, waiting to be sent. Once the email provider is working again, the app sends that same report. The status should change to sent, and the manager confirms it has arrived.
 
-Now ask what would have tipped you off at 8:15. You and the manager agree that a report still waiting for email at that time deserves a message to your team. That message is an alert . Pick who receives it and what they should do first. Here they should open the report’s history and look for the last completed step.
+Get warned before the client has to call you
 
-The website is up, but Monday’s email is late. Which measurement would help you spot that?
-How long the home page takes to open Or: How many due reports are still waiting to be delivered.
-Answer: How many due reports are still waiting to be delivered. This tracks the job the manager actually relies on. A provider’s delivery confirmation and a human finding an email in their inbox are also different checkpoints.
+Now ask what could have warned you at 8:15, well before her 10 o’clock call. You and the manager agree on a rule: if a report is still waiting to be emailed at 8:15, your team should get a message about it. An automatic message like that, sent when something crosses a line you agreed on in advance, is called an alert .
+
+An alert only helps if someone knows what to do when it arrives. Decide who receives it and what they should do first. Here, the first step is to open that report’s record in the database, read its log and find the last step that finished. In this case, the log would show straight away that the report was built and the sending failed.
+
+The website opens normally, but Monday’s report email is late. Which measurement would have told you something was wrong?
+How long the home page takes to load Or: How many reports that were due are still waiting to be sent.
+Answer: How many reports that were due are still waiting to be sent. This measures the job the manager actually relies on. Even this has a limit: the email provider confirming it delivered a message is one checkpoint, and a person actually finding the email in their inbox is another.
 
 
 Chapter 14. Could you get yesterday’s work back?
 
-On Tuesday, a writer accidentally removes the wrong article from a practice copy of the CMS. The article had a headline, several paragraphs and a photograph. The editor’s Undo button no longer reaches it. The writer asks whether you can get all three back.
+On Tuesday, a writer deletes the wrong article by mistake. It happens in a practice copy of the CMS (content management system: the app writers use to write and publish website articles). The article had a headline, several paragraphs and a photograph. The editor’s Undo button can no longer reach back that far. The writer asks whether you can get all three back.
 
 Find the last copy that still had the article
 
-The developer shows you an automatic copy of the article database made Monday night. That’s a backup . Before changing anything in today’s CMS, she opens a separate recovery copy and loads Monday’s records into it. Loading saved data back into a working system is called a restore .
+The system automatically made a copy of the article database on Monday night. A saved copy like this is called a backup . Putting saved data back into a working system is called a restore . Restoring is a setup job for the developer, and it shouldn’t touch today’s CMS. So she sets up a separate, spare copy of the CMS for recovery work and loads Monday’s saved records into it.
 
-In the recovery copy the title and paragraphs appear. The photo is a broken image. Why? The database saved the name of the photo file. The file itself lived in a separate storage account. Finding its name is like finding the photo credit in a proof. You still need the photograph.
+Now you do the checking. Open the article in the recovery copy. The headline and paragraphs are there, but the photo shows as a broken image. Look at the article’s record in the recovery copy’s database. Its photo field holds only a file name. The photo itself was kept somewhere else, in a separate storage account for files, and the backup of the database didn’t include it. Finding the file name is like finding the photo credit in a printed proof: it tells you which photograph belongs there, but you still need the photograph.
 
-Bring back just what was lost
+Bring back only what was lost
 
-The developer restores the matching photo to the recovery copy and opens the article again. Now she can verify the picture as well as the words. Because other writers did useful work on Tuesday, replacing the whole live site with Monday’s copy would lose their changes. She retrieves just the missing article and file, then checks them in today’s CMS.
+The developer restores the matching photo file from the file storage into the recovery copy. Open the article again. This time you can check the picture as well as the words.
 
-The article was edited on Tuesday morning, after Monday’s backup. Can you promise the writer those edits are in Monday’s copy?
-No. Check for a newer saved revision or another recovery record Or: Yes, because the backup contains the article title.
-Answer: No. Check for a newer saved revision or another recovery record. A backup can contain only what existed when it was made. Ask how much work might be lost and practice recovering it.
+Nobody puts the whole Monday copy back over the live CMS. Other writers did useful work on Tuesday, and replacing everything with Monday’s copy would wipe out their changes. Instead, the developer brings back just the missing article and its photo. Then you open the article in today’s CMS and check that the headline, the paragraphs and the photo are all there, and that Tuesday’s other articles are untouched.
+
+Someone edited the article on Tuesday morning, after Monday night’s backup was made. Can you promise the writer that those edits are in Monday’s copy?
+No. Look for a newer saved version or some other record Or: Yes, because the recovered copy shows the article’s headline.
+Answer: No. Look for a newer saved version or some other record. A backup can only contain what existed at the moment it was made. Ask how much recent work could be lost, and practice getting it back before you need to.
 
 
 Chapter 15. How does a request become something the team accepts?
 
-A project manager says, “I need to change the fee when a client adds work.” You could build a box labeled New fee today. Before you do, ask her to walk through the last such change using made-up numbers. She describes an invoice that had already gone to a client before the fee changed.
+A project manager tells you, “I need to change the fee when a client adds work.” You could have a box labeled New fee built today. Before you do, ask her to walk you through the last time this happened, using made-up numbers. She describes a case where an invoice had already gone to the client before the fee changed.
 
-Agree on one example before building
+Agree on one example before anything is built
 
-You write down the sequence together. The firm agreed a $1,000 fee. It already sent an invoice for $400. The client later approved $200 of extra work. The manager wants to see a current fee of $1,200 and $800 left to bill. The sent $400 invoice must still read $400 when she opens it.
+You write the steps down together. The firm agreed a fee of $1,000. It sent the client an invoice for $400. Later, the client approved $200 of extra work.
 
-Now you can ask the team for a working demonstration. Start with the original fee and sent invoice, record the approved extra work, then reopen the invoice and the project. Those observable results are acceptance criteria : they say what the manager will check before she accepts the change.
+After that, the manager wants to see a current fee of $1,200 and $800 still left to bill. And the $400 invoice the client already received must still say $400 when she opens it.
+
+That one written example tells the team what to build and tells you what to check. Start from the original fee and the sent invoice, record the approved extra work, then reopen the invoice and the project. The results you’ll be able to see at the end are the acceptance criteria : the specific things the manager will check before she accepts the change.
 
 Give the reviewer the same starting point
 
-When the review copy is ready, give the manager the original project and the actions she agreed to try. Let her enter the change herself. If the app recalculates the old invoice, write down what she saw, correct it and give her the same example again. Once it passes, record her decision before putting the change in daily use.
+When the team has a review copy ready (a separate copy of the app for trying changes before they go live), set it up with the original project: the $1,000 fee and the $400 invoice already sent. Give the manager the steps she agreed to try and let her record the extra work herself. Then she reopens the sent invoice. You can also look at that invoice’s saved record in the database: its amount should still be $400.
 
-A screenshot shows the new fee of $1,200. Which part of the request still needs checking?
-Reopen the sent invoice and compare its amount Or: Ask whether the fee box has the right color.
-Answer: Reopen the sent invoice and compare its amount. A correct current fee could coexist with an incorrect change to an old invoice.
+If the app has changed the old invoice, write down exactly what she saw. Once the team has corrected it, run the same example again from the same starting point. When it passes, write down that she accepted it, and only then put the change into everyday use.
+
+A screenshot of the review copy shows the new fee of $1,200. What still needs checking, and how?
+Ask the developer to confirm the old invoice wasn’t touched Or: Reopen the sent invoice and check it still says $400.
+Answer: Reopen the sent invoice and check it still says $400. The current fee can be right while the change has quietly rewritten an old bill. Reopening the invoice, or reading its saved amount in the database, shows whether the bill the client already has was left alone.
 
 
 Chapter 16. How would you check a report you didn’t build?
 
-The agency dashboard says a practice received three inquiries in April. Your client thinks there were only two. You ask for the dated inquiry list and agree to count by the practice’s local time. You can now check the total independently.
+The agency dashboard says a dental practice received three inquiries in April. The client thinks there were only two. You agree with the client to count by the practice’s local time. Then, in the database, you find the practice’s inquiry records around the end of April and note the date and time saved on each one. Now you can work out the April total yourself, without relying on the dashboard.
 
-Decide where April ends before counting
+Decide where April ends before you count
 
 Practice’s local date and time: April 29 at 11 AM. Caller: Ana.
 
@@ -376,117 +458,175 @@ Practice’s local date and time: April 30 at 10 PM. Caller: Ben.
 
 Practice’s local date and time: May 1 at 12:05 AM. Caller: Dee.
 
-Read each row. Ana counts. Ben counts, even though he called late. Dee called five minutes into May. Write down two for April before opening the dashboard. Now compare. You expect two and the app says three. That is a difference you can investigate.
+Go row by row. Ana called in April, so Ana counts. Ben called late on April 30, but that is still April, so he counts too. Dee called five minutes after midnight, on May 1, so that call belongs to May. Write down your answer, two for April, before you open the dashboard.
 
-Ask for the rows the dashboard counted
+Now compare. You expected two, and the dashboard says three. That gap is a specific difference you can investigate.
 
-The developer opens the three rows behind its total. It included Dee. In this example the app included early May 1 along with April. You can explain the error to the client and give the developer a precise case to fix. After the change, check April and May. Dee should appear once, in May.
+Work out which calls the dashboard counted
 
-An audit follows a result back to independent evidence and records what was checked. “I looked at the dashboard twice” is much weaker evidence than listing the three dated calls and explaining where each belongs.
+The list has only three calls, and the dashboard counted three for April. So it must have included Dee’s call. In this example, the dashboard treated the first minutes of May 1 as part of April.
 
-Another dashboard uses the same calculation and also shows three. What should decide the disagreement?
-The two dashboards agree, so three wins Or: The original dated calls and the counting rule agreed with the client.
-Answer: The original dated calls and the counting rule agreed with the client. Those give you a way to check each row without trusting either dashboard’s answer.
+Now you can explain the mistake to the client and give the developer an exact case to fix: a call at 12:05 AM on May 1, practice time, counted in April. After the fix, check both months yourself. April should show two, and Dee’s call should be counted once, in May.
+
+An audit means following a result back to evidence that doesn’t depend on it, and writing down what you checked. “I looked at the dashboard twice” is weak evidence. Listing the three dated calls and explaining which month each one belongs to is much stronger.
+
+A second dashboard uses the same calculation and also shows three. What should settle the disagreement?
+The two dashboards agree, so three is right Or: The dated calls themselves, counted with the rule you agreed with the client.
+Answer: The dated calls themselves, counted with the rule you agreed with the client. The calls with their local times, plus the agreed rule about where April ends, let you check each call yourself without trusting either dashboard.
 
 
 Chapter 17. What should a developer show you before a change goes live?
 
-Your writer finds an article labeled Approved even though the client chose Request edits. You can reproduce it in the practice CMS. Now follow the developer through the fix. Each tool she opens answers a different question you already have.
+Your writer finds an article marked Approved, but the client actually clicked Request edits , the button a client uses to send a draft back for changes. You try the same steps in the practice CMS (the test copy of your content system, filled with made-up articles) and the same wrong label appears. So the problem is real, and you can make it happen again whenever you like. Now follow the developer as she fixes it. She uses three tools along the way. Each one answers a question you’d want answered anyway.
 
-Follow the fix through three places
+Write the problem down: the issue
 
-First she opens an issue , a written record of the problem. She adds the article, the button the client pressed, the wrong result and the expected result. You read it and recognize the problem the writer reported.
+First she opens an issue : a written record of one problem, kept where the whole team can see it and refer back to it. She notes which article it was, which button the client pressed, what the app did (it marked the article Approved) and what it should have done (shown that the client asked for edits).
 
-Next she changes the part of the app that handles the two buttons. Before including it in the next version, she opens a diff . It shows exactly which lines changed. You might not read the code, but you can ask why a change to approval buttons also touches billing, if it does.
+Read it before any work starts. You should recognize the exact problem your writer reported. If you don’t, correct the issue now, because the fix will be aimed at whatever the issue describes.
 
-Finally she runs a test that presses Request edits and reopens the article. You ask her to demonstrate Approve as well. Both buttons now lead to the right saved status. She saves the reviewed set of code changes in the project’s history. That saved set is a commit . It has an identifier she can use later to find this exact fix.
+See exactly which lines changed: the diff
 
-A developer sends you a commit identifier. Can the writer start using the fix on the live site?
-First confirm that version has reached the live site Or: Yes, a code change is live as soon as it has a name.
-Answer: First confirm that version has reached the live site. A commit records a change. The deployment is the step that makes a particular version run there.
+Next she changes the part of the app that handles the two buttons, Approve and Request edits. Before that change goes into the next version of the app, she opens a diff . A diff compares the old code with the new code and highlights exactly which lines were added, removed or changed.
+
+You don’t need to read code to get something out of a diff. Look at which files changed and what they’re called. If a fix for the approval buttons also changes something in billing, ask her why.
+
+Check both buttons yourself, then save the fix: the commit
+
+She runs a test that clicks Request edits and then reopens the article to see what status was actually saved. Then you check it yourself in the practice CMS, using two sample articles. On the first, click Request edits. On the second, click Approve, because a change to how one button works could break the other. Close both articles and open them again. As you saw in chapter 9 with the calendar fix, a freshly opened article shows what the app stored, which can differ from what was left on the screen.
+
+For the strongest proof, look at the saved record itself in the database. Find each article’s record and read the field that holds its review status. The first article’s should say the client asked for edits; the second’s should say approved. If the first one still says approved, the fix hasn’t worked, whatever the screen shows. This time both records are right: each button now leads to the correct saved status.
+
+She then saves this reviewed set of code changes into the project’s history. That saved set is called a commit . Every commit gets an identifier, a code made of letters and numbers, which she can use later to find this exact fix again.
+
+The developer messages you: “Fixed and tested. It’s in commit a1b2c3d.” Can your writer start relying on the fix on the live site?
+Yes, because the fix has been tested and saved Or: Not until you’ve seen the fix working on the live site.
+Answer: Not until you’ve seen the fix working on the live site. A commit only records the change in the project’s history. Putting a particular version onto the live site is a separate step called a deployment (chapter 12), and until it happens your writer is still using the old version. Check the live app yourself: the next time a client clicks Request edits, open that article’s saved record and confirm its status says edits were requested.
+
+Try it in your own database. Before a column change goes live, check each step yourself: the model, the migration, the schema check and the saved value. Workbook: the column-change checklist (private workbook).
 
 
 Chapter 18. How do you review work you asked an AI to build?
 
-You ask a coding assistant to add a search box to the proposal’s comments. You want to type a word the reviewer remembers and take her straight to the sentence he was reading. To see what “works” should mean, make a tiny practice document with two comments.
+Reviewers leave comments on a proposal document. Each comment has two parts: the passage the reviewer highlighted in the text, and the note they typed about it. You ask a coding assistant (an AI that writes and changes code for you) to add a search box for these comments. The goal is simple: a reviewer types a word they remember, and the app takes them straight to the sentence they were reading.
 
-Give the assistant an example it can get wrong
+Before the assistant writes any code, decide what “it works” should mean. The easiest way is a tiny practice document with just two comments.
 
-The first note quotes “approval” and says “Please clarify.” The second quotes “timeline” and says “Who gives approval?” Ask the assistant to find comments when the word appears in either the selected text or the note. A search for approval should return both.
+Write a small example the assistant could get wrong
 
-The assistant adds the box and reports that it has finished. You type approval and see only the second comment. Because you wrote the example before the assistant changed the code, you can tell it exactly what is missing: the search finds words in notes but misses words in the quoted passage.
+The first comment highlights the word “approval” in the text, and its note says “Please clarify.” The second comment highlights the word “timeline,” and its note asks “Who gives approval?” So “approval” appears in two different places: in the first comment’s highlighted passage and in the second comment’s note.
 
-Follow the result back into the proposal
+Ask the assistant for a search that finds a word in either place. That gives you a clear expected answer: a search for approval should return both comments.
 
-After the fix, both comments appear. Click the first. The correct sentence should come into view. Then search for a word neither passage contains. You should see an empty result and a way to clear the search. Those three actions test the purpose of the feature the client will actually use.
+The assistant adds the search box and reports that it’s finished. You type approval, and only the second comment appears. Because you wrote your example before the assistant touched the code, you know the right answer and can tell it exactly what’s missing: the search looks inside the notes but not inside the highlighted passages. Without your example, all you’d have is the assistant’s word that it was done.
 
-The assistant says its search tests passed, but you still get one result in your two-note example. What do you ask for?
-Run this exact example against the same version I’m reviewing Or: Ask the assistant how confident it feels.
-Answer: Run this exact example against the same version I’m reviewing. It separates a missing test case from a mismatch between the tested version and the one on your screen.
+Check that the search takes you to the right place
+
+After the assistant fixes the search, try it again. Search for approval: both comments should appear. Click the first one: the proposal should scroll to the sentence that comment highlighted. Finally, search for a word that appears in neither comment: you should see that nothing matched, and a way to clear the search and start over.
+
+Each of those checks matches something a client will actually do with the feature: find a comment, jump to it, and recover when a search turns up nothing.
+
+Check what the assistant saved, not just what it says
+
+Sometimes a fix changes what the app stores as well as what it shows. Suppose the assistant tells you it added a new column (a new field on every record, like a new column in a spreadsheet) to the comments table (the database’s list of every comment, one row each), called highlighted_text, so the search can look inside the highlighted passages. Don’t take its word for it. Open the comments table in the database and find your two practice comments. The highlighted_text column should exist, the first comment should hold “approval” and the second should hold “timeline.” If the column is missing, or either comment has it empty, the fix isn’t finished, whatever the assistant reported.
+
+Assistants also often report that their tests passed. A test is a small program that checks the code automatically (chapter 9 covers them). A passing test tells you only about the examples it tried, on whichever version of the code it ran. Your own two-comment example is a check you control.
+
+The assistant says it fixed the search and all its tests passed. What should you do before accepting the change?
+Ask the assistant to send you the test results Or: Search for approval yourself on the version you’re reviewing.
+Answer: Search for approval yourself on the version you’re reviewing. Your two-comment example has a known right answer: both comments. If you see both, you have evidence of your own. If you see one, you know exactly what to send back.
+
+Try it in your own database. When an assistant says it added a column, check it the same way you’d check a developer’s change. Workbook: the column-change checklist (private workbook).
 
 
 Chapter 19. How do you learn a technical idea well enough to use it?
 
-You know how to read a spreadsheet. At a planning meeting, someone suggests putting article comments in a separate table. You understand the words, but you want to see why the separate table helps. Start there, with the question that actually came up.
+You already know how to read a spreadsheet. At a planning meeting, someone suggests putting article comments in a separate table. In a database, a table works like one sheet of a spreadsheet: rows of records that all have the same columns. You understand the words, but you can’t yet see why a separate table for comments would help. Start there, with the question that actually came up.
 
-Try the idea with two pieces of paper
+Try the idea with two sheets of paper
 
-On the first sheet, write one article and give it the number 42. On the second sheet, write three comments people left about it. Put 42 beside each one. Now rename the article on the first sheet. Pick up the second sheet. You can still find all three comments because their article number stayed the same.
+On the first sheet, write the title of one article and give it the number 42. On the second sheet, list three comments people left about that article, and write 42 next to each one.
 
-You’ve just used a relationship between tables. If the database also checks that each article number in the comments table exists in the articles table, engineers call that rule a foreign key . Try entering a comment for article 99 when there is no such article. That is the moment the rule matters.
+Now rename the article on the first sheet. Pick up the second sheet. You can still find all three comments, because they point to the article by its number, and the number didn’t change.
 
-Read with a question in hand
+You’ve just used a relationship between tables: one table refers to rows in another by a shared number. A database can also enforce a rule about that number: every article number in the comments table must exist in the articles table. Engineers call that rule a foreign key .
 
-Now open the PostgreSQL section on foreign keys . Look for what happens when a child record refers to a missing parent. In your paper exercise, “child” means a comment and “parent” means its article. Translate the example back into those familiar words. Then put the tutorial away and explain to a colleague what should happen to the comment for article 99.
+To see when the rule matters, try writing a comment for article 99 when there is no article 99. Without the rule, that comment would sit in the comments table pointing at nothing. The foreign key is what stops it from being saved.
+
+Read the official explanation with your question in hand
+
+Now open the PostgreSQL section on foreign keys . PostgreSQL is a widely used database program, and this is its official manual. Look for one thing: what happens when a child record refers to a parent that doesn’t exist. The child is the record doing the pointing, and the parent is the record it points to. In your paper exercise, the child is a comment and the parent is its article.
+
+As you read the manual’s example, translate it back into those familiar words: comments and articles. Then close the page and explain to a colleague what should happen to the comment for article 99.
 
 Which task would tell you whether you understand the idea well enough for your planning meeting?
-Memorize the official definition word for word Or: Explain what the app should do with a comment whose article does not exist.
-Answer: Explain what the app should do with a comment whose article does not exist. You can now connect the rule to a mistake a user might actually see.
+Read the PostgreSQL page on foreign keys from start to finish Or: Explain what the app should do with a comment whose article doesn’t exist.
+Answer: Explain what the app should do with a comment whose article doesn’t exist. This connects the rule to a mistake a user could actually run into. If you can explain it without the manual open, you can use the idea in the meeting.
+
+Try it in your own database. Practise reading foreign keys on real tables: a calendar item points to its calendar, which points to its strategy, project and client. Workbook exercise 2: follow an item to its client (private workbook).
 
 
 Chapter 20. What happens to a review link while the client is away?
 
-You send a client an invitation to review a draft on Friday. You test the link that afternoon and it opens. The client takes a week off, clicks the same email when she returns, and gets a message saying the invitation expired. Both visits followed the instructions. What changed between them?
+On Friday you email a client an invitation to review a draft. That afternoon you click the link yourself to make sure it works, and it opens. The client then takes a week off. When she gets back, she clicks the same link in the same email and sees a message saying the invitation has expired. You both did exactly what the email said. So what was different about her visit?
 
-Let time pass in your example
+Put the waiting time into your test
 
-Draw a short timeline. Put “invitation sent” on Friday, “link expires” three days later, and “client opens email” on the following Monday after her vacation. Once you can see that order, you can ask what help the client receives after the expiry. Repeating your Friday test won’t answer her question.
+The difference is time. Your test happened a few hours after the email went out. Hers happened more than a week later. To see this clearly, draw a short timeline with three points on it:
 
-In a practice account, the developer gives you an already expired invitation. Open it as the invited reviewer. Read the message and follow the suggested next step. If it says “ask an administrator,” the client also needs to know which person to contact. If it offers a fresh email, watch where that email goes and try the new link.
+Friday: the invitation is sent. Monday, three days later: the link stops working (suppose the app makes invitation links expire after three days). The Monday after her vacation: the client opens the email.
 
-Look for one more ordinary interruption
+Laid out in that order, the real question is easy to spot: what help does the client get after the link has expired? Clicking a fresh link again, the way you did on Friday, can’t answer that, because a fresh link never shows the expired screen.
 
-Imagine the same review from the account manager’s chair. She reassigns the project while the client is away. When the old invitation is opened, who should still be able to review? Write the question down and take it to the person who owns access decisions. A timeline often reveals a missing decision that sounded obvious when everybody pictured an immediate reply.
+Try the expired link the way she did
 
-Your Friday test passed. Which next test would best represent the client who called?
-Follow the recovery instructions from an expired practice invitation Or: Send yourself another fresh link and click immediately.
-Answer: Follow the recovery instructions from an expired practice invitation. That starts at the screen she actually reached when she returned.
+You need an invitation that has already expired, in a practice account (a test account with made-up data, so no real client is affected). If you can’t make one yourself, this is a fair job for the developer: setting it up, not checking it. Before you click it, look the invitation up in the database. Find its row and read its expiry date. It should be earlier than today; if it isn’t, you’re about to test a link that still works, and you’ll learn nothing new.
+
+Now open the link as the invited reviewer would, and do what the message tells you to do next. Then judge whether a client could actually follow it. If the message says “ask an administrator,” the client also needs to know who that person is and how to reach them; she has no idea who runs your app. If the message offers to send a new invitation, go back to the database. A new invitation row should now exist, addressed to the reviewer’s email, with an expiry date in the future. Then click the new link and make sure it opens the draft.
+
+Look for one more everyday interruption
+
+An expired link isn’t the only thing that can change while a client is away. Picture the same review from the account manager’s side. While the client is on vacation, the account manager hands the project to a different team member. Now the client comes back and opens the old invitation. Who should still be able to review the draft?
+
+Start with what the app has recorded. Find the old invitation’s row in the database and see which person and which project it’s tied to. Changing the project’s owner may or may not change that row. Either way, you may not know which answer is right, and that’s fine. Write the question down and take it to whoever decides who gets access to what. Drawing a timeline often turns up a decision nobody made, because everyone pictured the client replying the same day.
+
+Your Friday test passed. Which test would best match what happened to the client who called you?
+Open an expired practice invitation and follow its instructions Or: Send yourself a new invitation and click it right away.
+Answer: Open an expired practice invitation and follow its instructions. This starts on the exact screen she saw when she came back, and checks whether its advice actually gets a reviewer to the draft. Confirm in the database that the invitation’s expiry date really is in the past before you start.
 
 
 Chapter 21. What if the builder is unavailable on launch day?
 
-Imagine handing an agency client a finished website. On launch morning you are unexpectedly unavailable. The office manager needs to ask another developer to bring the site back after an outage. Start with her first phone call: “Who can sign in to the hosting account?”
+Imagine you’ve built a website for a client of your agency, and launch day has arrived. That morning the site goes down, and you can’t be reached. The office manager has to bring in a different developer to get the site back up. Follow her from her very first phone call, where she asks: “Who can sign in to the hosting account?”
 
 Follow the new developer through the handover
 
-The manager checks who owns the hosting account. The practice owns it and has a second authorized administrator. That person gives the new developer their own login. Nobody needs to guess your password. The manager next points to the repository , the place where the site’s code and its history are kept.
+The hosting account is the account with the company that runs the website on its computers and keeps it online. So the first thing the manager checks is who owns that account. In this story, the practice owns it, not you, and a second person at the practice is set up as an administrator. That administrator creates a separate login for the new developer. Nobody needs to guess your password or borrow your login.
 
-The developer can now read the code but still needs to know how the live site was set up. The handover note identifies the live version, the account that runs it, where backups are kept and how an authorized person gets the access they need. The note explains where to obtain a secret securely. It doesn’t print passwords on a page everyone can read.
+Next, the manager shows the developer the repository : the place where the site’s code is stored, along with a history of every change made to it.
 
-Practice while you are still available
+Reading the code isn’t enough, though. The developer also needs to know how the live site was set up. That’s what your handover note is for. It says which version of the code is the one running live, which account runs it, where the backups are kept and how someone with permission gets the access they need. Some of that access depends on secrets : passwords and keys that let one system sign in to another. The note explains how to get each secret through a secure route. It never writes the secrets out on a page that everyone can read.
 
-Give the second developer a practice environment and a sample backup. Let them follow the written directions while you watch. When they restore the site, ask the manager to open a named sample page and confirm its text and picture. If the developer needed a code sent only to your phone, write that down as a handover problem and arrange an appropriate recovery method with the client.
+Rehearse the handover while you’re still around
 
-The manager has downloaded a copy of the code. What would you check next?
-Whether another authorized person can actually run it and recover its data Or: Whether the download has the agency logo.
-Answer: Whether another authorized person can actually run it and recover its data. The exercise reveals missing accounts, instructions or backups while there’s still time to fix them.
+Don’t wait for a real emergency to find the gaps. While you’re still available, give a second developer a practice environment (a separate copy of the site where mistakes don’t affect the real one) and a sample backup. Ask them to follow your written instructions while you watch, without help from you.
+
+When they say the site is restored, ask the manager to open a specific sample page you named in advance and check that its text and picture are right. That confirms the site really came back, not just that the developer thinks it did.
+
+Watch for anything that only works through you. For example, if the developer had to enter a sign-in code that gets texted only to your phone, write that down as a handover problem. Then agree with the client on another way to recover the account that doesn’t depend on you.
+
+The manager has downloaded a copy of the site’s code. What should you check next?
+Whether the download includes every file and the full change history Or: Whether another authorized person can actually run the site and restore its data.
+Answer: Whether another authorized person can actually run the site and restore its data. Only a real attempt shows what’s missing, such as an account, an instruction or a backup, and it shows it while there’s still time to fix it.
 
 
 Chapter 22. How should a fee change appear on a real project?
 
-Imagine a fictional architect designing a library renovation. The owner agrees to pay $10,000 for the original work. By April, the architect has invoiced the owner $4,000. The office manager opens the project to prepare the next bill.
+Imagine a made-up architect who is designing a library renovation. The library’s owner, who is the architect’s client, agrees to pay a fee of $10,000 for the original work. By April the architect has sent the owner invoices totalling $4,000. Now the office manager opens the project in the firm’s app to prepare the next bill.
 
 Read the project before anything changes
+
+Here is what the project should show at that point:
 
 As of April: Agreed fee. Amount: $10,000.
 
@@ -494,81 +634,115 @@ As of April: Already billed to the owner. Amount: $4,000.
 
 As of April: Left to bill. Amount: $6,000.
 
-In May the owner asks for designs for a second room. The architect estimates $2,000 for that work. At this point it is a request. If the office bills only approved work, the $2,000 belongs on a list of proposed changes. The manager still has $6,000 left to bill under the existing agreement.
+In May the owner asks the architect to design a second room as well. The architect estimates that extra work at $2,000. So far, though, it’s only a request; nobody has agreed to it. If the office’s rule is to bill only for approved work, that $2,000 goes on a list of proposed changes and stays out of the totals. The manager still has $6,000 left to bill under the original agreement.
 
 Follow what happens after approval
 
-The owner approves the $2,000 change in writing. The office manager attaches that approval to the project and records the new work. The agreed fee is now $12,000. Subtract the $4,000 already billed. There is $8,000 left to bill. The manager opens the April invoice to double-check it. April still says $4,000 because that is the document the owner received.
+Then the owner approves the $2,000 change in writing. The office manager attaches that written approval to the project and records the new work. The agreed fee is now $12,000. Take away the $4,000 already billed, and $8,000 is left to bill.
 
-When an engineer asks for a data model , you can start with that story. The project, the agreed fee change and the sent invoice each need their own record. Otherwise a single editable fee box might erase the history that explains the May total.
+The manager opens the April invoice to double-check it. It still says $4,000, and it should: that’s the document the owner actually received in April, and approving new work in May doesn’t change what was sent.
 
-The owner has approved the change. There are no new invoices or payments yet. What should you show the manager?
+When an engineer asks you for a data model , this story is a good place to start. A data model describes what kinds of records the app keeps and how they connect to each other. Here, the project, the approved fee change and the invoice that was sent each need a record of their own. If the app instead kept the fee in a single box that anyone could overwrite, typing $12,000 over $10,000 would wipe out the history that explains where the May total came from.
+
+Once the app is built, you can check this yourself in the database. Look for three things. The project’s record should still show the original $10,000 fee. There should be a separate fee-change record for $2,000, with the owner’s approval attached and dated May. And the April invoice’s record should still say $4,000. If the project shows $12,000 and there’s no separate change record, the history has been written over.
+
+The owner has approved the change. No new invoices have gone out and no new payments have come in. What should the app show the manager?
 $12,000 left to bill Or: $12,000 agreed, $4,000 billed, $8,000 left to bill.
-Answer: $12,000 agreed, $4,000 billed, $8,000 left to bill. Those three figures tell the manager what changed in May and what was already billed in April.
+Answer: $12,000 agreed, $4,000 billed, $8,000 left to bill. Together those three figures show what changed in May (the agreed fee) and what was already billed in April, so the manager can see exactly where the $8,000 comes from.
 
 Take the example into a client call
 
-Ask the project manager for a sample in the order it happened: “What did you agree at the start? What had you already invoiced? When did the owner approve the extra work? What did you put on the next invoice?” Establish which documents prove each step. Real firms may have different rules about approval, phases and consultant shares. Their answers determine what you build.
+On a call with a real firm, ask the project manager to walk you through one example from their own work, in the order it happened. “What fee did you agree at the start? How much had you already invoiced? When did the client approve the extra work? What did you put on the next invoice?” For each step, ask which document proves it, such as the signed agreement, the approval email or the invoice.
+
+Real firms may handle this differently. They may have their own rules about who can approve changes, how a project is split into phases, and how fees are shared with consultants. Their answers decide what you build, not this example.
 
 
 Chapter 23. You saved Friday’s hours. Why does the website still say 5 PM?
 
-You look after a dental practice’s website. On Thursday the dentist calls to say the office will now close at 4 PM on Fridays. You open the website editor. The Friday hours currently say “9 AM to 5 PM.” Patients looking at the website see those same hours.
+You look after a dental practice’s website. On Thursday the dentist calls: from now on, the office will close at 4 PM on Fridays. You open the website editor. Right now the Friday hours there say “9 AM to 5 PM,” and the public website that patients see says the same.
 
 Before lunch, you save the change
 
-You change 5 PM to 4 PM in the editor. You’re about to break for lunch, so you click Save draft . The editor says “Draft saved.” Now you close the editor. You’ve left yourself a saved copy you can finish after lunch.
+You change 5 PM to 4 PM in the editor. You’re about to go to lunch, so you click Save draft . The draft is your stored working copy, which only people in the editor can see. The editor says “Draft saved.” Then you close the editor.
+
+At this point there are two versions of the Friday hours. Your saved draft says 4 PM. The public page still says 5 PM.
 
 After lunch, you reopen the draft
 
-You come back and open the same Friday hours page in the editor . It says “9 AM to 4 PM.” You closed the page, reopened it and got your new hours back. That’s how you know the editor kept your work. When a developer says an edit persists , this is what they mean: you can leave, come back and find it again.
+You come back and open the same Friday hours page in the editor. It says “9 AM to 4 PM.” You closed the editor, opened it again, and your new hours were still there. That tells you the change was really stored, rather than just sitting on a screen you happened to have open. When a developer says an edit persists , this is what they mean: you can leave, come back later and find it again.
 
-While you have the draft open, the dentist calls. She’s looking at the public website on her phone and it still says “9 AM to 5 PM.” Think back to the button you clicked before lunch. Save draft kept your edit for you to work on. The public page is still showing the last hours you published.
+While you have the draft open, the dentist calls. She’s looking at the public website on her phone, and it still says “9 AM to 5 PM.” Nothing is broken. Think back to the button you clicked before lunch: Save draft stored your edit so you could keep working on it. It didn’t change what patients see. The public page is still showing the last hours that were published.
 
 Now you publish and the dentist checks again
 
-You’re happy with the draft, so you click Publish . When the editor confirms that the new hours are live, you ask the dentist to refresh the page already open on her phone. She does. It now says “9 AM to 4 PM.” That last check tells you something reopening the editor couldn’t: a patient visiting the website can now see the change.
+You’re happy with the draft, so you click Publish . That’s the step that puts your draft on the public website. When the editor confirms that the new hours are live, you ask the dentist to refresh the page she already has open on her phone.
 
-Suppose you reopen the draft after lunch and it still says 5 PM. What would you check before asking the dentist to refresh?
-Check that you opened the right draft and whether the editor confirmed the save before lunch Or: Refresh the dentist’s public page immediately.
-Answer: Check that you opened the right draft and whether the editor confirmed the save before lunch. Start where the new hours should already exist. Once the draft shows 4 PM, you can publish it and check the public page.
+She refreshes, and the page now says “9 AM to 4 PM.” This last check proves something that reopening the editor couldn’t: a patient visiting the website now sees the new hours.
+
+Suppose you reopen the draft after lunch and it still says 5 PM. What should you check before asking the dentist to refresh her page?
+Whether you opened the right draft, and whether the editor said “Draft saved” before lunch Or: Ask the dentist to refresh her page right away.
+Answer: Whether you opened the right draft, and whether the editor said “Draft saved” before lunch. Start where the 4 PM should already be stored: your draft. If the draft doesn’t have 4 PM, there’s nothing new to publish yet. Once the draft shows 4 PM, you can publish it and then check the public page.
 
 Use the glossary when you meet a word
 
-You can already explain what happened without any software vocabulary: you saved your work, reopened it, published it and checked what a patient saw. When a developer uses an unfamiliar word, ask them to point to the moment in a story like this where the word matters. The reference below has more terms to look up as you encounter them.
+You just followed a whole change without any technical vocabulary: you saved your work, reopened it to make sure it was kept, published it and checked what a patient would see. Many software words are names for moments in a story like this one. Persists , for example, names what you confirmed when the reopened draft still said 4 PM.
+
+When you meet a word you don’t know, look it up below, then find the thing it describes and check it yourself: on a screen in the app, or in the saved record in the database. The glossary is grouped by the question you’re likely to be asking when you hear a word. You don’t need to learn the words in advance; look one up when you meet it.
+
+Try it in your own database. See rows, columns and keys in your own database before you look up another word. Workbook exercise 2: follow an item to its client (private workbook).
 
 
 Chapter 24. How do you find a source that answers your actual question?
 
-You’re reviewing the content calendar. A writer just tried to leave a comment on an article that was deleted the day before. You want to know whether the database can catch the missing article. You remember the two paper lists from chapter 19. Now you have a reason to open the library.
+You’re reviewing the content calendar. A writer just tried to leave a comment on an article that was deleted the day before. You want to know one thing: can the database stop a comment from pointing at an article that no longer exists?
 
-Open a source with one question
+You’ve met this idea before. In chapter 19 you used two sheets of paper: one listed articles, each with a number, and the other listed comments, each carrying the number of its article. A database rule that checks every comment’s article number really exists in the articles list is called a foreign key . Now you have a real reason to look it up, and that’s the best time to open the library on this page.
 
-In the library below, search for PostgreSQL Constraints . Open the result named Constraints from the PostgreSQL Global Development Group, then choose Foreign Keys in that document. Read its example as two lists. In your app one list holds articles, the other holds comments. The question is whether a comment can point to an article number missing from the article list.
+Search with one question in mind
 
-The documentation explains what the database can enforce if the appropriate rule exists. It can’t tell you whether your developer installed that rule. To find that out, take the missing-article example back to the practice calendar and ask for a demonstration.
+The library below holds 250 sources. Don’t read it front to back. Start from your question. Type PostgreSQL Constraints into the search box. PostgreSQL is a widely used database, and its manual is written by the group that builds it. The search only shows sources that contain every word you type, so two words narrow the list quickly.
 
-If the documentation says the database supports a rule, what can you safely conclude?
-Our app must already enforce the rule Or: We can ask the developer to show whether this app uses it.
-Answer: We can ask the developer to show whether this app uses it. You have a specific question and a small example that can answer it.
+Before you click, read the short description under the result. Each one says what the source is good for and where it stops. Then open the result named Constraints , from the PostgreSQL Global Development Group. A constraint is a rule the database checks every time someone saves data. If the new data breaks the rule, the database refuses to save it.
+
+In the manual, choose the section called Foreign Keys . Its example uses two tables, products and orders, where each order carries the number of a product. Read it as your two paper lists: the products are your articles and the orders are your comments. The manual answers your question directly. Once the rule is in place, the database refuses an order for a product number that isn’t in the products table. It also covers the other direction, which matters for your calendar too: what should happen to existing orders when their product is deleted.
+
+Match the kind of source to the question
+
+The descriptions also tell you what kind of source you’re looking at, and each kind answers a different question. A manual (also called documentation) tells you what a product can do. An incident report is a company’s own account of something that went wrong; it shows what happened to that one team, but it can’t tell you how often it happens elsewhere. A study measures something across many cases, but only the cases it looked at.
+
+Check whether your app actually has the rule
+
+The manual describes what the database can do once someone sets up the rule. It can’t tell you whether that rule exists for your articles and comments. You can check that yourself, in two ways.
+
+First, look at how the comments table is defined in the database. Every table has a definition : the list of its fields and the rules attached to them. Find the field in the comments table that holds the article number (it’s often named something like article_id). If the rule is there, the definition lists a foreign key on that field pointing to the articles table. If no foreign key is listed, the database itself won’t stop a comment for a missing article.
+
+Second, do what you already do when something looks wrong: try it through the app’s own screens, on a test copy rather than a real client’s calendar. Delete a sample article, then try to save a comment on it. If the save is refused, something is protecting you. The table definition tells you whether that something is the database or only the app’s own code, which matters because only the database rule also covers changes made outside the app’s screens.
+
+The PostgreSQL manual says the database can refuse a comment whose article doesn’t exist. How do you find out whether your app actually does?
+Look at the comments table’s definition for a foreign key on the article number Or: Assume it does, since the manual says the database supports the rule.
+Answer: Look at the comments table’s definition for a foreign key on the article number. The manual only describes what the database can do once the rule is set up. The table’s definition shows whether the rule was actually added to your comments table.
+
+Try it in your own database. Look up a table’s columns and rules yourself with the database’s own catalogue of columns. Workbook exercise 4: read a table’s definition (private workbook).
 
 
 Chapter 25. What should you ask at the next project meeting?
 
-You’re getting ready for a call about the firm’s billing app. You understand tables, you’ve seen how an edit gets saved, and you can trace one fee change. Now decide what you still need the office manager to teach you. Bring one fictional example to the call.
+You’re getting ready for a call about the architecture firm’s billing app. By now you understand how an app keeps its information in tables, you’ve seen how an edit gets saved, and you can trace one fee change from start to finish (like the library project in chapter 22, where a $2,000 extra room raised the agreed fee from $10,000 to $12,000). What you still need is the office manager’s knowledge of how the firm really works. Decide what you want her to teach you, and bring one made-up example to the call.
 
 Start with the last invoice the manager prepared
 
-Ask, “Think of a project where the owner asked for more work after you’d already sent an invoice. What did the owner ask for?” Once you have the request, follow it forward. “Who approved that extra work? Where did you keep the approval? When you prepared the next invoice for the owner, what did you change?”
+Begin with something that actually happened to her. Ask: “Think of a project where the client asked for more work after you’d already sent an invoice. What did they ask for?” Once you have the request, follow it forward one step at a time. “Who approved that extra work? Where did you keep the approval? When you prepared the next invoice, what did you change?”
 
-Write the answers in order while she talks. If she says “then we adjusted it,” pause and ask which document she opened and which number she changed. Read the steps back with those names in place. You’re listening for the bit an outsider would otherwise have to guess.
+Write her answers down in order while she talks. Listen for vague phrases. If she says “then we adjusted it,” stop and ask which document she opened and which number she changed. At the end, read the steps back to her using those exact names. You’re listening for the part that someone outside the firm would otherwise have to guess.
 
-Turn the answer into a small demonstration
+Turn the answer into a small example you check together
 
-Suppose she says the old invoice must stay as sent. Open your sample project beside the meeting notes. Take the original amount, enter a fictional approved change, and have her read both the old invoice and the updated project balance. If she needs a third document, add it to the example and ask what she compares there.
+Suppose she tells you the old invoice must stay exactly as it was sent. Open your sample project next to your meeting notes. Start with the original fee, enter a made-up approved change, and ask her to read two things: the old invoice and the project’s updated balance. Does each one show what she expects? If she says she’d also need a third document to be sure, add it to the example and ask what she compares on it.
 
-After the call, send the agreed example through the project’s usual review process. Put unanswered questions beside the name of the person who can decide them. A useful entry is “Office manager to confirm who approves extra work before it goes on an invoice.” It gives the next conversation a clear place to start.
+Once the app handles this, you can check it yourself without her. Open the old invoice’s record in the database and confirm its amount hasn’t changed since it was sent. Then look at the project’s record and confirm the balance includes the approved change.
 
-Your notes say “the amount updates automatically.” What would you ask before treating that as a requirement?
-Which amount, on which screen, after whose action? Or: Which color should the new total be?.
-Answer: Which amount, on which screen, after whose action?. The project’s agreed fee can change while last month’s invoice stays exactly as the client received it.
+After the call, add the example you agreed on to the project’s notes and put it through the team’s usual review. List every question that’s still open next to the name of the person who can answer it. A useful entry reads: “Office manager to confirm who approves extra work before it goes on an invoice.” That gives the next conversation a clear place to start.
+
+Your meeting notes say “the amount updates automatically.” What would you ask before writing that down as something the app must do?
+Which amount, on which screen, after whose action? Or: How soon after a change should the amount update?.
+Answer: Which amount, on which screen, after whose action?. “The amount” could mean several numbers. The project’s agreed fee can change while last month’s invoice must stay exactly as the client received it, so you need to know which number moves and what makes it move.

@@ -4,8 +4,8 @@
 <body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
 <main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 03 of 25</p><h1>What happens when two people edit the same calendar?</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Start with the row you can see</a><a href="#lesson-2">You move the article while Mia has it open</a><a href="#lesson-3">Give Mia a way to keep both edits</a><a href="#lesson-4">What if a save stops halfway?</a><a href="#lesson-5">When you hear “lock” in a meeting</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Start with the row you can see</a><a href="#lesson-2">You move the article while Mia has it open</a><a href="#lesson-3">Give Mia a way to keep both edits</a><a href="#lesson-4">What if a save stops halfway?</a><a href="#lesson-5">When you hear “lock” in a meeting</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>It’s Monday. You open the agency content calendar to move a dental implant article from Friday to Thursday. Mia, the writer, also plans to hand the article to Sam. Here is what the calendar shows before either of you opens the article.</p>
-<h2 id="lesson-1">Start with the row you can see</h2>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Each row is one article</a><a href="#lesson-2">You move the article while Mia has it open</a><a href="#lesson-3">How a revision number keeps both edits</a><a href="#lesson-4">What if a save stops halfway?</a><a href="#lesson-5">What a “lock” means when developers mention one</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Each row is one article</a><a href="#lesson-2">You move the article while Mia has it open</a><a href="#lesson-3">How a revision number keeps both edits</a><a href="#lesson-4">What if a save stops halfway?</a><a href="#lesson-5">What a “lock” means when developers mention one</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>It’s Monday. You open the agency’s content calendar to move an article about dental implants from Friday to Thursday. Around the same time, Mia, the writer assigned to it, plans to hand the article over to Sam, another writer. Here is what the calendar looks like before either of you opens the article.</p>
+<h2 id="lesson-1">Each row is one article</h2>
 <div aria-label="Example records" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -30,131 +30,150 @@
 </tr>
 </tbody>
 </table></div>
-<p>Each row describes one article. You can change its title, day or writer and it is still the same article. The app uses the article number to find that row again. Engineers call that number a <strong>primary key</strong>. Later, if Mia writes a comment about article 42, the app can put 42 beside the comment. That number connects her comment to the right article even if you rename it.</p>
+<p>The calendar lives in a <strong>database</strong>, the part of the app that stores its records and hands them back when asked. Each row in this table describes one article. You can change an article’s title, day or writer, and it is still the same article.</p>
+<p>To find the right row again later, the app uses the article number, not the title. Engineers call a number like this a <strong>primary key</strong>: a permanent ID that belongs to one row. If Mia leaves a comment on article 42, the app stores 42 next to her comment. That number keeps her comment attached to the right article, even if you rename the article later.</p>
 <span aria-hidden="true" id="what-if-two-people-save-at-once"></span><h2 id="lesson-2">You move the article while Mia has it open</h2>
-<p>At 9:00 you open article 42. The day is Friday and the writer is Mia. At 9:01 Mia opens it too. She sees exactly what you saw. At 9:02 you change Friday to Thursday and click <strong>Save</strong>. The saved row now says Thursday. Mia’s screen still shows Friday because she opened it before you made the change.</p>
-<p>At 9:03 Mia hands the article to Sam. She changes only the writer on her screen and clicks <strong>Save</strong>. Imagine the editor sends back <strong>every box on her screen</strong>, including the day she never touched. Her screen still said Friday, so your Thursday edit disappears. Both of you did your jobs correctly. The order of the two saves changed the result. That kind of timing problem is called a <strong>race condition</strong>.</p>
+<p>At 9:00 you open article 42. It says Friday, with Mia as the writer. At 9:01 Mia opens the same article on her own computer and sees exactly what you see. At 9:02 you change Friday to Thursday and click <strong>Save</strong>. The saved row in the database now says Thursday.</p>
+<p>Mia’s screen still says Friday. It shows the article as it was when she opened it at 9:01, and nothing has updated it since. Engineers call a screen like this <strong>stale</strong>: it shows an old copy of something that has since changed.</p>
+<p>At 9:03 Mia hands the article to Sam. On her screen she changes only the writer, then clicks <strong>Save</strong>. Now suppose the app is built so that Save sends back <strong>every box on her screen</strong>, including the day she never touched. Her screen still said Friday, so the app writes Friday back into the row. The row now says Friday and Sam, and your move to Thursday is gone.</p>
+<p>Neither of you made a mistake. What decided the result was the order in which your two saves happened. A problem caused by that kind of timing is called a <strong>race condition</strong>.</p>
 <div data-activity="calendar" hidden=""></div>
-<h2 id="lesson-3">Give Mia a way to keep both edits</h2>
-<p>Suppose the app puts a revision number on the saved row. Mia opened revision 1. Your save made revision 2. When Mia clicks Save, the app checks her revision number against the saved one as part of the update. They differ, so the app keeps Thursday and asks her to review the newer row. She now sees why it changed. She chooses Sam again and saves. The row finally says <strong>Thursday, Sam</strong>.</p>
-<p>You can ask the developer for this exact demonstration in two tabs. Open the same article twice before either person saves. If you open the second tab after your save, you have skipped the condition that caused the problem.</p>
+<h2 id="lesson-3">How a revision number keeps both edits</h2>
+<p>One common fix is a <strong>revision number</strong>: a counter stored on the row that goes up each time someone saves it. When Mia opened the article at 9:01, the row was at revision 1, and her screen remembers that. Your save at 9:02 made it revision 2.</p>
+<p>When Mia clicks Save, the app checks whether the row is still at revision 1, in the same step that writes her change. It isn’t, so the app refuses to copy her old screen over the newer row. It keeps Thursday and shows Mia the current version of the article, so she can see that the day changed. She chooses Sam again and saves. The row finally says <strong>Thursday, Sam</strong>, and both edits survive.</p>
+<p>You can check this yourself with two browser tabs, one playing you and one playing Mia. Open article 42 in both tabs before either one saves. In the first tab, move the day to Thursday and save. In the second, change the writer to Sam and save. The second tab should warn you that the article changed and show you Thursday. Pick Sam again there and save.</p>
+<p>Then find article 42’s row in the database and look at two fields: the scheduled day and the revision number. If the fix works, the row says Thursday and Sam, and the revision number has gone up once for each save that was accepted: from 1 to 2 with your save, then to 3 with Mia’s second try. If the day says Friday, the old problem is still there. One trap: if you open the second tab only after your first save, it already shows Thursday, and you’ve skipped the exact situation that caused the problem.</p>
 <h2 id="lesson-4">What if a save stops halfway?</h2>
-<p>A week later, the client approves this article. You want the calendar to show “Approved” and the activity list to say who approved it. Imagine the app saves the first change, then stops before it writes the second. You now have an approval nobody can trace.</p>
-<p>A database can treat those two changes as one unit. If both succeed, it keeps both. If the second fails, it undoes the first. Engineers call that unit a <strong>transaction</strong>. It answers a different question from Mia’s stale screen: here you are deciding which changes must stay together even when one person clicks once.</p>
-<section aria-label="Check your understanding" class="practice"><h3>The approval could not be written to the activity list. If the two writes belong to one transaction, what should the writer see after refreshing?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Approved, with the name filled in later</summary><p><strong>Look again.</strong> That would leave the first half saved. In this example you asked the database to keep both changes together.</p></details><details class="choice"><summary>The previous status, ready for another attempt</summary><p><strong>Yes.</strong> The second write failed, so the first one was undone. The app should tell the client the approval did not finish.</p></details></section>
-<h2 id="lesson-5">When you hear “lock” in a meeting</h2>
-<p>The client now wants to feature your article in Thursday’s newsletter. There’s room for one featured article. You open the newsletter calendar to claim that space. At the same time, Mia opens it to feature a different article. To both of you, the space looks empty.</p>
-<p>You click first. The database can hold the Thursday space for the moment it takes to check that it’s still empty and record your choice. That temporary hold is a <strong>lock</strong>. When Mia’s request gets its turn, the app checks the space again. It can now tell her which article has already been chosen. Ask to see this from Mia’s screen. What should she do next if her article still needs a date?</p><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
+<p>A week later, the client approves this article. Two things should be recorded: the calendar should show “Approved”, and the article’s activity list (its history of who did what) should say who approved it. Now imagine the app saves the first change and then fails before it writes the second. The article says Approved, but nothing shows who approved it.</p>
+<p>A database can treat several changes as a single unit. If they all succeed, it keeps them all. If one fails, it undoes the ones already made, as if none of them had happened. Engineers call that unit a <strong>transaction</strong>.</p>
+<p>This solves a different problem from Mia’s stale screen. There, two people’s saves collided. Here, one click makes two changes, and you’re deciding which changes must be kept together or not kept at all.</p>
+<section aria-label="Check your understanding" class="practice"><h3>The client clicks Approve. The status change is written, but writing the activity-list entry fails. Both changes belong to one transaction. What should the calendar show when you refresh it?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>“Approved”, with the approver’s name added once the activity list catches up</summary><p><strong>Look again.</strong> That would mean the first change was kept on its own. A transaction exists to prevent exactly that: both changes are kept, or neither is.</p></details><details class="choice"><summary>The previous status, so the client can try again</summary><p><strong>Yes.</strong> The second change failed, so the database undid the first one too. Nothing from that click was kept, and the app should tell the client the approval didn’t go through.</p></details></section>
+<h2 id="lesson-5">What a “lock” means when developers mention one</h2>
+<p>The client now wants to feature your article in Thursday’s newsletter, which has room for one featured article. You open the newsletter calendar to claim that space. At the same moment, Mia opens it to feature a different article. On both screens, the space looks empty.</p>
+<p>You click first. The database can hold the Thursday space just long enough to check that it’s still empty and record your article in it. That short, temporary hold is called a <strong>lock</strong>. When Mia’s request gets its turn, the app checks the space again, finds your article there, and can tell her which article has already been chosen.</p>
+<p>You can try this with Mia in a practice calendar. Both of you open the newsletter calendar and wait until you both see the Thursday space empty. You claim it first; then Mia tries to claim it from her screen, which still shows the space as free. Look at what her screen tells her. Then find the Thursday newsletter record in the database: its featured article should be yours, and Mia’s article should not have replaced it. Finally, decide what Mia should do next if her article still needs a date.</p>
+<p><strong>Try it in your own database.</strong> Follow a real calendar item through its tables to its client, one key at a time, the same way article 42 links to its comments. <a href="https://claude.ai/artifact/YWkasyZZ9wgkVZm6i2gJQD#ex1">Workbook exercise 2: follow an item to its client</a> (private workbook).</p><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
 <a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="foundations-and-why-they-matter"></a><a class="legacy-section" id="example-schema-and-review"></a><a class="legacy-section" id="engine-and-operating-model-comparisons"></a><a class="legacy-section" id="transactions-concurrency-and-failure-modes"></a><a class="legacy-section" id="operating-and-auditing-a-schema"></a><h2 id="what-exactly-does-one-row-mean">What exactly does one row mean?</h2>
-<p>Imagine downloading a crawl on Monday and another on Friday. Both contain the same URL. Would you remove one row as a duplicate? If you keep a directory of URLs, probably. If you keep the evidence from each crawl, deleting one erases history. Before discussing database brands, finish this sentence for each list you need: “One row is one ___.”</p>
-<p>In a database, a <strong>table</strong> is a list of one kind of fact, a <strong>row</strong> is one record and a <strong>column</strong> describes one feature of it. A column’s <strong>type</strong> says what belongs there, such as a date or a whole number. A <strong>schema</strong> describes how the lists fit together and which promises the database can enforce. A <strong>primary key</strong> is a record’s permanent identifier. Calling two campaigns “Summer relaunch” need never confuse their invoices because they have different keys. <a href="https://www.postgresql.org/docs/current/ddl-constraints.html" rel="external">Constraints</a></p>
-<figure class="chapter-visual" data-visual="tables"><a aria-label="Inspect a database row" href="visual-guide.html#tables"><picture><source height="758" media="(max-width:600px)" srcset="assets/visual-plates/tables-phone.webp" width="460"/><img alt="Database grid with the 7-click cell highlighted in the April 30 row for client C17." height="625" loading="lazy" src="assets/visual-plates/tables-wide.webp" width="1138"/></picture></a><figcaption>Start at the highlighted 7. Read left along that row and you can tell which client and day those clicks belong to. Read down the clicks column and you can compare days. <a href="visual-guide.html#tables">Inspect a database row</a></figcaption></figure>
+<p>Imagine you download a crawl of a client’s site on Monday and another on Friday. Both downloads include the same URL. Should you delete one of those rows as a duplicate? If your list is a directory of the site’s URLs, probably yes. If your list is a record of what each crawl found, deleting one erases history. So before anyone discusses which database product to use, finish this sentence for every list the app will keep: “One row is one ___.”</p>
+<p>A database stores information in <strong>tables</strong>. A table is a list of one kind of thing, such as clients or invoices. Each <strong>row</strong> is one record in that list, and each <strong>column</strong> holds one detail about it, such as a name or a date. A column’s <strong>type</strong> says what kind of value belongs there, such as a date or a whole number. The <strong>schema</strong> is the overall plan: which tables exist, how they connect, and which rules the database can enforce on them. A <strong>primary key</strong> is a record’s permanent ID. Two campaigns can both be called “Summer relaunch” without their invoices ever getting mixed up, because each campaign has its own key. <a href="https://www.postgresql.org/docs/current/ddl-constraints.html" rel="external">Constraints</a></p>
+<figure class="chapter-visual" data-visual="tables"><a aria-label="Inspect a database row" href="visual-guide.html#tables"><picture><source height="758" media="(max-width:600px)" srcset="assets/visual-plates/tables-phone.webp" width="460"/><img alt="Database grid with the 7-click cell highlighted in the April 30 row for client C17." height="625" loading="lazy" src="assets/visual-plates/tables-wide.webp" width="1138"/></picture></a><figcaption>Start at the highlighted 7. Read along its row and you can tell which client and which day those clicks belong to. Read down the clicks column and you can compare one day with another. <a href="visual-guide.html#tables">Inspect a database row</a></figcaption></figure>
 <h2 id="sketch-the-records-on-paper">Sketch the records on paper</h2>
-<p>For a crawl app, draw three lists: clients, crawl runs and observations. Each run points to one client. Each observation points to one run and records the requested URL and response. Say explicitly whether going back to the same URL during a run records a second attempt. An agreed rule such as “one final observation per run and requested URL” lets you define a <strong>unique constraint</strong> that refuses an accidental repeat. A <strong>foreign key</strong> refuses an observation pointing to a nonexistent run. A <strong>check constraint</strong> can reject a negative duration. If the value is required, a separate rule rejects an empty cell. None of these checks tells you whether you crawled the right client’s site. <a href="https://www.postgresql.org/docs/current/ddl-constraints.html" rel="external">Constraints</a> <a href="https://www.sqlite.org/foreignkeys.html" rel="external">Foreign key support</a></p>
-<figure class="chapter-visual" data-visual="keys"><a aria-label="Follow a report back to its client" href="visual-guide.html#keys"><picture><source height="911" media="(max-width:600px)" srcset="assets/visual-plates/keys-phone.webp" width="460"/><img alt="Two database tables with the selected report and its matching client highlighted." height="826" loading="lazy" src="assets/visual-plates/keys-wide.webp" width="1138"/></picture></a><figcaption>Find R42 in the reports table. Its client_id is C17. Look for C17 in the clients table to see which site that report belongs to. <a href="visual-guide.html#keys">Follow a report back to its client</a></figcaption></figure>
+<p>Suppose you’re planning a crawl app. Draw three lists: clients, crawl runs and observations (one observation is what the crawler recorded for one URL). Each crawl run belongs to one client. Each observation belongs to one run and records the URL that was requested and the response that came back. Then settle one question out loud: if the crawler goes back to the same URL during a run, does that count as a second observation?</p>
+<p>Once you agree on a rule, such as “one final observation per run and requested URL,” the database can enforce rules like these for you:</p>
+<ul>
+<li>A <strong>unique constraint</strong> refuses a second row with the same run and URL, so an accidental repeat can’t slip in.</li>
+<li>A <strong>foreign key</strong> is a column that points to a row in another table, such as the run number stored on each observation. The database refuses an observation that points to a run that doesn’t exist.</li>
+<li>A <strong>check constraint</strong> tests each value against a rule, for example rejecting a negative duration.</li>
+<li>If a value is required, a separate rule rejects an empty cell.</li>
+</ul>
+<p>None of these checks can tell you whether you crawled the right client’s site. <a href="https://www.postgresql.org/docs/current/ddl-constraints.html" rel="external">Constraints</a> <a href="https://www.sqlite.org/foreignkeys.html" rel="external">Foreign key support</a></p>
+<figure class="chapter-visual" data-visual="keys"><a aria-label="Follow a report back to its client" href="visual-guide.html#keys"><picture><source height="911" media="(max-width:600px)" srcset="assets/visual-plates/keys-phone.webp" width="460"/><img alt="Two database tables with the selected report and its matching client highlighted." height="826" loading="lazy" src="assets/visual-plates/keys-wide.webp" width="1138"/></picture></a><figcaption>Find R42 in the reports table. Its client_id is C17. Look up C17 in the clients table to see which site that report belongs to. <a href="visual-guide.html#keys">Follow a report back to its client</a></figcaption></figure>
+<p>The same exercise works for the lists an agency or firm app is likely to keep. Each one comes with a question that is much cheaper to answer on paper than after the code is written.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>List you might build</th>
-<th>A question to settle before writing code</th>
+<th>Lists the app might keep</th>
+<th>Question to answer before any code is written</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Clients, contacts and who represents each client</td>
-<td>Can one contact represent two brands? A linking row can store the relationship, role and dates without duplicating the person.</td>
+<td>Can one contact person speak for two brands? If so, a separate linking row can record that relationship, the person’s role and the dates, without creating a second copy of the person.</td>
 </tr>
 <tr>
 <td>Campaigns or projects, phases and tasks</td>
-<td>A phase belongs to one project. If an import supplies both a phase and a project, can it accidentally join different clients’ work?</td>
+<td>Each phase belongs to one project. If an import file names both a phase and a project, could a mistake attach one client’s phase to a different client’s project?</td>
 </tr>
 <tr>
 <td>Employees, assignments, timesheets and entries</td>
-<td>Whose hours are these, on what date, in minutes or hours, for what approved task? An existing employee can still be ineligible for that project on that date.</td>
+<td>Whose hours are these, on what date, measured in minutes or hours, and for which approved task? A person can be in the employee list and still not be allowed to work on that project on that date.</td>
 </tr>
 <tr>
 <td>Fee revisions, expenses and rate changes</td>
-<td>An amended retainer starts on a specified date. Which rate applied to last month’s approved work?</td>
+<td>An amended retainer takes effect on a set date. Which rate applied to the work approved last month?</td>
 </tr>
 <tr>
 <td>Invoices, payments and allocations</td>
-<td>One payment can settle two invoices. An allocation records how much of that payment went to each.</td>
+<td>One payment can pay off two invoices. An allocation row records how much of that payment went to each invoice.</td>
 </tr>
 <tr>
 <td>Forecasts and their inputs</td>
-<td>A forecast prepared on Friday needs Friday’s assumptions if someone is to reproduce the figure next month.</td>
+<td>A forecast made on Friday needs Friday’s assumptions saved with it, or nobody can reproduce the figure next month.</td>
 </tr>
 </tbody>
 </table></div>
-<p>This drawing is an <strong>entity relationship diagram</strong>. Beside it keep a small data dictionary spelling out units, confidentiality, who owns each field, which links are required and whether one record can have many partners. <strong>Normalization</strong> means giving a fact one home. <strong>Denormalization</strong> means deliberately keeping another representation, often for speed or history. A signed invoice preserves the address it was sent to. An address shown in today’s client profile ought to follow today’s record. Write down which promise each copy makes. <a href="https://www.postgresql.org/docs/current/ddl-constraints.html" rel="external">Constraints</a> <a href="https://www.postgresql.org/docs/current/rules-materializedviews.html" rel="external">Materialized views</a></p>
+<p>A drawing like this, with a box for each list and lines for the links between them, is called an <strong>entity relationship diagram</strong>. Keep a short <strong>data dictionary</strong> next to it: a page that spells out, for each field, its units, how confidential it is, who is responsible for it, which links are required and whether one record can be linked to many others.</p>
+<p><strong>Normalization</strong> means storing each fact in exactly one place. <strong>Denormalization</strong> means deliberately keeping a second copy, usually to make something faster or to preserve history. For example, a signed invoice should keep the address it was actually sent to, while the address in today’s client profile should show the current one. For every copy, write down which of those two promises it makes. <a href="https://www.postgresql.org/docs/current/ddl-constraints.html" rel="external">Constraints</a> <a href="https://www.postgresql.org/docs/current/rules-materializedviews.html" rel="external">Materialized views</a></p>
 <h2 id="try-counting-before-the-app-does">Try counting before the app does</h2>
-<p>One campaign has two one-hour entries and three $10 expenses. You know the answer: <strong>2 hours and $30</strong>. To bring two lists together, a database uses a <strong>join</strong>. If a developer pairs each entry with every expense for that campaign, the result has six rows. Adding those rows yields six hours and $60. Every original record can be correct. Ask the developer to total each list first and then combine the two totals. Add another expense in a practice copy. The hour count should stay at two.</p>
-<figure class="chapter-visual" data-visual="queries"><a aria-label="See which rows a query counts" href="visual-guide.html#queries"><picture><source height="939" media="(max-width:600px)" srcset="assets/visual-plates/queries-phone.webp" width="460"/><img alt="Query results show the same two daily rows paired with two different reports." height="758" loading="lazy" src="assets/visual-plates/queries-wide.webp" width="1138"/></picture></a><figcaption>Look for the same daily record ID appearing twice. This query matched each day to two report rows for the client, turning 12 clicks into 24. <a href="visual-guide.html#queries">See which rows a query counts</a></figcaption></figure>
-<p>A <strong>view</strong> gives a saved question a name. A <strong>materialized view</strong> also saves its answer, so readers need to know when it was refreshed. An <strong>index</strong> helps the database find matching rows without checking every row and costs storage and extra work on writes. A <strong>stored procedure</strong> keeps a named operation inside the database. A <strong>trigger</strong> runs automatically when a matching change occurs. Both can help several apps obey one rule, although a reviewer must know to look inside the database to see what happened. <a href="https://www.postgresql.org/docs/current/rules-materializedviews.html" rel="external">Materialized views</a> <a href="https://www.postgresql.org/docs/current/using-explain.html" rel="external">Using EXPLAIN</a> <a href="https://www.postgresql.org/docs/current/sql-createtrigger.html" rel="external">PostgreSQL triggers</a> <a href="https://www.postgresql.org/docs/current/xproc.html" rel="external">User-defined procedures</a></p>
+<p>One campaign has two one-hour time entries and three $10 expenses. You can work out the right answer yourself: <strong>2 hours and $30</strong>. To combine two lists, a database uses a <strong>join</strong>, which pairs rows from one list with matching rows from the other. Suppose a developer pairs every time entry with every expense for that campaign. Two entries times three expenses gives six rows. Add up those six rows and you get six hours and $60, even though every original record is correct.</p>
+<p>Ask the developer to total each list on its own first, then put the two totals together. To check the fix, add one more expense in a practice copy of the data. The hours should still say two.</p>
+<figure class="chapter-visual" data-visual="queries"><a aria-label="See which rows a query counts" href="visual-guide.html#queries"><picture><source height="939" media="(max-width:600px)" srcset="assets/visual-plates/queries-phone.webp" width="460"/><img alt="Query results show the same two daily rows paired with two different reports." height="758" loading="lazy" src="assets/visual-plates/queries-wide.webp" width="1138"/></picture></a><figcaption>Look for a daily record ID that appears twice. This query (the question sent to the database) matched each day with two of the client’s report rows, so 12 clicks became 24. <a href="visual-guide.html#queries">See which rows a query counts</a></figcaption></figure>
+<p>A few more terms you may hear. A <strong>view</strong> is a saved question with a name, such as “this month’s hours by client.” A <strong>materialized view</strong> also stores the answer, so it’s quick to read, but it’s only as current as its last refresh, and anyone reading it needs to know when that was. An <strong>index</strong> works like the index at the back of a book: it lets the database find matching rows without reading every row. It takes up extra storage, and every save takes a little more work because the index has to be updated too.</p>
+<p>A <strong>stored procedure</strong> is a named operation kept inside the database itself. A <strong>trigger</strong> is an instruction the database runs automatically whenever a certain kind of change happens. Both let several apps follow one shared rule. The catch is that a reviewer has to know to look inside the database to see what actually happened. <a href="https://www.postgresql.org/docs/current/rules-materializedviews.html" rel="external">Materialized views</a> <a href="https://www.postgresql.org/docs/current/using-explain.html" rel="external">Using EXPLAIN</a> <a href="https://www.postgresql.org/docs/current/sql-createtrigger.html" rel="external">PostgreSQL triggers</a> <a href="https://www.postgresql.org/docs/current/xproc.html" rel="external">User-defined procedures</a></p>
 <h2 id="which-kind-of-database-fits-the-work">Which kind of database fits the work?</h2>
-<p>An <strong>engine</strong> does the storing and retrieving. A <strong>server</strong> accepts requests from other programs. SQL is the language used to ask a relational engine for records. Some engines work particularly well with related tables, others with documents or lookups by key. Hosting is a separate choice.</p>
+<p>A database <strong>engine</strong> is the software that actually stores and retrieves the data. A <strong>server</strong> is a program that accepts requests from other programs; a database server answers the app’s requests for records. <strong>SQL</strong> is the language used to ask a <strong>relational</strong> engine for records. (Relational means built around tables whose rows link to each other.) Some engines work especially well with related tables, others with documents (self-contained records) or with fast lookups by a key. Where the database runs, and who hosts it, is a separate choice.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Candidate</th>
-<th>Where it earns a trial</th>
-<th>What might cost you or break</th>
+<th>Option</th>
+<th>When it’s worth trying</th>
+<th>Costs and risks to check</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>SQLite, an engine inside your app</td>
-<td>A desktop crawl viewer or one application server with modest overlapping writes. Fast reads and no separate database service to pay for.</td>
-<td>One writer at a time per database. Verify foreign keys on every connection. Demonstrate a live backup, restore and file protection. Avoid workers writing directly to a file on an unreliable shared drive. <a href="https://sqlite.org/whentouse.html" rel="external">Appropriate uses for SQLite</a> <a href="https://www.sqlite.org/foreignkeys.html" rel="external">Foreign key support</a> <a href="https://sqlite.org/forum/forumpost/b4e8b29ae4" rel="external">Practitioner discussion on multiple writers</a></td>
+<td>SQLite, an engine that runs inside your app</td>
+<td>A desktop crawl viewer, or a single app server where only a modest number of saves overlap. Reads are fast and there is no separate database service to pay for.</td>
+<td>Only one save can happen at a time per database. Foreign-key checks have to be switched on for every connection, so confirm they are. Have a backup taken while the app is running, restore it into a practice copy, and open records you know to confirm they came back. Find out how the database file itself is protected. Don’t have several workers writing straight to a database file on an unreliable shared network drive. <a href="https://sqlite.org/whentouse.html" rel="external">Appropriate uses for SQLite</a> <a href="https://www.sqlite.org/foreignkeys.html" rel="external">Foreign key support</a> <a href="https://sqlite.org/forum/forumpost/b4e8b29ae4" rel="external">Practitioner discussion on multiple writers</a></td>
 </tr>
 <tr>
 <td>PostgreSQL</td>
-<td>A shared agency portal with many related records, exact decimal amounts, concurrent writers and complex reports. Offers database-enforced limits on which rows a role can read.</td>
-<td>You or a provider owns patching, connection limits, backups and recovery. Check which roles can bypass row policies and which simultaneous edits may have to be retried. <a href="https://www.postgresql.org/docs/current/transaction-iso.html" rel="external">Transaction isolation</a> <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" rel="external">Row security policies</a> <a href="https://www.postgresql.org/docs/current/continuous-archiving.html" rel="external">Continuous archiving</a> <a href="https://www.postgresql.org/docs/current/datatype-numeric.html" rel="external">PostgreSQL numeric types</a></td>
+<td>A shared agency portal with many related records, exact decimal amounts such as money, several people saving at once and complex reports. The database itself can limit which rows each role (a type of user account) is allowed to read.</td>
+<td>Someone, you or a hosting provider, has to handle software updates, connection limits, backups and recovery. Check which roles can bypass the row limits, and which edits made at the same moment may fail and have to be retried. <a href="https://www.postgresql.org/docs/current/transaction-iso.html" rel="external">Transaction isolation</a> <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" rel="external">Row security policies</a> <a href="https://www.postgresql.org/docs/current/continuous-archiving.html" rel="external">Continuous archiving</a> <a href="https://www.postgresql.org/docs/current/datatype-numeric.html" rel="external">PostgreSQL numeric types</a></td>
 </tr>
 <tr>
-<td>MySQL with InnoDB</td>
-<td>A web application where the team already operates this relational engine. Transactions and related-row checks support shared workflows.</td>
-<td>Verify settings, isolation and backups on the chosen host. A recovery to a particular time needs a usable base backup and the right history of changes. <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-introduction.html" rel="external">InnoDB introduction</a> <a href="https://dev.mysql.com/doc/refman/8.4/en/point-in-time-recovery.html" rel="external">MySQL point-in-time recovery</a></td>
+<td>MySQL with InnoDB (the part of MySQL that stores the data)</td>
+<td>A web app whose team already runs this relational engine. Its transactions and its checks on links between rows support shared workflows.</td>
+<td>Check the settings, the isolation level (explained below) and the backups on the host you choose. Restoring the database to a particular moment needs a usable full backup plus the right record of every change made since. <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-introduction.html" rel="external">InnoDB introduction</a> <a href="https://dev.mysql.com/doc/refman/8.4/en/point-in-time-recovery.html" rel="external">MySQL point-in-time recovery</a></td>
 </tr>
 <tr>
 <td>SQL Server or Azure SQL</td>
-<td>A team with Microsoft identity, reporting and database experience may reduce training and operational work.</td>
-<td>Compare licenses or service tiers, storage, backups and operator time. Locking and version settings change concurrency behavior. Demonstrate the intended restore. <a href="https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide?view=sql-server-ver17" rel="external">Transaction locking and row versioning</a> <a href="https://learn.microsoft.com/en-us/azure/azure-sql/database/automated-backups-overview?view=azuresql" rel="external">Automated backups in Azure SQL Database</a> <a href="https://learn.microsoft.com/en-us/azure/azure-sql/database/purchasing-models" rel="external">Azure SQL purchasing models</a></td>
+<td>A team that already uses Microsoft’s sign-in, reporting and database tools may need less training and less day-to-day running work.</td>
+<td>Compare license or service-tier prices, storage, backups and the staff time needed to run it. Its locking and versioning settings change how it handles simultaneous edits. Restore a practice copy the way you plan to in a real emergency, and open records you know to confirm they came back. <a href="https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide?view=sql-server-ver17" rel="external">Transaction locking and row versioning</a> <a href="https://learn.microsoft.com/en-us/azure/azure-sql/database/automated-backups-overview?view=azuresql" rel="external">Automated backups in Azure SQL Database</a> <a href="https://learn.microsoft.com/en-us/azure/azure-sql/database/purchasing-models" rel="external">Azure SQL purchasing models</a></td>
 </tr>
 <tr>
 <td>MongoDB</td>
-<td>An app that usually reads a whole self-contained record, such as a versioned audit with varying sections.</td>
-<td>Shared facts copied into many documents need a refresh or history rule. Transactions across documents exist and have a cost. Test reports that cross client, fee and payment records. <a href="https://www.mongodb.com/docs/manual/core/transactions/" rel="external">Transactions</a></td>
+<td>An app that usually reads one whole, self-contained record at a time, such as an audit with versions and sections that differ from one audit to the next.</td>
+<td>When a shared fact is copied into many documents, you need a rule for updating every copy or keeping its history. Transactions that span several documents are available, but they come at a cost. Test reports that combine client, fee and payment records. <a href="https://www.mongodb.com/docs/manual/core/transactions/" rel="external">Transactions</a></td>
 </tr>
 <tr>
 <td>Redis</td>
-<td>Fast temporary lookups such as an already-computed crawl summary.</td>
-<td>An expired or evicted copy must be rebuildable. Persistence settings change what survives a restart. Include memory and operator costs. <a href="https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/" rel="external">Persistence</a></td>
+<td>Fast, temporary lookups, such as a crawl summary that has already been worked out.</td>
+<td>A copy that expires, or gets pushed out to free memory, must be something you can rebuild. Its persistence settings (whether and how it saves to disk) decide what survives a restart. Include memory and staff-time costs. <a href="https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/" rel="external">Persistence</a></td>
 </tr>
 <tr>
-<td>A managed database</td>
-<td>Buying backups, maintenance or failover from a provider can reduce the work of running a supported engine.</td>
-<td>Compare what the quoted plan includes, restore granularity, capacity, storage, transfers and exit costs. Test permissions and recovery yourself. <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html" rel="external">Amazon RDS user guide</a> <a href="https://learn.microsoft.com/en-us/azure/azure-sql/database/automated-backups-overview?view=azuresql" rel="external">Automated backups in Azure SQL Database</a> <a href="https://learn.microsoft.com/en-us/azure/azure-sql/database/purchasing-models" rel="external">Azure SQL purchasing models</a></td>
+<td>A managed database (one a provider runs for you)</td>
+<td>Paying a provider for backups, maintenance or failover (switching to a standby copy if the main one fails) can cut the work of running a supported engine.</td>
+<td>Compare what the quoted plan actually includes: how precisely you can pick the moment to restore to, capacity, storage, data-transfer charges and the cost of leaving. Test permissions and recovery yourself. <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html" rel="external">Amazon RDS user guide</a> <a href="https://learn.microsoft.com/en-us/azure/azure-sql/database/automated-backups-overview?view=azuresql" rel="external">Automated backups in Azure SQL Database</a> <a href="https://learn.microsoft.com/en-us/azure/azure-sql/database/purchasing-models" rel="external">Azure SQL purchasing models</a></td>
 </tr>
 <tr>
 <td>Object storage alongside a database</td>
-<td>Large PDF audits or crawl exports can be cheaper to keep as files, with file identity and access rules recorded in tables.</td>
-<td>A restored table can point at a missing file. Verify access and restore the pair. Object storage has a different job from invoice arithmetic. <a href="https://aws.amazon.com/s3/features/" rel="external">Object storage features</a></td>
+<td>Large PDF audits or crawl exports can be cheaper to keep as files in object storage (a service for storing files), with each file’s ID and access rules recorded in database tables.</td>
+<td>A restored table can point to a file that no longer exists. Check who can open the files, and practice restoring the table and its files together. Object storage is for keeping files; invoice arithmetic belongs in the database. <a href="https://aws.amazon.com/s3/features/" rel="external">Object storage features</a></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="reference-concurrent-saves">What if two people save at once?</h2><p>Return to Thursday’s newsletter. While you save the featured article, Mia’s screen may still show an empty space. <strong>Isolation</strong> describes what one database transaction can see of another’s unfinished work. Ask what Mia’s request actually checks at the moment it saves. Refreshing the screen earlier cannot guarantee the space is still free.</p><p>Now imagine swapping the articles featured on Thursday and Friday. Your change holds Thursday’s space and needs Friday’s. Mia’s change already holds Friday’s space and needs Thursday’s. Each is waiting for the other. That is a <strong>deadlock</strong>. The database can cancel one attempt to let the other finish. The app can then start the canceled change again, checking the current slots first.</p><p>If you hear <strong>ACID</strong>, think back to the approval and its history entry. Atomicity keeps the two records together. Consistency requires the records to obey the rules the database enforces. Isolation governs how overlapping changes interact. Durability means that once the database confirms the save, the records survive failures covered by its storage guarantees.</p><p>For currency, try the <a href="08-financial-data-accuracy.html">three-way fee split in chapter 8</a>. For the technical details, see <a href="https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide?view=sql-server-ver17" rel="external">Transaction locking and row versioning</a>, <a href="https://www.postgresql.org/docs/current/transaction-iso.html" rel="external">Transaction isolation</a>, <a href="https://sqlite.org/floatingpoint.html" rel="external">SQLite floating-point numbers</a>, <a href="https://www.postgresql.org/docs/current/datatype-numeric.html" rel="external">PostgreSQL numeric types</a>.</p>
-
-
+<h2 id="reference-concurrent-saves">What if two people save at once?</h2><p>Go back to Thursday’s newsletter from the lesson, with its one featured space that you and Mia both tried to claim. While you save your article into that space, Mia’s screen may still show it as empty. <strong>Isolation</strong> describes how much one transaction can see of another transaction’s work before that work is finished. The question to ask is what Mia’s request actually checks at the moment it saves. Refreshing her screen a moment earlier can’t guarantee the space is still free when her save arrives.</p><p>Now imagine that you and Mia each try to swap the articles featured on Thursday and Friday at the same moment. Your change has locked Thursday’s space and is waiting for Friday’s. Mia’s change has already locked Friday’s space and is waiting for Thursday’s. Each is waiting for the other, so neither can finish. That standoff is a <strong>deadlock</strong>. The database can break it by canceling one of the two changes so the other can finish. The app can then start the canceled change again, checking the current spaces first.</p><p>You may also hear <strong>ACID</strong>, which names four promises a database makes about transactions. Think back to the client’s approval and its activity-list entry. <strong>Atomicity</strong> keeps the two records together: both are saved, or neither is. <strong>Consistency</strong> means the records must obey every rule the database enforces. <strong>Isolation</strong>, as above, governs how overlapping changes affect each other. <strong>Durability</strong> means that once the database confirms a save, the records survive the kinds of failure its storage is designed to protect against.</p><p>For storing money amounts, try the <a href="08-financial-data-accuracy.html">three-way fee split in chapter 8</a>. For the technical details, see <a href="https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide?view=sql-server-ver17" rel="external">Transaction locking and row versioning</a>, <a href="https://www.postgresql.org/docs/current/transaction-iso.html" rel="external">Transaction isolation</a>, <a href="https://sqlite.org/floatingpoint.html" rel="external">SQLite floating-point numbers</a>, <a href="https://www.postgresql.org/docs/current/datatype-numeric.html" rel="external">PostgreSQL numeric types</a>.</p>
 <h2 id="how-to-audit-it-without-reading-every-query">How to audit it without reading every query</h2>
+<p>You don’t need to read the code to check a database. Do these checks on a practice copy of the data, looking at the results both in the app and in the saved records.</p>
 <ul>
-<li>Import one fictitious payment twice. Its stable external identifier should map to one payment even if the imports overlap. Try attaching a task to another client’s phase and deleting a client with issued invoices. Inspect both the refusal and the surviving records. <a href="https://www.postgresql.org/docs/current/transaction-iso.html" rel="external">Transaction isolation</a> <a href="https://www.postgresql.org/docs/current/ddl-constraints.html" rel="external">Constraints</a></li>
-<li>Ask to see a <strong>query plan</strong>, the engine’s route to an answer, for a slow report on representative data. Check actual rows read and time spent. A scan of a small table can be sensible. A <strong>connection pool</strong> reuses database connections. Verify both capacity and that one user’s permissions do not leak into the next request. <a href="https://www.postgresql.org/docs/current/using-explain.html" rel="external">Using EXPLAIN</a> <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" rel="external">Row security policies</a> <a href="https://www.pgbouncer.org/features.html" rel="external">Pooling modes and features</a></li>
-<li>Rehearse a <strong>migration</strong>, the change from one stored layout to the next, on an older practice copy. Add a compatible field, fill older rows repeatably, compare totals and resume an interrupted run before retiring the old field. Stripe’s published account illustrates staged changes at a much larger scale. <a href="https://stripe.com/blog/online-migrations" rel="external">Online migrations at scale</a></li>
-<li><strong>Partitioning</strong> splits one large table into pieces. <strong>Replication</strong> copies changes to another database and can copy a mistake too. A <strong>backup</strong> retains a recoverable earlier state. Reopen a restored report and its attached files. Test how current a replica read must be. <a href="https://www.postgresql.org/docs/current/continuous-archiving.html" rel="external">Continuous archiving</a> <a href="https://www.postgresql.org/docs/current/ddl-partitioning.html" rel="external">Partitioning</a> <a href="https://www.postgresql.org/docs/current/warm-standby.html" rel="external">Log-shipping standby servers</a></li>
+<li>Import the same made-up payment twice. A payment from an outside system carries that system’s own permanent ID, and the app should use it to recognize the repeat and keep a single payment, even if the two imports run at overlapping times. To check, find the payments with that outside ID in the database: there should be exactly one. Then try to attach a task to a phase that belongs to a different client, and try to delete a client who has invoices already issued. Read the refusal the app gives, then look in the database: the task should not be attached to the other client’s phase, and the client and their invoices should still be there. <a href="https://www.postgresql.org/docs/current/transaction-iso.html" rel="external">Transaction isolation</a> <a href="https://www.postgresql.org/docs/current/ddl-constraints.html" rel="external">Constraints</a></li>
+<li>For a slow report, ask the developer for its <strong>query plan</strong>, run on a realistic amount of data. A query plan is the route the database engine chose to find the answer. Check how many rows it actually read and where the time went. Reading every row of a small table can be perfectly sensible. A <strong>connection pool</strong> keeps a set of database connections open and reuses them for one request after another. Check that it has enough capacity, and that one user’s permissions never carry over into the next user’s request. <a href="https://www.postgresql.org/docs/current/using-explain.html" rel="external">Using EXPLAIN</a> <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" rel="external">Row security policies</a> <a href="https://www.pgbouncer.org/features.html" rel="external">Pooling modes and features</a></li>
+<li>Rehearse a <strong>migration</strong>, a change from one way of storing the data to the next, on an older practice copy. Add the new field in a way that doesn’t break the current app. Fill it in for older rows with a process that gives the same result every time you run it. Compare totals before and after, and check that an interrupted run can be resumed. Only then retire the old field. Stripe’s published account shows this step-by-step approach at a much larger scale. <a href="https://stripe.com/blog/online-migrations" rel="external">Online migrations at scale</a></li>
+<li><strong>Partitioning</strong> splits one very large table into smaller pieces. <strong>Replication</strong> copies every change to a second database, called a replica, and that includes copying mistakes. A <strong>backup</strong> keeps an earlier state you can go back to. When you test a restore, reopen a restored report along with its attached files. Also test how up to date the replica has to be for the screens that read from it. <a href="https://www.postgresql.org/docs/current/continuous-archiving.html" rel="external">Continuous archiving</a> <a href="https://www.postgresql.org/docs/current/ddl-partitioning.html" rel="external">Partitioning</a> <a href="https://www.postgresql.org/docs/current/warm-standby.html" rel="external">Log-shipping standby servers</a></li>
 </ul>
-<p><strong>Decision to take away.</strong> Before a client migration, relationship checks and a proven restore matter more than naming a favorite database. Before choosing an engine, how many people will write at once, how much will the biggest report read, how long can recovery take and who will operate it? Confidence is high in testing those failure cases and conditional in any engine choice until you have measured your own workload.</p>
+<p><strong>What to take away.</strong> Before moving a client’s records into a new system, checks on the links between records and a restore you’ve actually seen work matter more than picking a favorite database. Before choosing an engine, answer four questions: how many people will save at once, how much data the biggest report will read, how long a recovery is allowed to take, and who will run the database. You can rely on testing these failure cases. Any choice of engine stays provisional until you’ve measured your own workload.</p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -162,7 +181,7 @@
 <th>Source</th>
 <th>Author or organization</th>
 <th>Date or version</th>
-<th>Evidence and limitation</th>
+<th>What it supports, and its limits</th>
 </tr>
 </thead>
 <tbody>
@@ -170,157 +189,157 @@
 <td><a href="https://sqlite.org/whentouse.html" rel="external">Appropriate uses for SQLite</a></td>
 <td>SQLite project</td>
 <td>Living manual</td>
-<td>Embedded and server use cases, writer concurrency and network-file limitations.</td>
+<td>When SQLite fits inside an app and when a server database fits better, its one-writer-at-a-time limit, and problems with database files on network drives.</td>
 </tr>
 <tr>
 <td><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-introduction.html" rel="external">InnoDB introduction</a></td>
 <td>Oracle MySQL</td>
 <td>8.4 manual</td>
-<td>Storage engine guarantees and features. Version and configuration matter.</td>
+<td>What MySQL’s InnoDB storage engine guarantees and offers. Behavior depends on the version and settings.</td>
 </tr>
 <tr>
 <td><a href="https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide?view=sql-server-ver17" rel="external">Transaction locking and row versioning</a></td>
 <td>Microsoft</td>
 <td>SQL Server 17 documentation</td>
-<td>ACID, locking and isolation. Product and database settings affect behavior.</td>
+<td>ACID, locking and isolation in SQL Server. The product and the database’s settings change how it behaves.</td>
 </tr>
 <tr>
 <td><a href="https://www.postgresql.org/docs/current/transaction-iso.html" rel="external">Transaction isolation</a></td>
 <td>PostgreSQL Global Development Group</td>
 <td>Current manual</td>
-<td>Concurrency anomalies and retries for this engine.</td>
+<td>The problems overlapping changes can cause in PostgreSQL, and when a change has to be retried. Specific to this engine.</td>
 </tr>
 <tr>
 <td><a href="https://www.postgresql.org/docs/current/ddl-constraints.html" rel="external">Constraints</a></td>
 <td>PostgreSQL Global Development Group</td>
 <td>Current manual</td>
-<td>Keys, checks, referential actions and limits of cross-row checks.</td>
+<td>Keys, check rules, what happens to linked rows when a row is deleted, and the limits of rules that compare several rows.</td>
 </tr>
 <tr>
 <td><a href="https://www.mongodb.com/docs/manual/core/transactions/" rel="external">Transactions</a></td>
 <td>MongoDB</td>
 <td>Living manual</td>
-<td>Multi-document transactions, embedding and costs. Product documentation.</td>
+<td>Transactions across several documents, keeping related data inside one document, and the costs. Written by the product’s maker.</td>
 </tr>
 <tr>
 <td><a href="https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/" rel="external">Persistence</a></td>
 <td>Redis</td>
 <td>Living manual</td>
-<td>RDB and AOF persistence choices. Durability depends on configuration.</td>
+<td>Redis’s two ways of saving data to disk (RDB and AOF). How much survives a restart depends on the settings.</td>
 </tr>
 <tr>
 <td><a href="https://www.postgresql.org/docs/current/rules-materializedviews.html" rel="external">Materialized views</a></td>
 <td>PostgreSQL Global Development Group</td>
 <td>Current manual</td>
-<td>Stored results and refresh. Implementation differs by engine.</td>
+<td>Storing a saved question’s results and refreshing them. Other engines do this differently.</td>
 </tr>
 <tr>
 <td><a href="https://www.postgresql.org/docs/current/using-explain.html" rel="external">Using EXPLAIN</a></td>
 <td>PostgreSQL Global Development Group</td>
 <td>Current manual</td>
-<td>Plan interpretation. Actual measurement is workload-dependent.</td>
+<td>How to read a query plan. Real timings depend on your own data and usage.</td>
 </tr>
 <tr>
 <td><a href="https://www.sqlite.org/foreignkeys.html" rel="external">Foreign key support</a></td>
 <td>SQLite project</td>
 <td>Living manual</td>
-<td>Shows enabling and checking FK enforcement by connection.</td>
+<td>How to switch on and check foreign-key enforcement, which SQLite sets separately for each connection.</td>
 </tr>
 <tr>
 <td><a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" rel="external">Row security policies</a></td>
 <td>PostgreSQL Global Development Group</td>
 <td>Current manual</td>
-<td>Role policies and bypass situations. Does not design project authorization.</td>
+<td>Rules limiting which rows each role can see, and when a role can bypass them. It doesn’t design your project’s permission rules for you.</td>
 </tr>
 <tr>
 <td><a href="https://www.postgresql.org/docs/current/continuous-archiving.html" rel="external">Continuous archiving</a></td>
 <td>PostgreSQL Global Development Group</td>
 <td>Current manual</td>
-<td>Base backup plus log archive supports timed recovery.</td>
+<td>A full backup plus an archive of every later change lets you restore to a chosen moment.</td>
 </tr>
 <tr>
 <td><a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html" rel="external">Amazon RDS user guide</a></td>
 <td>Amazon Web Services</td>
 <td>Living guide</td>
-<td>Managed engines and operations. Service offering, no comparable project price.</td>
+<td>Database engines that Amazon runs and maintains for you. Describes the service; gives no price you could compare for a project like this.</td>
 </tr>
 <tr>
 <td><a href="https://learn.microsoft.com/en-us/azure/azure-sql/database/automated-backups-overview?view=azuresql" rel="external">Automated backups in Azure SQL Database</a></td>
 <td>Microsoft</td>
 <td>Living guide</td>
-<td>Backup types, retention and restore scope. Actual capabilities depend on purchased configuration.</td>
+<td>Backup types, how long backups are kept and what can be restored. What you actually get depends on the plan you buy.</td>
 </tr>
 <tr>
 <td><a href="https://aws.amazon.com/s3/features/" rel="external">Object storage features</a></td>
 <td>Amazon Web Services</td>
 <td>Living guide</td>
-<td>Versioning, security and storage classes in one provider.</td>
+<td>File versions, security and storage tiers, from one provider.</td>
 </tr>
 <tr>
 <td><a href="https://www.pgbouncer.org/features.html" rel="external">Pooling modes and features</a></td>
 <td>PgBouncer project</td>
 <td>Living manual</td>
-<td>Session versus transaction pooling compatibility. PostgreSQL example.</td>
+<td>Which app features work when connections are shared per session and which work when they are shared per transaction. A PostgreSQL example.</td>
 </tr>
 <tr>
 <td><a href="https://stripe.com/blog/online-migrations" rel="external">Online migrations at scale</a></td>
 <td>Stripe Engineering</td>
 <td>2017</td>
-<td>First-party staged migration account. Large-company choreography may be excessive.</td>
+<td>Stripe’s own account of a migration done in stages. A large company’s step-by-step process may be more than a small app needs.</td>
 </tr>
 <tr>
 <td><a href="https://www.postgresql.org/docs/current/ddl-partitioning.html" rel="external">Partitioning</a></td>
 <td>PostgreSQL Global Development Group</td>
 <td>Current manual</td>
-<td>Pruning and operational tradeoffs. No universal table-size cutoff.</td>
+<td>How partitioning lets the database skip pieces it doesn’t need, and the trade-offs of running it. There is no universal table size at which you should start.</td>
 </tr>
 <tr>
 <td><a href="https://www.postgresql.org/docs/current/warm-standby.html" rel="external">Log-shipping standby servers</a></td>
 <td>PostgreSQL Global Development Group</td>
 <td>Current manual</td>
-<td>Synchronous and asynchronous replication tradeoffs.</td>
+<td>Trade-offs between replication that waits for the copy to confirm each change and replication that doesn’t wait.</td>
 </tr>
 <tr>
 <td><a href="https://dev.mysql.com/doc/refman/8.4/en/point-in-time-recovery.html" rel="external">MySQL point-in-time recovery</a></td>
 <td>Oracle MySQL</td>
 <td>8.4 manual</td>
-<td>Restores from a base backup and binary log history.</td>
+<td>Restoring from a full backup plus MySQL’s binary log, its record of every change.</td>
 </tr>
 <tr>
 <td><a href="https://sqlite.org/floatingpoint.html" rel="external">SQLite floating-point numbers</a></td>
 <td>SQLite project</td>
 <td>Living manual</td>
-<td>Explains limits of binary approximation and exact integer storage.</td>
+<td>Why decimals stored in binary are only approximations, and how whole numbers are stored exactly.</td>
 </tr>
 <tr>
 <td><a href="https://www.postgresql.org/docs/current/datatype-numeric.html" rel="external">PostgreSQL numeric types</a></td>
 <td>PostgreSQL Global Development Group</td>
 <td>Current manual</td>
-<td>Differentiates exact numeric and approximate floating point.</td>
+<td>The difference between exact decimal numbers and approximate floating-point numbers.</td>
 </tr>
 <tr>
 <td><a href="https://www.postgresql.org/docs/current/sql-createtrigger.html" rel="external">PostgreSQL triggers</a></td>
 <td>PostgreSQL Global Development Group</td>
 <td>Current manual</td>
-<td>Trigger events, timing and scope. Syntax varies by engine.</td>
+<td>Which changes set off a trigger, when it runs and which rows it covers. The exact commands differ between engines.</td>
 </tr>
 <tr>
 <td><a href="https://www.postgresql.org/docs/current/xproc.html" rel="external">User-defined procedures</a></td>
 <td>PostgreSQL Global Development Group</td>
 <td>Current manual</td>
-<td>Procedure semantics and invocation in PostgreSQL.</td>
+<td>How stored procedures behave and are called in PostgreSQL.</td>
 </tr>
 <tr>
 <td><a href="https://learn.microsoft.com/en-us/azure/azure-sql/database/purchasing-models" rel="external">Azure SQL purchasing models</a></td>
 <td>Microsoft</td>
 <td>Living documentation</td>
-<td>Bundled versus independently sized capacity and backup cost inputs. No app-specific price.</td>
+<td>Buying capacity as a bundle or sizing each part separately, and what goes into backup costs. No price for this particular app.</td>
 </tr>
 <tr>
 <td><a href="https://sqlite.org/forum/forumpost/b4e8b29ae4" rel="external">Practitioner discussion on multiple writers</a></td>
 <td>SQLite User Forum, pyarlath, Gunter Hick and other participants</td>
 <td>2025-01-03</td>
-<td>Firsthand disagreement about write contention. Useful question for a trial, no transferable benchmark.</td>
+<td>Users disagreeing, from their own experience, about how SQLite copes with many saves at once. Raises good questions for a trial; gives no benchmark you could apply to your app.</td>
 </tr>
 </tbody>
 </table></div></div></details></article><div class="next"><span><span class="meta">Continue reading</span><a href="04-backend-engineering.html">What should happen if a client clicks Approve twice?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>

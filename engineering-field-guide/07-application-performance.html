@@ -4,114 +4,130 @@
 <body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
 <main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 07 of 25</p><h1>Why does the report take so long to open?</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Time what the manager waited for</a><a href="#lesson-2">Find April’s calls a second way</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Time what the manager waited for</a><a href="#lesson-2">Find April’s calls a second way</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>You’re on a call with a practice manager. She opens her April marketing report so you can discuss the drop in calls. The page title appears immediately. You both wait for the table of calls. By the time it appears, she’s already asked if her internet is down.</p>
-<h2 id="lesson-1">Time what the manager waited for</h2>
-<p>After the call, you ask a developer to open a practice copy of that same report. Start a timer when she clicks April. Stop it when she can read the first call. In this example that takes eight seconds. Then ask her to show you what the app did during those eight seconds.</p>
-<p>The browser asked the server for the practice’s calls. The server spent seven seconds finding them. Once it sent them back, the browser drew the table in less than a second. You now know where most of the wait happened. Making the table prettier would leave those seven seconds untouched.</p>
-<h2 id="lesson-2">Find April’s calls a second way</h2>
-<p>The developer shows you the records. Calls from every month and every practice are mixed together. To find this practice’s April calls, the database has been checking the list from top to bottom. She adds an <strong>index</strong>, a lookup list organized by practice and date. The database can use it to find the right stretch of records.</p>
-<p>You open the same report again, with the same sample data. This time it takes two seconds to read the first call. Before you tell the manager it’s fixed, compare the rows and totals from both runs. Dropping calls from the result would also make the report faster.</p>
-<section aria-label="Check your understanding" class="practice"><h3>A demo with ten calls loads instantly. The manager’s report contains several years of calls. Which test tells you more about her wait?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Time a fictional report with a similar number of records</summary><p><strong>Yes.</strong> The amount of work affects the wait. Keep the month, screen and device comparable when you repeat the test.</p></details><details class="choice"><summary>Time how quickly the page title appears</summary><p><strong>Look again.</strong> She could already see the title. She was waiting for the calls she needed for your meeting.</p></details></section><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Time the part she was waiting for</a><a href="#lesson-2">Help the database find April’s calls faster</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Time the part she was waiting for</a><a href="#lesson-2">Help the database find April’s calls faster</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>You’re on a video call with a dental practice’s manager. She opens her April marketing report so the two of you can talk about why phone calls dropped. The report’s title appears straight away. Then you both wait for the table of calls underneath it. By the time the table shows up, she has already asked whether her internet is down.</p>
+<h2 id="lesson-1">Time the part she was waiting for</h2>
+<p>After the call, open a practice copy of the same report: a test version with sample data, so you aren’t working in the real client’s account. Start a timer when you click April. Stop it when you can read the first call in the table. In this example, that takes eight seconds.</p>
+<p>Now find out where those eight seconds went. Your browser keeps its own record of every request it sends to the server and how long each one took to come back. Engineers read this in the browser’s built-in developer tools. Look at the request that fetched April’s calls.</p>
+<p>That record shows the wait had three parts. First, the browser (the program showing the page, such as Chrome) asks the server (the computer that stores the app’s data) for this practice’s calls. Next, the server spends seven seconds finding them. Last, once the server sends them back, the browser draws the table in under a second.</p>
+<p>So most of the wait happened on the server, while it searched. That tells you where to look. Making the table look nicer, or draw faster, would leave those seven seconds untouched.</p>
+<h2 id="lesson-2">Help the database find April’s calls faster</h2>
+<p>Look at the call records in the database. Calls from every month and every practice sit together in one long table. With nothing to guide it, the database finds this practice’s April calls by reading that whole table from top to bottom and checking every record.</p>
+<p>This is a job for the developer. She adds an <strong>index</strong>: a separate lookup list, sorted by practice and then by date. It works like the index at the back of a book. Instead of reading every page, the database looks up the practice and month and jumps straight to the stretch of records it needs.</p>
+<p>You open the same report again with the same sample data. This time the first call is readable after two seconds. Before you tell the manager it’s fixed, check that the report still shows the same calls. Compare the number of calls and the totals from the slow run with those from the fast run. Then count this practice’s April rows in the calls table yourself: the report should show exactly that many. A report that accidentally left out some calls would also open faster, and that isn’t a fix.</p>
+<section aria-label="Check your understanding" class="practice"><h3>A demo with ten calls loads instantly. The manager’s real report holds several years of calls. Which test tells you more about how long she’ll wait?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Time a made-up report with about as many records as hers</summary><p><strong>Yes.</strong> Most of her wait was the server searching through records, and that search takes longer when there are more of them. Keep the month, the screen and the device the same each time you repeat the test, so the results compare fairly.</p></details><details class="choice"><summary>Time the ten-call demo on her own laptop and internet connection</summary><p><strong>Look again.</strong> Her device and connection weren’t the problem: the browser drew the table in under a second. Ten calls take almost no searching, so this test would hide the seven seconds she actually waited.</p></details></section><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
 <a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="foundations-and-why-averages-mislead"></a><a class="legacy-section" id="workload-and-expectations-for-firm"></a><a class="legacy-section" id="investigation-sequence-and-competing-options"></a><h2 id="a-fast-server-can-still-give-you-a-slow-calendar">A fast server can still give you a slow calendar</h2>
-<p>An editor selects June. The dashboard replies in a fraction of a second, then the browser spends several seconds drawing 3,000 rows. Another editor sees a spinner because a batch export has taken all the database connections. Both say “the app is slow.” Buying a bigger server addresses neither story until you know where the wait occurs.</p>
-<p>Measure a job from the user’s perspective: <strong>from choosing the month to seeing the correct report and being able to use it</strong>. Separately time the network, server, database and browser. Write down which client, how many rows, which device and whether the page had been opened before. A search results page, an editorial calendar and a month-end finance export need different expectations. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://web.dev/articles/vitals" rel="external">Web Vitals</a> <a href="https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying" rel="external">Efficient querying</a></p>
+<p>Two editors complain on the same morning. The first picks June on the dashboard. The server answers in a fraction of a second, but then the browser spends several seconds drawing 3,000 rows on the screen. The second editor stares at a spinning wheel because a large export running in the background has taken every available connection to the database. Both say “the app is slow,” but the causes are completely different. Buying a bigger server would fix neither one. First find out where the wait is happening.</p>
+<p>Time the task the way the person experiences it: <strong>from choosing the month to seeing the correct report and being able to use it</strong>. Then time each part separately: the trip across the network, the server’s work, the database’s work and the browser drawing the page. Write down the conditions too: which client, how many rows, which device, and whether the page had been opened before (a second visit is often faster, because the browser has kept some files). Different tasks deserve different expectations. A search results page, an editorial calendar and a month-end finance export shouldn’t all be held to the same time. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://web.dev/articles/vitals" rel="external">Web Vitals</a> <a href="https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying" rel="external">Efficient querying</a></p>
 <h2 id="what-those-numbers-in-a-performance-report-mean">What those numbers in a performance report mean</h2>
+<p>Performance reports use a handful of standard measures. Each one is easy to misread. <strong>Latency</strong> just means how long one request took, from asking to getting the answer.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Measure</th>
-<th>Read it like this</th>
+<th>What it means</th>
 <th>What it can hide</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Average or mean latency</td>
-<td>Add up how long each request took and divide by the count.</td>
-<td>Nine requests at one second and one at eleven average two seconds. That describes nobody’s actual wait.</td>
+<td>Average (mean) latency</td>
+<td>Add up how long every request took and divide by the number of requests.</td>
+<td>Nine requests at one second and one at eleven seconds average out to two seconds. Nobody actually waited two seconds.</td>
 </tr>
 <tr>
-<td>Median or P50</td>
+<td>Median, or P50</td>
 <td>Half the requests took this long or less.</td>
-<td>The slow half disappears from this statement.</td>
+<td>It says nothing about the slower half.</td>
 </tr>
 <tr>
 <td>P95 and P99</td>
-<td>About 95 or 99 out of 100 requests finish within the reported time over the stated sample.</td>
-<td>With few observations, one slow request can move these numbers sharply. Include the sample count and time period.</td>
+<td>About 95 (or 99) out of every 100 requests in the sample finished within this time. These numbers describe the slow end that people actually notice.</td>
+<td>With only a few requests measured, a single slow one can swing these numbers a lot. Always give the number of requests measured and the time period.</td>
 </tr>
 <tr>
 <td>Throughput</td>
-<td>Completed work per unit of time, such as reports generated per minute.</td>
-<td>More jobs per minute can coexist with longer waits for an editor.</td>
+<td>How much work gets finished in a set time, such as reports produced per minute.</td>
+<td>The app can finish more jobs per minute overall while one editor waits longer than before.</td>
 </tr>
 <tr>
 <td>Error rate</td>
-<td>Failed attempts divided by attempts, using an agreed definition of failure.</td>
-<td>A fast blank report can be an HTTP success and still fail the user.</td>
+<td>Failed attempts divided by all attempts. Agree in advance what counts as a failure.</td>
+<td>A blank report that loads quickly can count as a success to the server (it sent a normal “OK” reply), yet it failed the person who needed the numbers.</td>
 </tr>
 <tr>
 <td>Saturation</td>
-<td>How close a limited resource is to capacity. Look at queues, available connections, CPU, memory and disk activity.</td>
-<td>A server can look idle while waiting on a provider, a lock or a limited connection pool.</td>
+<td>How close a limited resource is to full. Look at waiting lines (queues), free database connections, processor (CPU) use, memory and disk activity.</td>
+<td>A server can look idle while it’s really stuck waiting: for an outside service to reply, for another task to release a record it has locked, or for one of a fixed number of database connections to free up.</td>
 </tr>
 <tr>
 <td>Apdex</td>
-<td>A score based on satisfied, tolerating and frustrated requests relative to a chosen time target.</td>
-<td>A forgiving target can give slow experiences a good score. Report the selected target and how failures count.</td>
+<td>A score from 0 to 1. You choose a target time, and each request is sorted into satisfied (within the target), tolerating (somewhat slower) or frustrated (much slower).</td>
+<td>Pick a generous target and slow pages still score well. Always report the target chosen and how failed requests were counted.</td>
 </tr>
 <tr>
 <td>Performance budget</td>
-<td>An agreed limit on an important measurement, such as the data a mobile page downloads.</td>
-<td>Staying under a bundle-size budget does not establish that a calendar is usable.</td>
+<td>An agreed limit on one important measurement, such as how much data a page makes a phone download.</td>
+<td>Staying under a limit on the size of the page’s code doesn’t prove the calendar is pleasant to use.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Start with latency, traffic, errors and saturation, the four signals described in Google’s SRE guidance. Browser tools add the time until useful content appears and people can interact. Public Web Vitals guidance supplies context for web experience. It does not set the acceptance time for a private, 100-page audit export. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://docs.newrelic.com/docs/apm/new-relic-apm/apdex/apdex-measure-user-satisfaction/" rel="external">Apdex</a> <a href="https://web.dev/articles/vitals" rel="external">Web Vitals</a></p>
+<p>A good starting set is the four “golden signals” from Google’s guidance for the teams that keep its services running (site reliability engineering, or SRE): latency, traffic, errors and saturation. Browser measurements add two more things: how long until useful content appears, and how long until people can click and type. Google’s public Web Vitals guidance gives useful reference points for websites in general. It can’t tell you how long a private 100-page audit export should be allowed to take; that’s your decision. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://docs.newrelic.com/docs/apm/new-relic-apm/apdex/apdex-measure-user-satisfaction/" rel="external">Apdex</a> <a href="https://web.dev/articles/vitals" rel="external">Web Vitals</a></p>
 <h2 id="decide-what-fast-enough-means-for-this-app">Decide what “fast enough” means for this app</h2>
-<p>Imagine a 12-person agency. In a practice test, try five editors browsing, two approvals arriving together, and one big export running. Those are illustrative numbers. Ask the owner which overlap actually happens on Monday mornings, how large the biggest client is, and how long a blocked approval can wait. For a testable starting hypothesis you might propose “an editor can change the reporting month and use the first results within two seconds in at least 95 of 100 trials on the agreed laptop and connection.” Specify whether this is a warm or first visit. A report produced asynchronously might instead have a completion deadline and a status indicator. Neither proposed target is an industry guarantee. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://grafana.com/docs/k6/latest/testing-guides/test-types/" rel="external">Load test types</a> <a href="https://web.dev/articles/vitals" rel="external">Web Vitals</a></p>
+<p>Imagine a 12-person agency. A practice test might have five editors browsing, two approvals arriving at the same moment and one big export running, all at once. Those numbers are only an illustration. Ask the owner what really overlaps on a Monday morning, how big the largest client is, and how long a stuck approval can wait before it causes a problem.</p>
+<p>Then write a target you can test. For example: “An editor can change the reporting month and use the first results within two seconds, in at least 95 out of 100 tries, on the agreed laptop and internet connection.” Say whether that means a first visit or a repeat visit. A report that’s built in the background (while the person carries on with other work) needs a different kind of target: a deadline for finishing, plus a progress message so nobody wonders whether it’s working. Neither example is an industry standard. They’re starting points to agree on. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://grafana.com/docs/k6/latest/testing-guides/test-types/" rel="external">Load test types</a> <a href="https://web.dev/articles/vitals" rel="external">Web Vitals</a></p>
 <h2 id="follow-the-delay-to-its-owner">Follow the delay to its owner</h2>
-<figure class="chapter-visual" data-visual="trace"><a aria-label="Follow four seconds of one request" href="visual-guide.html#trace"><picture><source height="736" media="(max-width:600px)" srcset="assets/visual-plates/trace-phone.webp" width="460"/><img alt="Log and timing bars for one report, from the permission check to the response." height="680" loading="lazy" src="assets/visual-plates/trace-wide.webp" width="1138"/></picture></a><figcaption>Follow RQ-17 down the log. On the timing bars, reading the click records takes three of the four seconds. That gives you a specific place to investigate a slow report. <a href="visual-guide.html#trace">Follow four seconds of one request</a></figcaption></figure>
+<figure class="chapter-visual" data-visual="trace"><a aria-label="Follow four seconds of one request" href="visual-guide.html#trace"><picture><source height="736" media="(max-width:600px)" srcset="assets/visual-plates/trace-phone.webp" width="460"/><img alt="Log and timing bars for one report, from the permission check to the response." height="680" loading="lazy" src="assets/visual-plates/trace-wide.webp" width="1138"/></picture></a><figcaption>Follow request RQ-17 down the log. The timing bars show that reading the click records takes three of the four seconds, so that’s the step to investigate. <a href="visual-guide.html#trace">Follow four seconds of one request</a></figcaption></figure>
+<p>Once you know which part is slow, the table below suggests what to look at and one fix worth trying. Each fix has a cost, so measure before and after, and check the answer is still correct.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>What you observe</th>
-<th>What to inspect</th>
-<th>An option worth comparing</th>
+<th>What you notice</th>
+<th>What to look at</th>
+<th>A fix worth comparing</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>The page asks for 100 articles, then separately asks for each author.</td>
-<td>Count database requests for 10 versus 100 articles. This repeated lookup is called <strong>N+1</strong>.</td>
-<td>Retrieve related records in a bounded batch or one suitable query. Measure any added rows and memory. <a href="https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying" rel="external">Efficient querying</a></td>
+<td>The page asks the database for 100 articles, then asks again, separately, for each article’s author.</td>
+<td>Count the database requests for 10 articles and for 100. If the count grows with the number of articles (1 request for the list plus 1 for each article), that pattern is called <strong>N+1</strong>.</td>
+<td>Fetch all the authors in one request, or in a few batches of limited size. Check that this doesn’t bring back extra rows or use too much memory. <a href="https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying" rel="external">Efficient querying</a></td>
 </tr>
 <tr>
-<td>One database question consumes most of the wait.</td>
-<td>Review slow-query logs, an execution plan and actual rows read. PostgreSQL’s pg_stat_statements groups recurring queries.</td>
-<td>Test an index for the real filter. Compare write overhead and large and small clients before adopting it. <a href="https://www.postgresql.org/docs/current/using-explain.html" rel="external">Using EXPLAIN</a> <a href="https://www.postgresql.org/docs/current/pgstatstatements.html" rel="external">pg_stat_statements</a></td>
+<td>One database request takes up most of the wait.</td>
+<td>Look at the log of slow requests, at the database’s plan for how it will find the answer (its execution plan), and at how many rows it actually read. In PostgreSQL, a tool called pg_stat_statements adds up the time spent on each kind of request that keeps recurring.</td>
+<td>Try an index that matches the filter the report really uses. An index makes every save slightly slower, because the index has to be updated too, so measure that, and test with both a large and a small client before keeping it. <a href="https://www.postgresql.org/docs/current/using-explain.html" rel="external">Using EXPLAIN</a> <a href="https://www.postgresql.org/docs/current/pgstatstatements.html" rel="external">pg_stat_statements</a></td>
 </tr>
 <tr>
-<td>An export slows everyone else down.</td>
-<td>Check processor time, memory pressure, disk activity, connection waits and the age of the oldest waiting job.</td>
-<td>A background worker can protect interactive requests. Too many workers can swamp the same database. Make completion and failure visible. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/" rel="external">Avoiding insurmountable queue backlogs</a></td>
+<td>Everyone slows down while an export runs.</td>
+<td>Check processor time, how full memory is, disk activity, how long requests wait for a database connection, and how long the oldest job in the waiting line has been there.</td>
+<td>Move the export to a background worker (a separate program that works through jobs one at a time), so people clicking around aren’t kept waiting. Too many workers can overload the same database, though. Make it visible when a job finishes or fails. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/" rel="external">Avoiding insurmountable queue backlogs</a></td>
 </tr>
 <tr>
-<td>The API replies promptly but the table is sluggish.</td>
-<td>Inspect network transfer, bundle sizes, browser rendering, layout work and response to input on a normal device.</td>
-<td>Try returning fewer rows or drawing the visible ones first. A real case from redBus illustrates profiling interaction delays on its particular site. <a href="https://web.dev/articles/vitals" rel="external">Web Vitals</a> <a href="https://web.dev/case-studies/redbus-inp" rel="external">redBus interaction latency case</a></td>
+<td>The server answers quickly, but the table is sluggish.</td>
+<td>On an ordinary computer, look at how much data is downloaded, how big the page’s code is, how long the browser spends drawing and arranging the page, and how quickly it reacts to clicks and typing.</td>
+<td>Send fewer rows, or draw the rows on screen first and the rest later. The bus-ticket site redBus published a real example of measuring and reducing delays after clicks on its own site. <a href="https://web.dev/articles/vitals" rel="external">Web Vitals</a> <a href="https://web.dev/case-studies/redbus-inp" rel="external">redBus interaction latency case</a></td>
 </tr>
 <tr>
-<td>The same expensive total is requested repeatedly.</td>
-<td>Compare first and repeated visits. Establish which totals may be stale and which accounts may share results.</td>
-<td>Precompute a database view or cache the answer, possibly in Redis. Specify the cache key, expiry and behavior after edits. Measure both speed and correctness. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://www.postgresql.org/docs/current/rules-materializedviews.html" rel="external">Materialized views</a></td>
+<td>The same slow total gets worked out again and again.</td>
+<td>Compare a first visit with a repeat visit. Decide which totals are allowed to be slightly out of date, and which accounts may safely be shown the same saved answer.</td>
+<td>Work the total out ahead of time and store it, either in a database feature called a materialized view or in a <strong>cache</strong> (a saved copy of an answer, ready to reuse), for example in a fast storage tool called Redis. Decide what the saved answer is filed under (its key, such as client plus month), when it expires, and what happens after someone edits the data. Then measure both the speed and whether the answer is still right. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://www.postgresql.org/docs/current/rules-materializedviews.html" rel="external">Materialized views</a></td>
 </tr>
 </tbody>
 </table></div>
 <a class="legacy-section" id="test-methods-tools-and-example"></a><h2 id="practise-a-fair-performance-test">Practise a fair performance test</h2>
-<p>A <strong>load test</strong> uses expected traffic. A <strong>stress test</strong> increases demand until the system struggles and checks recovery. A <strong>spike</strong> introduces a sudden surge. A <strong>soak</strong> keeps a realistic load running to uncover leaks and accumulating queues. <strong>Profiling</strong> measures where work is spent inside a program or browser. A <strong>benchmark</strong> repeats a defined workload. A <strong>regression test</strong> repeats it after a change using the same data volumes and conditions. k6, Locust and JMeter can generate traffic. Browser DevTools or Lighthouse help inspect the experience at the user's end. Use an isolated environment representative enough for the question. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://grafana.com/docs/k6/latest/testing-guides/test-types/" rel="external">Load test types</a> <a href="https://web.dev/articles/vitals" rel="external">Web Vitals</a> <a href="https://www.postgresql.org/docs/current/using-explain.html" rel="external">Using EXPLAIN</a></p>
-<p><strong>Try it.</strong> Keep the account, date range and known expected total fixed. Run the calendar alone and then while a large export runs. Record the middle and slow-end response times, errors, throughput, database waits and browser timing. Stop the export. If the delay remains, the overlap alone did not explain it. If a proposed cache halves the wait but shows last month’s total after an edit, that experiment uncovered a tradeoff your owner must decide.</p>
-<p><strong>High before broad deployment</strong> for a workflow that staff routinely wait on. Optional scale infrastructure can wait until a measured bottleneck or reliability need justifies it. Reuse the experiment on a future app with fresh numbers. Who is the slowest user you need to serve? How old can a cached result be? Who decides a proposed speedup still gives a correct answer? Confidence is high in measuring the whole journey and conditional in any proposed time or hardware budget. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://grafana.com/docs/k6/latest/testing-guides/test-types/" rel="external">Load test types</a> <a href="https://web.dev/articles/vitals" rel="external">Web Vitals</a></p>
+<p>Engineers name performance tests by the kind of pressure they apply:</p>
+<ul>
+<li>A <strong>load test</strong> runs the amount of traffic you expect on a normal busy day.</li>
+<li>A <strong>stress test</strong> keeps adding demand until the app struggles, then checks that it recovers.</li>
+<li>A <strong>spike test</strong> throws a sudden burst of traffic at it.</li>
+<li>A <strong>soak test</strong> keeps a realistic load running for a long time, to catch slow problems such as memory that’s never released or waiting lines that keep growing.</li>
+<li><strong>Profiling</strong> measures where the time goes inside the program or the browser.</li>
+<li>A <strong>benchmark</strong> runs the same fixed task again and again so results can be compared.</li>
+<li>A <strong>regression test</strong>, here, repeats that same task after a change, with the same amount of data and the same conditions, to see whether things got slower.</li>
+</ul>
+<p>Tools called k6, Locust and JMeter can pretend to be many users at once. The developer tools built into the browser, and a Google tool called Lighthouse, show what the experience looks like for the person at the screen. Run these tests on a separate copy of the app, not the live one, and make that copy similar enough to the real thing (especially in how much data it holds) to answer your question. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://grafana.com/docs/k6/latest/testing-guides/test-types/" rel="external">Load test types</a> <a href="https://web.dev/articles/vitals" rel="external">Web Vitals</a> <a href="https://www.postgresql.org/docs/current/using-explain.html" rel="external">Using EXPLAIN</a></p>
+<p><strong>Try it.</strong> Pick one test account, one date range and a total you already know is correct, and keep all three the same throughout. Time the calendar on its own. Then time it again while a large export runs. Each time, note the typical and slow-end response times (P50 and P95), errors, throughput, how long the database made requests wait, and the browser’s timings. Now stop the export. If the calendar is still slow, the export wasn’t the whole story. Suppose a proposed cache cuts the wait in half, but after an edit the calendar shows last month’s total. Your experiment has found a real tradeoff between speed and freshness, and the owner has to decide which matters more.</p>
+<p><strong>Do this before rolling a task out widely</strong>, if staff will wait on it every day. Extra machinery for handling growth (more servers, caches, waiting lines for jobs) can wait until a measurement shows a real bottleneck or a reliability need. You can reuse this experiment on future apps with fresh numbers. Ask: who is the slowest user you need to serve well? How out of date may a saved answer be? Who decides whether a faster version still gives the correct answer? The advice to measure the whole journey is well established. Any specific time target or hardware budget depends on your situation. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://grafana.com/docs/k6/latest/testing-guides/test-types/" rel="external">Load test types</a> <a href="https://web.dev/articles/vitals" rel="external">Web Vitals</a></p>
 <a class="legacy-section" id="applicability-further-reading-and-unresolved-questions"></a><h2 id="sources-and-further-reading">Sources and further reading</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -119,7 +135,7 @@
 <th>Source</th>
 <th>Author or organization</th>
 <th>Date or version</th>
-<th>Evidence and limitation</th>
+<th>What it supports, and its limits</th>
 </tr>
 </thead>
 <tbody>
@@ -127,61 +143,61 @@
 <td><a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a></td>
 <td>Google Site Reliability Engineering</td>
 <td>2016</td>
-<td>Four golden signals, successful and failed latency, distributions and actionable monitoring. Large-system perspective.</td>
+<td>The four golden signals, timing failed requests separately from successful ones, looking at the whole spread of times rather than an average, and alerts people can act on. Written from experience running very large systems.</td>
 </tr>
 <tr>
 <td><a href="https://grafana.com/docs/k6/latest/testing-guides/test-types/" rel="external">Load test types</a></td>
 <td>Grafana Labs</td>
 <td>Living guide</td>
-<td>Differentiates expected, stress, spike and soak traffic patterns. Tool vendor.</td>
+<td>Explains the difference between load, stress, spike and soak tests. Written by a company that makes a testing tool.</td>
 </tr>
 <tr>
 <td><a href="https://docs.newrelic.com/docs/apm/new-relic-apm/apdex/apdex-measure-user-satisfaction/" rel="external">Apdex</a></td>
 <td>New Relic</td>
 <td>Living guide</td>
-<td>Explains calculation, thresholds and low-volume instability for its implementation.</td>
+<td>How the score is calculated, how target times work, and why the score jumps around when few requests are measured. Describes New Relic’s own version.</td>
 </tr>
 <tr>
 <td><a href="https://web.dev/articles/vitals" rel="external">Web Vitals</a></td>
 <td>Google web.dev</td>
 <td>2020-05-04, updated 2024-10-31</td>
-<td>Defines metrics and recommended thresholds. Measures browser experience.</td>
+<td>Defines measurements of the browser experience and recommends thresholds for them. Covers only what happens in the browser.</td>
 </tr>
 <tr>
 <td><a href="https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying" rel="external">Efficient querying</a></td>
 <td>Microsoft</td>
 <td>Living EF Core guide</td>
-<td>Explains N+1, projections and indexes. Examples use EF Core.</td>
+<td>Explains N+1, fetching only the columns you need, and indexes. The examples use Microsoft’s EF Core toolkit.</td>
 </tr>
 <tr>
 <td><a href="https://www.postgresql.org/docs/current/using-explain.html" rel="external">Using EXPLAIN</a></td>
 <td>PostgreSQL Global Development Group</td>
 <td>Current manual</td>
-<td>Plan estimates, observed execution and side effects of ANALYZE.</td>
+<td>How PostgreSQL shows its plan for a request, its estimates next to what actually happened, and a warning: the ANALYZE option really runs the request, including any changes it makes.</td>
 </tr>
 <tr>
 <td><a href="https://www.postgresql.org/docs/current/pgstatstatements.html" rel="external">pg_stat_statements</a></td>
 <td>PostgreSQL Global Development Group</td>
 <td>Current manual</td>
-<td>Aggregated DB statement statistics. Requires configuration and does not explain application latency.</td>
+<td>Running totals of time spent on each kind of database request. It has to be switched on, and it can’t explain delays outside the database.</td>
 </tr>
 <tr>
 <td><a href="https://www.postgresql.org/docs/current/rules-materializedviews.html" rel="external">Materialized views</a></td>
 <td>PostgreSQL Global Development Group</td>
 <td>Current manual</td>
-<td>Precomputation and freshness tradeoffs. Engine-specific.</td>
+<td>Storing a result worked out ahead of time, and the tradeoff with how up to date it is. Specific to PostgreSQL.</td>
 </tr>
 <tr>
 <td><a href="https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/" rel="external">Avoiding insurmountable queue backlogs</a></td>
 <td>Amazon Builders' Library</td>
 <td>Living article</td>
-<td>First-party operational experience with backlog, throughput and isolation.</td>
+<td>Amazon’s own experience with piled-up jobs, throughput, and keeping one workload’s backlog from holding up the others.</td>
 </tr>
 <tr>
 <td><a href="https://web.dev/case-studies/redbus-inp" rel="external">redBus interaction latency case</a></td>
 <td>Amit Kumar and Saurabh Rajpal, web.dev</td>
 <td>Updated 2023-05-10</td>
-<td>First-party account of field instrumentation and interaction latency. Ecommerce results do not predict internal application outcomes.</td>
+<td>redBus’s own account of measuring, with real visitors, how quickly its site responded to clicks. Results from a consumer booking site don’t predict results for an internal business app.</td>
 </tr>
 </tbody>
 </table></div></div></details></article><div class="next"><span><span class="meta">Continue reading</span><a href="08-financial-data-accuracy.html">Why do the invoice and the bank show different amounts?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>

@@ -4,8 +4,8 @@
 <body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
 <main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 08 of 25</p><h1>Why do the invoice and the bank show different amounts?</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Put each event on its own row</a><a href="#lesson-2">The consultant sends the firm a bill</a><a href="#lesson-3">What if the split produces half a cent?</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Put each event on its own row</a><a href="#lesson-2">The consultant sends the firm a bill</a><a href="#lesson-3">What if the split produces half a cent?</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>Imagine you’re helping an architecture firm build a billing screen. The firm sends a client an invoice for $1,000. On Friday, the client pays $600 toward it. The project manager opens the app on Monday and asks, “How much do I still need to collect?”</p>
-<h2 id="lesson-1">Put each event on its own row</h2>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Give each event its own row</a><a href="#lesson-2">A consultant sends the firm a bill</a><a href="#lesson-3">Check the app against the paperwork</a><a href="#lesson-4">What if a split leaves part of a cent?</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Give each event its own row</a><a href="#lesson-2">A consultant sends the firm a bill</a><a href="#lesson-3">Check the app against the paperwork</a><a href="#lesson-4">What if a split leaves part of a cent?</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>Imagine you’re helping an architecture firm build a billing screen for its projects. The firm sends a client an invoice for $1,000. On Friday, the client pays $600 toward it. On Monday, the project manager opens the app and asks, “How much do I still need to collect?” The invoice says $1,000 and the bank says $600, but neither number answers that question on its own.</p>
+<h2 id="lesson-1">Give each event its own row</h2>
 <div aria-label="Example records" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -24,79 +24,85 @@
 </tr>
 </tbody>
 </table></div>
-<p>The invoice records what the firm asked to be paid. The payment records money it actually received. Start with $1,000 and subtract $600. The manager still needs to collect $400. The bank shows $600 because that is how much arrived. Both numbers answer real questions.</p>
-<h2 id="lesson-2">The consultant sends the firm a bill</h2>
-<p>Later on Monday, a consultant sends the firm a $200 bill for work on the project. The project manager wonders whether the client now owes $600. Look at who owes whom. The client still owes the firm $400. The consultant’s bill says the firm owes the consultant $200. Receiving that bill does not change the amount on the client’s invoice.</p>
-<p>Now you can name the columns in the app so the next person can read them: <strong>Billed to client</strong>, <strong>Received from client</strong>, <strong>Still due from client</strong>, and <strong>Owed to consultants</strong>. Checking the app against the original invoice and payment is called <strong>reconciliation</strong>. If the numbers disagree, keep both records long enough to find the difference.</p>
-<section aria-label="Check your understanding" class="practice"><h3>On Tuesday the client pays the final $400. How much does the client still owe on the invoice?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>$200, because of the consultant’s bill</summary><p><strong>Look again.</strong> The consultant addressed the bill to the firm. It belongs in the firm’s own bills.</p></details><details class="choice"><summary>$0, because the two payments add up to $1,000</summary><p><strong>Yes.</strong> The firm has collected the entire invoice. The consultant’s bill is still a separate obligation.</p></details></section>
-<h2 id="lesson-3">What if the split produces half a cent?</h2>
-<p>Suppose you need to split a $10 fee into three equal shares. The app can’t pay a third of a cent. Ask the person who owns billing which share should receive the extra cent. With one agreed rule, the result can be $3.34, $3.33 and $3.33. Add the three amounts before showing the total. That last check catches an apparently tidy split that lost a cent.</p><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
+<p>The two rows record different things. The invoice row records what the firm asked to be paid. The payment row records money that actually arrived. To answer the manager’s question, start with $1,000 and subtract $600: the firm still needs to collect $400. The bank shows $600 because that is how much has arrived so far. Both numbers are correct. They answer different questions.</p>
+<h2 id="lesson-2">A consultant sends the firm a bill</h2>
+<p>Later on Monday, a consultant sends the firm a $200 bill for work on the same project. The project manager wonders whether the client now owes $600. To answer, look at who owes whom. The client still owes the firm $400. The consultant’s bill means the firm owes the consultant $200. That money flows the other way, to a different person, so the bill doesn’t change what the client owes on the invoice.</p>
+<p>Now you can label the app’s columns so the next person reads them correctly: <strong>Billed to client</strong> ($1,000), <strong>Received from client</strong> ($600), <strong>Still due from client</strong> ($400) and <strong>Owed to consultants</strong> ($200).</p>
+<h2 id="lesson-3">Check the app against the paperwork</h2>
+<p>Comparing the app’s numbers with the original records (here, the invoice and the bank statement) is called <strong>reconciliation</strong>. You can do it yourself. In the database, find the row for this invoice: its amount should be $1,000. Then find the payments recorded against that invoice. There should be exactly one, for $600, dated Friday, and it should match the $600 deposit on the bank statement. The amount still due should be $400.</p>
+<p>If the numbers disagree, for example the app shows two $600 payments but the bank shows one deposit, you’ve found a difference to explain. Leave both records as they are until you know why. Deleting or correcting one of them first would destroy the evidence you need.</p>
+<section aria-label="Check your understanding" class="practice"><h3>On Tuesday the client pays the final $400. How much does the client still owe on the invoice?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>$200, because of the consultant’s bill</summary><p><strong>Look again.</strong> The consultant sent that bill to the firm, not to the client. It belongs with the firm’s own bills to pay and doesn’t change the client’s invoice.</p></details><details class="choice"><summary>$0, because the two payments add up to $1,000</summary><p><strong>Yes.</strong> The client has paid the whole invoice. The firm still owes the consultant $200, but that is a separate debt.</p></details></section>
+<h2 id="lesson-4">What if a split leaves part of a cent?</h2>
+<p>Suppose you need to split a $10 fee into three equal shares. A third of $10 is $3.333…, and the app can’t pay a third of a cent. Someone has to decide which share gets the extra cent. That is a billing decision, so ask the person who owns billing. With one agreed rule, the shares can be $3.34, $3.33 and $3.33.</p>
+<p>Then check the result yourself: add up the three saved shares before the total is shown anywhere. They must come to exactly $10.00. If they come to $9.99, every share was rounded down and a cent went missing, even though each share looked tidy on its own.</p><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
 <a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="foundations-and-why-they-matter"></a><a class="legacy-section" id="professional-practice-and-competing-designs"></a><a class="legacy-section" id="worked-project-with-an-independent-reference"></a><a class="legacy-section" id="a-five-minute-reconciliation-exercise"></a><a class="legacy-section" id="tools-wider-applicability-and-further-reading"></a><a class="legacy-section" id="unresolved-questions"></a><h2 id="the-invoice-says-paid-where-is-the-money">The invoice says paid. Where is the money?</h2>
-<p>Your agency issues a $1,000 invoice. The client pays $600. The payment service sends your app two notices for the same payment. A dashboard that adds the notices can show $1,200 collected. An invoice screen that adds the money actually received shows $600 paid and $400 due. The second $600 needs a second payment receipt before you can reasonably count it. Matching records this way is <strong>reconciliation</strong>. It works for a hotel deposit, an advertising credit or a project fee. <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" rel="external">Guide to financial statements</a> <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/learn-basic-field-definitions.html" rel="external">QuickBooks request and entity identifiers</a> <a href="https://docs.stripe.com/api/idempotent_requests" rel="external">Idempotent requests</a> <a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">QuickBooks webhook best practices</a></p>
-<p>Keep three labels separate when building financial screens. A <strong>posted record</strong> is an entry accepted into the books. An <strong>estimate</strong> describes a current judgment, such as hours left to finish a migration. A <strong>forecast</strong> describes what may happen under named assumptions. “Invoiced,” “earned,” “collected” and “cash in the bank” answer different questions. Agree their meanings with the client’s qualified accountant before a dashboard starts using them. <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" rel="external">Guide to financial statements</a> <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></p>
+<p>Your agency sends a $1,000 invoice. The client pays $600. The payment service then sends your app two notices about that same payment. A dashboard that simply adds up the notices shows $1,200 collected, more than the whole invoice. An invoice screen that adds up money actually received shows $600 paid and $400 still due. Only count a second $600 when there is evidence that a second payment really arrived, such as a second deposit. Matching records against each other like this is called <strong>reconciliation</strong>. The same idea works for a hotel deposit, an advertising credit or a project fee. <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" rel="external">Guide to financial statements</a> <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/learn-basic-field-definitions.html" rel="external">QuickBooks request and entity identifiers</a> <a href="https://docs.stripe.com/api/idempotent_requests" rel="external">Idempotent requests</a> <a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">QuickBooks webhook best practices</a></p>
+<p>On financial screens, keep three kinds of number clearly labelled. A <strong>posted record</strong> is an entry that has been accepted into the accounting books, such as an issued invoice. An <strong>estimate</strong> is today’s best judgment, such as how many hours are left to finish a website migration. A <strong>forecast</strong> is what may happen if stated assumptions hold. Words like “invoiced,” “earned,” “collected” and “cash in the bank” sound similar but answer different questions. Agree what each one means with the client’s qualified accountant before any dashboard uses them. <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" rel="external">Guide to financial statements</a> <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></p>
 <h2 id="work-one-little-engagement-on-paper">Work one little engagement on paper</h2>
-<p>Suppose an agency quotes $2,000 for a technical audit and offers an optional $200 allowance for unexpected migration work. The client approved only the $2,000. You log 10 billable hours and 5 internal hours. For this example the loaded labor cost, including the costs the agency chose to allocate, is $40 per hour for <strong>all 15 hours</strong>. There is a $100 job expense. Only $1,000 has been invoiced so far, and $600 has cleared. Assume one currency and no fees, tax, refunds or credits.</p>
+<p>Here is a small project to work through by hand. An agency quotes $2,000 for a technical audit, and offers an optional extra $200 to cover unexpected migration work if it comes up. The client approves only the $2,000. Staff log 10 hours the client will be billed for and 5 internal hours. For this example, each of <strong>all 15 hours</strong> costs the agency $40. That is the “loaded” cost: the wage plus the share of other costs (such as software and office) the agency chose to add per hour. There is also a $100 expense for the job. So far, $1,000 has been invoiced and $600 has arrived in the bank. To keep it simple, assume one currency and no fees, tax, refunds or credits.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Question</th>
-<th>Hand-worked result</th>
-<th>Which assumption would change it?</th>
+<th>Worked by hand</th>
+<th>What would change the answer</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>What fee is authorized?</td>
-<td>$2,000. The optional $200 allowance stays separate.</td>
-<td>A signed change could authorize spending against the allowance. Another project might include its contingency in the agreed fee.</td>
+<td>How much fee has the client approved?</td>
+<td>$2,000. The optional $200 stays separate.</td>
+<td>A signed change could approve spending the $200. Another project might build its contingency money into the agreed fee.</td>
 </tr>
 <tr>
-<td>What has the work cost?</td>
-<td>15 hours × $40 plus $100 = $700.</td>
-<td>The rate’s effective date, overhead treatment and whether any of the time belongs to another job.</td>
+<td>What has the work cost so far?</td>
+<td>15 hours × $40, plus $100 = $700.</td>
+<td>The date the $40 rate started applying, how overhead is counted, and whether any of the hours really belong to another job.</td>
 </tr>
 <tr>
-<td>What share of a $1,400 internal cost budget is used?</td>
+<td>If the agency set itself an internal cost budget of $1,400, how much is used?</td>
 <td>$700 ÷ $1,400 = 50%.</td>
-<td>A fee budget and a cost budget have different denominators.</td>
+<td>A budget for the fee and a budget for cost divide by different numbers, so say which one you mean.</td>
 </tr>
 <tr>
-<td>What is utilization?</td>
-<td>If all 15 hours are available working time for this exercise, 10 billable ÷ 15 available is about 66.7%.</td>
-<td>Paid leave, nonbillable client work and the period used for capacity can change the definition.</td>
+<td>What is utilization (the share of working time spent on billable work)?</td>
+<td>If all 15 hours count as available working time for this exercise, 10 billable ÷ 15 available is about 66.7%.</td>
+<td>Paid leave, client work that isn’t billed, and the period you measure over can all change the definition.</td>
 </tr>
 <tr>
-<td>What is the estimated margin if the audit is complete at this cost?</td>
-<td>$2,000 fee less $700 cost = $1,300, or 65% of the agreed fee.</td>
-<td>Unrecorded time or future costs change an estimate. The accountant establishes recognized revenue and actual period profit.</td>
+<td>What is the estimated margin (what’s left of the fee after costs) if the audit is finished at this cost?</td>
+<td>$2,000 fee minus $700 cost = $1,300, or 65% of the agreed fee.</td>
+<td>Hours nobody logged, or costs still to come, change an estimate. The accountant decides the official revenue and actual profit for each period.</td>
 </tr>
 <tr>
-<td>What is outstanding on the invoice?</td>
-<td>$1,000 invoiced less $600 applied = $400.</td>
-<td>A credit, unapplied receipt, different currency or refund requires explicit handling.</td>
+<td>How much is still due on the invoice?</td>
+<td>$1,000 invoiced minus $600 paid against it = $400.</td>
+<td>A credit, a payment received but not yet matched to an invoice, a different currency or a refund each needs its own clear handling.</td>
 </tr>
 <tr>
-<td>What might happen to cash?</td>
-<td>With $500 opening cash, $600 received and $100 actually paid out, closing cash is $1,000 in this deliberately limited cash example.</td>
-<td>Future collection, payroll dates, restricted cash and liabilities can change the outlook. The $400 receivable is still unpaid.</td>
+<td>What happens to cash?</td>
+<td>Starting with $500 in the bank, plus $600 received, minus $100 actually paid out, leaves $1,000. This deliberately simple example ignores everything else.</td>
+<td>Future payments in, payroll dates, money set aside for a specific purpose and other debts can all change the picture. The $400 the client owes (a receivable) is still unpaid.</td>
 </tr>
 </tbody>
 </table></div>
-<p>The arithmetic above is a training example. For forecasting, write the <strong>as-of date</strong>, expected invoice dates, collection assumptions, remaining costs and scenario. A $400 receivable expected next week belongs in a forecast for next week, not in today’s cleared cash. A firm's ability to meet obligations needs more evidence than one project’s margin or a single cash balance. Ask an accountant which obligations, time horizon and scenarios make a solvency indicator meaningful. <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" rel="external">Guide to financial statements</a> <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></p>
+<p>That arithmetic is a training example. A real forecast needs more written down: the <strong>as-of date</strong> (the date the figures describe), when future invoices will go out, when you expect them to be paid, the costs still to come, and which scenario you’re assuming. A $400 payment expected next week belongs in next week’s forecast, not in today’s bank balance. Whether a firm can pay what it owes takes more evidence than one project’s margin or a single bank balance. Ask an accountant which debts, what time span and which scenarios make a measure of that meaningful. <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" rel="external">Guide to financial statements</a> <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></p>
 <h2 id="why-a-cent-can-go-missing">Why a cent can go missing</h2>
-<p>A computer’s usual <strong>floating-point</strong> numbers approximate many familiar decimals. Two common choices are exact decimal values or whole minor currency units, such as 1,234 cents for $12.34. Whole cents are convenient for settled USD amounts. Rates and fractional hours may need finer precision before a total is settled. Each value needs a currency. Record the rate and date when converting currencies. <a href="https://www.postgresql.org/docs/current/datatype-numeric.html" rel="external">Numeric types</a></p>
-<p>Try three separate lines worth $0.335 each before rounding. Under a chosen half-up policy, rounding each line to cents gives $1.02. Rounding their combined $1.005 once gives $1.01. Both calculations follow a coherent rule. The contract, jurisdiction and accountant determine which rule belongs in the app. Carry that policy through the screen, export and transfer to the books. Preserve the business date of work, timestamp of entry, time zone, posting period, formula version and original inputs. A June time entry approved in July can belong to different operational and accounting reports. <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a> <a href="https://www.postgresql.org/docs/current/datatype-numeric.html" rel="external">Numeric types</a></p>
+<p>Computers usually store numbers with decimal points in a format called <strong>floating-point</strong>, which can only approximate many everyday decimals. A value like 0.1 is stored as something extremely close to 0.1, but not exactly. For money, two common fixes are to use an exact decimal type, or to store whole cents, so $12.34 is saved as 1,234 cents. Whole cents work well for final US dollar amounts. Hourly rates and fractions of hours may need more decimal places until the final total is worked out. Every amount should also record its currency. When converting between currencies, record the exchange rate used and its date. <a href="https://www.postgresql.org/docs/current/datatype-numeric.html" rel="external">Numeric types</a></p>
+<p>Rounding choices change totals too. Take three separate lines worth $0.335 each. Suppose the rule is to round halves up. Round each line to the cent first and you get $0.34 three times, which is $1.02. Add the lines first and round once, and $1.005 becomes $1.01. Both methods follow a sensible rule, but they give different answers. The contract, local law and the accountant decide which rule the app should use. Then use that same rule everywhere: on the screen, in exports and in what’s sent to the accounting books.</p>
+<p>Dates need the same care. Keep each of these separately: the date the work was done, the moment it was entered, the time zone, the accounting period it was posted to, which version of the formula calculated it, and the original numbers it started from. A time entry for work done in June but approved in July can rightly appear in a June operations report and a July accounting report. <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a> <a href="https://www.postgresql.org/docs/current/datatype-numeric.html" rel="external">Numeric types</a></p>
 <h2 id="who-gets-to-change-the-answer">Who gets to change the answer?</h2>
+<p>Each financial fact should have one system that owns it: the place where it’s created and corrected, which every other system copies from. Decide this for each fact and each status before building.</p>
 <ul>
-<li>The operational app may own signed scopes, budgets, approved timesheets, remaining hours and draft invoices. When invoices originate there, wait for accounting-system acceptance and keep the provider’s company and record identifiers before calling an invoice posted.</li>
-<li>QuickBooks or another approved set of books might own issued invoices, credits, payment allocations and closed-period adjustments. A payment processor records an attempted or accepted charge. A bank deposit shows settlement and may be net of fees. Map each fact and status to its owner.</li>
-<li>An app-owned accounting ledger gives more control and takes on posting, correction, reporting, audit and close responsibilities. For mistakes in closed records, agree whether the accountant posts a linked credit, reversal or adjustment. Preserve enough history to reproduce figures before and after the correction.</li>
-<li>A hosted payment form can reduce local card-data handling. Importing payment records can meet a dashboard’s needs without initiating collections. An app that initiates charges must handle a lost response safely and keep a stable local identity for the economic event beyond a provider's retry window. <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" rel="external">Guide to financial statements</a> <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/learn-basic-field-definitions.html" rel="external">QuickBooks request and entity identifiers</a> <a href="https://docs.stripe.com/api/idempotent_requests" rel="external">Idempotent requests</a></li>
+<li><strong>Your own app</strong> (the one the team uses day to day) might own signed scopes of work, budgets, approved timesheets, hours remaining and draft invoices. If invoices start life in your app, don’t call one “posted” until the accounting system has accepted it. Save the accounting system’s own ID for the company and for the invoice, so the two records can always be matched.</li>
+<li><strong>QuickBooks, or whatever accounting system the accountant approves,</strong> might own issued invoices, credits, which invoice each payment was applied to, and adjustments to closed periods (months whose books are already finished). A payment processor, such as a card payment service, records that a charge was attempted or accepted. A bank deposit shows that the money actually arrived, possibly with fees already taken off.</li>
+<li><strong>Building your own accounting ledger</strong> inside the app gives you more control, but your app then takes on everything an accounting system does: posting, corrections, reports, audit trails and closing each period. For a mistake in a closed period, agree with the accountant whether to fix it with a linked credit, a reversal or an adjustment. Keep enough history to reproduce the figures from both before and after the correction.</li>
+<li><strong>Taking payments.</strong> A payment form hosted by the payment provider means card numbers never pass through your own app, which reduces what you have to protect. If the dashboard only needs to show payments, importing them may be enough, without the app ever charging anyone. An app that does charge cards needs to cope with a lost reply. If the app asks for a charge and the answer never arrives, it must be able to ask again without charging twice. Providers support this with a unique key sent with each request, so they recognize a repeat (an <strong>idempotent</strong> request: one that is safe to repeat). Providers only remember those keys for a limited time, so your app should also keep its own permanent ID for each charge. <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" rel="external">Guide to financial statements</a> <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/learn-basic-field-definitions.html" rel="external">QuickBooks request and entity identifiers</a> <a href="https://docs.stripe.com/api/idempotent_requests" rel="external">Idempotent requests</a></li>
 </ul>
 <a class="legacy-section" id="integration-failures-and-how-to-audit-them"></a><h2 id="how-to-test-a-real-integration">How to test a real integration</h2>
-<p>Use a practice company and a known invoice, a partial payment, a credit and a repeated notification. Match on company, document type and stable ID. Compare dates, currencies, status, amounts, allocations and unapplied amounts. Check for records missing in <strong>either</strong> direction and for IDs appearing twice. If two errors cancel in the final total, this row-level comparison still exposes them. Correct the source through its owner, keep the reason and repeat the comparison. <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a> <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/learn-basic-field-definitions.html" rel="external">QuickBooks request and entity identifiers</a> <a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">QuickBooks webhook best practices</a></p>
-<p>QuickBooks notifications can be missed or arrive out of order. After a change is safely processed, record how far the app got. This <strong>checkpoint</strong> lets it resume. Intuit also offers <strong>change data capture</strong>, a way to ask what changed during a window. Its documented limits include a 30-day look-back, a cap of 1,000 objects in a response and excluded entities such as TimeActivity. A longer gap or unsupported record needs another approved source, such as a scoped query or the accountant’s export. Stripe and Intuit document different retry contracts. Review the exact endpoint your app will use. <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/learn-basic-field-definitions.html" rel="external">QuickBooks request and entity identifiers</a> <a href="https://docs.stripe.com/api/idempotent_requests" rel="external">Idempotent requests</a> <a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">QuickBooks webhook best practices</a> <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/change-data-capture.html" rel="external">QuickBooks change data capture</a></p>
-<p><strong>Critical before migration and real financial decisions.</strong> Have someone independent of the developer construct expected figures from dated source records. Run the old and new reports across a representative close and correction. Record unexplained differences, who owns each one and whether the accountant and client approve cutover. Evidence for this approach is strong. Actual rounding, tax, revenue recognition, overhead, materiality and allowable delay remain decisions for qualified stakeholders. Start with the SEC’s statement guide for the vocabulary and the AQuA Book for independent checking. <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" rel="external">Guide to financial statements</a> <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></p>
+<p>Use a practice company in the accounting system, not a real one, and create four known events: an invoice, a partial payment, a credit and a payment notice that arrives twice. Then compare the two systems one record at a time. For each record, match it on three things: the company, the type of document (invoice, payment or credit) and its permanent ID. Then compare the dates, currencies, statuses, amounts, which invoice each payment was applied to, and any money received but not yet applied. Look for records missing from <strong>either</strong> side, and for any ID that appears twice. Checking row by row catches two mistakes that happen to cancel out, which a final total would hide. When you find a wrong record, have it corrected in the system that owns it, write down why, and run the comparison again. <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a> <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/learn-basic-field-definitions.html" rel="external">QuickBooks request and entity identifiers</a> <a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">QuickBooks webhook best practices</a></p>
+<p>QuickBooks sends automatic notices when something changes, but some can go missing or arrive in the wrong order. So after the app has safely handled a change, it should record how far it got. That bookmark, called a <strong>checkpoint</strong>, lets it pick up from the right place after a gap. Intuit also offers <strong>change data capture</strong>: a way to ask QuickBooks “what changed during this period?” Its documented limits include looking back no more than 30 days, returning at most 1,000 records in one reply, and leaving out some record types, such as TimeActivity (time entries). For a longer gap, or a record type it doesn’t cover, the app needs another approved source, such as a narrowly targeted request or an export from the accountant. Stripe and Intuit have different rules about repeated requests, so read the rules for the exact feature your app will call. <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/learn-basic-field-definitions.html" rel="external">QuickBooks request and entity identifiers</a> <a href="https://docs.stripe.com/api/idempotent_requests" rel="external">Idempotent requests</a> <a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">QuickBooks webhook best practices</a> <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/change-data-capture.html" rel="external">QuickBooks change data capture</a></p>
+<p><strong>Do this before moving financial records into the app, or making real money decisions from it.</strong> Have someone who didn’t build the app work out the expected figures by hand from dated original records. Run the old reports and the new ones side by side through a typical month-end close and at least one correction. Write down every difference nobody can explain, who is responsible for each, and whether the accountant and the client agree to switch over. The evidence for working this way is strong. Rounding, tax, when revenue counts as earned, how overhead is shared, how big a difference must be before it matters, and how much delay is acceptable all remain decisions for the accountant and the client. Start with the SEC’s guide to financial statements for the vocabulary, and the AQuA Book for how to check figures independently. <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" rel="external">Guide to financial statements</a> <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></p>
 <h2 id="sources">Sources</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -104,7 +110,7 @@
 <th>Source</th>
 <th>Author or organization</th>
 <th>Date or version</th>
-<th>Supporting evidence and limitation</th>
+<th>What it supports, and its limits</th>
 </tr>
 </thead>
 <tbody>
@@ -112,43 +118,43 @@
 <td><a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" rel="external">Guide to financial statements</a></td>
 <td>US Securities and Exchange Commission</td>
 <td>January 2014</td>
-<td>Distinguishes period earnings, cash movements and balance-sheet position. Educational overview, not project accounting policy.</td>
+<td>Explains the difference between profit for a period, cash coming in and going out, and what a company owns and owes at a point in time. A beginner’s overview, not rules for project accounting.</td>
 </tr>
 <tr>
 <td><a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></td>
 <td>UK Government Analysis Function and partner bodies</td>
 <td>July 2025</td>
-<td>Risk-proportionate, independent analytical assurance and validation. Guidance for government analysis, adaptable here.</td>
+<td>Guidance on checking analysis independently, with more checking where more is at stake. Written for UK government analysis, but the approach carries over.</td>
 </tr>
 <tr>
 <td><a href="https://www.postgresql.org/docs/current/datatype-numeric.html" rel="external">Numeric types</a></td>
 <td>PostgreSQL Global Development Group</td>
 <td>Living manual</td>
-<td>Precision, scale, coercion and rounding. Specific semantics vary across languages and engines.</td>
+<td>How PostgreSQL stores exact and approximate numbers, how many decimal places they keep, and how it converts and rounds them. Other programming languages and databases behave differently.</td>
 </tr>
 <tr>
 <td><a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/learn-basic-field-definitions.html" rel="external">QuickBooks request and entity identifiers</a></td>
 <td>Intuit</td>
 <td>Living documentation</td>
-<td>Lost invoice response scenario and retry identity. Provider-defined scope and settings matter.</td>
+<td>What to do when the reply to an invoice request is lost, and how to repeat the request safely with the same ID. Depends on QuickBooks’ own settings and scope.</td>
 </tr>
 <tr>
 <td><a href="https://docs.stripe.com/api/idempotent_requests" rel="external">Idempotent requests</a></td>
 <td>Stripe</td>
 <td>Living API reference</td>
-<td>Version-specific replay semantics and retention. Do not transfer this contract to another provider.</td>
+<td>How Stripe handles a repeated request, and how long it remembers request keys, which can differ between versions of its API. Don’t assume another provider works the same way.</td>
 </tr>
 <tr>
 <td><a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">QuickBooks webhook best practices</a></td>
 <td>Intuit</td>
 <td>Living documentation</td>
-<td>Notifications may be missed and arrive out of order. Advice applies to supported QuickBooks Online entities.</td>
+<td>QuickBooks change notifications can be missed or arrive out of order. The advice covers only the QuickBooks Online record types it supports.</td>
 </tr>
 <tr>
 <td><a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/change-data-capture.html" rel="external">QuickBooks change data capture</a></td>
 <td>Intuit</td>
 <td>Living documentation</td>
-<td>Documents entity exclusions, look-back and response limits. Confirm on chosen company and integration.</td>
+<td>Lists which record types are left out, how far back you can look and how many records one reply can hold. Confirm these for your own QuickBooks company and connection.</td>
 </tr>
 </tbody>
 </table></div></div></details></article><div class="next"><span><span class="meta">Continue reading</span><a href="09-testing-and-verification.html">How would you prove the calendar fix worked?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>

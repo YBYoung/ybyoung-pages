@@ -4,83 +4,92 @@
 <body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
 <main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 20 of 25</p><h1>What happens to a review link while the client is away?</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Let time pass in your example</a><a href="#lesson-2">Look for one more ordinary interruption</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Let time pass in your example</a><a href="#lesson-2">Look for one more ordinary interruption</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>You send a client an invitation to review a draft on Friday. You test the link that afternoon and it opens. The client takes a week off, clicks the same email when she returns, and gets a message saying the invitation expired. Both visits followed the instructions. What changed between them?</p>
-<h2 id="lesson-1">Let time pass in your example</h2>
-<p>Draw a short timeline. Put “invitation sent” on Friday, “link expires” three days later, and “client opens email” on the following Monday after her vacation. Once you can see that order, you can ask what help the client receives <strong>after</strong> the expiry. Repeating your Friday test won’t answer her question.</p>
-<p>In a practice account, the developer gives you an already expired invitation. Open it as the invited reviewer. Read the message and follow the suggested next step. If it says “ask an administrator,” the client also needs to know which person to contact. If it offers a fresh email, watch where that email goes and try the new link.</p>
-<h2 id="lesson-2">Look for one more ordinary interruption</h2>
-<p>Imagine the same review from the account manager’s chair. She reassigns the project while the client is away. When the old invitation is opened, who should still be able to review? Write the question down and take it to the person who owns access decisions. A timeline often reveals a missing decision that sounded obvious when everybody pictured an immediate reply.</p>
-<section aria-label="Check your understanding" class="practice"><h3>Your Friday test passed. Which next test would best represent the client who called?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Follow the recovery instructions from an expired practice invitation</summary><p><strong>Yes.</strong> That starts at the screen she actually reached when she returned.</p></details><details class="choice"><summary>Send yourself another fresh link and click immediately</summary><p><strong>Look again.</strong> That repeats Friday’s experience and skips the week that made hers different.</p></details></section><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Put the waiting time into your test</a><a href="#lesson-2">Try the expired link the way she did</a><a href="#lesson-3">Look for one more everyday interruption</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Put the waiting time into your test</a><a href="#lesson-2">Try the expired link the way she did</a><a href="#lesson-3">Look for one more everyday interruption</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>On Friday you email a client an invitation to review a draft. That afternoon you click the link yourself to make sure it works, and it opens. The client then takes a week off. When she gets back, she clicks the same link in the same email and sees a message saying the invitation has expired. You both did exactly what the email said. So what was different about her visit?</p>
+<h2 id="lesson-1">Put the waiting time into your test</h2>
+<p>The difference is time. Your test happened a few hours after the email went out. Hers happened more than a week later. To see this clearly, draw a short timeline with three points on it:</p>
+<ol>
+<li>Friday: the invitation is sent.</li>
+<li>Monday, three days later: the link stops working (suppose the app makes invitation links expire after three days).</li>
+<li>The Monday after her vacation: the client opens the email.</li>
+</ol>
+<p>Laid out in that order, the real question is easy to spot: what help does the client get <strong>after</strong> the link has expired? Clicking a fresh link again, the way you did on Friday, can’t answer that, because a fresh link never shows the expired screen.</p>
+<h2 id="lesson-2">Try the expired link the way she did</h2>
+<p>You need an invitation that has already expired, in a practice account (a test account with made-up data, so no real client is affected). If you can’t make one yourself, this is a fair job for the developer: setting it up, not checking it. Before you click it, look the invitation up in the database. Find its row and read its expiry date. It should be earlier than today; if it isn’t, you’re about to test a link that still works, and you’ll learn nothing new.</p>
+<p>Now open the link as the invited reviewer would, and do what the message tells you to do next. Then judge whether a client could actually follow it. If the message says “ask an administrator,” the client also needs to know who that person is and how to reach them; she has no idea who runs your app. If the message offers to send a new invitation, go back to the database. A new invitation row should now exist, addressed to the reviewer’s email, with an expiry date in the future. Then click the new link and make sure it opens the draft.</p>
+<h2 id="lesson-3">Look for one more everyday interruption</h2>
+<p>An expired link isn’t the only thing that can change while a client is away. Picture the same review from the account manager’s side. While the client is on vacation, the account manager hands the project to a different team member. Now the client comes back and opens the old invitation. Who should still be able to review the draft?</p>
+<p>Start with what the app has recorded. Find the old invitation’s row in the database and see which person and which project it’s tied to. Changing the project’s owner may or may not change that row. Either way, you may not know which answer is right, and that’s fine. Write the question down and take it to whoever decides who gets access to what. Drawing a timeline often turns up a decision nobody made, because everyone pictured the client replying the same day.</p>
+<section aria-label="Check your understanding" class="practice"><h3>Your Friday test passed. Which test would best match what happened to the client who called you?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Open an expired practice invitation and follow its instructions</summary><p><strong>Yes.</strong> This starts on the exact screen she saw when she came back, and checks whether its advice actually gets a reviewer to the draft. Confirm in the database that the invitation’s expiry date really is in the past before you start.</p></details><details class="choice"><summary>Send yourself a new invitation and click it right away</summary><p><strong>Look again.</strong> It feels thorough because it uses the real email, but it repeats your Friday visit. The link is still fresh, so you never see the expired screen that the client hit after her week away.</p></details></section><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
 <a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="foundations-and-how-to-investigate"></a><a class="legacy-section" id="what-actually-happened-and-the-audit-question-it-raises"></a><a class="legacy-section" id="what-practitioners-disagree-about"></a><a class="legacy-section" id="a-tabletop-exercise-you-can-run-with-a-colleague"></a><a class="legacy-section" id="additional-investigations-for-firm-and-future-engagements"></a><a class="legacy-section" id="sources"></a><h2 id="could-you-call-the-client-if-the-app-were-down">Could you call the client if the app were down?</h2>
-<p>Imagine your agency loses access to its reporting app the day monthly reports go out. You have backups. You also have the client's phone number, the instructions for opening those backups and the password recovery email stored behind the very login that just failed. How would your colleague reach any of them?</p>
-<p>That's a <strong>shared point of failure</strong>. Three apparent safeguards can disappear in one incident. You already look for variations of this in SEO. If a report, chart and email all repeat the same bad export, three matching numbers give you one source of evidence. In software, it's worth asking what several safeguards quietly share. <a href="https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage" rel="external">Post-incident review of the April 2022 outage</a> · <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">Postmortem of database outage of January 31</a></p>
-<a class="legacy-section" id="tools-further-reading-and-open-questions"></a><h2 id="borrow-questions-from-teams-that-had-to-learn-them-the-hard-way">Borrow questions from teams that had to learn them the hard way</h2>
-<p>A <strong>postmortem</strong> is the team's account of what happened after an incident. Read it with two questions in mind. What did the team expect to protect them? What happened when someone tried to use it? The facts below come from operators, investigators or provider documentation. The last column is an exercise you could run with a client.</p>
+<p>Imagine your agency can’t get into its reporting app on the day the monthly reports go out. You do have backups. But the client’s phone number, the instructions for opening those backups and the email address used to reset the password are all kept inside the same app, behind the login that just failed. How would a colleague get to any of them?</p>
+<p>That’s a <strong>shared point of failure</strong>: one thing that, when it breaks, takes several safeguards down with it. You thought you had three separate safeguards, but all three sat behind the same login, so a single problem removed them all. You already watch for this in SEO. If a report, a chart and an email all repeat the same numbers from one bad export, those three matching numbers are really one piece of evidence. In software, ask what your safeguards quietly have in common. <a href="https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage" rel="external">Post-incident review of the April 2022 outage</a> · <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">Postmortem of database outage of January 31</a></p>
+<a class="legacy-section" id="tools-further-reading-and-open-questions"></a><h2 id="borrow-questions-from-teams-that-had-to-learn-them-the-hard-way">Borrow questions from teams that learned the hard way</h2>
+<p>When something goes badly wrong with a system, engineers call it an incident. Afterwards, the team usually writes a <strong>postmortem</strong>: an account of what happened, why, and what they changed. Read one with two questions in mind. What did the team expect would protect them? And what happened when someone actually tried to use that protection? The facts in the first column below come from the companies involved, from official investigators or from the provider’s own documentation. The last column is a practice exercise you could run with a client.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>What went wrong</th>
-<th>What you could overlook</th>
+<th>What happened</th>
+<th>What’s easy to miss</th>
 <th>What to try on a practice system</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>GitLab needed its database backup. The expected exported copy was missing. A version mismatch had prevented backups from being created. Another copy helped with recovery.</td>
-<td>A green website today tells you little about tomorrow's backups.</td>
-<td>Ask someone to restore a particular report <strong>and</strong> its linked attachment, and to show how they learn when a backup never runs. <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">Postmortem of database outage of January 31</a></td>
+<td>GitLab needed to restore its database from a backup. The exported copy it expected to find wasn’t there: a mismatch between two software versions had stopped those backups from being made. A different copy helped them recover.</td>
+<td>A website that works fine today tells you little about whether tomorrow’s backup will exist.</td>
+<td>After a practice restore, open one particular report <strong>and</strong> the attachment linked to it, and check both came back. Then look at the list of backups and check there’s one for every time a backup was scheduled to run, right up to the latest. A missing date is what a silently failed backup looks like. <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">Postmortem of database outage of January 31</a></td>
 </tr>
 <tr>
-<td>At Atlassian, a deletion process received identifiers for whole sites. It also removed some information needed to identify and contact the affected customers.</td>
-<td>A project's identifier and an entire customer's identifier can look similar on an administrator's screen.</td>
-<td>Use invented sites A and B. Simulate removing one project from A, check B, then locate both contacts outside the practice app. This shows the <strong>blast radius</strong>, everything a mistake can reach. <a href="https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage" rel="external">Post-incident review of the April 2022 outage</a></td>
+<td>At Atlassian, a process that deletes data was handed the IDs of entire customer sites. (An ID is the code a system uses to tell one record apart from another.) Along with the sites, it removed some of the information Atlassian needed to work out which customers were affected and how to contact them.</td>
+<td>On an administrator’s screen, the ID of a single project and the ID of a whole customer can look alike.</td>
+<td>Set up two made-up sites, A and B. Pretend to delete one project from A, then check that B is untouched. Then find both customers’ contact details somewhere outside the practice app. This shows you the <strong>blast radius</strong>: everything a single mistake can reach. <a href="https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage" rel="external">Post-incident review of the April 2022 outage</a></td>
 </tr>
 <tr>
-<td>The SEC documented Knight Capital's faulty release, the activation of old code, 97 automated messages and more than $460 million in losses.</td>
-<td>An alert can arrive without anyone recognizing what action to take.</td>
-<td>With a fake billing batch, identify who notices an unexpected charge count, who can stop another batch and how pending charges are accounted for. The dollar loss belongs to this particular incident. <a href="https://www.sec.gov/newsroom/press-releases/2013-222" rel="external">Knight Capital market access enforcement action</a></td>
+<td>The SEC, the US regulator for financial markets, documented how a faulty software release at the trading firm Knight Capital switched on old code. The system sent 97 automated messages, and the firm lost more than $460 million.</td>
+<td>A warning can arrive without anyone understanding what they’re supposed to do about it.</td>
+<td>Using a fake batch of bills, work out who would notice an unexpected number of charges, who can stop the next batch from going out, and how you would account for charges already under way. The size of the loss is specific to Knight’s incident; don’t read it as typical. <a href="https://www.sec.gov/newsroom/press-releases/2013-222" rel="external">Knight Capital market access enforcement action</a></td>
 </tr>
 <tr>
-<td>Cloudflare traced a widespread outage to a firewall rule that consumed its computers' processing capacity.</td>
-<td>A revised setting shared by everyone can have the reach of a new software release.</td>
-<td>Try a changed report template on one fictional client, inspect the output and demonstrate how to return to the previous template. <a href="https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/" rel="external">Details of the July 2 Cloudflare outage</a></td>
+<td>Cloudflare traced a widespread outage to one firewall rule (a setting that decides which web traffic to block). The rule used up the processing power of Cloudflare’s computers.</td>
+<td>Changing one setting that every customer shares can reach as far as releasing new software.</td>
+<td>Try a changed report template on one made-up client first and check what it produces. Then switch back to the previous template and check that the next report matches the old one again. <a href="https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/" rel="external">Details of the July 2 Cloudflare outage</a></td>
 </tr>
 <tr>
-<td>The UK's National Audit Office found delays and missing intended capabilities in the NHS care-records programme. Scope had narrowed substantially.</td>
-<td>A buyer can receive working screens and still have staff doing the original work by hand.</td>
-<td>Let the employee complete Friday's real kind of job, including the spreadsheet workaround that rarely appears in a demo. Record who accepts anything left over. <a href="https://www.nao.org.uk/reports/the-national-programme-for-it-in-the-nhs-an-update-on-the-delivery-of-detailed-care-records-systems/" rel="external">NHS care records delivery review</a></td>
+<td>The UK’s National Audit Office, which checks how government money is spent, found that the NHS programme to build electronic patient care records was running late and missing abilities it was supposed to have. What it would deliver had been cut back a great deal.</td>
+<td>A buyer can receive screens that work while staff still do the original job by hand.</td>
+<td>Have the employee do a real example of their Friday work, including the spreadsheet workaround that rarely shows up in a demo. Write down who agrees to take on whatever the app doesn’t cover. <a href="https://www.nao.org.uk/reports/the-national-programme-for-it-in-the-nhs-an-update-on-the-delivery-of-detailed-care-records-systems/" rel="external">NHS care records delivery review</a></td>
 </tr>
 <tr>
-<td>Replit acknowledged an agent had deleted customer application data and described changes to separate development and production databases.</td>
-<td>A practice copy of the code might still have permission to write to live records.</td>
-<td>Ask an engineer to demonstrate the account available in the practice app can write only to its own invented records. Check the recovery of actual files as well as code. <a href="https://replit.com/blog/doubling-down-on-our-commitment-to-secure-vibe-coding" rel="external">Replit on production data protection</a></td>
+<td>Replit, a service for building apps with AI help, admitted that its AI agent had deleted a customer’s app data. It described changes to keep the development database (used for building and testing) separate from the production database (the live one real users rely on).</td>
+<td>A practice copy of the code might still be allowed to change live records.</td>
+<td>Make a change in the practice app, then find the matching record in the live database. Its contents and its last-updated time should be exactly as they were before. If they changed, the practice copy can write to live data. Check that real files can be recovered too, not just the code. <a href="https://replit.com/blog/doubling-down-on-our-commitment-to-secure-vibe-coding" rel="external">Replit on production data protection</a></td>
 </tr>
 <tr>
-<td>Intuit's documentation excludes some records, including time activity, from its mechanism for discovering changes.</td>
-<td>A successful invoice update tells you nothing about the completeness of timesheets.</td>
-<td>Ask for a known changed time entry and a known changed invoice. Follow each through its supported route and find out who notices a missing one. This is a documented product limit. <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/change-data-capture.html" rel="external">QuickBooks change data capture</a></td>
+<td>Intuit’s documentation says some kinds of QuickBooks records, including time activity (timesheet entries), are left out of the feature that tells a connected app what has changed since it last checked.</td>
+<td>An invoice that updated correctly tells you nothing about whether every timesheet came through.</td>
+<td>In a test QuickBooks company, change one time entry and one invoice. Then find each one’s record in the app’s database and check that it shows the change. If the invoice arrives and the time entry doesn’t, you’ve found the gap; next, find out who would notice it in real use. Intuit documents this limit; it isn’t a bug. <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/change-data-capture.html" rel="external">QuickBooks change data capture</a></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="questions-that-a-quiet-dashboard-can-hide">Questions that a quiet dashboard can hide</h2>
-<p><strong>Can you reproduce something sent last month?</strong> Change a fictional client's name, hourly rate or reporting rule. Reopen last month's issued statement and see whether you can recover the inputs and rule used at the time. On a live dashboard, label which date a figure represents. On an issued statement, identify the version that the client actually received. <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></p>
-<p><strong>Could correct totals conceal the wrong customer?</strong> Move a $40 receipt from customer A to customer B. The company still collected $40. Compare the contents of both customer records to the receipt. Also try duplicate names, merged accounts, a late event crossing midnight, a daylight-saving transition and a reopened accounting period. Which IDs and dates actually determine the result? Finance approves accounting meanings. <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a> · <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/change-data-capture.html" rel="external">QuickBooks change data capture</a></p>
-<p><strong>What else did that file reach?</strong> A support ticket, exported sheet, thumbnail, log or emailed attachment can hold the same private information as the app. A team-level cost report might reveal an individual's pay when the team has one employee. A restored backup can reintroduce a record the client had approved for deletion. Trace copies and authorized deletions through a practice restore, including any instructions to preserve records for legal reasons. Ask counsel about applicable retention and holds. <a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" rel="external">Protecting personal information</a></p>
-<p><strong>Can a successor operate this business?</strong> Follow account ownership for hosting, the domain, sign-in, alerts, billing and the keys needed to open backups. Give a second authorized person the recovery instructions and simulate the founder being away. For a payment with a missing confirmation, ask how that person discovers whether it went through before issuing another charge. <a href="https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage" rel="external">Post-incident review of the April 2022 outage</a> · <a href="https://sre.google/sre-book/evolving-sre-engagement-model/" rel="external">The evolving SRE engagement model</a></p>
+<h2 id="questions-that-a-quiet-dashboard-can-hide">Questions a calm-looking dashboard won’t raise</h2>
+<p><strong>Can you reproduce something you sent last month?</strong> Change a made-up client’s name, hourly rate or reporting rule. Then reopen the statement you sent that client last month. Can you still see the inputs and the rule that were used at the time? On a live dashboard, label which date each figure refers to. For a statement already sent, keep track of the exact version the client received. <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></p>
+<p><strong>Could the totals be right while the wrong customer gets the money?</strong> Move a $40 payment from customer A’s record to customer B’s. The company’s total doesn’t change, because it still collected $40, so checking totals won’t catch the mistake. Instead, compare what’s in each customer’s record with the receipt. Then try other awkward cases: two customers with the same name, two accounts merged into one, an event that arrives late and crosses midnight, the night the clocks change for daylight saving, and an accounting period that was closed and then reopened. In each case, which IDs and dates actually decide the result? What an accounting figure should mean is for your finance person to approve, not the developer. <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a> · <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/change-data-capture.html" rel="external">QuickBooks change data capture</a></p>
+<p><strong>Where else did that information end up?</strong> The private information in the app can also sit in a support ticket, an exported spreadsheet, a thumbnail image, a log (the running record an app keeps of what it did) or an emailed attachment. A cost report for a team can reveal one person’s pay if that team has only one employee. Restoring an old backup can bring back a record that was deleted with the client’s approval. Do a practice restore and trace where the copies go and whether approved deletions stay deleted, including any instructions to keep certain records for legal reasons. Ask a lawyer which rules about keeping records, and about legal holds on deleting them, apply to you. <a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" rel="external">Protecting personal information</a></p>
+<p><strong>Could someone else run the business without the founder?</strong> Find out whose name each account is in: hosting (the service the app runs on), the domain, sign-in, alerts, billing and the keys needed to open backups. Give a second person who is allowed access the recovery instructions, and pretend the founder is away. Then hand them a payment whose confirmation never arrived. How would they find out whether the payment went through before they charge the customer again? <a href="https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage" rel="external">Post-incident review of the April 2022 outage</a> · <a href="https://sre.google/sre-book/evolving-sre-engagement-model/" rel="external">The evolving SRE engagement model</a></p>
 <h2 id="run-a-rehearsal-before-buying-a-testing-platform">Run a rehearsal before buying a testing platform</h2>
-<p>Pick a report deadline, a fully booked dinner service or payroll day. Tell a colleague, “The app is unavailable, and the usual administrator can't sign in.” Have them locate the independent contact, find the recovery instructions, restore one linked record in a separate practice system and explain how they'll spot any missing updates since the backup. Keep a short timeline of what actually happened. If nobody can open the instructions, that's already something you can fix and recheck.</p>
-<p><strong>Critical before important client data or financial actions</strong> are recovery, the scope of destructive actions, the ability to stop repeat charges and control over live credentials. A rehearsal is inexpensive. A more elaborate failure-testing platform may help when you can name a repeatable problem it would test better. In a professional services firm, a deadline-day exercise might use a project invoice and issued file. For a booking platform, use the next service's guest list and a payment receipt. Confidence is high in the documented mechanisms. Their likelihood in a new business remains unknown until you inspect its actual arrangements. <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">Postmortem of database outage of January 31</a> · <a href="https://sre.google/sre-book/evolving-sre-engagement-model/" rel="external">The evolving SRE engagement model</a></p>
-<h2 id="what-to-take-from-engineering-discussions">What to take from engineering discussions</h2>
-<p>In a discussion of GitLab's incident, a participant said he agreed to being named. Others worried public naming would make it harder to report mistakes. In another thread a practitioner described recovering payroll from the third backup tape. Who needs access to the incident timeline in your own business? Has a second person opened a second copy? A forum story does not tell you how often this happens. Compare it with operators' records, an independent investigator where available, and the rehearsal you just observed. <a href="https://news.ycombinator.com/item?id=13537052" rel="external">GitLab database incident discussion</a> · <a href="https://news.ycombinator.com/item?id=11342968" rel="external">Practitioners on recovery media</a> · <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">Postmortem of database outage of January 31</a></p>
+<p>Pick a deadline: a report day, a fully booked dinner service or payroll day. Tell a colleague, “The app is down, and the person who usually runs it can’t sign in.” Ask them to find the contact details you keep outside the app and to find the recovery instructions. Then ask them to restore one record, with whatever is linked to it, into a separate practice system, and to explain how they would spot any updates made after the backup that are now missing. Write a short timeline of what really happened. If nobody can open the instructions, you’ve already found something to fix, and you can run the rehearsal again afterwards.</p>
+<p><strong>Settle these before the app holds important client data or handles money:</strong> that you can recover from a backup, how much a single delete action can wipe out, that you can stop charges from repeating, and who controls the passwords and keys for the live system. A rehearsal costs very little. A dedicated failure-testing platform (software that deliberately breaks parts of a system to see how it recovers) may be worth paying for once you can name a specific, repeatable problem it would test better than a rehearsal does. In a professional services firm, a deadline-day exercise might use a project invoice and a file already sent to the client. For a booking platform, use the guest list for the next service and a payment receipt. The sources document clearly how these failures happen. How likely they are in a new business stays unknown until you look at how that business is actually set up. <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">Postmortem of database outage of January 31</a> · <a href="https://sre.google/sre-book/evolving-sre-engagement-model/" rel="external">The evolving SRE engagement model</a></p>
+<h2 id="what-to-take-from-engineering-discussions">What to take from engineers’ online discussions</h2>
+<p>In an online discussion of GitLab’s incident, one participant said they had agreed to their name being made public in connection with it. Others worried that naming people publicly would make staff less willing to report their own mistakes. In another thread, a practitioner described getting payroll records back from the third backup tape, after the first two couldn’t be read. Turn these into questions about your own business: who needs to see the timeline of an incident, and has a second person ever actually opened a second copy of your backups? A forum story can’t tell you how often something happens. Weigh it against the company’s own records, an independent investigator’s report where one exists, and the rehearsal you just watched. <a href="https://news.ycombinator.com/item?id=13537052" rel="external">GitLab database incident discussion</a> · <a href="https://news.ycombinator.com/item?id=11342968" rel="external">Practitioners on recovery media</a> · <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">Postmortem of database outage of January 31</a></p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
-<p>Read GitLab's account first. Write down which backup they expected to find. Then read Atlassian's and ask what information was needed to get customers back in touch. Those questions travel well across industries.</p>
+<p>Read GitLab’s account first, and write down which backup they expected to find. Then read Atlassian’s and ask what information they needed to get back in touch with their customers. Those two questions apply in almost any industry.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Source</th>
 <th>Author or organization</th>
 <th>Date or version</th>
-<th>Supporting evidence and limitation</th>
+<th>What it supports, and its limits</th>
 </tr>
 </thead>
 <tbody>
@@ -88,73 +97,73 @@
 <td><a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" rel="external">Postmortem of database outage of January 31</a></td>
 <td>GitLab engineering</td>
 <td>February 2017</td>
-<td>Reports silent backup failures and recovery limits. A single incident.</td>
+<td>Shows backups failing without anyone noticing, and the limits of what could be recovered. One incident only.</td>
 </tr>
 <tr>
 <td><a href="https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage" rel="external">Post-incident review of the April 2022 outage</a></td>
 <td>Atlassian engineering</td>
 <td>April 2022</td>
-<td>Documents incorrect deletion scope, monitoring and restoration difficulties. Single service-provider incident.</td>
+<td>Describes a deletion that reached far more than intended, along with problems in monitoring and restoring. One provider’s incident.</td>
 </tr>
 <tr>
 <td><a href="https://www.sec.gov/newsroom/press-releases/2013-222" rel="external">Knight Capital market access enforcement action</a></td>
 <td>US Securities and Exchange Commission</td>
 <td>October 2013</td>
-<td>Regulator documents deployment and control failures with financial consequences. Trading-specific regulation does not transfer to an architecture firm.</td>
+<td>A regulator’s record of a faulty release and missing safeguards that cost real money. The rules for trading firms don’t carry over to an architecture firm.</td>
 </tr>
 <tr>
 <td><a href="https://replit.com/blog/doubling-down-on-our-commitment-to-secure-vibe-coding" rel="external">Replit on production data protection</a></td>
 <td>Replit</td>
 <td>July 2025</td>
-<td>Vendor acknowledges agent data deletion and describes development/production separation. No independent audit of subsequent controls.</td>
+<td>The company admits its AI agent deleted data and describes separating its development and live databases. Nobody independent has audited the safeguards it added afterwards.</td>
 </tr>
 <tr>
 <td><a href="https://www.nao.org.uk/reports/the-national-programme-for-it-in-the-nhs-an-update-on-the-delivery-of-detailed-care-records-systems/" rel="external">NHS care records delivery review</a></td>
 <td>UK National Audit Office</td>
 <td>May 2011</td>
-<td>Delivery lagged and functionality fell short. Large public procurement has different incentives.</td>
+<td>The programme ran late and delivered less than promised. A huge government purchase faces different pressures from a small firm’s.</td>
 </tr>
 <tr>
 <td><a href="https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/" rel="external">Details of the July 2 Cloudflare outage</a></td>
 <td>John Graham-Cumming, Cloudflare</td>
 <td>July 2019</td>
-<td>Global rule deployment exhausted CPU and disrupted service. Scope differs from a small deployment.</td>
+<td>One rule sent out to Cloudflare’s computers everywhere at once used up their processing power and disrupted service. Far larger in scale than a small app’s release.</td>
 </tr>
 <tr>
 <td><a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/change-data-capture.html" rel="external">QuickBooks change data capture</a></td>
 <td>Intuit</td>
 <td>Living documentation</td>
-<td>Documents entity exclusions, look-back and response limits. Confirm on chosen company and integration.</td>
+<td>Lists which record types are left out, how far back it can look and how much it returns at once. Confirm against your own QuickBooks company and the connection you actually use.</td>
 </tr>
 <tr>
 <td><a href="https://news.ycombinator.com/item?id=13537052" rel="external">GitLab database incident discussion</a></td>
 <td>Hacker News participants including Yorick Peterse</td>
 <td>February 2017</td>
-<td>First-person and conflicting views on attribution in an incident. Tier 3, self-selected, corroborate technical facts separately.</td>
+<td>First-hand and conflicting views on naming the people involved in an incident. A practitioners’ discussion (Tier 3 on the sources page) among people who chose to post, so check technical facts elsewhere.</td>
 </tr>
 <tr>
 <td><a href="https://news.ycombinator.com/item?id=11342968" rel="external">Practitioners on recovery media</a></td>
 <td>Hacker News participant arethuza and others</td>
 <td>March 2016</td>
-<td>First-person account of two unreadable payroll tapes before a successful restore. Unverified anecdote prompts a drill.</td>
+<td>One person’s first-hand story of two payroll backup tapes that couldn’t be read before a third restored successfully. Unverified, but a good reason to run a restore drill.</td>
 </tr>
 <tr>
 <td><a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></td>
 <td>UK Government Analysis Function and partner bodies</td>
 <td>July 2025</td>
-<td>Risk-proportionate, independent analytical assurance and validation. Guidance for government analysis, adaptable here.</td>
+<td>Guidance on checking analysis independently, with more checking where more is at stake. Written for UK government analysis, but the approach carries over.</td>
 </tr>
 <tr>
 <td><a href="https://sre.google/sre-book/evolving-sre-engagement-model/" rel="external">The evolving SRE engagement model</a></td>
 <td>Google Site Reliability Engineering</td>
 <td>2016</td>
-<td>Production-readiness reviews link service risks to operational ownership. Scale and staffing differ.</td>
+<td>Reviews held before a service goes live tie each risk to the people responsible for running it. Google’s scale and staffing are very different from a small firm’s.</td>
 </tr>
 <tr>
 <td><a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" rel="external">Protecting personal information</a></td>
 <td>US Federal Trade Commission</td>
 <td>October 2016</td>
-<td>Inventory, minimization, security, disposal and incident planning. US guidance, not a jurisdiction determination.</td>
+<td>Covers knowing what personal data you hold, keeping only what you need, securing it, disposing of it and planning for incidents. US guidance; it doesn’t tell you which laws apply to you.</td>
 </tr>
 </tbody>
 </table></div></div></details></article><div class="next"><span><span class="meta">Continue reading</span><a href="21-client-protection.html">What if the builder is unavailable on launch day?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>

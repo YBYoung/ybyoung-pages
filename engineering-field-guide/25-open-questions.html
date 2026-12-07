@@ -4,53 +4,54 @@
 <body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
 <main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 25 of 25</p><h1>What should you ask at the next project meeting?</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Start with the last invoice the manager prepared</a><a href="#lesson-2">Turn the answer into a small demonstration</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Start with the last invoice the manager prepared</a><a href="#lesson-2">Turn the answer into a small demonstration</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>You’re getting ready for a call about the firm’s billing app. You understand tables, you’ve seen how an edit gets saved, and you can trace one fee change. Now decide what you still need the office manager to teach you. Bring one fictional example to the call.</p>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Start with the last invoice the manager prepared</a><a href="#lesson-2">Turn the answer into a small example you check together</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Start with the last invoice the manager prepared</a><a href="#lesson-2">Turn the answer into a small example you check together</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>You’re getting ready for a call about the architecture firm’s billing app. By now you understand how an app keeps its information in tables, you’ve seen how an edit gets saved, and you can trace one fee change from start to finish (like the library project in chapter 22, where a $2,000 extra room raised the agreed fee from $10,000 to $12,000). What you still need is the office manager’s knowledge of how the firm really works. Decide what you want her to teach you, and bring one made-up example to the call.</p>
 <h2 id="lesson-1">Start with the last invoice the manager prepared</h2>
-<p>Ask, “Think of a project where the owner asked for more work after you’d already sent an invoice. What did the owner ask for?” Once you have the request, follow it forward. “Who approved that extra work? Where did you keep the approval? When you prepared the next invoice for the owner, what did you change?”</p>
-<p>Write the answers in order while she talks. If she says “then we adjusted it,” pause and ask which document she opened and which number she changed. Read the steps back with those names in place. You’re listening for the bit an outsider would otherwise have to guess.</p>
-<h2 id="lesson-2">Turn the answer into a small demonstration</h2>
-<p>Suppose she says the old invoice must stay as sent. Open your sample project beside the meeting notes. Take the original amount, enter a fictional approved change, and have her read both the old invoice and the updated project balance. If she needs a third document, add it to the example and ask what she compares there.</p>
-<p>After the call, send the agreed example through the project’s usual review process. Put unanswered questions beside the name of the person who can decide them. A useful entry is “Office manager to confirm who approves extra work before it goes on an invoice.” It gives the next conversation a clear place to start.</p>
-<section aria-label="Check your understanding" class="practice"><h3>Your notes say “the amount updates automatically.” What would you ask before treating that as a requirement?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Which amount, on which screen, after whose action?</summary><p><strong>Yes.</strong> The project’s agreed fee can change while last month’s invoice stays exactly as the client received it.</p></details><details class="choice"><summary>Which color should the new total be?</summary><p><strong>Look again.</strong> Color can help later. First you need to know which number should change and why.</p></details></section><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
+<p>Begin with something that actually happened to her. Ask: “Think of a project where the client asked for more work after you’d already sent an invoice. What did they ask for?” Once you have the request, follow it forward one step at a time. “Who approved that extra work? Where did you keep the approval? When you prepared the next invoice, what did you change?”</p>
+<p>Write her answers down in order while she talks. Listen for vague phrases. If she says “then we adjusted it,” stop and ask which document she opened and which number she changed. At the end, read the steps back to her using those exact names. You’re listening for the part that someone outside the firm would otherwise have to guess.</p>
+<h2 id="lesson-2">Turn the answer into a small example you check together</h2>
+<p>Suppose she tells you the old invoice must stay exactly as it was sent. Open your sample project next to your meeting notes. Start with the original fee, enter a made-up approved change, and ask her to read two things: the old invoice and the project’s updated balance. Does each one show what she expects? If she says she’d also need a third document to be sure, add it to the example and ask what she compares on it.</p>
+<p>Once the app handles this, you can check it yourself without her. Open the old invoice’s record in the database and confirm its amount hasn’t changed since it was sent. Then look at the project’s record and confirm the balance includes the approved change.</p>
+<p>After the call, add the example you agreed on to the project’s notes and put it through the team’s usual review. List every question that’s still open next to the name of the person who can answer it. A useful entry reads: “Office manager to confirm who approves extra work before it goes on an invoice.” That gives the next conversation a clear place to start.</p>
+<section aria-label="Check your understanding" class="practice"><h3>Your meeting notes say “the amount updates automatically.” What would you ask before writing that down as something the app must do?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Which amount, on which screen, after whose action?</summary><p><strong>Yes.</strong> “The amount” could mean several numbers. The project’s agreed fee can change while last month’s invoice must stay exactly as the client received it, so you need to know which number moves and what makes it move.</p></details><details class="choice"><summary>How soon after a change should the amount update?</summary><p><strong>Look again.</strong> Timing is a fair question, and you may need it later. But it assumes you already know which amount is meant. A fast update to the wrong number, such as last month’s invoice, is still a mistake.</p></details></section><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
 <a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="foundational-concepts-and-reason-for-keeping-this-register"></a><a class="legacy-section" id="decision-interviews"></a><a class="legacy-section" id="competing-approaches-and-failure-modes"></a><a class="legacy-section" id="recording-and-verifying-answers"></a><h2 id="start-with-the-last-time-it-went-wrong">Start with the last time it went wrong</h2>
-<p>You could ask a client “Do you need reports?” and get a quick yes. Try “Show me the last report you had to fix before sending it. Who noticed it, what did they compare, and what did you do afterward?” You may discover that the expensive part is reading three exports every Friday to catch one missing booking. The feature they initially described as a dashboard might be a record-matching problem.</p>
-<p>Treat the items below as open questions. The owner of a booking desk can tell you what a cancellation means for seating. The bookkeeper can tell you when a deposit becomes a charge or refund. You can translate their answers into examples an engineer can test. A <strong>decision owner</strong> is the person who can approve the business answer when two people disagree. <a href="https://www.sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">SEI scenario-based architecture review</a> · <a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" rel="external">NIST assessment methods</a></p>
+<p>Ask a client “Do you need reports?” and you’ll get a quick yes that tells you nothing. Ask instead: “Show me the last report you had to fix before sending it. Who noticed the problem, what did they compare it with, and what did you do next?” You may find that the costly part is someone reading three exports every Friday to catch one missing booking. What the client first called a dashboard may really be a problem of matching records against each other.</p>
+<p>The tables below are questions to ask, not answers. Different people hold different answers. The owner of a booking desk can tell you what a cancellation means for seating. The bookkeeper can tell you when a deposit turns into a charge or a refund. Your job is to turn what they say into examples an engineer can test, and that you can check yourself once the app exists. A <strong>decision owner</strong> is the person who has the final say on a business question when two people disagree. <a href="https://www.sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">SEI scenario-based architecture review</a> · <a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" rel="external">NIST assessment methods</a></p>
 <a class="legacy-section" id="how-to-ask-the-first-question"></a><h2 id="take-one-question-all-the-way-to-evidence">Take one question all the way to evidence</h2>
-<p>Suppose the client says “everyone should see April revenue.” Ask for a fictional $100 invoice issued April 30 and paid May 2. What does April's report show? What about the May cash report? Who is “everyone,” and can a contractor download those same figures? Ask the accountant to mark the right answers and the owner to confirm the allowed roles. You have the outline of a test before you know which database will store the numbers. A profitable project and a company with enough cash to make payroll can be different stories. <a href="08-financial-data-accuracy.html">Finance chapter</a></p>
+<p>Suppose the client says “everyone should see April revenue.” Make up a $100 invoice that was sent on April 30 and paid on May 2. What should April’s revenue report show? What should the May cash report show? Who exactly is “everyone,” and can a contractor download those same figures? Ask the accountant to mark the right answers and the owner to confirm which roles are allowed to see them. You now have the outline of a test, before anyone has even chosen where the numbers will be stored. Once the app is built, enter that same $100 invoice in a practice account and check both reports yourself, then sign in as a contractor and try to download the figures. Keep in mind that a project can be profitable while the company still doesn’t have enough cash to make payroll; the two reports can tell different stories. <a href="08-financial-data-accuracy.html">Finance chapter</a></p>
 <h2 id="questions-for-the-first-walkthrough">Questions for the first walkthrough</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Ask in ordinary language</th>
-<th>Whose answer and what example would help?</th>
-<th>What you can decide afterward</th>
+<th>Ask in plain words</th>
+<th>Who should answer, and what example to use</th>
+<th>What you can decide afterwards</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>What decision would be easier on Monday? What is already working?</td>
-<td>Have the person doing the work show a normal day, an exception and one finished job.</td>
-<td>What to buy, connect, build or leave in the existing tool.</td>
+<td>What decision would be easier on Monday? What already works well?</td>
+<td>Have the person who does the work show you a normal day, an exception (a case that doesn’t follow the usual pattern) and one finished job.</td>
+<td>Whether to buy a product, connect existing ones, build something, or leave the job in the tool they use now.</td>
 </tr>
 <tr>
 <td>What counts as one client, site, branch, booking or engagement?</td>
-<td>Have operations show two similar names, a merger, a bill-to contact and a changed legal entity. Find the permanent identifier on each.</td>
-<td>Which records may be joined or merged without losing their history.</td>
+<td>Ask the operations staff for real cases: two clients with similar names, two that merged, a different contact who receives the bills, and a client whose legal company changed. Then find each one’s permanent ID (the code that stays the same even when the name changes) yourself.</td>
+<td>Which records can safely be linked or merged without losing their history.</td>
 </tr>
 <tr>
-<td>How does work move between people?</td>
-<td>Follow a task across a phase, reassignment, fee amendment or cancellation. Ask who approves the effective date.</td>
-<td>What the process needs to remember when circumstances change.</td>
+<td>How does work pass from one person to another?</td>
+<td>Follow one task through a change of phase, a handover to someone else, a fee amendment or a cancellation. Ask who approves the date each change takes effect.</td>
+<td>What the app needs to remember when circumstances change.</td>
 </tr>
 <tr>
 <td>When two screens disagree, where would staff look first?</td>
-<td>Ask the analyst, supervisor and finance lead separately. Collect the saved report and source records with identical cutoffs.</td>
-<td>Who owns each figure, allowable delay and what evidence settles a disagreement.</td>
+<td>Ask the analyst, the supervisor and the finance lead separately. Collect the saved report and the source records, all cut off at exactly the same date and time, so you can compare them yourself.</td>
+<td>Who owns each figure, how much delay is acceptable, and what evidence settles a disagreement.</td>
 </tr>
 <tr>
 <td>What does “ready to switch” mean?</td>
-<td>Have staff run the old workflow and the candidate side by side. Agree acceptable differences and the decision date before seeing results.</td>
-<td>Pilot scope, sign-off, training, fallback and which open issues keep a workflow pending.</td>
+<td>Have staff run the old way of working and the new app side by side. Before anyone sees the results, agree how big a difference is acceptable and the date you’ll decide.</td>
+<td>How much to try first, who signs off, what training is needed, how to go back if necessary, and which unresolved issues keep a piece of work on hold.</td>
 </tr>
 </tbody>
 </table></div>
@@ -59,45 +60,45 @@
 <thead>
 <tr>
 <th>Ask</th>
-<th>Evidence to request and who decides</th>
-<th>Why this can be critical</th>
+<th>What to ask for, and who decides</th>
+<th>Why it can be critical</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Which records count as official invoices or payments? Who closes or reopens a period?</td>
-<td>Ask the accountant for the relevant company file, edition, currency, accounting basis and one invoice, credit and partial receipt.</td>
-<td>A synchronized draft can look like a posted financial fact.</td>
+<td>Which records count as official invoices or payments? Who closes an accounting period, or reopens one?</td>
+<td>Ask the accountant which accounting file is the official one, its edition, its currency and its accounting basis (whether income counts when it’s invoiced or when it’s paid). Get one invoice, one credit and one partly paid invoice to use as examples.</td>
+<td>A draft that was copied across automatically can look like an entry that’s officially in the books. Compare each example’s status in the app’s records with the accounting file.</td>
 </tr>
 <tr>
 <td>What do “cost,” “utilization,” “fee” and “contingency” mean here?</td>
-<td>Ask finance and the contract owner to calculate two unequal staff rates, leave, an unapproved change and a zero denominator. Check tax and rounding with them.</td>
-<td>The agreed answer affects quotes, billing and staffing decisions.</td>
+<td>Ask finance and whoever owns the contract to work through examples: two staff members on different rates, someone on leave, a change that hasn’t been approved, and a calculation that would divide by zero. Check tax and rounding with them.</td>
+<td>The agreed answers feed into quotes, billing and staffing decisions.</td>
 </tr>
 <tr>
-<td>How would you distinguish cash available now from an earnings forecast?</td>
-<td>Ask the executive and accountant to compare a profitable unpaid job to a loss-making job paid up front. Counsel can advise on formal solvency wording.</td>
-<td>A user may make payroll or borrowing decisions from that screen.</td>
+<td>How would you tell the cash available now apart from a forecast of earnings?</td>
+<td>Ask the executive and the accountant to compare a profitable job that hasn’t been paid yet with a loss-making job that was paid up front. A lawyer can advise on formal wording about solvency (whether the business can pay its debts).</td>
+<td>Someone may make payroll or borrowing decisions from that screen.</td>
 </tr>
 <tr>
-<td>Who may charge, refund or record settlement?</td>
-<td>Follow a missing reply, disputed charge, partial refund and provider fee with the merchant, accountant and payment specialist. Ask the acquirer about its validation requirements.</td>
-<td>Repeating a request can charge a customer twice. <a href="https://www.pcisecuritystandards.org/faqs/1092/" rel="external">Outsourcing payment processing</a></td>
+<td>Who may charge a customer, issue a refund or record that money has arrived?</td>
+<td>With the business owner, the accountant and the payment specialist, follow four cases: a payment where no reply came back, a disputed charge, a partial refund and a fee the provider kept. Ask the acquirer (the bank that processes the business’s card payments) what it requires to confirm compliance.</td>
+<td>Sending the same request again can charge a customer twice. <a href="https://www.pcisecuritystandards.org/faqs/1092/" rel="external">Outsourcing payment processing</a></td>
 </tr>
 <tr>
-<td>Who can see a private note, drawing, wage or export? When should access end?</td>
-<td>Use two similar projects and two roles. Ask each person to open their own and the other project's records in a practice account. Cover downloads, aggregate totals and staff transfers.</td>
-<td>Sharing a link or export can expose another client's data.</td>
+<td>Who can see a private note, drawing, wage or export? When should their access end?</td>
+<td>Set up two similar projects and two roles in a practice account. Sign in as each role yourself and try to open both that role’s own project and the other one. Include downloads, combined totals and a staff member who moves to another team.</td>
+<td>Sharing one link or export can expose another client’s data.</td>
 </tr>
 <tr>
-<td>What must happen to files, revisions and retained copies?</td>
-<td>Ask the file owner to open the issued version after export or restore. Ask counsel who owns it, where it may travel and when a legal hold overrides routine deletion.</td>
-<td>A thumbnail or one current copy can be useless when contractual proof requires the original.</td>
+<td>What has to happen to files, earlier versions and kept copies?</td>
+<td>After an export or a restore, open the version that was sent and check with the file’s owner that it’s the right one. Ask a lawyer who owns it, where it may be sent, and when a legal hold (an instruction to keep records) overrides normal deletion.</td>
+<td>A thumbnail, or only the latest copy, may be useless when a contract requires the original as proof.</td>
 </tr>
 <tr>
-<td>Which vendors, contractors or AI tools may receive these records?</td>
-<td>Review signed terms, applicable jurisdiction, retention, insurance, screenshots and support copies with the client officer and counsel.</td>
-<td>A supplier with a copy falls inside the confidentiality review.</td>
+<td>Which suppliers, contractors or AI tools may receive these records?</td>
+<td>With the client’s responsible officer and a lawyer, review the signed terms, which country’s law applies, how long data is kept, insurance, and copies that end up in screenshots and support tickets.</td>
+<td>Any supplier holding a copy has to be included in the confidentiality review.</td>
 </tr>
 </tbody>
 </table></div>
@@ -106,50 +107,50 @@
 <thead>
 <tr>
 <th>Ask</th>
-<th>A practical demonstration</th>
+<th>A practical test</th>
 <th>When the answer matters</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>How long can the business operate without this workflow? What could staff re-enter?</td>
-<td>Have a second operator restore records, files and relationships and time the recovery. Compare an ordinary day with month-end.</td>
-<td>Before migration or promises about downtime and data loss.</td>
+<td>How long can the business keep going without this part of its work? What could staff type back in by hand?</td>
+<td>Have a second person restore records, files and the links between them, and time it. Compare an ordinary day with month-end.</td>
+<td>Before moving data, or promising how much downtime or lost data is possible.</td>
 </tr>
 <tr>
-<td>Which fields and changes can the provider actually deliver on our plan?</td>
-<td>Investigate a missing update, revoked connection, deletion and older record in an approved test environment. Reconcile what was received.</td>
-<td>Before buying the integration or promising automatic updates. <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/change-data-capture.html" rel="external">Change data capture operation</a></td>
+<td>Which fields and changes can the provider actually send us on the plan we pay for?</td>
+<td>In an approved test setup, try a missed update, a connection that has been switched off, a deletion and an older record. Then compare what the provider holds with what arrived in the app’s database, record by record.</td>
+<td>Before paying for the connection or promising automatic updates. <a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/change-data-capture.html" rel="external">Change data capture operation</a></td>
 </tr>
 <tr>
-<td>Who is working at the busiest time and what equipment do they use?</td>
-<td>Observe a keyboard-only task, a slow connection, a large download and several simultaneous edits.</td>
-<td>Before buying capacity or rolling out to more staff.</td>
+<td>Who is working at the busiest time, and on what equipment?</td>
+<td>Watch someone do a task using only the keyboard, on a slow connection, with a large download, and while several people edit at once.</td>
+<td>Before paying for more capacity or rolling the app out to more staff.</td>
 </tr>
 <tr>
-<td>What if the person who built it is on vacation or the contract ends?</td>
-<td>Have a second person use their own credentials to recover an account, use the written support steps and open an export.</td>
-<td>Before promises about support, continuity, handover or exit cost.</td>
+<td>What if the person who built it is on vacation, or the contract ends?</td>
+<td>Have a second person recover an account using their own login, follow the written support steps and open an export.</td>
+<td>Before promising support, continuity, a handover or what leaving would cost.</td>
 </tr>
 <tr>
-<td>What can a reviewer inspect and retain?</td>
-<td>Ask the client to approve a redacted evidence packet and identify someone authorized to verify details that were removed.</td>
-<td>Before commissioning an audit or distributing a recording.</td>
+<td>What can an outside reviewer look at and keep?</td>
+<td>Ask the client to approve a redacted evidence pack (one with private details blacked out) and to name someone allowed to confirm the details that were removed.</td>
+<td>Before paying for an audit or sharing a recording.</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="keep-the-disagreement-until-someone-resolves-it">Keep the disagreement until someone resolves it</h2>
-<p>People remember the normal workflow. A screen recording shows one path. An export shows what the old system kept. Combine the three on a consequential decision. If the spreadsheet and accountant disagree, keep the example and ask which assumption differs. Choose between options using observable results. An impressive demonstration can still leave the user doing the original manual job. <a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" rel="external">NIST assessment methods</a> · <a href="https://www.gao.gov/products/gao-05-858" rel="external">GAO migration study</a></p>
-<p>In a short decision note, keep the question, the example, who may approve the answer, the decision date, and how somebody else could check it. Mark what's pending and who will supply the missing evidence. A new payment processor, second legal entity or outside portal user can reopen a sensible earlier decision. For an architecture firm, test the relationship among approved time, phase budgets and an issued invoice. For a restaurant, test the relationship among reservations, actual guests and payments. Each client supplies its own rules. <a href="11-documentation-architecture.html">Architecture decisions and documentation</a> · <a href="21-client-protection.html">Client protection</a></p>
+<p>Each kind of evidence shows only part of the picture. People remember the normal way of working. A screen recording shows one route through it. An export shows what the old system actually kept. For a decision with real consequences, use all three. If the spreadsheet and the accountant disagree, keep the example that shows the difference and ask which assumption is different. Choose between options by results you can see for yourself. An impressive demonstration can still leave the user doing the original job by hand. <a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" rel="external">NIST assessment methods</a> · <a href="https://www.gao.gov/products/gao-05-858" rel="external">GAO migration study</a></p>
+<p>Keep a short decision note for each question. Write down the question, the example, who may approve the answer, the date it was decided, and how someone else could check it. Mark anything still waiting, and who will supply the missing evidence. Something new, such as a different payment processor, a second legal company or an outside user of a client portal, can mean a sensible earlier decision needs revisiting. For an architecture firm, test how approved time, phase budgets and a sent invoice fit together. For a restaurant, test how reservations, the guests who actually came and payments fit together. Every client brings its own rules. <a href="11-documentation-architecture.html">Architecture decisions and documentation</a> · <a href="21-client-protection.html">Client protection</a></p>
 <a class="legacy-section" id="reuse-further-reading-and-sources"></a><h2 id="sources-and-further-reading">Sources and further reading</h2>
-<p>The SEI method helps turn tradeoffs into scenarios. NIST distinguishes types of assessment evidence. The provider documentation and payment guidance explain why you should check a particular product edition and payment relationship.</p>
+<p>The SEI method helps you turn tradeoffs (where improving one thing costs you another) into specific situations you can test. NIST explains the different kinds of evidence an assessment can use. The provider documentation and the payment guidance show why you have to check the exact product edition and payment arrangement the client has.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Source</th>
 <th>Author or organization</th>
 <th>Publication or version</th>
-<th>Evidence and limitation</th>
+<th>What it supports, and its limits</th>
 </tr>
 </thead>
 <tbody>
@@ -157,25 +158,25 @@
 <td><a href="https://www.sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">ATAM</a></td>
 <td>Kazman, Klein and Clements, SEI</td>
 <td>August 2000</td>
-<td>Eliciting stakeholder goals and scenarios. The questions here are an adaptation.</td>
+<td>How to draw out the goals of the people involved and turn them into specific situations. The questions on this page are this guide’s adaptation.</td>
 </tr>
 <tr>
 <td><a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" rel="external">Assessing security and privacy controls</a></td>
 <td>NIST Joint Task Force</td>
 <td>Revision 5, 2022</td>
-<td>Tailored assessment procedures. Contractual obligations require independent review.</td>
+<td>Assessment steps that can be adjusted to fit a particular system. Obligations in a contract need their own separate review.</td>
 </tr>
 <tr>
 <td><a href="https://www.pcisecuritystandards.org/faqs/1092/" rel="external">Outsourcing payment processing</a></td>
 <td>PCI Security Standards Council</td>
 <td>FAQ 1092, living guidance</td>
-<td>Outsourcing affects scope and leaves merchant responsibilities. The acquirer confirms the applicable validation.</td>
+<td>Handing payments to a provider reduces what the business has to secure, but some responsibilities stay with it. The acquirer confirms how compliance is checked.</td>
 </tr>
 <tr>
 <td><a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/change-data-capture.html" rel="external">Change data capture operation</a></td>
 <td>Intuit</td>
 <td>QuickBooks Online, living reference</td>
-<td>Documents the scope and time window. Actual product and authorization remain unconfirmed.</td>
+<td>Sets out what the feature covers and how far back it looks. Which product, and which permissions, a given client actually has still needs confirming.</td>
 </tr>
 </tbody>
 </table></div></div></details></article><div class="next"><span><span class="meta">Continue reading</span><a href="index.html#chapters">Return to the course contents</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>

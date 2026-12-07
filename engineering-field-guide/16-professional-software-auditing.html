@@ -4,8 +4,8 @@
 <body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
 <main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 16 of 25</p><h1>How would you check a report you didn’t build?</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Decide where April ends before counting</a><a href="#lesson-2">Ask for the rows the dashboard counted</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Decide where April ends before counting</a><a href="#lesson-2">Ask for the rows the dashboard counted</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>The agency dashboard says a practice received three inquiries in April. Your client thinks there were only two. You ask for the dated inquiry list and agree to count by the practice’s local time. You can now check the total independently.</p>
-<h2 id="lesson-1">Decide where April ends before counting</h2>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Decide where April ends before you count</a><a href="#lesson-2">Work out which calls the dashboard counted</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Decide where April ends before you count</a><a href="#lesson-2">Work out which calls the dashboard counted</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>The agency dashboard says a dental practice received three inquiries in April. The client thinks there were only two. You agree with the client to count by the practice’s local time. Then, in the database, you find the practice’s inquiry records around the end of April and note the date and time saved on each one. Now you can work out the April total yourself, without relying on the dashboard.</p>
+<h2 id="lesson-1">Decide where April ends before you count</h2>
 <div aria-label="Example records" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -28,159 +28,95 @@
 </tr>
 </tbody>
 </table></div>
-<p>Read each row. Ana counts. Ben counts, even though he called late. Dee called five minutes into May. Write down two for April before opening the dashboard. Now compare. You expect two and the app says three. That is a difference you can investigate.</p>
-<h2 id="lesson-2">Ask for the rows the dashboard counted</h2>
-<p>The developer opens the three rows behind its total. It included Dee. In this example the app included early May 1 along with April. You can explain the error to the client and give the developer a precise case to fix. After the change, check April and May. Dee should appear once, in May.</p>
-<p>An <strong>audit</strong> follows a result back to independent evidence and records what was checked. “I looked at the dashboard twice” is much weaker evidence than listing the three dated calls and explaining where each belongs.</p>
-<section aria-label="Check your understanding" class="practice"><h3>Another dashboard uses the same calculation and also shows three. What should decide the disagreement?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>The two dashboards agree, so three wins</summary><p><strong>Look again.</strong> They could both have included the same May call.</p></details><details class="choice"><summary>The original dated calls and the counting rule agreed with the client</summary><p><strong>Yes.</strong> Those give you a way to check each row without trusting either dashboard’s answer.</p></details></section><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
-<p>An SEO audit might start with “Why did organic traffic drop?” You choose the property and date range, find the affected URLs, compare source evidence, then test an explanation. Use that same habit with software. Start with a claim you can investigate. “The Friday export lists every approved article for this account” gives you a much better starting point than “Is this app any good?”</p>
+<p>Go row by row. Ana called in April, so Ana counts. Ben called late on April 30, but that is still April, so he counts too. Dee called five minutes after midnight, on May 1, so that call belongs to May. Write down your answer, two for April, before you open the dashboard.</p>
+<p>Now compare. You expected two, and the dashboard says three. That gap is a specific difference you can investigate.</p>
+<h2 id="lesson-2">Work out which calls the dashboard counted</h2>
+<p>The list has only three calls, and the dashboard counted three for April. So it must have included Dee’s call. In this example, the dashboard treated the first minutes of May 1 as part of April.</p>
+<p>Now you can explain the mistake to the client and give the developer an exact case to fix: a call at 12:05 AM on May 1, practice time, counted in April. After the fix, check both months yourself. April should show two, and Dee’s call should be counted once, in May.</p>
+<p>An <strong>audit</strong> means following a result back to evidence that doesn’t depend on it, and writing down what you checked. “I looked at the dashboard twice” is weak evidence. Listing the three dated calls and explaining which month each one belongs to is much stronger.</p>
+<section aria-label="Check your understanding" class="practice"><h3>A second dashboard uses the same calculation and also shows three. What should settle the disagreement?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>The two dashboards agree, so three is right</summary><p><strong>Look again.</strong> Both use the same calculation, so both can make the same mistake and count Dee’s May 1 call in April. Their agreement isn’t independent evidence.</p></details><details class="choice"><summary>The dated calls themselves, counted with the rule you agreed with the client</summary><p><strong>Yes.</strong> The calls with their local times, plus the agreed rule about where April ends, let you check each call yourself without trusting either dashboard.</p></details></section><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
+<p>An SEO audit might start with “Why did organic traffic drop?” You pick the website and the date range, find the pages that were affected, compare the evidence from each source, then test an explanation. Bring the same habit to software. Start from a specific claim you can investigate. “The Friday export lists every approved article for this account” is a much better starting point than “Is this app any good?”</p>
 <a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="foundations-and-professional-frameworks"></a><a class="legacy-section" id="evidence-collection-and-outcome-interpretation"></a><a class="legacy-section" id="walk-through-one-row-before-using-the-matrix"></a><a class="legacy-section" id="competing-approaches-tools-and-future-applicability"></a><a class="legacy-section" id="unresolved-questions"></a><h2 id="start-with-three-items-and-a-prediction">Start with three items and a prediction</h2>
-<p>In a practice account, make three articles. Approve A on Thursday and B on Friday. Leave C as a draft. All belong to the same account. Suppose the export promises <em>all articles approved by the end of Friday</em>. Write down A and B before opening the export. Now compare the IDs. If B appears twice and A is missing, the file still has two rows. A test that checked only the row count would pass.</p>
-<p>Ask the engineer to trace A through the source record, the rule that selected it, the response the browser received, what the screen displayed and the downloaded file. Save the first difference, with the relevant version, account, role and time. This is <strong>evidence</strong> someone else can replay. A screenshot of the total gives them a starting point. The two IDs let them investigate.</p>
-<p><a href="booking-desk.html" rel="external">Try it yourself on the practice booking desk</a>. You can inspect each booking, then paste two lists of your own.</p>
-<h2 id="borrow-a-framework-for-the-question-youre-asking">Borrow a framework for the question you're asking</h2>
+<p>In a practice account, create three articles. Approve A on Thursday and B on Friday, and leave C as a draft. Suppose the export promises <em>all articles approved by the end of Friday</em>. Before you open the export, write down what it should contain: A and B. Then compare the article IDs in the file with your list. Suppose B appears twice and A is missing. The file still has two rows, so a test that only counted rows would pass.</p>
+<p>Next, follow article A along its route and find the first place it goes wrong. Start with its saved record in the database: its status should say approved, with an approval date of Thursday. If that’s right, the stored data is fine and the problem comes later. Then look at the data the page received from the server (the browser’s Network panel shows this; see the end of this chapter), then the screen, then the downloaded file. The one step you can’t see yourself is the rule in the code that picks which articles go in the export; that is where you need the developer. Write down the first place things differ, along with the app version, the account, the role you were signed in as and the time. That is <strong>evidence</strong>: something another person can repeat and see for themselves. A screenshot of the total only tells them where to start. The IDs of the missing and doubled articles let them investigate.</p>
+<p><a href="booking-desk.html" rel="external">Try it yourself on the practice booking desk</a>. You can look at each booking in turn, then paste in two lists of your own to compare.</p>
+<h2 id="borrow-a-framework-for-the-question-youre-asking">Borrow a framework for the question you’re asking</h2>
+<p>For most kinds of question, professionals have already written a method you can borrow.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>If you need to decide…</th>
-<th>An established place to look</th>
-<th>What it leaves for you</th>
+<th>Where to look</th>
+<th>What’s left for you to do</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Will this design handle the difficult cases?</td>
-<td>SEI's Architecture Tradeoff Analysis Method (ATAM) explores specific scenarios and competing qualities.</td>
-<td>Choose scenarios and stakeholders who know this app.</td>
+<td>Will this design cope with the difficult cases?</td>
+<td>The Software Engineering Institute’s Architecture Tradeoff Analysis Method (ATAM) works through specific situations and the tradeoffs between competing qualities.</td>
+<td>Choose the situations, and bring in people who know this app.</td>
 </tr>
 <tr>
-<td>Does a security or privacy control work?</td>
-<td>NIST SP 800-53A describes examining evidence, interviewing people and testing controls. OWASP ASVS offers web security requirements; NIST SSDF covers development practices.</td>
-<td>Agree scope and permissions with an experienced reviewer. A list of controls records what was reviewed.</td>
+<td>Does a security or privacy safeguard actually work?</td>
+<td>NIST SP 800-53A describes three ways to assess a safeguard: examining evidence, interviewing people and testing. OWASP ASVS lists security requirements for web apps; NIST SSDF covers safe development practices.</td>
+<td>Agree with an experienced reviewer on what they’ll look at and what they’re allowed to do. A list of safeguards records what was reviewed.</td>
 </tr>
 <tr>
-<td>Can people operate this safely?</td>
-<td>Google's Site Reliability Engineering production-readiness work asks who runs the service and how they know it is healthy.</td>
-<td>Test your own recovery times and coverage with actual operators.</td>
+<td>Can people run this safely day to day?</td>
+<td>Google’s Site Reliability Engineering work on production readiness (being ready for real use) asks who runs the service and how they know it’s healthy.</td>
+<td>Test your own recovery times, and what your monitoring covers, with the people who will actually run it.</td>
 </tr>
 <tr>
 <td>Can people with different access needs do the job?</td>
-<td>WCAG defines accessibility criteria. W3C's Easy Checks can guide an initial inspection.</td>
-<td>Keyboard and screen-reader users or specialists assess realistic tasks beyond automated coverage.</td>
+<td>WCAG sets out accessibility criteria. W3C’s Easy Checks can guide a first look.</td>
+<td>People who use a keyboard or a screen reader (software that reads the screen aloud), or accessibility specialists, try realistic tasks. That goes beyond what automated tools can check.</td>
 </tr>
 <tr>
 <td>Can people trust an important calculation?</td>
-<td>The UK AQuA Book covers analytical quality assurance, independent challenge and uncertainty.</td>
-<td>Obtain the correct local rule from a qualified owner and an independent reference case.</td>
+<td>The UK’s AQuA Book covers checking the quality of analysis, independent challenge and uncertainty.</td>
+<td>Get the correct local rule from a qualified person who owns it, plus an example whose answer was worked out independently.</td>
 </tr>
 </tbody>
 </table></div>
 <p><a href="https://sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">ATAM method for architecture evaluation</a> <a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" rel="external">Assessing security and privacy controls</a> <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://sre.google/sre-book/evolving-sre-engagement-model/" rel="external">The evolving SRE engagement model</a> <a href="https://www.w3.org/TR/WCAG22/" rel="external">Web Content Accessibility Guidelines 2.2</a> <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></p>
-<a class="legacy-section" id="category-by-category-audit-matrix"></a><h2 id="build-an-audit-around-observable-promises">Build an audit around observable promises</h2>
-<p>Each row below gives you an opening question for a review meeting. “Pass” means the specific example behaved as expected under the agreed conditions. If nobody can produce appropriate evidence, record the result as <strong>unknown</strong>. Distinguish priority from confidence. Losing client data could be critical even when the initial report is unconfirmed.</p>
+<a class="legacy-section" id="category-by-category-audit-matrix"></a><h2 id="build-an-audit-around-observable-promises">Build an audit around promises you can see</h2>
+<p>Each row below gives you an opening question for a review meeting. “Pass” means the specific example behaved as expected under the conditions you agreed on. If nobody can produce suitable evidence, record the result as <strong>unknown</strong>. Keep how urgent something is separate from how sure you are. A report that client data was lost could be critical even before anyone has confirmed it.</p>
+<h3>How the app is built</h3>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th>What you are evaluating and why</th>
-<th>Evidence and tools you can ask for</th>
-<th>Example pass or failure</th>
-<th>Human judgment and verification after a repair</th>
-</tr>
-</thead>
+<thead><tr><th>Area and question</th><th>Evidence to gather</th><th>What a pass and a failure look like</th><th>Who judges, and how to recheck after a fix</th></tr></thead>
 <tbody>
-<tr>
-<td>Architecture. Can two products use the same report definition without quietly diverging?</td>
-<td>A decision record, list of callers and one traced sample from source to client view.</td>
-<td>Both paths use the approved rule. One screen recalculating dates differently fails.</td>
-<td>A senior engineer reviews ownership and tradeoffs. High before expansion. Repeat with month-end dates on both views.</td>
-</tr>
-<tr>
-<td>Production readiness. Can a person respond to a stalled publication?</td>
-<td>A simulated failed job, alert receipt, release version, runbook and named backup operator.</td>
-<td>The operator finds and resolves the correct job. Paging an unattended inbox fails.</td>
-<td>Operations lead assesses support coverage. High or critical before release. Repeat while the usual operator is away.</td>
-</tr>
-<tr>
-<td>Security. Can an editor see only the permitted client's work?</td>
-<td>Role map and authorized allow/deny evidence at the screen, server and export for two synthetic accounts.</td>
-<td>Each account sees its own records. A cross-account export is a critical failure.</td>
-<td>Security specialist reviews boundaries. Recheck every affected path and intended sharing exception before release.</td>
-</tr>
-<tr>
-<td>Database. Do simultaneous edits preserve what was approved?</td>
-<td>Schema (stored fields and rules), transaction behavior and a safe rehearsal of two editors saving the same record.</td>
-<td>Conflict is handled as agreed. One editor silently erasing the other's approval fails.</td>
-<td>Database specialist reviews concurrency and migrations. Re-run overlapping writes and restore after the change.</td>
-</tr>
-<tr>
-<td>API. Can a second program fetch all the promised records?</td>
-<td>API contract and test around multi-page results, errors and permissions.</td>
-<td>All authorized IDs arrive once. The last page vanishes with a success response.</td>
-<td>Integration owner decides compatibility. High before new consumers. Replay through an actual supported consumer.</td>
-</tr>
-<tr>
-<td>Code quality. How hard is it to change one counting rule?</td>
-<td>Code review, planned locations of change, tests and history of repeated fixes.</td>
-<td>All callers follow a reviewed definition. Three hidden copies produce different counts after editing one.</td>
-<td>Experienced maintainer evaluates design. Medium or high with recurrence. Repeat a small change across consumers.</td>
-</tr>
-<tr>
-<td>Infrastructure. Is the practice environment truly isolated?</td>
-<td>Account, domain, credential and release inventory. Rehearsal with a test email recipient.</td>
-<td>Practice sends only to its test recipient. An actual customer message indicates exposure.</td>
-<td>Platform engineer inspects identity and routing. Critical where external effects exist. Rehearse with evidence from the receiver.</td>
-</tr>
-<tr>
-<td>Performance. Can a user finish a large export during normal concurrent work?</td>
-<td>Representative workload, browser waterfall, query plan and response time distribution.</td>
-<td>An agreed time and completeness target is met. Another account's exports time out.</td>
-<td>Product owner sets the useful target. Engineer interprets bottlenecks. Compare the same workload after repair.</td>
-</tr>
-<tr>
-<td>Reliability and recovery. Can a stopped import or lost file be recovered?</td>
-<td>Restart and restore rehearsals, monitoring times, stored IDs, attachment checks and backup dates.</td>
-<td>A restored file opens for the allowed role. One restored database row with a broken link fails.</td>
-<td>Operator and source owner confirm completeness. Critical for irreplaceable data. Repeat into an isolated space.</td>
-</tr>
-<tr>
-<td>Dependencies. What third-party software and services does the release rely on?</td>
-<td>Inventory of exact versions, security advisory, licenses, account owners and update history.</td>
-<td>Each important component has a supported route and owner. A necessary abandoned service has none.</td>
-<td>Engineer reviews impact. Counsel reviews license or contractual obligations. Update and rerun the real workflow.</td>
-</tr>
-<tr>
-<td>Documentation. Could someone else take over?</td>
-<td>Ask someone new to follow the guide, reproduce a sample result and complete a handover task.</td>
-<td>Independent completion. Repeated calls to the original developer reveal missing instructions.</td>
-<td>Staff judge usability. High when there is no second operator. Rerun with the revised instructions.</td>
-</tr>
-<tr>
-<td>Data integrity. Did records survive a move with the right identities and meanings?</td>
-<td>Two exports matched by stable ID, group counts, source dates, exceptions and an independently prepared known answer.</td>
-<td>A and B arrive exactly once. A second B replacing A fails at the same grand total.</td>
-<td>Business owner settles ambiguous identity. Critical before migration. Reconcile records and totals after repair.</td>
-</tr>
-<tr>
-<td>Accessibility. Can someone complete an approval with a keyboard and assistive technology?</td>
-<td>Keyboard walkthrough, focus order, zoom and screen-reader evidence alongside a scanner report.</td>
-<td>A reviewer can reach and confirm the correct item. A hidden error or unreachable control fails.</td>
-<td>Accessibility specialist assesses representative users and scope. Repeat complete journeys after changes.</td>
-</tr>
-<tr>
-<td>Financial accuracy. Does the app count the same payment twice?</td>
-<td>Independent receipts with IDs, signed rule, typed amount, currency, rounding rule and allocation.</td>
-<td>One $70 payment notice delivered twice credits $70. Crediting $140 fails.</td>
-<td>Financial professional validates accounting treatment. Critical before posting or migration. Reconcile the original and adjacent cases.</td>
-</tr>
-</tbody>
-</table></div>
-<a class="legacy-section" id="worked-finding-and-follow-up"></a><h2 id="how-to-hand-someone-an-actionable-finding">How to hand someone an actionable finding</h2>
-<p>Record the promised outcome, environment and version, exact safe reproduction, expected and actual results, consequence, owner and retest. For the export, write “article A is missing, article B appears twice, and the file has two rows” and attach the two lists. After the repair, add a fourth article from another client. Verify A and B arrive exactly once, the draft stays out and the other client's article stays private. This both checks the repair and guards a nearby boundary.</p>
-<p>A broad inventory helps you discover entire areas nobody owns. A scenario audit uncovers defects spanning several areas. Automated scanners can repeat particular checks cheaply. Human specialists are particularly valuable for security boundaries, accounting judgments, accessibility and irreversible data moves. A client must choose the scope, risk tolerance, permission to gather evidence and who may accept unresolved risks. <a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework</a> <a href="https://www.w3.org/WAI/test-evaluate/preliminary/" rel="external">Easy checks for web accessibility</a> <a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">QuickBooks webhook best practices</a></p>
-<p><strong>Further reading and open questions.</strong> Start with the framework that matches the decision and one real failure case, then widen the review. Before a migration, prioritize identity, permissions, independent reconciliation and recovery. Before broader rollout, repeat at meaningful scale with another operator. Confidence is high that tracing a known case finds specific defects. A clean sample alone cannot establish the quality of an entire app.</p>
+<tr><td>Architecture. Can two products use the same report definition without quietly drifting apart?</td><td>A written record of the design decision, a list of the places that use the definition, and one sample followed from the source data all the way to the client’s screen.</td><td>Pass: both routes use the approved rule. Fail: one screen works out dates differently.</td><td>A senior engineer reviews who owns it and the tradeoffs. High priority before expanding. Recheck with month-end dates on both screens.</td></tr>
+<tr><td>Code quality. How hard is it to change one counting rule?</td><td>Code review, where changes are planned to go, tests, and the history of fixes that had to be made more than once.</td><td>Pass: everything that counts uses one reviewed definition. Fail: three hidden copies of the rule give different counts after one of them is edited.</td><td>An experienced maintainer judges the design. Medium priority, or high if the problem keeps coming back. Recheck by making one small change and seeing that every place that uses the rule follows it.</td></tr>
+<tr><td>Database. When two people edit at the same time, does what was approved survive?</td><td>The schema (the fields stored and the rules on them), how the database handles saves that happen at the same moment, and a safe rehearsal of two editors saving the same record.</td><td>Pass: the clash is handled the way you agreed. Fail: one editor silently wipes out the other’s approval.</td><td>A database specialist reviews simultaneous edits and changes to the database’s structure. After the fix, re-run the overlapping saves and a restore.</td></tr>
+<tr><td>API. Can another program fetch every record it was promised? (An API is the doorway other programs use to ask the app for data.)</td><td>The written API agreement, and tests that cover results split across several pages, errors and permissions.</td><td>Pass: every record the program is allowed to see arrives once. Fail: the last page of results disappears, yet the response says it succeeded.</td><td>The person who owns the connection decides whether a change would break existing users. High priority before new programs connect. Recheck through a real, supported program.</td></tr>
+<tr><td>Dependencies. Which outside software and services does this release rely on?</td><td>A list of exact versions, security warnings, licenses, who owns each account and the update history.</td><td>Pass: every important part is still supported and has an owner. Fail: an essential service has been abandoned and has neither.</td><td>An engineer reviews the impact. A lawyer reviews license or contract obligations. After updating, run the real workflow again.</td></tr>
+</tbody></table></div>
+<h3>Keeping it safe and running</h3>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead><tr><th>Area and question</th><th>Evidence to gather</th><th>What a pass and a failure look like</th><th>Who judges, and how to recheck after a fix</th></tr></thead>
+<tbody>
+<tr><td>Production readiness. Can a person respond when a publication gets stuck?</td><td>A practice failed job, proof the alert arrived, the version being released, a runbook (step-by-step instructions for handling problems) and a named backup person.</td><td>Pass: the person on duty finds the right job and fixes it. Fail: the alert goes to an inbox nobody watches.</td><td>The operations lead decides whether support cover is enough. High or critical before release. Recheck while the usual person is away.</td></tr>
+<tr><td>Security. Can an editor see only the work of the client they’re allowed to see?</td><td>A map of who has which role, and evidence (gathered with permission) of access allowed and refused on the screen, on the server and in exports, using two made-up accounts.</td><td>Pass: each account sees only its own records. Critical failure: an export that includes another account’s records.</td><td>A security specialist reviews the boundaries. Before release, recheck every affected route, plus any sharing that is meant to be allowed.</td></tr>
+<tr><td>Infrastructure. Is the practice copy of the app really cut off from the outside world?</td><td>A list of the accounts, web addresses, passwords and releases each copy uses, plus a rehearsal that sends email to a test address.</td><td>Pass: the practice copy sends only to its test address. Fail: a real customer receives a message, which means the practice copy is exposed.</td><td>A platform engineer inspects the logins and where messages are routed. Critical wherever the practice copy could affect real people. Recheck with evidence from the receiving end.</td></tr>
+<tr><td>Performance. Can someone finish a large export while other people are working normally?</td><td>A realistic amount of work, the browser’s timeline of loading steps (its waterfall), the database’s plan for running the slow request, and the spread of response times.</td><td>Pass: the export meets an agreed time and contains everything. Fail: other accounts’ exports time out.</td><td>The product owner sets a target that’s actually useful. An engineer works out the bottleneck. After the fix, compare the same workload.</td></tr>
+<tr><td>Reliability and recovery. Can a stopped import or a lost file be recovered?</td><td>Rehearsals of restarting and restoring, monitoring times, saved IDs, checks that attachments open, and the dates of backups.</td><td>Pass: a restored file opens for the role allowed to see it. Fail: a restored database record points to a file that isn’t there.</td><td>The operator and the owner of the original data confirm nothing is missing. Critical for data that can’t be replaced. Recheck by restoring into a separate space.</td></tr>
+</tbody></table></div>
+<h3>Whether people can trust it and use it</h3>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead><tr><th>Area and question</th><th>Evidence to gather</th><th>What a pass and a failure look like</th><th>Who judges, and how to recheck after a fix</th></tr></thead>
+<tbody>
+<tr><td>Data integrity. Did records survive a move with the right identities and meanings?</td><td>Two exports matched record by record on an ID that never changes, counts by group, dates from the source, exceptions, and a known answer worked out independently.</td><td>Pass: A and B each arrive exactly once. Fail: a second copy of B takes A’s place, even though the grand total still matches.</td><td>The business owner settles cases where it’s unclear which record is which. Critical before a migration. After the fix, match up individual records and totals again.</td></tr>
+<tr><td>Financial accuracy. Does the app count the same payment twice?</td><td>Receipts with IDs from an independent source, the signed-off rule, how amounts are stored, the currency, the rounding rule and which invoice each payment applies to.</td><td>Pass: one $70 payment notice delivered twice credits $70. Fail: it credits $140.</td><td>A finance professional confirms the accounting treatment. Critical before recording payments in the books or a migration. Recheck the original case and similar cases next to it.</td></tr>
+<tr><td>Accessibility. Can someone complete an approval using a keyboard and assistive technology such as a screen reader?</td><td>A walk-through using only the keyboard, the order in which items get focus, zoomed-in views and screen-reader evidence, alongside a report from an automated scanner.</td><td>Pass: a reviewer can reach and confirm the right item. Fail: a hidden error message, or a control that can’t be reached.</td><td>An accessibility specialist decides which users and tasks to cover. Recheck whole journeys after changes.</td></tr>
+<tr><td>Documentation. Could someone else take over?</td><td>Ask someone new to follow the guide, reproduce a sample result and complete a handover task.</td><td>Pass: they finish on their own. Fail: they keep calling the original developer, which shows what the instructions are missing.</td><td>Staff judge whether it’s usable. High priority when there’s no second person who can run the app. Recheck with the revised instructions.</td></tr>
+</tbody></table></div>
+<a class="legacy-section" id="worked-finding-and-follow-up"></a><h2 id="how-to-hand-someone-an-actionable-finding">How to write a finding someone can act on</h2>
+<p>A useful finding records what the app promised, which copy of the app and which version you used, the exact steps to make the problem happen again safely, what you expected and what you got, why it matters, who owns the fix and how it will be rechecked. For the export, write “article A is missing, article B appears twice, and the file has two rows,” and attach both lists. After the repair, add a fourth article belonging to another client and run the export again yourself. A and B should each appear exactly once, draft C should stay out, and the other client’s article should not appear. That checks the repair and also guards a nearby boundary: one client never seeing another client’s work.</p>
+<p>Different kinds of audit find different things. Going through every area on a broad list, like the tables above, shows you whole areas nobody owns. Following one realistic situation from start to finish, like the export example, finds problems that cut across several areas. Automated scanners can repeat particular checks cheaply. Human specialists matter most for security boundaries, accounting judgments, accessibility and moves of data that can’t be undone. The client has to decide what the audit covers, how much risk they’ll accept, what evidence the auditor may collect and who may accept problems that are left unfixed. <a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework</a> <a href="https://www.w3.org/WAI/test-evaluate/preliminary/" rel="external">Easy checks for web accessibility</a> <a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">QuickBooks webhook best practices</a></p>
+<p><strong>Where to start, and what’s still open.</strong> Pick the framework that matches the decision in front of you, plus one real failure, then widen the review from there. Before a migration, put these first: knowing which record is which, who can see what, matching records against an independent source, and recovery. Before rolling out more widely, repeat the checks at a realistic scale with a different person running them. Following one known case through the app reliably finds specific problems. A sample that comes out clean can’t, on its own, prove the whole app is good.</p>
 <h2 id="if-you-have-two-numbers-in-front-of-you">If you have two numbers in front of you</h2>
-<p>Start with two exports for the same report, client and dates. Match each row on a label both exports share, such as an office and day. A list missing June 30 can explain a difference immediately. Whole lists can also disagree even when their totals match. Excel's Power Query can line up the two lists and keep the unmatched rows. <a href="https://learn.microsoft.com/en-us/power-query/merge-queries-full-outer" rel="external">Match both lists in Power Query</a></p>
-<p>If a download contains 137 and a page says 140, Chrome's Network panel lets you see the reply the page received. Finding 140 in the relevant field tells you to look earlier in the calculation. Receiving 137 and displaying 140 gives you a reason to inspect how the screen picked or calculated its number. Once you know the right answer, ask for a browser test that opens both views and checks the number a person actually sees. <a href="https://developer.chrome.com/docs/devtools/network/" rel="external">Chrome's Network tutorial</a> · <a href="https://playwright.dev/docs/test-assertions" rel="external">Checking visible results in Playwright</a> · <a href="https://playwright.dev/docs/trace-viewer" rel="external">Reading a recorded browser test</a></p>
+<p>Start with two exports for the same report, client and dates. Line up the rows using a label both exports share, such as office and day. If one list has no row for June 30, that may explain the difference straight away. Compare row by row even when the totals agree, because two lists can disagree on individual rows and still add up to the same number. Excel’s Power Query can line up the two lists for you and keep the rows that don’t match. <a href="https://learn.microsoft.com/en-us/power-query/merge-queries-full-outer" rel="external">Match both lists in Power Query</a></p>
+<p>Say a download contains 137 and the page shows 140. Chrome’s Network panel, part of the browser’s built-in developer tools, lets you see the data the page received from the server before it displayed anything. If that data already says 140, the mistake happened earlier in the calculation, before the page got it. If the data says 137 but the page shows 140, look at how the screen picked or calculated its number. Once you know the right answer, ask the developer for a browser test: an automated check that opens both views and compares the number a person actually sees. <a href="https://developer.chrome.com/docs/devtools/network/" rel="external">Chrome’s Network tutorial</a> · <a href="https://playwright.dev/docs/test-assertions" rel="external">Checking visible results in Playwright</a> · <a href="https://playwright.dev/docs/trace-viewer" rel="external">Reading a recorded browser test</a></p>
 <h2 id="sources">Sources</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -188,7 +124,7 @@
 <th>Source</th>
 <th>Author or organization</th>
 <th>Date or version</th>
-<th>Supporting evidence and limitation</th>
+<th>What it covers, and its limits</th>
 </tr>
 </thead>
 <tbody>
@@ -196,61 +132,61 @@
 <td><a href="https://sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">ATAM method for architecture evaluation</a></td>
 <td>Rick Kazman, Mark Klein and Paul Clements, CMU SEI</td>
 <td>August 2000</td>
-<td>Quality scenarios expose risks and tradeoffs. Full method has facilitation cost.</td>
+<td>Working through realistic situations reveals a design’s risks and tradeoffs. The full method needs someone to run the sessions, which adds cost.</td>
 </tr>
 <tr>
 <td><a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" rel="external">Assessing security and privacy controls</a></td>
 <td>NIST</td>
 <td>SP 800-53A Rev. 5, January 2022, release update 2025</td>
-<td>Tailorable assessment methods using examination, interview and test. Federal control catalog is broader than this engagement.</td>
+<td>Assessment methods (examining, interviewing and testing) that can be adjusted to fit. The US federal list of safeguards is far broader than this kind of project.</td>
 </tr>
 <tr>
 <td><a href="https://sre.google/sre-book/evolving-sre-engagement-model/" rel="external">The evolving SRE engagement model</a></td>
 <td>Google Site Reliability Engineering</td>
 <td>2016</td>
-<td>Production-readiness reviews link service risks to operational ownership. Scale and staffing differ.</td>
+<td>Reviews of readiness for real use tie a service’s risks to the people who run it. Google’s scale and staffing are very different.</td>
 </tr>
 <tr>
 <td><a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></td>
 <td>UK Government Analysis Function and partner bodies</td>
 <td>July 2025</td>
-<td>Risk-proportionate, independent analytical assurance and validation. Guidance for government analysis, adaptable here.</td>
+<td>Guidance on checking analysis independently, with more checking where more is at stake. Written for UK government analysis, but the approach carries over.</td>
 </tr>
 <tr>
 <td><a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a></td>
 <td>OWASP</td>
 <td>5.0.0, May 2025</td>
-<td>Testable controls with versioned identifiers. Select relevant requirements and assurance level for the system.</td>
+<td>Security requirements you can test, each with an identifier tied to the standard’s version. Pick the requirements, and the level of checking, that fit your system.</td>
 </tr>
 <tr>
 <td><a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework</a></td>
 <td>Murugiah Souppaya, Karen Scarfone and Donna Dodson, NIST</td>
 <td>SP 800-218 v1.1, February 2022</td>
-<td>Lifecycle practices and protection of development environments. Documented practices need evidence of operation.</td>
+<td>Development practices, including protecting the systems used to build software. Practices written on paper still need evidence that they are actually followed.</td>
 </tr>
 <tr>
 <td><a href="https://www.w3.org/TR/WCAG22/" rel="external">Web Content Accessibility Guidelines 2.2</a></td>
 <td>W3C</td>
 <td>Recommendation, December 2024 publication</td>
-<td>Testable success criteria and conformance rules. Legal applicability and technical conformance are separate decisions.</td>
+<td>Success criteria you can test, and the rules for meeting the standard. Whether the law requires it is a separate question from whether the app technically meets it.</td>
 </tr>
 <tr>
 <td><a href="https://www.w3.org/WAI/test-evaluate/preliminary/" rel="external">Easy checks for web accessibility</a></td>
 <td>W3C Web Accessibility Initiative</td>
 <td>Living guidance</td>
-<td>Preliminary human checks, with explicit limits on coverage.</td>
+<td>First-look checks a person can do, with clear limits on what they cover.</td>
 </tr>
 <tr>
 <td><a href="https://static.developer.intuit.com/output_html/qbo/docs/learn/learn-basic-field-definitions.html" rel="external">QuickBooks request and entity identifiers</a></td>
 <td>Intuit</td>
 <td>Living documentation</td>
-<td>Lost invoice response scenario and retry identity. Provider-defined scope and settings matter.</td>
+<td>What happens when the reply to an invoice request is lost, and how a retried request is recognized as the same one. Depends on QuickBooks’ own definitions and settings.</td>
 </tr>
 <tr>
 <td><a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">QuickBooks webhook best practices</a></td>
 <td>Intuit</td>
 <td>Living documentation</td>
-<td>Notifications may be missed and arrive out of order. Advice applies to supported QuickBooks Online entities.</td>
+<td>QuickBooks change notifications can be missed or arrive out of order. The advice covers only the QuickBooks Online record types it supports.</td>
 </tr>
 </tbody>
 </table></div></div></details></article><div class="next"><span><span class="meta">Continue reading</span><a href="17-engineering-tooling.html">What should a developer show you before a change goes live?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>

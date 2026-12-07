@@ -4,9 +4,9 @@
 <body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
 <main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 13 of 25</p><h1>Where did the Monday report get stuck?</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Trace this one report in order</a><a href="#lesson-2">Notice the next failure before the client calls</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Trace this one report in order</a><a href="#lesson-2">Notice the next failure before the client calls</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>The office manager expects her weekly call report on Monday morning. At 10 she calls you. There’s nothing in her inbox. You can open the reporting app, so you know the website is available. You still need to find out what happened to her report.</p>
-<h2 id="lesson-1">Trace this one report in order</h2>
-<p>When the app prepares a report, it can write a short record of each step. Such a record is a <strong>log</strong>. The developer opens the entries for the practice’s Monday report. In this fictional run you see:</p>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Follow this one report, step by step</a><a href="#lesson-2">Get warned before the client has to call you</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Follow this one report, step by step</a><a href="#lesson-2">Get warned before the client has to call you</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>Every Monday morning, the office manager at the dental practice expects her weekly call report in her inbox. At 10 she phones you: it hasn’t arrived. You can open the reporting app, so you know the website itself is working. That tells you the app is up. It tells you nothing about what happened to her report.</p>
+<h2 id="lesson-1">Follow this one report, step by step</h2>
+<p>While the app prepares a report, it can write a short note each time it finishes a step: what it did and when. That running record of notes is called a <strong>log</strong>, and the app saves it alongside the report. In the database, find the record for the practice’s Monday report and read its log entries. In this made-up example, they show:</p>
 <div aria-label="Example records" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -29,91 +29,138 @@
 </tr>
 </tbody>
 </table></div>
-<p>The report finished. Sending it failed. Instead of preparing the numbers all over again, the developer checks whether the email is still waiting to be sent. Once the provider is available, the app sends that report again. The manager confirms it arrived.</p>
-<h2 id="lesson-2">Notice the next failure before the client calls</h2>
-<p>Now ask what would have tipped you off at 8:15. You and the manager agree that a report still waiting for email at that time deserves a message to your team. That message is an <strong>alert</strong>. Pick who receives it and what they should do first. Here they should open the report’s history and look for the last completed step.</p>
-<section aria-label="Check your understanding" class="practice"><h3>The website is up, but Monday’s email is late. Which measurement would help you spot that?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>How long the home page takes to open</summary><p><strong>Look again.</strong> That tells you whether a person can visit the site. The email is sent on a different schedule.</p></details><details class="choice"><summary>How many due reports are still waiting to be delivered</summary><p><strong>Yes.</strong> This tracks the job the manager actually relies on. A provider’s delivery confirmation and a human finding an email in their inbox are also different checkpoints.</p></details></section><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
-<p>Your lead form shows “Thanks!” for every submission. The homepage loads. Sales hasn't received a lead since lunch. All three observations can be true at the same time. <strong>Reliability</strong> asks whether people can depend on an outcome. <strong>Observability</strong> means having enough clues from the running system to investigate what happened.</p>
+<p>Read it from top to bottom. The report was finished at 8:01, so the numbers in it are fine. The problem came a minute later. To send email, the app hands each message to an <strong>email provider</strong>, an outside company whose service does the actual delivering. At 8:02 that service wasn’t available, so the email never left.</p>
+<p>Because the report itself was finished, nobody needs to rebuild it. Look at the same record’s status and the time it was last updated. A status that still says the report is waiting to be emailed, last updated at 8:02, tells you it is still sitting in line, waiting to be sent. Once the email provider is working again, the app sends that same report. The status should change to sent, and the manager confirms it has arrived.</p>
+<h2 id="lesson-2">Get warned before the client has to call you</h2>
+<p>Now ask what could have warned you at 8:15, well before her 10 o’clock call. You and the manager agree on a rule: if a report is still waiting to be emailed at 8:15, your team should get a message about it. An automatic message like that, sent when something crosses a line you agreed on in advance, is called an <strong>alert</strong>.</p>
+<p>An alert only helps if someone knows what to do when it arrives. Decide who receives it and what they should do first. Here, the first step is to open that report’s record in the database, read its log and find the last step that finished. In this case, the log would show straight away that the report was built and the sending failed.</p>
+<section aria-label="Check your understanding" class="practice"><h3>The website opens normally, but Monday’s report email is late. Which measurement would have told you something was wrong?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>How long the home page takes to load</summary><p><strong>Look again.</strong> That tells you whether people can open the website. The report email goes out on its own schedule, so the home page can load quickly while the email is stuck.</p></details><details class="choice"><summary>How many reports that were due are still waiting to be sent</summary><p><strong>Yes.</strong> This measures the job the manager actually relies on. Even this has a limit: the email provider confirming it delivered a message is one checkpoint, and a person actually finding the email in their inbox is another.</p></details></section><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
+<p>Picture the contact form on a client’s website. Every time someone fills it in, it says “Thanks!” The homepage loads normally. Yet the sales team hasn’t received a single new lead since lunch. All three can be true at once, because each one looks at a different part of the lead’s journey. <strong>Reliability</strong> is about whether people can count on the result they actually need: here, a lead reaching sales. <strong>Observability</strong> means the running app leaves enough clues behind that someone can work out afterwards what happened.</p>
 <a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="foundations-and-competing-approaches"></a><a class="legacy-section" id="indicators-objectives-and-evidence"></a><a class="legacy-section" id="auditing-and-verification"></a><a class="legacy-section" id="applicability-and-open-questions"></a><h2 id="follow-one-labeled-inquiry">Follow one labeled inquiry</h2>
-<p>On a practice site send an inquiry tagged TEST-24. The form confirms receipt. Can you find TEST-24 in the saved submissions? In the queue of items waiting to go to sales? In the CRM, where sales actually works? At 2:00 pm you might find one saved record, one waiting item and zero CRM entries. Record when you checked and what delay the business accepts. A queue that normally drains in five minutes and has an oldest item aged two hours deserves investigation even if the website still loads. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://sre.google/sre-book/data-integrity/" rel="external">Data integrity</a></p>
-<figure class="chapter-visual" data-visual="trace"><a aria-label="Follow four seconds of one request" href="visual-guide.html#trace"><picture><source height="736" media="(max-width:600px)" srcset="assets/visual-plates/trace-phone.webp" width="460"/><img alt="Log and timing bars for one report, from the permission check to the response." height="680" loading="lazy" src="assets/visual-plates/trace-wide.webp" width="1138"/></picture></a><figcaption>Follow RQ-17 down the log. On the timing bars, reading the click records takes three of the four seconds. That gives you a specific place to investigate a slow report. <a href="visual-guide.html#trace">Follow four seconds of one request</a></figcaption></figure>
-<p>Four terms help you ask for the right clue.</p>
+<p>To find where leads are getting lost, send a test inquiry of your own through the practice’s website form, labeled TEST-24 so it’s easy to spot. The form says it was received. Now look for TEST-24 at each stop on its way to sales. First, in the database, look for a saved submission record labeled TEST-24. Next, look for its item in the <strong>queue</strong>, the waiting line of items the app still has to pass on to sales, and note the item’s status and when it was added. Last, search the CRM (the customer relationship management system, where the sales team actually works) for TEST-24. At 2:00 pm you might find one saved submission, one queue item still marked as waiting, and nothing in the CRM. Write down when you checked, and ask the business how long a delay is acceptable. Suppose the queue normally empties within five minutes, but the oldest item in it has been waiting two hours. That needs looking into, even though the website still loads. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a> <a href="https://sre.google/sre-book/data-integrity/" rel="external">Data integrity</a></p>
+<figure class="chapter-visual" data-visual="trace"><a aria-label="Follow four seconds of one request" href="visual-guide.html#trace"><picture><source height="736" media="(max-width:600px)" srcset="assets/visual-plates/trace-phone.webp" width="460"/><img alt="Log and timing bars for one report, from the permission check to the response." height="680" loading="lazy" src="assets/visual-plates/trace-wide.webp" width="1138"/></picture></a><figcaption>Follow request RQ-17 down the log. The timing bars show that reading the click records takes three of the four seconds, so that’s where to start looking when this report is slow. <a href="visual-guide.html#trace">Follow four seconds of one request</a></figcaption></figure>
+<p>Engineers collect four main kinds of clues. Knowing their names helps you ask for the one that answers your question.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Clue</th>
-<th>Plain meaning</th>
-<th>Question it can answer</th>
+<th>What it is</th>
+<th>A question it can answer</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Structured log</td>
-<td>A record of an event with consistently named fields such as inquiry ID, step, time and result.</td>
-<td>Did the delivery worker see TEST-24, and what happened next?</td>
+<td>A note about one event, written with the same labeled fields every time, such as inquiry ID, step, time and result. The fixed labels make the notes easy to search and compare.</td>
+<td>Did the delivery worker (the background program that passes inquiries on to sales) see TEST-24, and what happened next?</td>
 </tr>
 <tr>
 <td>Metric</td>
-<td>A count or measurement over time.</td>
-<td>How old is the oldest undelivered inquiry? Does the delay affect one item or hundreds?</td>
+<td>A number tracked over time, such as a count or a measurement.</td>
+<td>How long has the oldest undelivered inquiry been waiting? Is the delay hitting one inquiry or hundreds?</td>
 </tr>
 <tr>
 <td>Trace</td>
-<td>A timeline linking the steps of one request across parts of an app.</td>
-<td>Which step in this inquiry's journey stalled?</td>
+<td>A timeline of one request as it passes through the different parts of an app, step by step.</td>
+<td>Which step in this inquiry’s journey got stuck?</td>
 </tr>
 <tr>
 <td>Error tracking and application performance monitoring (APM)</td>
-<td>Tools that collect failures and timing information from running software.</td>
-<td>Which software version started returning errors, and how often?</td>
+<td>Tools that collect errors and timing information from the live app.</td>
+<td>Which version of the software started producing errors, and how often do they happen?</td>
 </tr>
 </tbody>
 </table></div>
-<p>Logging customer messages verbatim can give staff and vendors access the original app carefully restricted. Use a synthetic ID, retain enough context to investigate, and check who can see the evidence and for how long. OpenTelemetry provides a way to collect and export signals. You still need somewhere to view them. Prometheus, Grafana and hosted APM tools offer different tradeoffs in setup, cost and responsibility. <a href="https://opentelemetry.io/docs/concepts/signals/" rel="external">OpenTelemetry signals</a> <a href="https://opentelemetry.io/docs/security/handling-sensitive-data/" rel="external">Handling sensitive data</a></p>
-<h2 id="which-checks-can-be-green-during-a-failure">Which checks can be green during a failure?</h2>
-<p>An uptime probe visits a URL from outside. A liveness check asks whether a process is running. A readiness check asks whether it can handle work. Real-user monitoring samples what browsers experience. A <strong>synthetic check</strong> carries out a safe, invented journey repeatedly. Database monitoring sees slow requests and resource pressure. <strong>Reconciliation</strong> compares records that should correspond across systems. That's how you discover ten successful handoffs were all for the same inquiry. Choose a mix whose blind spots differ. <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring" rel="external">Health endpoint monitoring</a> <a href="https://prometheus.io/docs/practices/alerting/" rel="external">Alerting practices</a> <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a></p>
+<p>Be careful what goes into these records. If the log copies each customer’s message word for word, anyone who can read the logs, including staff and outside companies whose tools store them, can read messages the app itself carefully kept private. Instead, record a made-up ID for each inquiry plus just enough detail to investigate, and check who can see the logs and how long they are kept. <strong>OpenTelemetry</strong> is a project that provides a standard way to collect these clues from an app and send them somewhere else. It doesn’t display them; you still need a tool for viewing them. <strong>Prometheus</strong>, <strong>Grafana</strong> and paid, hosted APM services are common options, and they differ in how much setup they need, what they cost and who is responsible for keeping them running. <a href="https://opentelemetry.io/docs/concepts/signals/" rel="external">OpenTelemetry signals</a> <a href="https://opentelemetry.io/docs/security/handling-sensitive-data/" rel="external">Handling sensitive data</a></p>
+<h2 id="which-checks-can-be-green-during-a-failure">Which checks can show green while something is broken?</h2>
+<p>Each common kind of check looks at one thing. So each one can show green (meaning “all fine”) while something it doesn’t look at is broken.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>For this app</th>
-<th>A signal someone can act on</th>
-<th>What could fool you?</th>
+<th>Check</th>
+<th>What it looks at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uptime probe</td>
+<td>A service outside your app visits a web address and confirms the page answers.</td>
+</tr>
+<tr>
+<td>Liveness check</td>
+<td>Is the program running at all?</td>
+</tr>
+<tr>
+<td>Readiness check</td>
+<td>Is the program able to take on work right now?</td>
+</tr>
+<tr>
+<td>Real-user monitoring</td>
+<td>Measures what a sample of real visitors’ browsers actually experience, such as how long pages take to appear.</td>
+</tr>
+<tr>
+<td><strong>Synthetic check</strong></td>
+<td>Runs a safe, made-up journey over and over, such as sending a test inquiry, and confirms it completes.</td>
+</tr>
+<tr>
+<td>Database monitoring</td>
+<td>Spots slow database requests and a database running short of capacity.</td>
+</tr>
+<tr>
+<td><strong>Reconciliation</strong></td>
+<td>Compares records that should match up between two systems, one by one. This is how you’d discover that ten “successful” handoffs to sales were all the same inquiry.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Because every check has blind spots, choose a mix of checks whose blind spots are different, so that one catches what another misses. <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring" rel="external">Health endpoint monitoring</a> <a href="https://prometheus.io/docs/practices/alerting/" rel="external">Alerting practices</a> <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a></p>
+<p>Here is what a useful signal looks like for a few kinds of apps, and what could still mislead you.</p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>App</th>
+<th>What to watch</th>
+<th>What could mislead you</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>SEO report generator</td>
-<td>Look for completed reports by expected client and reporting period, then open a sample.</td>
-<td>Ten completed reports might include one client twice and skip another.</td>
+<td>Check that a finished report exists for every client and reporting period you expected, then open a few and read them.</td>
+<td>A count of ten finished reports might include one client twice and leave another out.</td>
 </tr>
 <tr>
 <td>Content calendar</td>
-<td>Compare approved items with what eventually appeared, by item ID and publication date.</td>
-<td>A scheduled change and a permitted delay can explain a difference.</td>
+<td>Compare the items that were approved with what actually got published, matching them by item ID and publication date.</td>
+<td>Some differences are fine: a change that was planned, or a delay someone allowed.</td>
 </tr>
 <tr>
 <td>Reservation desk</td>
-<td>Track the oldest booking change still waiting to reach staff.</td>
-<td>Incoming events may continue while the worker delivering them has stopped.</td>
+<td>Watch how long the oldest booking change has been waiting to reach staff.</td>
+<td>New booking changes can keep arriving normally while the program that delivers them to staff has stopped.</td>
 </tr>
 <tr>
 <td>Billing portal</td>
-<td>Match individual payments, amounts and invoice allocations against confirmed provider events.</td>
-<td>Several messages can refer to one payment. Separate refunds and corrections.</td>
+<td>Match each payment, its amount and the invoice it was applied to against the payment provider’s confirmed records.</td>
+<td>Several messages can be about one single payment. Keep refunds and corrections separate.</td>
 </tr>
 <tr>
 <td>Member directory</td>
-<td>Record rejected reads and changes by role, and test a known allowed and denied case.</td>
-<td>A surge of denials alone cannot establish unauthorized access or its absence.</td>
+<td>Record each time someone is refused when they try to view or change something, along with their role. Regularly test one case that should be allowed and one that should be refused.</td>
+<td>A sudden jump in refusals doesn’t prove someone got in who shouldn’t have. A quiet record doesn’t prove nobody did.</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="set-an-objective-you-could-actually-measure">Set an objective you could actually measure</h2>
-<p>A <strong>service level indicator</strong> (SLI) is the measured fraction, time or count. For the lead form, try “valid synthetic inquiries visible in the practice CRM within five minutes / valid synthetic inquiries sent.” A <strong>service level objective</strong> (SLO) states an agreed target and period. A <strong>service level agreement</strong> (SLA) is an agreement with consequences for breaking commitments. An <strong>error budget</strong> is the miss allowance implied by an objective. If the example target were 99 of 100, one miss would consume that allowance. Choose real thresholds with the people relying on the service. Low volume makes percentages jump, so also show the number of affected people and how long they waited. <a href="https://sre.google/workbook/implementing-slos/" rel="external">Implementing SLOs</a> <a href="https://sre.google/sre-book/service-level-objectives/" rel="external">Service level objectives</a></p>
-<p><strong>Try it.</strong> Twelve delivery messages arrived. Sales has eleven new leads. How many are missing? You can't tell yet. Compare the twelve lead IDs. One might be a retry. Then look for the expected CRM record for each unique accepted inquiry.</p>
-<h2 id="what-to-do-when-the-check-fires">What to do when the check fires</h2>
-<p>In a rehearsal, pause the delivery worker after it saves an inquiry. See whether an alert reaches an actual on-call person. Restart the worker. Confirm the inquiry arrives once, then send an ordinary inquiry after it to prove work resumed. Record time to detection, time to restored service and time to correct records. MTTD and MTTR are averages of those intervals across incidents. Define the endpoint and show individual incidents when the sample is small. For a real incident choose one coordinator, preserve the timeline, update affected people and assign corrective work. Google's published data-integrity discussion includes an incident where restoring all user data took longer than restoring service. <a href="https://sre.google/sre-book/data-integrity/" rel="external">Data integrity</a> <a href="https://sre.google/sre-book/postmortem-culture/" rel="external">Postmortem culture</a></p>
-<p><strong>Priority and open questions.</strong> Delivery of money or confidential records can be critical before production. Routine crawl delays may have a different business tolerance. Who gets the alert outside office hours? What action can they take? Which expected records can independently verify the monitor itself? Confidence is high in tracing and reconciliation as techniques. The appropriate targets and staffing are local decisions.</p>
+<p>Engineers use four related terms for deciding how reliable is reliable enough.</p>
+<p>A <strong>service level indicator</strong> (SLI) is what you measure: a fraction, a time or a count. For the lead form, a good one is: out of the valid test inquiries you sent, how many showed up in the practice’s CRM within five minutes?</p>
+<p>A <strong>service level objective</strong> (SLO) is the target you agree on for that measurement, and the period it covers. A <strong>service level agreement</strong> (SLA) is a formal promise with agreed consequences if it’s broken. An <strong>error budget</strong> is how many misses the target allows. If the target were 99 out of 100 inquiries arriving on time, one late inquiry would use up the whole budget.</p>
+<p>Set the real targets together with the people who depend on the service. And when only a handful of inquiries come in, percentages swing wildly (one miss out of ten is already 10%), so also report how many people were affected and how long they waited. <a href="https://sre.google/workbook/implementing-slos/" rel="external">Implementing SLOs</a> <a href="https://sre.google/sre-book/service-level-objectives/" rel="external">Service level objectives</a></p>
+<p><strong>Try it.</strong> The app received twelve messages saying a lead was ready to deliver. Sales has eleven new leads. How many are missing? You can’t tell yet. First compare the IDs on the twelve messages. One might be a <strong>retry</strong>, the same lead sent a second time after a hiccup, in which case there were only eleven different leads. Then, for each different inquiry the app accepted, look for its matching record in the CRM.</p>
+<h2 id="what-to-do-when-the-check-fires">What to do when an alert goes off</h2>
+<p>Practice before a real problem happens. In a rehearsal, deliberately pause the delivery worker just after it saves an inquiry. Does an alert actually reach the person who is <strong>on call</strong>, meaning the one responsible for responding right now? Then restart the worker. Search the CRM for the stuck inquiry’s label: you should find exactly one record, not zero and not two. Finally, send one ordinary inquiry to prove the worker is handling new work again.</p>
+<p>Time three things: how long until someone noticed, how long until the service worked again, and how long until the records were all correct. You’ll hear <strong>MTTD</strong> and <strong>MTTR</strong> (mean time to detect, and mean time to recover): averages of those times across many incidents. Agree exactly when each clock stops. When there have been only a few incidents, look at each one individually, because an average of a few cases tells you little.</p>
+<p>In a real incident, pick one person to coordinate, keep a timeline of what happened when, keep the affected people informed, and give each follow-up fix to a named person. Getting the service running again isn’t always the end. Google’s published chapter on data integrity describes an incident where restoring all of the users’ data took longer than getting the service working again. <a href="https://sre.google/sre-book/data-integrity/" rel="external">Data integrity</a> <a href="https://sre.google/sre-book/postmortem-culture/" rel="external">Postmortem culture</a></p>
+<p><strong>How urgent is this, and what’s still open?</strong> If the app delivers money or confidential records, this kind of monitoring may need to be in place before the app goes live. A routine delay, such as a scheduled scan of a website (a crawl) finishing late, may be something the business can live with. Questions to settle: Who gets the alert outside office hours? What can they actually do about it? Which records could you check independently to prove the monitoring itself is working? The techniques here, following one request and reconciling records, are well established. The right targets, and who staffs the alerts, are decisions each business makes for itself.</p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -121,7 +168,7 @@
 <th>Source</th>
 <th>Author or organization</th>
 <th>Date or version</th>
-<th>Evidence and limitation</th>
+<th>What it covers, and its limits</th>
 </tr>
 </thead>
 <tbody>
@@ -129,55 +176,55 @@
 <td><a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external">Monitoring distributed systems</a></td>
 <td>Google Site Reliability Engineering</td>
 <td>2016</td>
-<td>Covers user symptoms, saturation, alerts and instrumentation. Scale differs.</td>
+<td>Watching for what users experience, how close a system is to its limits, when to send alerts and how to add measurements to an app. Written for Google’s scale, which is very different from a small app’s.</td>
 </tr>
 <tr>
 <td><a href="https://sre.google/sre-book/data-integrity/" rel="external">Data integrity</a></td>
 <td>Google Site Reliability Engineering</td>
 <td>2016</td>
-<td>Gmail recovery experience and layered integrity checks. No accounting policy.</td>
+<td>Google’s experience recovering lost Gmail data, and the value of several overlapping checks that data is intact. It doesn’t cover accounting rules.</td>
 </tr>
 <tr>
 <td><a href="https://sre.google/workbook/implementing-slos/" rel="external">Implementing SLOs</a></td>
 <td>Google SRE Workbook</td>
 <td>2018</td>
-<td>Design of meaningful indicators, error budgets and stakeholder agreement.</td>
+<td>How to choose measurements that matter, use error budgets and get the people affected to agree on targets.</td>
 </tr>
 <tr>
 <td><a href="https://opentelemetry.io/docs/concepts/signals/" rel="external">OpenTelemetry signals</a></td>
 <td>OpenTelemetry project</td>
 <td>Living documentation</td>
-<td>Describes traces, metrics and logs. Instrumentation cannot define business correctness.</td>
+<td>Explains traces, metrics and logs. Collecting them can’t tell you whether the business result is correct.</td>
 </tr>
 <tr>
 <td><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring" rel="external">Health endpoint monitoring</a></td>
 <td>Microsoft Azure Architecture Center</td>
 <td>Living guidance</td>
-<td>Probe depth, external dependencies and usage considerations.</td>
+<td>How thorough an automatic health check should be, how to handle outside services the app depends on, and what to weigh before using these checks.</td>
 </tr>
 <tr>
 <td><a href="https://prometheus.io/docs/practices/alerting/" rel="external">Alerting practices</a></td>
 <td>Prometheus project</td>
 <td>Living guidance</td>
-<td>Symptom-focused alerts and monitoring of monitoring. Thresholds are local.</td>
+<td>Advice to alert on what users actually experience, and to monitor the monitoring itself. The right alert levels depend on your situation.</td>
 </tr>
 <tr>
 <td><a href="https://sre.google/sre-book/service-level-objectives/" rel="external">Service level objectives</a></td>
 <td>Google Site Reliability Engineering</td>
 <td>2016</td>
-<td>Distinguishes SLIs, SLOs and SLAs. Contract drafting is a separate decision.</td>
+<td>Explains how SLIs, SLOs and SLAs differ. Writing an actual contract is a separate decision.</td>
 </tr>
 <tr>
 <td><a href="https://sre.google/sre-book/postmortem-culture/" rel="external">Postmortem culture</a></td>
 <td>Google Site Reliability Engineering</td>
 <td>2016</td>
-<td>Incident timelines, learning, follow-up and blameless analysis.</td>
+<td>How to write up an incident: the timeline, the lessons, the follow-up work, and looking for causes without blaming people.</td>
 </tr>
 <tr>
 <td><a href="https://opentelemetry.io/docs/security/handling-sensitive-data/" rel="external">Handling sensitive data</a></td>
 <td>OpenTelemetry project</td>
 <td>Living guidance</td>
-<td>Data minimization and telemetry redaction. Actual processors and exporter configuration require inspection.</td>
+<td>Collecting only the data you need, and stripping private details out of monitoring data. You still have to look at how your own setup processes and sends that data.</td>
 </tr>
 </tbody>
 </table></div></div></details></article><div class="next"><span><span class="meta">Continue reading</span><a href="14-backups-and-disaster-recovery.html">Could you get yesterday’s work back?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>

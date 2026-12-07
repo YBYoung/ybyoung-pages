@@ -4,333 +4,339 @@
 <body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
 <main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 23 of 25</p><h1>You saved Friday’s hours. Why does the website still say 5 PM?</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Before lunch, you save the change</a><a href="#lesson-2">After lunch, you reopen the draft</a><a href="#lesson-3">Now you publish and the dentist checks again</a><a href="#lesson-4">Use the glossary when you meet a word</a><a href="#reference">Open the glossary and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Before lunch, you save the change</a><a href="#lesson-2">After lunch, you reopen the draft</a><a href="#lesson-3">Now you publish and the dentist checks again</a><a href="#lesson-4">Use the glossary when you meet a word</a><a href="#reference">Open the glossary and sources</a></nav></details><article class="prose"><p>You look after a dental practice’s website. On Thursday the dentist calls to say the office will now close at 4 PM on Fridays. You open the website editor. The Friday hours currently say “9 AM to 5 PM.” Patients looking at the website see those same hours.</p>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Before lunch, you save the change</a><a href="#lesson-2">After lunch, you reopen the draft</a><a href="#lesson-3">Now you publish and the dentist checks again</a><a href="#lesson-4">Use the glossary when you meet a word</a><a href="#reference">Open the glossary and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Before lunch, you save the change</a><a href="#lesson-2">After lunch, you reopen the draft</a><a href="#lesson-3">Now you publish and the dentist checks again</a><a href="#lesson-4">Use the glossary when you meet a word</a><a href="#reference">Open the glossary and sources</a></nav></details><article class="prose"><p>You look after a dental practice’s website. On Thursday the dentist calls: from now on, the office will close at 4 PM on Fridays. You open the website editor. Right now the Friday hours there say “9 AM to 5 PM,” and the public website that patients see says the same.</p>
 <span aria-hidden="true" id="follow-one-edit-before-you-look-anything-up"></span><h2 id="lesson-1">Before lunch, you save the change</h2>
-<p>You change 5 PM to 4 PM in the editor. You’re about to break for lunch, so you click <strong>Save draft</strong>. The editor says “Draft saved.” Now you close the editor. You’ve left yourself a saved copy you can finish after lunch.</p>
+<p>You change 5 PM to 4 PM in the editor. You’re about to go to lunch, so you click <strong>Save draft</strong>. The <strong>draft</strong> is your stored working copy, which only people in the editor can see. The editor says “Draft saved.” Then you close the editor.</p>
+<p>At this point there are two versions of the Friday hours. Your saved draft says 4 PM. The public page still says 5 PM.</p>
 <h2 id="lesson-2">After lunch, you reopen the draft</h2>
-<p>You come back and open the same Friday hours page <strong>in the editor</strong>. It says “9 AM to 4 PM.” You closed the page, reopened it and got your new hours back. That’s how you know the editor kept your work. When a developer says an edit <strong>persists</strong>, this is what they mean: you can leave, come back and find it again.</p>
-<p>While you have the draft open, the dentist calls. She’s looking at the public website on her phone and it still says “9 AM to 5 PM.” Think back to the button you clicked before lunch. <strong>Save draft</strong> kept your edit for you to work on. The public page is still showing the last hours you published.</p>
+<p>You come back and open the same Friday hours page in the editor. It says “9 AM to 4 PM.” You closed the editor, opened it again, and your new hours were still there. That tells you the change was really stored, rather than just sitting on a screen you happened to have open. When a developer says an edit <strong>persists</strong>, this is what they mean: you can leave, come back later and find it again.</p>
+<p>While you have the draft open, the dentist calls. She’s looking at the public website on her phone, and it still says “9 AM to 5 PM.” Nothing is broken. Think back to the button you clicked before lunch: <strong>Save draft</strong> stored your edit so you could keep working on it. It didn’t change what patients see. The public page is still showing the last hours that were published.</p>
 <h2 id="lesson-3">Now you publish and the dentist checks again</h2>
-<p>You’re happy with the draft, so you click <strong>Publish</strong>. When the editor confirms that the new hours are live, you ask the dentist to refresh the page already open on her phone. She does. It now says “9 AM to 4 PM.” That last check tells you something reopening the editor couldn’t: a patient visiting the website can now see the change.</p>
+<p>You’re happy with the draft, so you click <strong>Publish</strong>. That’s the step that puts your draft on the public website. When the editor confirms that the new hours are live, you ask the dentist to refresh the page she already has open on her phone.</p>
+<p>She refreshes, and the page now says “9 AM to 4 PM.” This last check proves something that reopening the editor couldn’t: a patient visiting the website now sees the new hours.</p>
 <div data-activity="editor" hidden=""></div>
-<section aria-label="Check your understanding" class="practice"><h3>Suppose you reopen the draft after lunch and it still says 5 PM. What would you check before asking the dentist to refresh?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Check that you opened the right draft and whether the editor confirmed the save before lunch</summary><p><strong>Yes.</strong> Start where the new hours should already exist. Once the draft shows 4 PM, you can publish it and check the public page.</p></details><details class="choice"><summary>Refresh the dentist’s public page immediately</summary><p><strong>Look again.</strong> Refreshing asks for the public version again. It won’t recover a change you can’t find in the draft.</p></details></section>
+<section aria-label="Check your understanding" class="practice"><h3>Suppose you reopen the draft after lunch and it still says 5 PM. What should you check before asking the dentist to refresh her page?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Whether you opened the right draft, and whether the editor said “Draft saved” before lunch</summary><p><strong>Yes.</strong> Start where the 4 PM should already be stored: your draft. If the draft doesn’t have 4 PM, there’s nothing new to publish yet. Once the draft shows 4 PM, you can publish it and then check the public page.</p></details><details class="choice"><summary>Ask the dentist to refresh her page right away</summary><p><strong>Look again.</strong> Refreshing only asks the website for its public version again, and that will say 5 PM until you publish. It can’t bring back a change that isn’t in your draft.</p></details></section>
 <h2 id="lesson-4">Use the glossary when you meet a word</h2>
-<p>You can already explain what happened without any software vocabulary: you saved your work, reopened it, published it and checked what a patient saw. When a developer uses an unfamiliar word, ask them to point to the moment in a story like this where the word matters. The reference below has more terms to look up as you encounter them.</p><details class="course-reference" id="reference"><summary>Open the glossary and sources</summary><div class="reference-body">
+<p>You just followed a whole change without any technical vocabulary: you saved your work, reopened it to make sure it was kept, published it and checked what a patient would see. Many software words are names for moments in a story like this one. <strong>Persists</strong>, for example, names what you confirmed when the reopened draft still said 4 PM.</p>
+<p>When you meet a word you don’t know, look it up below, then find the thing it describes and check it yourself: on a screen in the app, or in the saved record in the database. The glossary is grouped by the question you’re likely to be asking when you hear a word. You don’t need to learn the words in advance; look one up when you meet it.</p>
+<p><strong>Try it in your own database.</strong> See rows, columns and keys in your own database before you look up another word. <a href="https://claude.ai/artifact/YWkasyZZ9wgkVZm6i2gJQD#ex1">Workbook exercise 2: follow an item to its client</a> (private workbook).</p><details class="course-reference" id="reference"><summary>Open the glossary and sources</summary><div class="reference-body">
 <a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="five-terms-through-one-ordinary-interaction"></a><a class="legacy-section" id="architecture-and-data"></a><a class="legacy-section" id="requests-access-and-confidential-information"></a><a class="legacy-section" id="money-dates-and-verification"></a><a class="legacy-section" id="operations-and-decisions"></a><h2 id="glossary-lookup">Words you can look up</h2>
-
-
-
+<p>These are words you’ll hear from developers, grouped by the question you’re usually asking when they come up. Each one has a plain definition and, where it helps, an example. Look a word up when you meet it; you don’t need to learn them in order.</p>
 <details class="evidence visual-index"><summary>Look up a term by what it looks like in an app</summary><ul><li><a href="visual-guide.html#follow">Source of truth and data consistency</a></li><li><a href="visual-guide.html#tables">Tables, rows, columns, data types and NULL</a></li><li><a href="visual-guide.html#keys">Primary keys, foreign keys and relationships</a></li><li><a href="visual-guide.html#queries">SQL, filters, joins and totals</a></li><li><a href="visual-guide.html#files">Files, functions, modules and callers</a></li><li><a href="visual-guide.html#debugger">Variables, objects, lists and the debugger</a></li><li><a href="visual-guide.html#versions">Code differences and database migrations</a></li><li><a href="visual-guide.html#network">Frontend, backend, API requests and responses</a></li><li><a href="visual-guide.html#copies">Live data, caches and snapshots</a></li><li><a href="visual-guide.html#jobs">Background jobs, queues, workers and retries</a></li><li><a href="visual-guide.html#access">Identity, permissions and audit history</a></li><li><a href="visual-guide.html#trace">Logs, request IDs and timing traces</a></li><li><a href="visual-guide.html#tests">Tests, expected results and regressions</a></li><li><a href="visual-guide.html#recovery">Backups, attachments and restores</a></li></ul></details>
 <h2 id="where-does-the-number-come-from">Where does the number come from?</h2>
+<p>These words describe how an app is put together and how its data is stored. They come up when you want to know where a number on a screen came from, and whether it can be trusted.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Words you'll hear</th>
-<th>What they mean in a real review</th>
+<th>Words you’ll hear</th>
+<th>What they mean, with an example</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Architecture / quality attribute</td>
-<td><strong>Architecture</strong> decides how the parts work together. A <strong>quality attribute</strong> is a property users need, such as being able to recover an issued report after a bad import. Ask which decision makes that possible.</td>
+<td><strong>Architecture</strong> is the overall plan for how an app’s parts fit together and pass work between them. A <strong>quality attribute</strong> is something users need from the app as a whole, beyond any single feature. Example: being able to get back a report you already issued after a bad import (loading a batch of faulty data) has damaged it. When someone names a quality attribute, ask which architecture decision makes it possible.</td>
 </tr>
 <tr>
 <td>Module / monolith / service</td>
-<td>A <strong>module</strong> groups code for one job. A <strong>monolith</strong> goes into use as one app and can contain many modules. A <strong>service</strong> runs separately and accepts requests. Tell a developer what must change together before deciding to split it.</td>
+<td>A <strong>module</strong> is a group of code that handles one job, such as billing. A <strong>monolith</strong> is an app that is built and put into use as one piece; inside, it can still contain many modules. A <strong>service</strong> is a separate program that runs on its own and does work when other programs send it requests. Before anyone decides to split part of the app off into its own service, tell the developer which things must always change together.</td>
 </tr>
 <tr>
 <td>Bounded context</td>
-<td>An area where a word has an agreed meaning. “Page” in a crawl and “page with clicks in April” are different lists. Ask which definition a feature uses.</td>
+<td>An area of the app inside which a word has one agreed meaning. The same word can mean different things in different areas. Example: “page” in a crawl (the list of pages the app found by visiting a website) and “page with clicks in April” are two different lists. When a feature counts pages, check which meaning it uses: compare its count with the crawl list and with the list of pages that had clicks in April, and see which one it matches.</td>
 </tr>
 <tr>
 <td>Invariant</td>
-<td>A promise that should hold across allowed changes. A paid invoice still has only one allocation for a given receipt after its confirmation is processed twice.</td>
+<td>A rule that must stay true no matter which allowed changes happen. Example: when a client pays an invoice, the payment is recorded against that invoice once (this is called an allocation). If the payment confirmation is processed twice by mistake, the invoice must still show that receipt only once.</td>
 </tr>
 <tr>
 <td>Coupling / cohesion</td>
-<td><strong>Coupling</strong> is how much one part depends on another. <strong>Cohesion</strong> is how closely the jobs inside a part belong together. If changing the report header breaks billing, ask why.</td>
+<td><strong>Coupling</strong> is how much one part of the code depends on another. <strong>Cohesion</strong> is how well the jobs inside one part belong together. A warning sign: if changing the heading on a report breaks billing, two parts are depending on each other in a way nobody expected. Ask the developer why.</td>
 </tr>
 <tr>
 <td>System of record / projection</td>
-<td>The <strong>system of record</strong> owns the official fact. A <strong>projection</strong> reshapes records for a reader, such as a dashboard counting bookings by day. Ask when that count last caught up.</td>
+<td>The <strong>system of record</strong> is the one place that holds the official version of a fact. A <strong>projection</strong> is a copy of those records reshaped for someone to read, such as a dashboard that counts bookings per day. A projection is updated from the official records, so it can fall behind them. To check, count one day’s bookings in the official records yourself and compare that with the dashboard’s number for the same day.</td>
 </tr>
 <tr>
 <td>Command / event</td>
-<td>A <strong>command</strong> asks for work, such as “approve this report.” An <strong>event</strong> records something that happened, such as “report 14 approved.” An approval request can be declined.</td>
+<td>A <strong>command</strong> is a request for something to happen, such as “approve this report.” It can be turned down. An <strong>event</strong> is a record that something already happened, such as “report 14 was approved.” A request for approval isn’t an approval until the event says so.</td>
 </tr>
 <tr>
 <td>Queue / worker / outbox</td>
-<td>A <strong>queue</strong> holds jobs. A <strong>worker</strong> picks them up. An <strong>outbox</strong> stores the fact that a notification still needs to go out, alongside the saved business change. Ask what happens if a PDF worker is down at approval time.</td>
+<td>A <strong>queue</strong> is a waiting line of jobs for the app to do in the background, such as making PDFs. A <strong>worker</strong> is a program that takes jobs off the queue and does them. An <strong>outbox</strong> is a note, saved at the same moment as the business change itself, that a notification still needs to go out. Because the note and the change are saved together, the notification isn’t lost if something fails between the two. Ask what happens if the PDF worker is down at the moment a report is approved.</td>
 </tr>
 <tr>
 <td>Schema / migration</td>
-<td>A <strong>schema</strong> describes the shape of stored records. A <strong>migration</strong> changes that shape or its data. Adding a required website ID is easy with an empty database. Ask how old reports get the correct ID.</td>
+<td>A <strong>schema</strong> describes how stored records are shaped: which tables exist, which columns each one has and what kind of value goes in each. When you look at a table, each <strong>row</strong> is one record, such as one article on a calendar, and each <strong>column</strong> is one named field that every row has, such as <code>scheduled_day</code>. A <strong>migration</strong> is a script that changes that shape, or the data inside it. Example: adding a required website ID to every report is easy when the database is empty. When it already holds old reports, each one needs its correct ID. After the migration runs, look at a few old reports’ rows and check that each new website ID column holds the right website, not a blank or a guess.</td>
 </tr>
 <tr>
 <td>Key / foreign key</td>
-<td>A <strong>key</strong> identifies a record. A <strong>foreign key</strong> lets the database check that a reference points to a real record, such as the project on an invoice. Two clients can share a name and have different keys.</td>
+<td>A <strong>key</strong> (or primary key) is a unique ID that picks out exactly one record. In the data it’s a column whose value is different on every row, such as <code>row_id</code> holding D701. A <strong>foreign key</strong> is a column that holds another record’s key, such as <code>client_id</code> holding C17 to say which client a row belongs to. It lets the database check that client C17 really exists. Names aren’t enough: two clients can have the same name and still have different keys, so when you check a record, match it by its key.</td>
 </tr>
 <tr>
 <td>Constraint / unique / check</td>
-<td>A <strong>constraint</strong> is a database rule. <strong>Unique</strong> can protect a receipt number within a merchant. A <strong>check</strong> can reject a negative guest count. These checks cover just the conditions you define.</td>
+<td>A <strong>constraint</strong> is a rule the database enforces by itself, refusing any save that breaks it. A <strong>unique</strong> constraint stops duplicates, for example the same receipt number appearing twice for one merchant. A <strong>check</strong> constraint tests a value, for example refusing a negative number of guests. The database only enforces the rules someone wrote; it won’t catch anything else. You can test one yourself in a practice copy: try saving a negative guest count and see whether it’s refused.</td>
 </tr>
 <tr>
 <td>Grain / cardinality</td>
-<td><strong>Grain</strong> means what one row represents. <strong>Cardinality</strong> here asks how many related rows there can be. One booking can have four guests. Four guest rows still represent one booking.</td>
+<td><strong>Grain</strong> is what one row in a table stands for: one booking, one guest, one day. <strong>Cardinality</strong>, in this sense, is how many related rows can belong to one record. Example: one booking can have four guests. When you look at the guest table, you’ll see four rows carrying the same booking ID. They still add up to one booking, not four, so count the distinct booking IDs, not the rows.</td>
 </tr>
 <tr>
 <td>Join / fan-out</td>
-<td>A <strong>join</strong> matches related records. <strong>Fan-out</strong> can repeat the original record when it has several matches. Join a $100 invoice to three notes and a careless sum can report $300.</td>
+<td>A <strong>join</strong> combines records from two tables that belong together, such as invoices and the notes written on them. <strong>Fan-out</strong> is what happens when one record matches several others: it shows up once for each match. Example: join a $100 invoice to its three notes and the invoice appears three times. Add up the amounts carelessly and the report says $300.</td>
 </tr>
 <tr>
 <td>Normalization / denormalization</td>
-<td><strong>Normalization</strong> keeps a fact in one appropriate place. <strong>Denormalization</strong> deliberately repeats or precomputes it for a purpose such as fast reading. Ask how the copy gets corrected.</td>
+<td><strong>Normalization</strong> means storing each fact in one proper place. <strong>Denormalization</strong> means deliberately copying a fact, or working out a total ahead of time, for a reason such as making screens load faster. Whenever data is copied, check whether the copy keeps up: change the original in a practice copy of the app, then look at the copy and see whether it changed too.</td>
 </tr>
 <tr>
 <td>Transaction / ACID</td>
-<td>A <strong>transaction</strong> saves related changes together. <strong>ACID</strong> groups four guarantees. They cover all-or-nothing work, preserving defined rules, controlling interaction between simultaneous operations, and retaining committed work under the database's guarantees. A wrong fee formula can still save successfully.</td>
+<td>A <strong>transaction</strong> saves several related changes as one unit: either all of them are saved or none are. <strong>ACID</strong> is shorthand for four guarantees a database gives about transactions: all-or-nothing saving (atomicity), keeping the rules you defined (consistency), stopping operations that run at the same time from interfering with each other (isolation), and keeping work once it’s saved, within what the database promises (durability). None of these check your business logic. A wrong fee formula still saves without complaint.</td>
 </tr>
 <tr>
 <td>Isolation / race / deadlock</td>
-<td><strong>Isolation</strong> controls what simultaneous operations see. A <strong>race</strong> makes the outcome depend on timing, like two hosts booking the last table. A <strong>deadlock</strong> means two operations are each waiting for a resource the other holds. An interrupted operation may need retrying.</td>
+<td><strong>Isolation</strong> controls what each of two operations running at the same time can see of the other. A <strong>race</strong> (or race condition) is a problem where the result depends on timing, such as which of two operations gets there first. Example: two restaurant hosts booking the last table at the same moment. A <strong>deadlock</strong> is when two operations are each waiting for something the other is holding, so neither can finish. An operation that gets interrupted may need to be tried again.</td>
 </tr>
 <tr>
 <td>Index / execution plan</td>
-<td>An <strong>index</strong> helps a database find certain records faster. An <strong>execution plan</strong> shows how it intends to retrieve them. Ask to see the plan for a slow website lookup with a realistic number of sites.</td>
+<td>An <strong>index</strong> works like the index at the back of a book: it helps the database find certain records quickly instead of reading every row. An <strong>execution plan</strong> is the database’s own description of how it intends to fetch the records for a request. Reading a plan is a developer’s job: if looking up a website is slow, ask the developer to check the plan with a realistic number of websites.</td>
 </tr>
 <tr>
 <td>View / materialized view</td>
-<td>A <strong>view</strong> names a stored query. A <strong>materialized view</strong> keeps the results for later reading. Yesterday's results may still appear until refreshed.</td>
+<td>A <strong>view</strong> is a saved database question (a query) with a name. Each time you open it, the database works out the answer again. A <strong>materialized view</strong> stores the answer so it can be read quickly later. The catch: until it’s refreshed, it can still show yesterday’s results. If a figure looks out of date, compare it with the underlying rows.</td>
 </tr>
 <tr>
 <td>Replication / partitioning</td>
-<td><strong>Replication</strong> keeps copies of data in multiple places. <strong>Partitioning</strong> divides data into pieces, perhaps by month. Replication can also copy a bad change. Check recovery separately.</td>
+<td><strong>Replication</strong> keeps copies of the same data in more than one place. <strong>Partitioning</strong> splits one large set of data into pieces, for example one piece per month. Replication isn’t the same as a backup: if someone saves a bad change, that gets copied too. Check how you would recover as a separate question.</td>
 </tr>
 <tr>
 <td>Connection pool</td>
-<td>A set of reusable database connections. If too many exports hold them all, someone opening a small report can still have to wait.</td>
+<td>A set of database connections that the app keeps open and reuses, instead of opening a new one for every request. The set has a limit. If several large exports are holding every connection at once, someone opening a small report still has to wait for one to come free.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Go deeper with the architecture and database chapters. PostgreSQL's constraint examples show what a database can check for itself. <a href="02-software-architecture.html">architecture</a> · <a href="03-database-engineering.html">database</a> · <a href="https://www.sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">SEI evaluation method</a> · <a href="https://www.postgresql.org/docs/current/ddl-constraints.html" rel="external">PostgreSQL constraints</a></p>
+<p>For more, read the architecture and database chapters. PostgreSQL (a widely used database) publishes examples of the rules a database can enforce by itself, and the SEI link describes a structured method for evaluating an architecture. <a href="02-software-architecture.html">architecture</a> · <a href="03-database-engineering.html">database</a> · <a href="https://www.sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">SEI evaluation method</a> · <a href="https://www.postgresql.org/docs/current/ddl-constraints.html" rel="external">PostgreSQL constraints</a></p>
 <h2 id="how-does-a-click-reach-the-right-record">How does a click reach the right record?</h2>
+<p>These words describe what happens between someone clicking a button and the app finding or changing the right record, including the checks on who is allowed to do what.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Words you'll hear</th>
-<th>What they mean in a real review</th>
+<th>Words you’ll hear</th>
+<th>What they mean, with an example</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>API / contract</td>
-<td>An <strong>application programming interface</strong> is how one program asks another for work. The <strong>contract</strong> defines the accepted request and promised response. What does “get April report” return when April isn't ready?</td>
+<td>An <strong>API</strong> (application programming interface) is the way one program asks another to do something or hand over data. The <strong>contract</strong> spells out exactly which requests are accepted and what comes back for each. A good question to test a contract: what does “get the April report” return if April’s report isn’t ready yet?</td>
 </tr>
 <tr>
 <td>REST / GraphQL</td>
-<td>Two ways to design an API. <strong>REST</strong> uses resources, such as a report at an address, and standard operations. <strong>GraphQL</strong> lets a caller ask for named fields from a defined model. With either one, verify the caller may see those fields.</td>
+<td>Two common styles for designing an API. In <strong>REST</strong>, each thing (such as a report) has its own address, and you use a small set of standard actions on it, such as fetching or updating. In <strong>GraphQL</strong>, the caller lists exactly which named fields it wants from a defined set. Whichever style is used, check that the caller is actually allowed to see the fields it gets back.</td>
 </tr>
 <tr>
 <td>Validation / serialization</td>
-<td><strong>Validation</strong> checks whether a request is acceptable. <strong>Serialization</strong> turns data into a form another program can read. A date can be formatted correctly and still fall outside an allowed booking period.</td>
+<td><strong>Validation</strong> checks whether an incoming request is acceptable before the app acts on it. <strong>Serialization</strong> turns data into a format another program can read. They catch different problems: a date can be written in exactly the right format and still fall outside the period when bookings are allowed. Only validation catches that.</td>
 </tr>
 <tr>
 <td>ORM / direct SQL</td>
-<td>An <strong>object-relational mapper</strong> helps application code read and save database records. <strong>SQL</strong> is the language people and programs use to ask a relational database for records. With either, ask which rows the calculation actually included.</td>
+<td><strong>SQL</strong> is the language people and programs use to ask a relational database (one that stores data in tables) for records. Writing it out by hand is “direct SQL.” An <strong>ORM</strong> (object-relational mapper) is a tool that lets the app’s code read and save database records without writing the SQL by hand. Whichever the code uses, check which rows a calculation actually included: find those rows in the database and add them up yourself.</td>
 </tr>
 <tr>
 <td>Middleware / dependency injection</td>
-<td><strong>Middleware</strong> handles shared steps around a request, such as identifying the user. <strong>Dependency injection</strong> supplies a helper from outside the code that uses it. A report can receive a pretend source of clicks during a test.</td>
+<td><strong>Middleware</strong> is code that runs before or after the main work on a request, handling shared steps such as working out who the user is. <strong>Dependency injection</strong> means a piece of code is handed the helpers it needs from outside, instead of creating them itself. That makes swapping easy: during a test, a report can be handed a pretend source of click data instead of the real one.</td>
 </tr>
 <tr>
 <td>Authentication / authorization</td>
-<td><strong>Authentication</strong> establishes who is asking. <strong>Authorization</strong> determines whether that person may do this action on this record. Logging in as one account manager should give them only their clients' exports.</td>
+<td><strong>Authentication</strong> confirms who is asking, for example by logging in. <strong>Authorization</strong> decides whether that person may do this particular action on this particular record. Example: an account manager who logs in should be able to export only their own clients’ data, not every client’s.</td>
 </tr>
 <tr>
 <td>Role / attribute</td>
-<td>A <strong>role</strong> describes a job such as manager. An <strong>attribute</strong> records another relevant fact, such as assigned branch. A manager may see their own branch while another manager sees a different one.</td>
+<td>A <strong>role</strong> describes someone’s job in the app, such as manager. An <strong>attribute</strong> is another fact about them that affects what they can see, such as which branch they’re assigned to. Using both, two managers can each see only their own branch.</td>
 </tr>
 <tr>
 <td>MFA / SSO</td>
-<td><strong>Multi-factor authentication</strong> requires different kinds of proof of identity. <strong>Single sign-on</strong> lets several services use one sign-in provider. Ask how an authorized operator recovers access during an outage.</td>
+<td><strong>Multi-factor authentication</strong> (MFA) asks for two or more different kinds of proof that you are who you say, such as a password plus a code from your phone. <strong>Single sign-on</strong> (SSO) lets you use one login, run by one sign-in provider, for several services. Ask how someone who is allowed in can still get access during an outage.</td>
 </tr>
 <tr>
 <td>Least privilege / separation of duties</td>
-<td><strong>Least privilege</strong> grants the access a job needs. <strong>Separation of duties</strong> divides sensitive steps. Someone who creates a refund may need a second person's approval to release it.</td>
+<td><strong>Least privilege</strong> means giving each person only the access their job needs. <strong>Separation of duties</strong> splits a sensitive task between people, so no one can complete it alone. Example: the person who creates a refund may need a second person to approve it before it is released.</td>
 </tr>
 <tr>
 <td>Trust boundary / threat model</td>
-<td>A <strong>trust boundary</strong> is where information crosses into another area of control, such as a screenshot entering a support tool. A <strong>threat model</strong> considers what could go wrong there and what protects the client.</td>
+<td>A <strong>trust boundary</strong> is any point where information passes from one area of control into another, such as a client’s screenshot being uploaded into a support tool. A <strong>threat model</strong> is a deliberate look at what could go wrong at points like that, and what protects the client.</td>
 </tr>
 <tr>
 <td>Hash / encryption</td>
-<td>A <strong>hash</strong> produces a fingerprint useful for comparing files. <strong>Encryption</strong> makes information readable to someone with the right key. To check a restored original, compare fingerprints and ensure an authorized person can open it.</td>
+<td>A <strong>hash</strong> is a short fingerprint calculated from a file, useful for telling whether two files are identical. <strong>Encryption</strong> scrambles information so that only someone with the right key can read it. To check a restored original, compare its fingerprint with the original’s, and make sure someone authorized can actually open it.</td>
 </tr>
 <tr>
 <td>Secret / credential</td>
-<td>A <strong>secret</strong> is sensitive material such as a private key. A <strong>credential</strong> proves identity or permits access. Find out which account owns a supplier connection when the original consultant leaves.</td>
+<td>A <strong>secret</strong> is a sensitive piece of information the app relies on, such as a private key. A <strong>credential</strong> is something that proves identity or grants access, such as the login the app uses for a supplier’s system. When the consultant who set things up leaves, find out which account owns each supplier connection.</td>
 </tr>
 <tr>
 <td>Idempotency</td>
-<td>Repeating the same operation has the same intended effect as doing it once. Retry a lost reply for a single deposit and ask whether one payment remains after both requests.</td>
+<td>An operation has <strong>idempotency</strong> when doing it twice has the same intended effect as doing it once. Example: you submit a single deposit, the reply gets lost, and the request is sent again. Afterwards, check that there is still exactly one payment.</td>
 </tr>
 <tr>
 <td>Webhook / change data capture</td>
-<td>A <strong>webhook</strong> is a notification sent to another system. <strong>Change data capture</strong> provides a way to discover changes to supported records. Ask which entities and historical periods the provider covers.</td>
+<td>A <strong>webhook</strong> is a notification one system sends to another automatically when something happens, such as accounting software announcing that an invoice changed. <strong>Change data capture</strong> is a way to find out which records have changed, for the kinds of records the provider supports. Ask which kinds of records, and how far back in time, the provider covers.</td>
 </tr>
 <tr>
 <td>Timeout / backoff / circuit breaker</td>
-<td>A <strong>timeout</strong> ends a wait. <strong>Backoff</strong> spaces out retry attempts. A <strong>circuit breaker</strong> temporarily stops calls to a repeatedly failing dependency. A timeout alone cannot tell you whether the supplier accepted a payment.</td>
+<td>A <strong>timeout</strong> stops waiting for a reply after a set time. <strong>Backoff</strong> means leaving longer gaps between repeated attempts. A <strong>circuit breaker</strong> stops calling a service for a while after it has failed several times. None of them tell you what happened on the other side: if a payment request times out, you still don’t know whether the supplier accepted the payment.</td>
 </tr>
 <tr>
 <td>Pagination / virtualization</td>
-<td><strong>Pagination</strong> fetches records in chunks. <strong>Virtualization</strong> draws only the visible part of a large list. Counting the 20 rows visible on screen can miss records outside the current view.</td>
+<td><strong>Pagination</strong> loads records in chunks, such as 20 at a time. <strong>Virtualization</strong> draws only the part of a long list that’s on screen right now. Either way, the screen doesn’t show everything: counting the 20 rows you can see can miss records outside the current view. For a full count, count the rows in the database instead.</td>
 </tr>
 <tr>
 <td>Optimistic update / concurrency check</td>
-<td>An <strong>optimistic update</strong> shows your edit before the save is confirmed. A <strong>concurrency check</strong> detects a conflicting edit, often by comparing versions. Try two editors saving different changes to one title.</td>
+<td>An <strong>optimistic update</strong> shows your edit on screen right away, before the app has confirmed the save worked. A <strong>concurrency check</strong> notices when someone else changed the same record in the meantime, often by comparing version numbers. To test it, have two people edit the same title and save different changes. This is the problem from chapter 3, where Mia saved from an out-of-date screen and undid your move of an article from Friday to Thursday.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Try these terms against the request and access chapters. OWASP explains why access has to be checked for the specific record. Intuit illustrates what a notification promises. <a href="04-backend-engineering.html">request walkthrough</a> · <a href="06-application-security.html">Access-control examples</a> · <a href="06-application-security.html">security review</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">OWASP authorization guidance</a> · <a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">Intuit webhook guidance</a></p>
+<p>To see these terms in action, read the chapter that follows a request through the app and the chapter on security. OWASP, a nonprofit security group, explains why the app has to check access for the specific record being asked for. Intuit’s guidance shows what a webhook notification does and doesn’t promise. <a href="04-backend-engineering.html">request walkthrough</a> · <a href="06-application-security.html">Access-control examples</a> · <a href="06-application-security.html">security review</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">OWASP authorization guidance</a> · <a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">Intuit webhook guidance</a></p>
 <h2 id="can-i-trust-the-fee-forecast-or-test-result">Can I trust the fee, forecast or test result?</h2>
+<p>These words come up when money, dates and tests are involved: when you want to know whether a figure is right and how anyone checked it.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Words you'll hear</th>
-<th>What they mean in a real review</th>
+<th>Words you’ll hear</th>
+<th>What they mean, with an example</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Fee / budget / forecast</td>
-<td>The <strong>fee</strong> is the agreed charge. A <strong>budget</strong> is the planned allowance. A <strong>forecast</strong> is an estimate of what will happen. A new forecast needn't change the signed contract.</td>
+<td>The <strong>fee</strong> is the charge agreed with the client. A <strong>budget</strong> is the amount planned for the work. A <strong>forecast</strong> is a current estimate of what will actually happen. They can differ: an updated forecast doesn’t by itself change the signed contract.</td>
 </tr>
 <tr>
 <td>Decimal / minor unit</td>
-<td>A <strong>decimal</strong> type expresses base-ten quantities. A <strong>minor unit</strong> is a subdivision such as a cent. Record currency, allowed precision and rounding rules when calculating a price.</td>
+<td>A <strong>decimal</strong> number type stores amounts exactly in base ten, the way people write money. (A computer’s usual numbers only approximate many decimal amounts.) A <strong>minor unit</strong> is the smallest subdivision of a currency, such as a cent. When the app calculates a price, write down the currency, how many decimal places are allowed and the rounding rule.</td>
 </tr>
 <tr>
 <td>Rounding policy</td>
-<td>An explicit choice about when and how to round. Calculate tax per line and then on the whole invoice. Ask the accountant which result applies here.</td>
+<td>A deliberate, written choice about when and how amounts get rounded. The order can change the answer. Try it: calculate the tax on each line and add them up, then calculate the tax on the whole invoice at once. Ask the accountant which result applies.</td>
 </tr>
 <tr>
 <td>Effective date / recorded time / as-of time</td>
-<td>A rate can apply starting Monday (<strong>effective</strong>), be entered Wednesday (<strong>recorded</strong>) and appear in a report prepared Friday (<strong>as of</strong>). Write down which date controls each calculation.</td>
+<td>One change can have three dates. A new rate might apply from Monday (the <strong>effective</strong> date), be typed into the system on Wednesday (the <strong>recorded</strong> time) and show up in a report prepared on Friday (the <strong>as-of</strong> time, the moment the report reflects). For each calculation, write down which of these dates decides the answer.</td>
 </tr>
 <tr>
 <td>Accrual / cash basis</td>
-<td>Under <strong>accrual</strong> accounting, revenue or expense is generally recognized as earned or incurred under applicable rules. <strong>Cash basis</strong> uses receipt or payment. Ask the accountant what an unpaid April invoice means in each report.</td>
+<td>Two ways of deciding when money counts. Under <strong>accrual</strong> accounting, revenue generally counts when it’s earned and expenses when they’re incurred, following the applicable rules, even if no money has moved yet. Under the <strong>cash basis</strong>, money counts when it’s actually received or paid. Ask the accountant how an unpaid April invoice shows up in each kind of report.</td>
 </tr>
 <tr>
 <td>Receivable / allocation / reconciliation</td>
-<td>A <strong>receivable</strong> is an amount owed to the business. <strong>Allocation</strong> applies a payment to the right invoice. <strong>Reconciliation</strong> compares records and accounts for differences. A firm-wide total can balance while one client is credited incorrectly.</td>
+<td>A <strong>receivable</strong> is money owed to the business. <strong>Allocation</strong> means applying a payment to the right invoice. <strong>Reconciliation</strong> means comparing two sets of records, such as the bank’s and the app’s, and explaining every difference. Check client by client: the firm-wide total can balance while one client is credited wrongly.</td>
 </tr>
 <tr>
 <td>Margin / utilization / liquidity</td>
-<td><strong>Margin</strong> relates profit to revenue under a defined formula. <strong>Utilization</strong> compares work counted as utilized to a defined available capacity. <strong>Liquidity</strong> concerns ability to meet obligations as they come due. Have the client define cost, capacity and time period.</td>
+<td><strong>Margin</strong> compares profit to revenue, using a formula someone has defined. <strong>Utilization</strong> compares the work that counts as utilized with the capacity available, both by an agreed definition. <strong>Liquidity</strong> is about whether the business can pay what it owes as payments come due. All three depend on definitions, so have the client spell out what counts as cost, what counts as capacity and which time period is measured.</td>
 </tr>
 <tr>
 <td>Oracle / fixture</td>
-<td>The <strong>oracle</strong> supplies the independently expected answer. A <strong>fixture</strong> supplies known test data. Three rows with five, seven and three clicks across a month boundary form a fixture. You can work out April's answer yourself.</td>
+<td>A test <strong>oracle</strong> is an independent source of the right answer, worked out separately from the app, such as a hand count. A <strong>fixture</strong> is a small, known set of data that a test runs on. Example: three rows with 5, 7 and 3 clicks, placed on both sides of the end of April. That’s a fixture, and it’s small enough that you can work out April’s correct total yourself.</td>
 </tr>
 <tr>
 <td>Regression / contract test</td>
-<td>A <strong>regression test</strong> catches the return of known wrong behavior. A <strong>contract test</strong> checks whether two parts still honor their agreement, such as which sign a refund amount carries.</td>
+<td>A <strong>regression test</strong> checks that a bug that was already fixed hasn’t come back. A <strong>contract test</strong> checks that two parts of a system still keep their agreement with each other, for example whether a refund amount is sent as a negative or a positive number.</td>
 </tr>
 <tr>
 <td>Property / metamorphic relation</td>
-<td>A <strong>property</strong> holds across examples, such as the total being unchanged when rows are reordered. A <strong>metamorphic relation</strong> predicts the change between two runs, such as adding one qualifying click increasing the total by one.</td>
+<td>A <strong>property</strong> is a rule that should hold for every example, such as: shuffling the order of the rows never changes the total. A <strong>metamorphic relation</strong> predicts how the answer should change between two runs, such as: add one click that qualifies, and the total should go up by exactly one.</td>
 </tr>
 <tr>
 <td>Differential / mutation testing</td>
-<td><strong>Differential testing</strong> compares implementations using the same input. <strong>Mutation testing</strong> deliberately changes code to see whether the tests catch it. Agreement between two implementations leaves open the possibility of a shared mistake.</td>
+<td><strong>Differential testing</strong> runs two separately built versions of a calculation on the same input and compares the answers. <strong>Mutation testing</strong> plants small deliberate mistakes in the code to see whether the tests notice. The limit of differential testing: if both versions agree, they could still share the same mistake.</td>
 </tr>
 <tr>
 <td>Coverage / false negative</td>
-<td><strong>Coverage</strong> records what the tests reached. A <strong>false negative</strong> occurs when a check misses a real fault. A PDF download can be exercised by a test that never reads its total.</td>
+<td><strong>Coverage</strong> measures which parts of the code the tests reached. A <strong>false negative</strong> is when a check reports no problem even though a real one exists. The two can go together: a test can download a PDF, which counts toward coverage, without ever reading the total printed in it.</td>
 </tr>
 <tr>
 <td>Acceptance criterion / residual risk</td>
-<td>An <strong>acceptance criterion</strong> states an observable condition for sign-off. <strong>Residual risk</strong> is what remains after controls and checks. A tested two-location export still leaves questions about other roles and data.</td>
+<td>An <strong>acceptance criterion</strong> is a condition, agreed in advance, that someone can see for themselves before signing off on the work. <strong>Residual risk</strong> is whatever risk is left after all the safeguards and checks. Example: testing an export for two locations still leaves open questions about other user roles and other data.</td>
 </tr>
 </tbody>
 </table></div>
-<p>An accountant validates the meaning of actual financial records. An engineer can demonstrate the app's calculation against that agreement. <a href="08-financial-data-accuracy.html">financial accuracy</a> · <a href="09-testing-and-verification.html">independent verification</a> · <a href="https://www.aia.org/sites/default/files/2025-12/AIA_BestPractices_Budgetingkeyperformanceindicators.pdf" rel="external">AIA budgeting guide</a> · <a href="https://research.google/pubs/please-fix-this-mutant-how-do-developers-resolve-mutants-surfaced-during-code-review/" rel="external">ICSE mutation study</a></p>
+<p>Split the checking this way: an accountant confirms what the real financial records mean, and an engineer shows that the app’s calculation matches what you agreed. The chapters on financial accuracy and independent verification have worked examples. The AIA (American Institute of Architects) guide covers budgeting measures for firms, and the ICSE study looks at how developers respond when mutation testing points out a gap in their tests. <a href="08-financial-data-accuracy.html">financial accuracy</a> · <a href="09-testing-and-verification.html">independent verification</a> · <a href="https://www.aia.org/sites/default/files/2025-12/AIA_BestPractices_Budgetingkeyperformanceindicators.pdf" rel="external">AIA budgeting guide</a> · <a href="https://research.google/pubs/please-fix-this-mutant-how-do-developers-resolve-mutants-surfaced-during-code-review/" rel="external">ICSE mutation study</a></p>
 <h2 id="what-does-the-team-mean-when-it-says-things-look-healthy">What does the team mean when it says things look healthy?</h2>
+<p>These words come up when people talk about how fast and reliable the app is, how it gets released and how it recovers when something goes wrong.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Words you'll hear</th>
-<th>What they mean in a real review</th>
+<th>Words you’ll hear</th>
+<th>What they mean, with an example</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Latency / throughput / saturation</td>
-<td><strong>Latency</strong> is how long a request takes. <strong>Throughput</strong> is how many finish per unit of time. <strong>Saturation</strong> tells you a resource is approaching its limit. One report may open fast while a backlog of exports grows.</td>
+<td><strong>Latency</strong> is how long one request takes. <strong>Throughput</strong> is how many requests get finished in a given time. <strong>Saturation</strong> tells you how close a resource is to its limit. They can tell different stories: a single report can open quickly while a backlog of exports keeps growing.</td>
 </tr>
 <tr>
 <td>Median / p95 / p99</td>
-<td>The <strong>median</strong> is the middle observed time. If <strong>p95</strong> is two seconds, roughly 95% finished within two seconds. <strong>p99</strong> looks farther into the slow tail. Ask which users, actions and time period were measured.</td>
+<td>Ways to describe response times. The <strong>median</strong> is the middle time: half the requests were faster, half slower. If <strong>p95</strong> is two seconds, roughly 95% of requests finished within two seconds. <strong>p99</strong> does the same for 99%, so it tells you more about the slowest requests. Always ask which users, which actions and which time period were measured.</td>
 </tr>
 <tr>
 <td>Log / metric / trace</td>
-<td>A <strong>log</strong> records an event. A <strong>metric</strong> measures something over time. A <strong>trace</strong> follows work across steps. Look at one report's trace to find where its export stalled.</td>
+<td>A <strong>log</strong> is a written record of one event, such as “export started.” A <strong>metric</strong> is a measurement tracked over time, such as exports finished per hour. A <strong>trace</strong> follows a single piece of work through each step it passes. To find where one report’s export got stuck, look at that report’s trace.</td>
 </tr>
 <tr>
 <td>SLI / SLO / SLA</td>
-<td>A <strong>service level indicator</strong> is a measurement. An <strong>objective</strong> is a target for it. An <strong>agreement</strong> is an external commitment with specified terms. Specify the user action and time window before picking a percentage.</td>
+<td>A <strong>service level indicator</strong> (SLI) is a measurement of how well the service is working. A <strong>service level objective</strong> (SLO) is the target for that measurement. A <strong>service level agreement</strong> (SLA) is a commitment made to someone outside the team, with written terms. Before picking a target percentage, decide which user action and which time window you’re measuring.</td>
 </tr>
 <tr>
 <td>Error budget</td>
-<td>The amount of poor service allowed by a target during its measurement period. If the target allows five late exports out of 500, four late exports use four of those five.</td>
+<td>How much poor service a target allows during its measurement period. Example: if the target allows 5 late exports out of 500, and 4 have been late so far, you’ve used 4 of your 5.</td>
 </tr>
 <tr>
 <td>RPO / RTO</td>
-<td>A <strong>recovery point objective</strong> sets a tolerable amount of lost work measured in time. A <strong>recovery time objective</strong> sets how long restoration should take. Ask staff what happens to bookings entered since the last recoverable point.</td>
+<td>A <strong>recovery point objective</strong> (RPO) is the most work you can afford to lose, measured in time, such as the last hour of entries. A <strong>recovery time objective</strong> (RTO) is how long restoring the system should take. Ask staff what would happen to bookings entered after the last point the data can be recovered to.</td>
 </tr>
 <tr>
 <td>PITR</td>
-<td><strong>Point-in-time recovery</strong> can rebuild a database to a chosen time within its available history. Ask whether attachments, keys and later legitimate changes are recoverable too.</td>
+<td><strong>Point-in-time recovery</strong> can rebuild a database as it was at a moment you choose, as long as that moment is within the history it has kept. Whether attachments, keys and the legitimate changes made after that moment come back too is a separate question. Check it by opening a restored report along with its attachment.</td>
 </tr>
 <tr>
 <td>CI / continuous delivery / continuous deployment</td>
-<td><strong>Continuous integration</strong> checks changes frequently as they are brought together. <strong>Continuous delivery</strong> keeps changes ready to release. <strong>Continuous deployment</strong> automatically releases changes that pass the agreed process.</td>
+<td><strong>Continuous integration</strong> (CI) means changes from different people are combined and checked often. <strong>Continuous delivery</strong> means changes are kept ready to release at any time. <strong>Continuous deployment</strong> goes one step further: changes that pass the agreed checks are released automatically.</td>
 </tr>
 <tr>
 <td>PaaS / IaaS / serverless</td>
-<td>With <strong>infrastructure as a service</strong>, you operate more of the computing environment. <strong>Platform as a service</strong> operates more of it for you. <strong>Serverless</strong> lets you supply code while a provider manages underlying servers and execution. Ask who can restore the database in each offer.</td>
+<td>Ways of renting computing from a provider. With <strong>infrastructure as a service</strong> (IaaS), you run more of the computing setup yourself. With <strong>platform as a service</strong> (PaaS), the provider runs more of it for you. With <strong>serverless</strong>, you supply just your code, and the provider manages the servers and the running of it. For each option, ask who is able to restore the database.</td>
 </tr>
 <tr>
 <td>Feature flag / canary / rollback</td>
-<td>A <strong>feature flag</strong> switches behavior for selected users. A <strong>canary</strong> releases a change to a limited group first. A <strong>rollback</strong> returns to an earlier version. A code rollback cannot unsend a client report.</td>
+<td>A <strong>feature flag</strong> is a switch that turns a feature on or off for chosen users. A <strong>canary</strong> release sends a change to a small group first. A <strong>rollback</strong> goes back to an earlier version of the code. A rollback only changes the code: it can’t unsend a report that already went to a client.</td>
 </tr>
 <tr>
 <td>SBOM / SCA</td>
-<td>A <strong>software bill of materials</strong> lists components in the software. <strong>Software composition analysis</strong> inspects dependencies for issues such as known vulnerabilities or license concerns. It cannot tell whether your April formula is right.</td>
+<td>A <strong>software bill of materials</strong> (SBOM) is a list of the components the software is built from. <strong>Software composition analysis</strong> (SCA) checks those components, including code written by others, for problems such as known security weaknesses or license concerns. Neither one can tell you whether your April formula is right.</td>
 </tr>
 <tr>
 <td>ADR / RFC / runbook</td>
-<td>An <strong>architecture decision record</strong> captures a design choice and its reasons. A <strong>request for comments</strong> invites review of a proposal. A <strong>runbook</strong> is a procedure someone can follow in operations. Ask a second person to try it.</td>
+<td>An <strong>architecture decision record</strong> (ADR) is a short document that records a design choice and the reasons for it. A <strong>request for comments</strong> (RFC) is a written proposal shared so others can review it. A <strong>runbook</strong> is step-by-step instructions for handling an operational task, such as restoring a backup. To test a runbook, ask a second person to follow it.</td>
 </tr>
 <tr>
 <td>DPA / data lineage</td>
-<td>A <strong>data-processing agreement</strong> addresses obligations for handling data where applicable. <strong>Data lineage</strong> traces a figure from its inputs through changes to the screen. Use lineage to find every copy covered by a handling decision.</td>
+<td>A <strong>data processing agreement</strong> (DPA) is a contract that sets out obligations for handling data, where one applies. <strong>Data lineage</strong> traces a figure from its original inputs, through every change along the way, to the number on the screen. When a decision is made about how some data must be handled, use lineage to find every copy that decision covers.</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="how-to-use-a-word-you-just-learned">How to use a word you just learned</h2>
-<p>Ask a colleague, “Can you show me that in the app?” For <strong>reconciliation</strong>, try one receipt across two systems. For <strong>authorization</strong>, try the same export with two fictional users. For <strong>recovery</strong>, try opening a restored report and its attachment. A good definition helps you ask for the right evidence. The evidence and the business owner's rule decide whether this particular app did the right thing. <a href="17-engineering-tooling.html">tooling</a> · <a href="16-professional-software-auditing.html">the audit</a> · <a href="https://sre.google/workbook/implementing-slos/" rel="external">Implementing SLOs</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization guidance</a> · <a href="https://www.postgresql.org/docs/current/continuous-archiving.html" rel="external">Continuous archiving</a> · <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" rel="external">Contingency planning guide</a></p>
+<p>Once you know a word, use it to decide what to check, then check it yourself, in the app or in the saved records. For <strong>reconciliation</strong>, follow one receipt through two systems and see whether they agree. For <strong>authorization</strong>, try the same export as two made-up users who should see different clients. For <strong>recovery</strong>, open a restored report together with its attachment. A definition tells you which evidence to look for. Whether this particular app did the right thing is decided by that evidence and by the rule the business owner set. <a href="17-engineering-tooling.html">tooling</a> · <a href="16-professional-software-auditing.html">the audit</a> · <a href="https://sre.google/workbook/implementing-slos/" rel="external">Implementing SLOs</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization guidance</a> · <a href="https://www.postgresql.org/docs/current/continuous-archiving.html" rel="external">Continuous archiving</a> · <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" rel="external">Contingency planning guide</a></p>
 <a class="legacy-section" id="applicability-sources-and-further-reading"></a><h2 id="sources-and-further-reading">Sources and further reading</h2>
-<p>The linked chapters give fuller examples. The sources below explain useful definitions for permissions, measurement and recovery.</p>
+<p>The chapters linked above have fuller examples. The sources below define the terms for permissions, measuring service and recovery.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Source</th>
 <th>Author or organization</th>
 <th>Publication or version</th>
-<th>Evidence and limitation</th>
+<th>What it supports, and its limits</th>
 </tr>
 </thead>
 <tbody>
@@ -338,25 +344,25 @@
 <td><a href="https://sre.google/workbook/implementing-slos/" rel="external">Implementing SLOs</a></td>
 <td>Google SRE</td>
 <td>Workbook, 2018</td>
-<td>Service-level vocabulary. The firm targets require local evidence.</td>
+<td>Defines the vocabulary for service levels. The right targets for a particular firm have to come from that firm’s own measurements.</td>
 </tr>
 <tr>
 <td><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization guidance</a></td>
 <td>OWASP</td>
 <td>Living guide</td>
-<td>Distinguishes authentication, permissions and per-request checks. Scope and roles are client decisions.</td>
+<td>Explains the difference between logging in, permissions and checking access on each request. Who can see what, and which roles exist, are decisions for the client.</td>
 </tr>
 <tr>
 <td><a href="https://www.postgresql.org/docs/current/continuous-archiving.html" rel="external">Continuous archiving</a></td>
 <td>PostgreSQL Global Development Group</td>
 <td>Current manual</td>
-<td>Concrete point-in-time recovery mechanism. Other engines use different tools.</td>
+<td>Shows one concrete way point-in-time recovery works, in the PostgreSQL database. Other databases use different tools.</td>
 </tr>
 <tr>
 <td><a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" rel="external">Contingency planning guide</a></td>
 <td>NIST</td>
 <td>Revision 1, 2010</td>
-<td>Recovery planning objectives. Contractual obligations and resources differ.</td>
+<td>How to plan for recovery, including setting recovery objectives. Each firm’s contracts and resources will be different.</td>
 </tr>
 </tbody>
 </table></div></div></details></article><div class="next"><span><span class="meta">Continue reading</span><a href="sources.html">How do you find a source that answers your actual question?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>

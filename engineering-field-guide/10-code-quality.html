@@ -4,104 +4,109 @@
 <body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
 <main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 10 of 25</p><h1>Why do two screens disagree about new leads?</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Follow the same person through both reports</a><a href="#lesson-2">Make the rule easy to find again</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Follow the same person through both reports</a><a href="#lesson-2">Make the rule easy to find again</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>At the end of the month, the dental practice sees three new inquiries in its emailed report. Its dashboard says four. You ask the office manager for the calls behind those numbers. Once again, the list contains Ana, Ben, Ana and Dee.</p>
-<h2 id="lesson-1">Follow the same person through both reports</h2>
-<p>The developer opens the code that fills the email. It counts each identified caller once. Next she opens the code that fills the dashboard. It adds one for every call. The app is answering two questions under the same label. No amount of refreshing will make the numbers agree.</p>
-<p>You ask the manager what “new inquiries” should mean on both screens. For this exercise she chooses “different people who asked about a first appointment this month.” The developer puts that calculation in one place and has both screens use it. She leaves a separate total labeled “Calls” for anyone who wants all four.</p>
-<h2 id="lesson-2">Make the rule easy to find again</h2>
-<p>A future developer should be able to open either report and find where “new inquiries” is calculated. Ask yours to show you that path and repeat the four-call example. Improving the way code is organized while preserving the behavior you already want is called <strong>refactoring</strong>. Correcting the dashboard number is a behavior change. Keeping those steps distinct helps you see which change corrected the mistake.</p>
-<section aria-label="Check your understanding" class="practice"><h3>The email and dashboard now both say four inquiries. Is agreement enough?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Yes, the two screens use the same rule</summary><p><strong>Look again.</strong> They can agree while answering the wrong question.</p></details><details class="choice"><summary>Check the result against the manager’s example</summary><p><strong>Yes.</strong> Her rule gives three identified people. The fourth call came from Ana again.</p></details></section><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Follow the same calls through both screens</a><a href="#lesson-2">Make the rule easy to find next time</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Follow the same calls through both screens</a><a href="#lesson-2">Make the rule easy to find next time</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>It’s the end of the month. The dental practice’s emailed report says three new inquiries. Its dashboard (the screen the office checks inside the app) says four. You ask the office manager for the calls behind those numbers, and it’s the same list from chapter 1: Ana, Ben, Ana and Dee. Ana called twice, once to ask about a first visit and once to call back about insurance. So there were four calls from three people.</p>
+<h2 id="lesson-1">Follow the same calls through both screens</h2>
+<p>The developer opens the code that builds the email report. It counts each caller once, however many times they called: Ana, Ben and Dee make three. Then she opens the code that builds the dashboard. It adds one for every call: four. Both screens say “new inquiries,” but each one is answering a different question. Refreshing the page won’t make them agree, because each screen is doing exactly what its code tells it to.</p>
+<p>So the first question goes to a person, not to the code. You ask the manager what “new inquiries” should mean on both screens. For this exercise she chooses “different people who asked about a first appointment this month.” The developer writes that calculation once, in one place, and changes both screens to use it. She also keeps a separate number labeled “Calls” for anyone who wants the full count of four.</p>
+<h2 id="lesson-2">Make the rule easy to find next time</h2>
+<p>Months from now, another developer may need to change how inquiries are counted. Because the rule now lives in one place, they only have to change it once, and both screens follow.</p>
+<p>You can check the result yourself without reading any code. Open the email report and the dashboard for the month with Ana, Ben, Ana and Dee. Both should now say three new inquiries, and “Calls” should say four. If either screen still shows four new inquiries, the fix didn’t reach it. You can also look underneath, at the saved call records in the database: there should be four rows, one per call, and Ana’s two rows should point to the same caller. That’s why three is right.</p>
+<p>Two different kinds of change happened here, and it helps to keep them apart. Fixing the dashboard so it says three instead of four is a <strong>behavior change</strong>: the app now gives a different answer. Moving the calculation into one shared place, without changing any answer, is called <strong>refactoring</strong>. It means reorganizing code so it’s easier to understand and change, while everything it shows stays the same. Ask the developer to make these as two separate steps. Then, if a number moves, you can tell which step moved it.</p>
+<section aria-label="Check your understanding" class="practice"><h3>After the change, the email and the dashboard both say four new inquiries. Does that mean the fix worked?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Yes, because both screens now use the same rule</summary><p><strong>Look again.</strong> Sharing one rule only guarantees the two screens agree. If that shared rule counts calls instead of people, both screens are wrong together.</p></details><details class="choice"><summary>No, check it against the manager’s example first</summary><p><strong>Yes.</strong> Her rule counts different people: Ana, Ben and Dee make three. The fourth call was Ana calling back, so “four” means the shared rule is still counting calls.</p></details></section><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
 <a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="foundations-and-why-the-distinctions-matter"></a><a class="legacy-section" id="a-small-change-exercise"></a><a class="legacy-section" id="tools-audit-method-and-application"></a><a class="legacy-section" id="unresolved-questions"></a><h2 id="try-changing-the-definition-of-a-lead">Try changing the definition of a lead</h2>
-<p>Suppose a client wants to exclude test form submissions from every <strong>live</strong> lead total. You know how this goes in a reporting workbook. One tab references a named filter. Another has a formula copied in March. A third sheet contains figures preserved when a report went to the client. If someone “fixes all the totals,” which ones should change? Which one must still reproduce what you sent?</p>
-<p>This is a maintainability exercise you can run without reading the language the app is written in. Give another developer three fictional leads: one real inquiry, one test submission and one belonging to another client. Ask them to find every live view that answers the same question, change the practice rule, and show the before-and-after results. Ask them to reopen a saved historical report too. Difficulty locating the rule, or having to change it independently in several places, gives you a concrete finding. <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> <a href="https://abseil.io/resources/swe-book/html/ch12.html" rel="external">Unit testing</a> <a href="https://martinfowler.com/bliki/TechnicalDebtQuadrant.html" rel="external">Technical Debt Quadrant</a></p>
-<figure class="chapter-visual" data-visual="files"><a aria-label="Open the files that count clicks" href="visual-guide.html#files"><picture><source height="1455" media="(max-width:600px)" srcset="assets/visual-plates/files-phone.webp" width="460"/><img alt="Code editor with the PDF export file selected and its separate date check visible." height="740" loading="lazy" src="assets/visual-plates/files-wide.webp" width="1138"/></picture></a><figcaption>Open pdf.js in the file tree. The export counts the days itself. If someone edits the dashboard’s counting rule, this separate copy can keep producing the old answer. <a href="visual-guide.html#files">Open the files that count clicks</a></figcaption></figure>
+<p>Suppose a client asks you to stop counting test form submissions (the fake inquiries someone sends to check that a website form works) in every <strong>live</strong> lead total. A live total is one that’s worked out fresh each time someone opens it. You already know how this goes in a reporting spreadsheet. One tab uses a named filter. Another has a formula someone copied in March. A third holds numbers that were saved when a report went out to the client. If someone says they “fixed all the totals,” which ones should have changed? And which one must still show exactly what the client was sent?</p>
+<p>You can run the same exercise on an app without reading the programming language it’s written in. Start with three made-up leads: one real inquiry, one test submission and one that belongs to a different client. Before anything changes, open every screen and report that counts leads and write down what each one shows. Then ask a developer who didn’t build the feature to change the rule. Their part is the code: finding where the rule lives and changing it. If they struggle to find the rule, or have to change it separately in several places, you’ve found a real, specific problem you can write down. Your part is the checking. Open the same screens again: the test submission should have dropped out of every live total, and the other client’s lead should never have appeared in this client’s totals at all. In the database, find the test submission’s row and check that whatever marks it as a test (a field, or the source it came from) is filled in the way the new rule expects. Finally, open a saved report from an earlier month. Its numbers should be exactly what the client was sent. <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> <a href="https://abseil.io/resources/swe-book/html/ch12.html" rel="external">Unit testing</a> <a href="https://martinfowler.com/bliki/TechnicalDebtQuadrant.html" rel="external">Technical Debt Quadrant</a></p>
+<figure class="chapter-visual" data-visual="files"><a aria-label="Open the files that count clicks" href="visual-guide.html#files"><picture><source height="1455" media="(max-width:600px)" srcset="assets/visual-plates/files-phone.webp" width="460"/><img alt="Code editor with the PDF export file selected and its separate date check visible." height="740" loading="lazy" src="assets/visual-plates/files-wide.webp" width="1138"/></picture></a><figcaption>Open pdf.js in the list of files. The PDF export counts the days on its own. If someone changes the dashboard’s counting rule, this separate copy can keep giving the old answer. <a href="visual-guide.html#files">Open the files that count clicks</a></figcaption></figure>
 <h2 id="five-different-claims-people-call-good-code">Five different claims people call “good code”</h2>
+<p>When someone says the code is “good,” they could mean any of five different things. Each one needs different evidence, and an easy demo proves only some of them.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Claim</th>
-<th>What would persuade you?</th>
-<th>What an easy demo misses</th>
+<th>The claim</th>
+<th>Evidence that should convince you</th>
+<th>What an easy demo can hide</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>It works</td>
-<td>The normal approval journey can be completed.</td>
-<td>A correction after approval may disappear.</td>
+<td>Someone can complete the normal approval steps from start to finish.</td>
+<td>A correction made after approval might be lost.</td>
 </tr>
 <tr>
-<td>It is correct</td>
-<td>An independent source predicts the expected records and totals, including a boundary case.</td>
-<td>Two displays can repeat one wrong formula.</td>
+<td>It’s correct</td>
+<td>Someone who didn’t build it works out the right records and totals separately, including a tricky case right on a boundary (such as a date at the very end of the month), and the app matches.</td>
+<td>Two screens can both repeat the same wrong formula and agree with each other.</td>
 </tr>
 <tr>
-<td>It is secure</td>
-<td>A person with the proper assignment can act. A different fictional client cannot read the record or cause the edit.</td>
-<td>A successful authorized save shows little about forbidden access.</td>
+<td>It’s secure</td>
+<td>A person assigned to the work can do it. A second, made-up client can’t see the record or change it.</td>
+<td>Showing that the right person can save tells you very little about whether the wrong person is blocked.</td>
 </tr>
 <tr>
-<td>It is maintainable</td>
-<td>Another developer can locate, explain, change and verify the business rule without private knowledge from its author.</td>
-<td>Short files and neatly formatted code can still hide six copies of a rule.</td>
+<td>It’s maintainable (easy to change safely)</td>
+<td>Another developer can find the business rule, explain it, change it and check the change, without asking the person who wrote it.</td>
+<td>Short files and tidy formatting can still hide six separate copies of one rule.</td>
 </tr>
 <tr>
-<td>The design is appropriate</td>
-<td>Its responsibilities, operating cost and behavior under failure fit the actual job.</td>
-<td>A borrowed enterprise setup may give a two-person business more parts to maintain than its needs justify.</td>
+<td>The design fits the job</td>
+<td>What each part is responsible for, what it costs to run and how it behaves when something breaks all suit what the business actually needs.</td>
+<td>A setup copied from a large company may give a two-person business more parts to look after than it needs.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Use these as separate questions in review. A tidy demo, a security scan and a second person’s review answer different parts. <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> <a href="https://abseil.io/resources/swe-book/html/ch12.html" rel="external">Unit testing</a> <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a> <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">ATAM method for architecture evaluation</a></p>
+<p>Treat these as five separate questions when you review work. A tidy demo answers one or two of them. A security scan answers another. A second person reading the code answers others. <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> <a href="https://abseil.io/resources/swe-book/html/ch12.html" rel="external">Unit testing</a> <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a> <a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a> <a href="https://sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">ATAM method for architecture evaluation</a></p>
 <h2 id="what-an-engineer-looks-for-in-the-changes">What an engineer looks for in the changes</h2>
-<p><strong>Source code</strong> is the human-maintained set of instructions. A <strong>diff</strong> shows what changed between two versions. Ask someone to trace one diff from input to stored result and then to a user. “Approved visits” tells you far less than “approved appointments” if those terms mean different things. Clear names matter for the same reason reporting labels matter.</p>
+<p><strong>Source code</strong> is the written instructions that people maintain and the computer follows. A <strong>diff</strong> shows exactly what changed between two versions of that code: lines removed, lines added. You don’t need to read the code to check what a change did. Follow the data instead. Enter one made-up lead, find its row in the database, and check the fields the change touched, such as its date and its source. Then find the same lead on the screen and in the export, and confirm all three say the same thing. A developer can point you to which lines of the diff did what, but the data shows you whether it worked. Names matter here for the same reason labels matter on a report. If “approved visits” and “approved appointments” mean different things, a name that just says “visits” leaves the next developer guessing.</p>
+<p>The table below explains terms you’ll hear in code reviews, each with a way to check it using the lead example.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Term</th>
-<th>How to inspect it using the lead example</th>
+<th>What it means, and how to check it with the lead example</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Duplication</td>
-<td>Identify the places defining a lead, including imports, exports, dashboards and scheduled jobs. A shared definition can prevent drift. Keep intentionally different definitions distinct, such as all inquiries versus sales-qualified inquiries.</td>
+<td>The same rule written out in more than one place. List every place that decides what counts as a lead: imports, exports, dashboards and jobs that run on a schedule. One shared definition stops the copies from drifting apart. But some differences are on purpose, such as “all inquiries” versus “inquiries the sales team has qualified.” Those should stay separate and be clearly named.</td>
 </tr>
 <tr>
 <td>Cohesion and coupling</td>
-<td>A cohesive module puts related duties together. Coupling measures how much changing one part affects another. If changing a filter also requires editing the email sender, ask what ties them together.</td>
+<td>A cohesive piece of code keeps related jobs together. Coupling describes how much changing one piece forces changes in another. If changing a lead filter also means editing the code that sends emails, ask why those two are tied together.</td>
 </tr>
 <tr>
 <td>Cyclomatic and cognitive complexity</td>
-<td>The first describes the number of independent branches through code. The second estimates how hard the control flow is to follow, especially when rules nest. Inspect a branch that handles empty data or a reopened account. A score can point you there but cannot settle its business meaning.</td>
+<td>Two scores for how complicated code is. Cyclomatic complexity counts the separate paths the code can take (every “if this, do that” adds one). Cognitive complexity estimates how hard the code is for a person to follow, and it rises when decisions are nested inside other decisions. Look at the paths for unusual cases, such as no data at all or an account that was closed and then reopened. A high score tells you where to look. It can’t tell you whether the business logic is right.</td>
 </tr>
 <tr>
 <td>Types and units</td>
-<td>A type checker may catch text passed where a number is expected. Two numbers can still mean different things: cents and dollars, rankings and click counts, or unknown and zero. Trace units into the exported file.</td>
+<td>A type is the kind of value something holds, such as a number or text. A type checker is a tool that can catch text being used where a number belongs. It can’t catch two numbers that mean different things: cents and dollars, a ranking position and a click count, or “unknown” and zero. Check the units yourself. Pick one money value, look at the saved row in the database and then at the export. If the database says 1500 and the field is stored in cents, the export should say $15.00, not $1,500.</td>
 </tr>
 <tr>
 <td>Error handling</td>
-<td>Disconnect the demo data source. Does “no leads” mean zero matched or the reader failed? Inspect what the app records and what the user can do about it.</td>
+<td>What the code does when something goes wrong. Have the developer cut off the practice data source, then look at the screen yourself. Does “no leads” mean nothing matched, or that the app couldn’t read the data at all? Check what the app records about the failure and what the user is able to do about it.</td>
 </tr>
 <tr>
 <td>Dead code and dependencies</td>
-<td>A dependency is another component the program needs. Before removing seemingly unused instructions, check scheduled tasks, feature switches, historical readers and setup paths. Before adding a dependency, inspect its real publisher, purpose, version and license.</td>
+<td>Dead code is code that seems to be unused. A <strong>dependency</strong> is a separate package of code, often written by someone else, that the program needs in order to run. Before deleting code that looks unused, check whether anything still calls it: scheduled jobs, features that can be switched on or off, code that reads old saved records, or setup steps. Before adding a dependency, check who really publishes it, what it’s for, which version you’re getting and what its license allows.</td>
 </tr>
 <tr>
 <td>Refactoring</td>
-<td>A refactor rearranges code while preserving its promised behavior. Compare the same inputs and outputs before and after, including old records and permitted exceptions. If the business meaning changes, identify who approved the new rule.</td>
+<td>Rearranging code without changing what it does for the user. Before the refactor, write down what the screens and exports show for a handful of records, including some old records and the exceptions that are allowed. Afterwards, open the same ones. Every number should be identical. If what a number means has changed, then it wasn’t only a refactor: find out who approved the new rule.</td>
 </tr>
 </tbody>
 </table></div>
-<p>A formatter standardizes layout. A linter flags questionable patterns. A static analyzer such as SonarQube can suggest duplicate or unusually complex areas. A dependency map shows which pieces call each other. Git history helps find frequently changed files. Prioritize the intersection of repeated defects, costly changes and important outcomes. There is no universal passing file length or complexity score. A <strong>technical debt</strong> entry is useful when it names the compromise, what future change it makes harder and when someone will revisit it. <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> <a href="https://abseil.io/resources/swe-book/html/ch12.html" rel="external">Unit testing</a> <a href="https://www.sonarsource.com/resources/cognitive-complexity/" rel="external">Cognitive Complexity</a> <a href="https://martinfowler.com/bliki/TechnicalDebtQuadrant.html" rel="external">Technical Debt Quadrant</a></p>
-<a class="legacy-section" id="professional-review-competing-choices-and-failure-modes"></a><a class="legacy-section" id="evaluating-ai-assisted-code-with-evidence"></a><h2 id="how-ai-created-code-can-pass-a-superficial-review">How AI-created code can pass a superficial review</h2>
-<p>Suppose an agent adds a fresh lead-counting helper, a new package and tests it wrote itself. Ask which existing rule it searched for, which real caller uses the new helper, and why the installed dependency is preferable to a capability already in the application. Check the package against the publisher and the exact versions in the build’s <strong>lockfile</strong>. A study of generated Python and JavaScript suggestions found references to nonexistent packages. The finding motivates checking actual dependencies. It does not predict the results for any one agent or prove a genuine package is safe. <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> <a href="https://arxiv.org/abs/2406.10279" rel="external">We have a package for you!</a> <a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework</a></p>
-<p>Test the weaknesses you suspect. A large diff can be justified by one real cross-cutting change. Map each changed area to the user’s request. Extra layers are suspicious if no one can name what varies behind them. For weak tests, put back a plausible bug in a throwaway copy and see whether the check fails. For competing data models, compare the meaning of the same field in the import, database, report and export. For silent error handling, interrupt a routine operation and inspect the persisted state. For an unnecessary service, ask what measured requirement would fail without it. These observations are more informative than guessing whether code “looks AI-written.” <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> <a href="https://abseil.io/resources/swe-book/html/ch12.html" rel="external">Unit testing</a> <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a> <a href="https://sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">ATAM method for architecture evaluation</a></p>
-<h2 id="a-short-review-you-can-participate-in">A short review you can participate in</h2>
-<p>Ask the reviewer to show one live metric, an exported row and one historical copy. Agree the expected result for each. Give a colleague who did not write the change the names of those three records. Can they explain where the filter lives and predict which reports will move? Can they demonstrate the old fault, the corrected behavior and any deliberately unaffected exception?</p>
-<figure class="chapter-visual" data-visual="debugger"><a aria-label="Pause the code on May 1" href="visual-guide.html#debugger"><picture><source height="949" media="(max-width:600px)" srcset="assets/visual-plates/debugger-phone.webp" width="460"/><img alt="A paused date check with May 1 in the current row and 12 in the running total." height="539" loading="lazy" src="assets/visual-plates/debugger-wide.webp" width="1138"/></picture></a><figcaption>The arrow marks the line about to run. Beside it, the debugger shows the date currently being checked and the 12 clicks already counted. Step forward to see whether it adds three more. <a href="visual-guide.html#debugger">Pause the code on May 1</a></figcaption></figure>
-<p>The SEC’s Knight Capital investigation describes obsolete code activated during an incorrect deployment. It is a reminder to inspect the ways old behavior can still run. The appropriate lesson for an agency app might be as modest as trying a previously sent report through its original link before removing a historic renderer. <a href="https://www.sec.gov/newsroom/press-releases/2013-222" rel="external">SEC Knight Capital findings</a></p>
-<p><strong>High</strong> when recurring changes take surprising effort. <strong>Critical before production</strong> when duplicated logic already changes payments or lets an unauthorized user see a record. Style-only findings are usually lower priority. Ask which definitions change frequently, who resolves ambiguous labels, and who can independently review the next risky change. Start with Google’s review examples and the chapter on behavior-oriented unit tests. <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> <a href="https://abseil.io/resources/swe-book/html/ch12.html" rel="external">Unit testing</a></p>
+<p>Some tools help with this. A <strong>formatter</strong> lays out code in one consistent style. A <strong>linter</strong> flags code patterns that are often mistakes. A static analyzer, such as SonarQube, reads the code without running it and can point to repeated or unusually complicated sections. A dependency map shows which pieces of code call which. Git history (the saved record of every change to the code) shows which files get changed most often. Spend your attention where three things overlap: bugs that keep coming back, changes that cost more than they should, and outcomes the business really cares about. No file length or complexity score counts as a universal pass mark.</p>
+<p>You’ll also hear about <strong>technical debt</strong>: a shortcut taken now that makes later changes harder, like a loan you repay with extra work. A note about technical debt is useful when it says what shortcut was taken, which future change it will make harder and when someone will come back to it. <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> <a href="https://abseil.io/resources/swe-book/html/ch12.html" rel="external">Unit testing</a> <a href="https://www.sonarsource.com/resources/cognitive-complexity/" rel="external">Cognitive Complexity</a> <a href="https://martinfowler.com/bliki/TechnicalDebtQuadrant.html" rel="external">Technical Debt Quadrant</a></p>
+<a class="legacy-section" id="professional-review-competing-choices-and-failure-modes"></a><a class="legacy-section" id="evaluating-ai-assisted-code-with-evidence"></a><h2 id="how-ai-created-code-can-pass-a-superficial-review">How code written by AI can get past a quick review</h2>
+<p>Suppose an AI agent adds a brand-new piece of code for counting leads, installs a new package and writes its own tests. Ask three things. Did it look for the lead rule that already exists? Which part of the app actually uses the new code? Why was a new package better than something the app can already do? Check the package’s publisher and the exact version listed in the <strong>lockfile</strong>, the file that records precisely which version of every package the app installs. One study of Python and JavaScript code suggested by AI models found references to packages that don’t exist. That’s a good reason to check every package. It doesn’t tell you how often any particular agent does this, and a package that does exist isn’t automatically safe. <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> <a href="https://arxiv.org/abs/2406.10279" rel="external">We have a package for you!</a> <a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework</a></p>
+<p>When you suspect a particular weakness, test for it directly. A big diff can be justified, because one real change sometimes touches many places. Match each changed area to something the user actually asked for. Extra layers of code are suspicious if nobody can say what they’re there to handle. If you suspect the tests are weak, put a realistic bug back into a throwaway copy and see whether any test fails. If you suspect the same data is handled differently in different places, pick one record and look at the same field in four places yourself: the imported file, its row in the database, the report and the export. The value and its meaning should match in all four. If you suspect errors are being swallowed silently (the app fails but says nothing), interrupt a normal operation partway, for example by closing the page during an import. Then look in the database at what was saved. You should find either the complete set of records or a clear note that the import failed, never half the records with no warning. If a new service (a separate program the app now depends on) seems unnecessary, ask which measured requirement would fail without it. These checks tell you far more than guessing whether code “looks AI-written.” <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> <a href="https://abseil.io/resources/swe-book/html/ch12.html" rel="external">Unit testing</a> <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a> <a href="https://sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">ATAM method for architecture evaluation</a></p>
+<h2 id="a-short-review-you-can-participate-in">A short review you can take part in</h2>
+<p>Pick three things yourself: one number on a live screen, one row in an export, and one saved copy of an old report. Before the change goes in, write down what each should show afterwards. Give the names of those three records to a developer who didn’t write the change and ask two questions only they can answer: where does the filter live, and which reports will it change? Then do the checking yourself. Open each of the three after the change and compare it with what you wrote down. Make sure you can see the old mistake is gone, the corrected number is there, and any exception that was deliberately left alone is still the same.</p>
+<figure class="chapter-visual" data-visual="debugger"><a aria-label="Pause the code on May 1" href="visual-guide.html#debugger"><picture><source height="949" media="(max-width:600px)" srcset="assets/visual-plates/debugger-phone.webp" width="460"/><img alt="A paused date check with May 1 in the current row and 12 in the running total." height="539" loading="lazy" src="assets/visual-plates/debugger-wide.webp" width="1138"/></picture></a><figcaption>A debugger lets you pause code and look inside it. The arrow marks the line about to run. Beside it you can see the date being checked and the 12 clicks counted so far. Step forward to see whether it adds three more. <a href="visual-guide.html#debugger">Pause the code on May 1</a></figcaption></figure>
+<p>Old code can do damage long after everyone has forgotten it. The US Securities and Exchange Commission’s investigation of Knight Capital, a trading firm, describes old, unused code that was switched back on by a faulty software release. For an agency app the lesson can be much smaller: before deleting the old code that draws past reports, open a report you already sent using its original link and check that it still works. <a href="https://www.sec.gov/newsroom/press-releases/2013-222" rel="external">SEC Knight Capital findings</a></p>
+<p>How urgent is a code quality problem? Rate it <strong>high</strong> when routine changes keep taking surprising amounts of effort. Treat it as <strong>critical, to fix before going live</strong>, when copies of the same rule already change payments or let someone see a record they shouldn’t. Problems that are only about style usually matter less. Questions to ask: which definitions change often, who decides what an unclear label means, and who can review the next risky change without having written it. To read further, start with Google’s code review guide and the chapter on unit tests that check behavior. <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a> <a href="https://abseil.io/resources/swe-book/html/ch12.html" rel="external">Unit testing</a></p>
 <h2 id="sources">Sources</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -109,7 +114,7 @@
 <th>Source</th>
 <th>Author or organization</th>
 <th>Date or version</th>
-<th>Supporting evidence and limitation</th>
+<th>What it supports, and its limits</th>
 </tr>
 </thead>
 <tbody>
@@ -117,62 +122,63 @@
 <td><a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html" rel="external">What to look for in a code review</a></td>
 <td>Google Engineering Practices</td>
 <td>Living guide</td>
-<td>Review design, functionality, complexity, tests, naming and documentation. Human organizational guidance.</td>
+<td>What a reviewer should check: design, whether it works, complexity, tests, names and documentation. It’s one organization’s guidance for its human reviewers.</td>
 </tr>
 <tr>
 <td><a href="https://abseil.io/resources/swe-book/html/ch12.html" rel="external">Unit testing</a></td>
 <td>Erik Kuefler, Software Engineering at Google</td>
 <td>2020</td>
-<td>Behavior-oriented and maintainable test techniques. Examples reflect a large organization.</td>
+<td>Techniques for tests that check behavior and stay easy to maintain. Examples come from a very large organization.</td>
 </tr>
 <tr>
 <td><a href="https://www.sonarsource.com/resources/cognitive-complexity/" rel="external">Cognitive Complexity</a></td>
 <td>SonarSource</td>
 <td>Living publisher page</td>
-<td>Distinguishes control-flow complexity from a maintainability heuristic. Vendor-defined measure.</td>
+<td>Explains how a score for how hard code is to follow differs from a count of its paths. The measure was defined by the company that sells the tool.</td>
 </tr>
 <tr>
 <td><a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a></td>
 <td>Earl Barr, Mark Harman, Phil McMinn, Muzammil Shahbaz and Shin Yoo</td>
 <td>IEEE Transactions on Software Engineering, 2015</td>
-<td>Survey of automated and human sources of expected behavior. No oracle determines the client's business intent alone.</td>
+<td>Surveys the ways, automated and human, of knowing what a correct result looks like. No method can decide what the client meant; that takes the client.</td>
 </tr>
 <tr>
 <td><a href="https://asvs.owasp.org/" rel="external">Application Security Verification Standard</a></td>
 <td>OWASP</td>
 <td>5.0.0, May 2025</td>
-<td>Testable controls with versioned identifiers. Select relevant requirements and assurance level for the system.</td>
+<td>A numbered list of security checks you can test. You pick the ones and the level of strictness that suit your system.</td>
 </tr>
 <tr>
 <td><a href="https://sei.cmu.edu/library/atam-method-for-architecture-evaluation/" rel="external">ATAM method for architecture evaluation</a></td>
 <td>Rick Kazman, Mark Klein and Paul Clements, CMU SEI</td>
 <td>August 2000</td>
-<td>Quality scenarios expose risks and tradeoffs. Full method has facilitation cost.</td>
+<td>Uses concrete scenarios to bring out a design’s risks and trade-offs. The full method needs a facilitated workshop, which takes time and money.</td>
 </tr>
 <tr>
 <td><a href="https://martinfowler.com/bliki/TechnicalDebtQuadrant.html" rel="external">Technical Debt Quadrant</a></td>
 <td>Martin Fowler</td>
 <td>October 2009</td>
-<td>Classifies deliberate and inadvertent design debt. Practitioner model.</td>
+<td>Sorts technical debt into shortcuts taken on purpose and ones taken by accident. It’s one experienced practitioner’s model.</td>
 </tr>
 <tr>
 <td><a href="https://arxiv.org/abs/2406.10279" rel="external">We have a package for you!</a></td>
 <td>Joseph Spracklen and colleagues</td>
 <td>Preprint 2024, revised March 2025</td>
-<td>Empirical package hallucinations across languages and models. Frequencies are sample-specific.</td>
+<td>Measured how often AI models suggest packages that don’t exist, across several languages and models. The rates apply to the study’s own sample.</td>
 </tr>
 <tr>
 <td><a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="external">Secure Software Development Framework</a></td>
 <td>Murugiah Souppaya, Karen Scarfone and Donna Dodson, NIST</td>
 <td>SP 800-218 v1.1, February 2022</td>
-<td>Lifecycle practices and protection of development environments. Documented practices need evidence of operation.</td>
+<td>Practices for building software securely, including protecting the computers and accounts used to build it. Having the practices written down isn’t proof that anyone follows them.</td>
 </tr>
 <tr>
 <td><a href="https://www.sec.gov/newsroom/press-releases/2013-222" rel="external">SEC Knight Capital findings</a></td>
 <td>US Securities and Exchange Commission</td>
 <td>October 2013</td>
-<td>Investigated obsolete code and release controls. Observed consequences are trading-specific.</td>
+<td>Investigation of old code and weak release checks at a trading firm. The specific consequences belong to stock trading.</td>
 </tr>
 </tbody>
-</table></div></div></details></article><div class="next"><span><span class="meta">Continue reading</span><a href="11-documentation-architecture.html">What would your colleague need to finish the job tomorrow?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
+</table></div>
+</div></details></article><div class="next"><span><span class="meta">Continue reading</span><a href="11-documentation-architecture.html">What would your colleague need to finish the job tomorrow?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
 <footer><div class="wrap foot-inner"><span class="brand foot-brand"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg>BetterQueries</span><div><a href="report.html">Master report</a><a href="23-engineering-glossary.html">Glossary</a><a href="sources.html">Source library</a></div></div></footer></body></html>

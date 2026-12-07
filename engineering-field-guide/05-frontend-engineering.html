@@ -4,69 +4,73 @@
 <body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
 <main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 05 of 25</p><h1>What does the client see while a change is saving?</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Watch the button as well as the words</a><a href="#lesson-2">Give the writer a useful failure message</a><a href="#lesson-3">Watch somebody use it</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Watch the button as well as the words</a><a href="#lesson-2">Give the writer a useful failure message</a><a href="#lesson-3">Watch somebody use it</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>You’re approving a headline in your CMS. You change “Implant options” to “What does a dental implant cost?” and press <strong>Save</strong>. The title immediately changes in the box. You want to move on to the next article, but you still need to know whether this edit reached the app.</p>
-<h2 id="lesson-1">Watch the button as well as the words</h2>
-<p>While the new title is only in the box, the browser has your typing. Once you press Save, the browser sends it to the server. Until the server answers, the screen can say “Saving…” and keep your words in place. When the server confirms the save, the screen can say “Draft saved.” These messages help you decide when you can safely leave the editor. The controls and messages you see are part of the <strong>frontend</strong>.</p>
-<h2 id="lesson-2">Give the writer a useful failure message</h2>
-<p>Now imagine Wi-Fi drops while the request is in flight. The editor gets no answer. The helpful message is “Couldn’t confirm the save. Your headline is still here. Try again.” That tells you exactly what the editor knows. A message that says “Saved” would give you a reason to close the tab and possibly lose your work.</p>
-<section aria-label="Check your understanding" class="practice"><h3>The app is waiting for a reply. Which message would you put beside the Save button?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Saving your draft…</summary><p><strong>Yes.</strong> The click happened. Confirmation is the next event the screen is waiting for.</p></details><details class="choice"><summary>Draft saved</summary><p><strong>Look again.</strong> Your typing changed what the browser shows, but nobody has confirmed the saved record yet.</p></details></section>
-<h2 id="lesson-3">Watch somebody use it</h2>
-<p>Ask a writer to save a draft while you watch. Give them only one instruction: “Tell me when you would feel safe closing this tab.” If they have to guess, you have found a screen that needs clearer feedback.</p><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">What “Saving…” and “Draft saved” each tell you</a><a href="#lesson-2">When the save can’t be confirmed</a><a href="#lesson-3">Watch someone use it</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">What “Saving…” and “Draft saved” each tell you</a><a href="#lesson-2">When the save can’t be confirmed</a><a href="#lesson-3">Watch someone use it</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>You’re approving a headline in your CMS (content management system: the tool where your site’s articles are written and edited). You change “Implant options” to “What does a dental implant cost?” and press <strong>Save</strong>. The new title appears in the box right away. You want to move on to the next article, but first you need to know whether this edit actually reached the app.</p>
+<h2 id="lesson-1">What “Saving…” and “Draft saved” each tell you</h2>
+<p>While the new title is only in the box, it exists only in your <strong>browser</strong>, the program (such as Chrome or Safari) that shows you web pages. When you press Save, the browser sends the title over the internet to the <strong>server</strong>, the computer that runs the app and keeps its saved records.</p>
+<p>Until the server answers, the screen can say “Saving…” and keep your words in place. When the server replies that the save worked, the screen can say “Draft saved.” These two messages tell you when it’s safe to leave the editor.</p>
+<p>Everything you see and use on the screen, including these buttons and messages, is part of the app’s <strong>frontend</strong>.</p>
+<h2 id="lesson-2">When the save can’t be confirmed</h2>
+<p>Now imagine your Wi-Fi drops while the title is on its way to the server. The browser never gets an answer, so it can’t know whether the server received the title.</p>
+<p>A helpful message says exactly that: “Couldn’t confirm the save. Your headline is still here. Try again.” You know where you stand, and your words are still on the screen. A message that said “Saved” would give you a reason to close the tab, and you could lose your work.</p>
+<section aria-label="Check your understanding" class="practice"><h3>Your browser has sent the new headline and is still waiting for the server’s reply. Which message should appear beside the Save button?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Draft saved</summary><p><strong>Look again.</strong> It’s tempting because the new headline is already showing in the box. But that only shows what your browser is displaying. The server hasn’t confirmed that it stored anything yet.</p></details><details class="choice"><summary>Saving your draft…</summary><p><strong>Yes.</strong> You pressed Save and the headline is on its way. The screen is now waiting for the server to confirm it, so the message should say the save is still in progress.</p></details></section>
+<h2 id="lesson-3">Watch someone use it</h2>
+<p>Ask a writer to save a draft while you watch. Give them just one instruction: “Tell me when you would feel safe closing this tab.” If they have to guess, you’ve found a screen that needs clearer feedback.</p><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
 <a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="foundations-business-relevance-and-competing-designs"></a><a class="legacy-section" id="professional-practices-and-common-failures"></a><a class="legacy-section" id="firm-and-future-betterqueries-projects"></a><h2 id="the-number-on-the-screen-may-be-an-old-answer">The number on the screen may be an old answer</h2>
-<p>Open a dashboard for Acorn Studio, select <strong>May</strong>, then immediately select <strong>June</strong>. May’s request can take longer and finish last. A careless screen can show June in the filter above May’s number. The database can be completely correct. What should happen? The label and the result must belong to the same request, or the screen needs to tell you that the selected month is still loading. This is a useful test in a reporting app, an inventory list and a booking calendar. <a href="https://react.dev/learn/choosing-the-state-structure" rel="external">Choosing the state structure</a> <a href="https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation" rel="external">Query invalidation</a> <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" rel="external">HTTP caching</a></p>
-<figure class="chapter-visual" data-visual="copies"><a aria-label="Compare the three copies" href="visual-guide.html#copies"><picture><source height="453" media="(max-width:600px)" srcset="assets/visual-plates/copies-phone.webp" width="460"/><img alt="Report inspector with the live count, cached dashboard count and frozen report side by side in a list." height="418" loading="lazy" src="assets/visual-plates/copies-wide.webp" width="1138"/></picture></a><figcaption>Seven more clicks arrived. The live total now says 12, the dashboard’s saved answer still says 5, and the report already sent to the client also says 5. Which one should a refresh change? <a href="visual-guide.html#copies">Compare the three copies</a></figcaption></figure>
-<p>The <strong>frontend</strong> is what a user sees and can operate in the browser. A <strong>component</strong> is a reusable piece such as a date picker or a client selector. A <strong>design system</strong> gives those pieces consistent labels, states, keyboard behavior and appearance. The important consistency is behavioral: “Save draft” should make the same promise wherever it appears. A shared button can still call the wrong save operation.</p>
+<p>Open a dashboard for Acorn Studio, select <strong>May</strong>, then straight away select <strong>June</strong>. The app sends the server a <strong>request</strong>, a message asking for data, for each month. May’s request can happen to take longer and finish last. A carelessly built screen then shows “June” in the month picker with May’s number underneath. The database can be completely correct; the screen has simply put the wrong answer under the label. What should happen instead? The label and the number must come from the same request, or the screen should say that the month you picked is still loading. This is a useful test for a reporting app, an inventory list or a booking calendar. <a href="https://react.dev/learn/choosing-the-state-structure" rel="external">Choosing the state structure</a> <a href="https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation" rel="external">Query invalidation</a> <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" rel="external">HTTP caching</a></p>
+<figure class="chapter-visual" data-visual="copies"><a aria-label="Compare the three copies" href="visual-guide.html#copies"><picture><source height="453" media="(max-width:600px)" srcset="assets/visual-plates/copies-phone.webp" width="460"/><img alt="Report inspector with the live count, cached dashboard count and frozen report side by side in a list." height="418" loading="lazy" src="assets/visual-plates/copies-wide.webp" width="1138"/></picture></a><figcaption>Seven more clicks came in. The live total now says 12, the dashboard’s saved answer still says 5, and the report already sent to the client also says 5. Which of these should a refresh change? <a href="visual-guide.html#copies">Compare the three copies</a></figcaption></figure>
+<p>The <strong>frontend</strong> is the part of the app you see and use in the browser. A <strong>component</strong> is a reusable building block of the screen, such as a date picker or a client selector. A <strong>design system</strong> is a shared set of these components with consistent labels, states (such as loading, disabled or showing an error), keyboard behavior and look. The consistency that matters most is in behavior: a “Save draft” button should make the same promise everywhere it appears. A shared button can look identical on every page and still be wired to the wrong save on one of them.</p>
 <h2 id="who-owns-this-piece-of-information">Who owns this piece of information?</h2>
+<p>Everything on a screen is a copy of information that lives somewhere. Some of it exists only in the tab you have open. Some of it lives in the saved records, and the screen shows a copy. The table below says where each kind of information really lives and how to test whether the screen tells the truth about it.</p>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>What you see</th>
-<th>Where the truth lives</th>
-<th>When to challenge the design</th>
+<th>Where the real version lives</th>
+<th>How to test it</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>A half-written campaign title</td>
-<td>In the editing tab until this app saves or explicitly autosaves it. Engineers call this client state.</td>
-<td>Type, switch tabs, reopen and try to leave with an unsaved draft. Does the app tell you which version survived?</td>
+<td>A campaign title you’re halfway through typing</td>
+<td>Only in the tab you’re typing in, until the app saves it, either when you press Save or automatically (autosave). Engineers call information that lives only in the browser <strong>client state</strong>.</td>
+<td>Type something, switch tabs, reopen the page and try to leave with the draft unsaved. Does the app tell you which version will survive?</td>
 </tr>
 <tr>
 <td>A client’s approved title</td>
-<td>The saved record. The browser may keep a temporary copy, called a cache.</td>
-<td>Approve from a second tab. Which screens refresh their copy and when? Can one client’s cached data appear after an account switch?</td>
+<td>The saved record. The browser may also keep a temporary copy, called a <strong>cache</strong>, so it doesn’t have to ask again.</td>
+<td>Approve the title in a second tab. Which screens update their copy, and when? After switching to another client’s account, can the first client’s cached data still appear?</td>
 </tr>
 <tr>
 <td>“June organic visits”</td>
-<td>The agreed source for that client, reporting period, time zone and definition of organic.</td>
-<td>Does the cache distinguish all those inputs? Do the headline and table label the same period?</td>
+<td>The data source agreed for that client, together with the agreed reporting period, time zone and definition of “organic.”</td>
+<td>Does the cache keep a separate saved answer for each of those choices? Do the headline and the table show the same period?</td>
 </tr>
 <tr>
-<td>The open drawer or selected row</td>
-<td>The component or its nearest common parent, unless another screen needs to restore the selection.</td>
-<td>A global store can make sharing easy while letting unrelated pages accidentally change the selection.</td>
+<td>Which drawer is open or which row is selected</td>
+<td>The component itself, or the nearest part of the screen that contains every component needing it, unless another screen has to restore the selection later.</td>
+<td>Keeping it in a store the whole app shares (a global store) makes sharing easy, but it also lets unrelated pages change the selection by accident.</td>
 </tr>
 </tbody>
 </table></div>
-<p>A <strong>cache key</strong> identifies which saved response can be reused. If the key includes only the month, two clients’ numbers can collide. <strong>Invalidation</strong> means marking a saved response as needing a refresh. Different apps choose different freshness periods, especially for a public report preserved as of the day it was sent. Ask what a user is entitled to see after a save and after switching accounts. <a href="https://react.dev/learn/choosing-the-state-structure" rel="external">Choosing the state structure</a> <a href="https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation" rel="external">Query invalidation</a> <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" rel="external">HTTP caching</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a></p>
+<p>A <strong>cache key</strong> is the label the app uses to decide whether a saved answer can be reused. If the key includes only the month, two clients’ June numbers end up under the same label, and one client’s figure can appear on the other’s screen. <strong>Invalidation</strong> means marking a saved answer as out of date so the app fetches a fresh one. Apps set different rules for how fresh a saved answer has to be, and the choice matters most for something like a public report meant to stay exactly as it was on the day it was sent. Decide what each person should see right after a save, and right after switching accounts, then check that the screens match. <a href="https://react.dev/learn/choosing-the-state-structure" rel="external">Choosing the state structure</a> <a href="https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation" rel="external">Query invalidation</a> <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" rel="external">HTTP caching</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a></p>
 <h2 id="how-should-the-screen-behave-while-work-is-happening">How should the screen behave while work is happening?</h2>
 <ul>
-<li>An empty result means the search completed and found nothing. A loading state means the answer is still on the way. An error means it could not be established. A real count of zero, a missing response and a disconnected provider need distinguishable wording.</li>
-<li>A <strong>confirmed save</strong> waits for the server before announcing success. An <strong>optimistic update</strong> shows an expected success early to feel responsive. It needs a visible way to recover or reverse the display if the server refuses. Approving a payment and checking a personal preference carry different consequences. <a href="https://react.dev/learn/choosing-the-state-structure" rel="external">Choosing the state structure</a> <a href="https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation" rel="external">Query invalidation</a></li>
-<li><strong>Client-side validation</strong> catches an unfinished email address or missing date near the point of entry. The backend validates the same request and checks permission independently. A disabled button is a courtesy to the user. The server is where edits are actually accepted. Present an error summary, associate it with each field, preserve the user’s input and move focus usefully. <a href="https://design-system.service.gov.uk/components/error-summary/" rel="external">Error summary</a> <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation" rel="external">Client-side form validation</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a></li>
-<li>A <strong>session</strong> is how the application recognizes continuing work from a signed-in user. Test expiration during a long edit, back-button behavior after sign-out and clearing private screen data when a different person signs in. Cookie settings and server authorization are part of this story even though the person sees it on the frontend. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies" rel="external">Using HTTP cookies</a></li>
+<li>An <strong>empty</strong> result means the search finished and found nothing. A <strong>loading</strong> state means the answer is still on its way. An <strong>error</strong> means the app couldn’t get an answer at all. A true count of zero, a reply that never arrived and a disconnected data provider each need their own wording, so nobody mistakes one for another.</li>
+<li>A <strong>confirmed save</strong> waits for the server to reply before it says “Saved.” An <strong>optimistic update</strong> shows success straight away, before the server replies, so the app feels fast. If the server then refuses the change, the screen needs a visible way to undo what it showed and let the person recover. Let the stakes decide: approving a payment is very different from ticking a personal preference. <a href="https://react.dev/learn/choosing-the-state-structure" rel="external">Choosing the state structure</a> <a href="https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation" rel="external">Query invalidation</a></li>
+<li><strong>Client-side validation</strong> happens in the browser. It catches a half-typed email address or a missing date while the person is filling in the form. The <strong>backend</strong> (the part of the app on the server that receives requests and saves records) checks the same request again, and separately checks whether this person is allowed to make it. Graying out a button only helps the user; the server is where changes are actually accepted or refused. When something is wrong, show a summary of the errors, connect each error to its field, keep everything the person typed, and move the keyboard focus somewhere useful, such as the summary. <a href="https://design-system.service.gov.uk/components/error-summary/" rel="external">Error summary</a> <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation" rel="external">Client-side form validation</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a></li>
+<li>A <strong>session</strong> is how the app recognizes that a series of actions all come from the same signed-in person. Test what happens when the session expires in the middle of a long edit, what the Back button shows after signing out, and whether private information is cleared from the screen when a different person signs in. The browser’s <strong>cookies</strong> (small pieces of data it stores and sends back with each request) and the server’s permission checks are part of this, even though the person experiences it all on the frontend. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies" rel="external">Using HTTP cookies</a></li>
 </ul>
 <h2 id="how-should-the-page-be-delivered">How should the page be delivered?</h2>
-<p><strong>Server rendering</strong> sends HTML the browser can display immediately. <strong>Client rendering</strong> asks the browser to build much of the page with JavaScript. <strong>Static generation</strong> prepares pages ahead of time. Interactive tools can combine these. As an SEO, you already know that inspecting the original response and the final rendered page can produce different evidence. In a private operations app, sensitivity, speed and session handling also matter. Measure when the person can act on a correct result on ordinary hardware. <a href="https://web.dev/articles/rendering-on-the-web" rel="external">Rendering on the Web</a></p>
-<p>A large table can be split into pages, filtered on the server, or <strong>virtualized</strong>, which draws only the visible rows. Virtualization reduces work for the browser, but a printed view, browser search, keyboard navigation or screen reader may need a different route to reach all records. A native HTML table is often simpler for reading data. An interactive grid with editable cells requires a deliberate keyboard model. Check sticky headers, narrow screens, zoom and real browsers that your client uses. <a href="https://www.w3.org/TR/WCAG22/" rel="external">Web Content Accessibility Guidelines 2.2</a> <a href="https://web.dev/articles/virtualize-long-lists-react-window" rel="external">Virtualize large lists</a> <a href="https://www.w3.org/WAI/ARIA/apg/patterns/grid/" rel="external">Grid pattern</a></p>
+<p>There are three common ways to get a page onto the screen. With <strong>server rendering</strong>, the server sends finished HTML (the code that describes a web page) that the browser can display straight away. With <strong>client rendering</strong>, the browser receives JavaScript (the programming language browsers run) and builds much of the page itself. With <strong>static generation</strong>, pages are built ahead of time, before anyone asks for them. Interactive tools often combine these. As an SEO, you already know that a page’s original HTML and the finished page after JavaScript runs can show different things. In a private app used to run the business, other things matter too: how sensitive the data is, how fast it is and how sign-in sessions are handled. Measure how long it takes, on an ordinary computer or phone, before a person can act on a correct result. <a href="https://web.dev/articles/rendering-on-the-web" rel="external">Rendering on the Web</a></p>
+<p>A large table can be split into pages, filtered on the server so fewer rows come back, or <strong>virtualized</strong>, meaning the browser draws only the rows currently on screen. Virtualizing means less work for the browser. The catch is that printing, the browser’s Find command, moving around by keyboard and screen readers (software that reads the page aloud for people who can’t see it) may then need another way to reach every record. A plain HTML table is often the simpler choice for reading data. A grid with editable cells needs a deliberately designed set of keyboard controls. Check headers that stay in place while scrolling, narrow screens, zoomed-in views and the actual browsers your client uses. <a href="https://www.w3.org/TR/WCAG22/" rel="external">Web Content Accessibility Guidelines 2.2</a> <a href="https://web.dev/articles/virtualize-long-lists-react-window" rel="external">Virtualize large lists</a> <a href="https://www.w3.org/WAI/ARIA/apg/patterns/grid/" rel="external">Grid pattern</a></p>
 <a class="legacy-section" id="audit-exercise-engineering-tools-and-evidence"></a><h2 id="a-five-minute-screen-audit">A five-minute screen audit</h2>
 <ol>
-<li>Seed two fictitious clients with different June counts, such as 12 and 37. Use the same date filter for both.</li>
-<li>Open each in turn. Change the month twice quickly. Compare the selected client and month, the server response and the visible label with the known answer.</li>
-<li>Save an allowed change. Switch accounts and open a fresh tab. Follow the changed record into every place that promises to show its current value.</li>
-<li>Repeat with slow loading, an expired session and a failed save. Use a keyboard alone. At high zoom, can you find the error, reach its field and continue? An automated accessibility scan helps find some problems. It cannot tell whether that entire job is understandable. <a href="https://design-system.service.gov.uk/components/error-summary/" rel="external">Error summary</a> <a href="https://www.w3.org/TR/WCAG22/" rel="external">Web Content Accessibility Guidelines 2.2</a> <a href="https://www.w3.org/WAI/test-evaluate/easy-checks/" rel="external">Easy checks for web accessibility</a></li>
+<li>Set up two made-up clients with different June counts, such as 12 and 37. Use the same date filter for both.</li>
+<li>Open each client in turn and change the month twice, quickly. Check that the client and month shown, and the number under them, match the count you already know (12 or 37).</li>
+<li>Make a change you’re allowed to make and save it. Switch accounts and open a fresh tab. Visit every place that claims to show that record’s current value, and compare each one with the saved record in the database. Any screen still showing the old value is serving an out-of-date copy.</li>
+<li>Repeat with a slow connection, an expired session and a save that fails. Then use only the keyboard, and again with the page zoomed in. Can you find the error message, get to the field it refers to and carry on? An automated accessibility scan (a tool that checks whether people with disabilities can use the page) finds some problems, but it can’t tell you whether the whole task makes sense to a person. <a href="https://design-system.service.gov.uk/components/error-summary/" rel="external">Error summary</a> <a href="https://www.w3.org/TR/WCAG22/" rel="external">Web Content Accessibility Guidelines 2.2</a> <a href="https://www.w3.org/WAI/test-evaluate/easy-checks/" rel="external">Easy checks for web accessibility</a></li>
 </ol>
-<p>For your next app, pick the three interactions whose failure would mislead the person most. Record supported devices, which information may be stale and who needs an accessible alternative to a dense table. <strong>Critical before production</strong> for client information crossing accounts. <strong>High</strong> when a stale result changes a business decision. Confidence is high in the checks, conditional in any choice of framework or rendering strategy. Start reading with state structure and the W3C introductory checks. <a href="https://react.dev/learn/choosing-the-state-structure" rel="external">Choosing the state structure</a> <a href="https://www.w3.org/TR/WCAG22/" rel="external">Web Content Accessibility Guidelines 2.2</a> <a href="https://www.w3.org/WAI/test-evaluate/easy-checks/" rel="external">Easy checks for web accessibility</a></p>
+<p>For your next app, pick the three interactions that would mislead someone most if they went wrong. Write down which devices the app supports, which information may be out of date, and who needs an accessible alternative to a dense table. Treat one client’s information appearing in another client’s account as <strong>critical: fix before going live</strong>. Treat an out-of-date result that changes a business decision as <strong>high</strong> priority. These checks are well established; whether a particular framework or way of rendering pages suits you depends on your own app. To start reading, try React’s guide to state structure and the W3C’s easy accessibility checks. <a href="https://react.dev/learn/choosing-the-state-structure" rel="external">Choosing the state structure</a> <a href="https://www.w3.org/TR/WCAG22/" rel="external">Web Content Accessibility Guidelines 2.2</a> <a href="https://www.w3.org/WAI/test-evaluate/easy-checks/" rel="external">Easy checks for web accessibility</a></p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -74,7 +78,7 @@
 <th>Source</th>
 <th>Author or organization</th>
 <th>Date or version</th>
-<th>Evidence and limitation</th>
+<th>What it supports, and its limits</th>
 </tr>
 </thead>
 <tbody>
@@ -82,73 +86,73 @@
 <td><a href="https://react.dev/learn/choosing-the-state-structure" rel="external">Choosing the state structure</a></td>
 <td>React maintainers</td>
 <td>Living documentation</td>
-<td>Duplicate and redundant state can diverge. This is React guidance with broader applicability.</td>
+<td>Keeping the same information in two places lets the copies drift apart. Written for React, but the advice applies more widely.</td>
 </tr>
 <tr>
 <td><a href="https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation" rel="external">Query invalidation</a></td>
 <td>TanStack Query maintainers</td>
 <td>Living documentation</td>
-<td>Shows explicit stale marking and refetch behavior. Library-specific defaults.</td>
+<td>How to mark saved answers as out of date and fetch them again. The default settings are specific to this library.</td>
 </tr>
 <tr>
 <td><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" rel="external">HTTP caching</a></td>
 <td>MDN contributors</td>
 <td>Living reference</td>
-<td>Explains private, shared and managed caches. Application-memory caches need separate treatment.</td>
+<td>Private, shared and managed caches on the web. Copies an app keeps in its own memory need to be handled separately.</td>
 </tr>
 <tr>
 <td><a href="https://design-system.service.gov.uk/components/error-summary/" rel="external">Error summary</a></td>
 <td>UK Government Design System</td>
 <td>Living guidance</td>
-<td>Production design-system example of focus, linking and field errors.</td>
+<td>A design system in real use, showing how an error summary handles keyboard focus, links to fields and field-level errors.</td>
 </tr>
 <tr>
 <td><a href="https://www.w3.org/TR/WCAG22/" rel="external">Web Content Accessibility Guidelines 2.2</a></td>
 <td>W3C</td>
 <td>Recommendation dated 2024-12-12</td>
-<td>Normative accessibility criteria. A conformance target or legal obligation requires local determination.</td>
+<td>The official accessibility standard. Which level you aim for, or are legally required to meet, has to be worked out for your own situation.</td>
 </tr>
 <tr>
 <td><a href="https://web.dev/articles/rendering-on-the-web" rel="external">Rendering on the Web</a></td>
 <td>Google web.dev</td>
 <td>2019-02-06, updated 2026-01-05</td>
-<td>Explains rendering and hydration tradeoffs. Actual experience depends on workload and device.</td>
+<td>Trade-offs between ways of rendering pages, including hydration (making server-sent HTML interactive in the browser). Real speed depends on the page and the device.</td>
 </tr>
 <tr>
 <td><a href="https://web.dev/articles/virtualize-long-lists-react-window" rel="external">Virtualize large lists</a></td>
 <td>Google web.dev</td>
 <td>2019</td>
-<td>Windowing reduces rendered elements. React-specific example.</td>
+<td>Drawing only the visible rows cuts how much the browser has to draw. The example uses React.</td>
 </tr>
 <tr>
 <td><a href="https://www.w3.org/WAI/ARIA/apg/patterns/grid/" rel="external">Grid pattern</a></td>
 <td>W3C ARIA Authoring Practices</td>
 <td>Living guidance</td>
-<td>Keyboard and focus responsibilities for interactive grids. Informative pattern.</td>
+<td>The keyboard and focus behavior an interactive grid has to provide. A recommended pattern, not a binding rule.</td>
 </tr>
 <tr>
 <td><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation" rel="external">Client-side form validation</a></td>
 <td>MDN contributors</td>
 <td>Living reference</td>
-<td>Immediate feedback and need for server validation. Does not address every authorization rule.</td>
+<td>Instant feedback in forms, and why the server must check again. Doesn’t cover every permission rule.</td>
 </tr>
 <tr>
 <td><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a></td>
 <td>OWASP</td>
 <td>Living guidance</td>
-<td>Server authorization, deny-by-default and per-request checks.</td>
+<td>Checking permissions on the server, refusing access unless it is explicitly allowed, and checking on every request.</td>
 </tr>
 <tr>
 <td><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies" rel="external">Using HTTP cookies</a></td>
 <td>MDN contributors</td>
 <td>Living reference</td>
-<td>Cookie lifetime and security attributes. Session revocation is application-specific.</td>
+<td>How long cookies last and their security settings. Ending a session early depends on how each app is built.</td>
 </tr>
 <tr>
 <td><a href="https://www.w3.org/WAI/test-evaluate/easy-checks/" rel="external">Easy checks for web accessibility</a></td>
 <td>W3C Web Accessibility Initiative</td>
 <td>Living guidance</td>
-<td>Practical preliminary human checks and explicit limits on coverage.</td>
+<td>Practical first checks a person can do by hand, with clear statements of what they don’t cover.</td>
 </tr>
 </tbody>
 </table></div></div></details></article><div class="next"><span><span class="meta">Continue reading</span><a href="06-application-security.html">Who should be able to approve this draft?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>

@@ -4,134 +4,162 @@
 <body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
 <main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 04 of 25</p><h1>What should happen if a client clicks Approve twice?</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">What happened while the screen was spinning?</a><a href="#lesson-2">Make the second tap safe</a><a href="#lesson-3">Try the paper version</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">What happened while the screen was spinning?</a><a href="#lesson-2">Make the second tap safe</a><a href="#lesson-3">Try the paper version</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>Your client has opened the April content plan on her phone. She taps <strong>Approve</strong> just as her train goes into a tunnel. The phone keeps spinning. She has no way to tell whether the agency received her answer.</p>
-<h2 id="lesson-1">What happened while the screen was spinning?</h2>
-<p>In this example, the first message reached the agency app. The app checked her permission, saved the approval and queued a notification for the writer. The train lost signal before the answer made it back to the phone. The client sees a spinner even though the writer already has an approval.</p>
-<p>The part of the app that received the message, checked it and saved the decision is called the <strong>backend</strong>. The reply it sends back lets the phone tell the client what happened. Losing that reply leaves the client guessing.</p>
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">What happened while the screen was spinning</a><a href="#lesson-2">Make the second tap safe</a><a href="#lesson-3">Try it on paper</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">What happened while the screen was spinning</a><a href="#lesson-2">Make the second tap safe</a><a href="#lesson-3">Try it on paper</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>Your client has opened the April content plan on her phone. She taps <strong>Approve</strong> just as her train goes into a tunnel. The phone keeps spinning. She has no way to tell whether the agency got her answer.</p>
+<h2 id="lesson-1">What happened while the screen was spinning</h2>
+<p>In this example, her tap did reach the agency app. The app checked that she was allowed to approve the plan, saved her approval and put a notification for the writer in line to be sent. Then it sent a reply to her phone to say the approval was done. By then the train had lost signal, so the reply never arrived. The writer already has an approval, and the client is still looking at a spinner.</p>
+<p>The part of the app that received her message, checked it and saved her decision is called the <strong>backend</strong>. It runs on the agency’s server (the computer at the hosting company that answers requests), not on her phone. The phone only finds out what happened from the backend’s reply. When the reply is lost, the client is left guessing, even though the work is already done.</p>
 <h2 id="lesson-2">Make the second tap safe</h2>
-<p>The train comes out of the tunnel. The client taps <strong>Try again</strong>. To help the agency app recognize the repeat, the phone can send the same request number it used the first time. The app finds the approval already recorded under that number. It sends back the saved result and leaves the writer with one notification. Engineers call an action with that repeat-safe effect <strong>idempotent</strong>.</p>
-<section aria-label="Check your understanding" class="practice"><h3>When you test this, where would you look after the second tap?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Only at the green approval message on the phone</summary><p><strong>Look again.</strong> Both a good implementation and a duplicate save could show that same green message.</p></details><details class="choice"><summary>At the article’s history and the writer’s notifications</summary><p><strong>Yes.</strong> One completed approval and one notification show what the two attempts actually did.</p></details></section>
-<h2 id="lesson-3">Try the paper version</h2>
-<p>Draw the client on the left and the agency app on the right. Draw a line for the tap and a line for the answer. Cross out only the answer. You can now explain why “the client didn’t hear back” and “the app didn’t save” are two different things.</p><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
+<p>The train comes out of the tunnel and the client taps <strong>Try again</strong>. If the app treated this as a brand-new approval, it could save a second approval and send the writer a second notification.</p>
+<p>The fix starts on the phone. The first time she tapped, the phone gave the request a number. When she tries again, the phone sends that same number. The app looks it up, finds an approval already saved under that number and sends back the saved result instead of doing the work again. The writer still has one notification. An action that’s safe to repeat in this way, because doing it twice has the same effect as doing it once, is called <strong>idempotent</strong>.</p>
+<section aria-label="Check your understanding" class="practice"><h3>You’re testing this fix. The client taps Approve, loses signal, then taps Try again. Where should you look to see whether the fix worked?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>At the plan’s status, which should say Approved</summary><p><strong>Look again.</strong> The status would say Approved whether the app saved the approval once or twice, so it can’t show you a duplicate.</p></details><details class="choice"><summary>At the saved approvals and the writer’s notifications</summary><p><strong>Yes.</strong> These show what the two taps actually did. In the database, this plan should have exactly one saved approval, and the writer should have exactly one notification about it.</p></details></section>
+<h2 id="lesson-3">Try it on paper</h2>
+<p>Draw the client on the left and the agency app on the right. Draw one arrow from the client to the app for the tap, and one arrow back for the reply. Now cross out only the reply arrow. The tap arrived and the app did the work; only the news didn’t make it back. That drawing shows why “the client didn’t hear back” and “the app didn’t save” are two different problems, and why it pays to check what the app already did before anyone tries again.</p><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
 <a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="foundational-concepts-and-competing-approaches"></a><a class="legacy-section" id="worked-request-and-how-to-audit-each-step"></a><a class="legacy-section" id="background-jobs-integrations-and-failure-handling"></a><a class="legacy-section" id="firm-applicability-future-reuse-and-open-questions"></a><h2 id="you-clicked-approve-what-did-the-app-promise">You clicked Approve. What did the app promise?</h2>
-<p>Your editor approves the August content calendar. A green check appears. Then the writer opens their queue and the article is missing. Where did the promise end? At the click? At a saved approval? At the writer receiving an assignment? Choose the business outcome first. Then follow that one approval through the app.</p>
-<p>The <strong>frontend</strong> is the part you interact with. The <strong>backend</strong> receives requests, checks them, changes shared records and arranges follow-up work. An <strong>API</strong> is the agreement about which requests the backend accepts and what it sends back. Think of the fields on a crawl export. If “URL” sometimes means requested URL and sometimes means final destination, the next person cannot use the sheet reliably. An API contract has the same problem with ambiguous fields. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI Specification</a></p>
+<p>Your editor approves the August content calendar, and a green check appears. Then the writer opens their list of assignments and the article isn’t there. So what did that green check promise? That the click happened? That the approval was saved? That the writer received the assignment? First decide which of these the business needs. Then follow that one approval through the app to see where it stopped.</p>
+<p>The <strong>frontend</strong> is the part of the app you see and click in your browser. The <strong>backend</strong> is the part that runs on the server: it receives requests, checks them, changes the shared records and arranges any follow-up work. An <strong>API</strong> (application programming interface) is the agreement about which requests the backend accepts and what it sends back for each. Think of the columns in a crawl export. If “URL” sometimes means the address that was requested and sometimes means the address it finally redirected to, the next person can’t rely on the sheet. An API has the same problem when the meaning of a field isn’t pinned down. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI Specification</a></p>
 <h2 id="follow-one-change-through-eleven-steps">Follow one change through eleven steps</h2>
-<p>Imagine shifting a campaign’s planned launch from August 12 to August 19. Two editors already have the calendar open. Use a practice campaign and give the change an identifier you can follow.</p>
-<figure class="chapter-visual" data-visual="network"><a aria-label="Inspect the browser’s request and reply" href="visual-guide.html#network"><picture><source height="1296" media="(max-width:600px)" srcset="assets/visual-plates/network-phone.webp" width="460"/><img alt="A dashboard, its selected browser request and the response containing the click count." height="986" loading="lazy" src="assets/visual-plates/network-wide.webp" width="1138"/></picture></a><figcaption>When you choose April, the browser asks for April’s figures. The Network panel lets you read both the question and the answer before the dashboard draws the number. <a href="visual-guide.html#network">Inspect the browser’s request and reply</a></figcaption></figure>
+<p>Imagine moving a campaign’s planned launch from August 12 to August 19 while two editors already have the calendar open. Use a practice campaign, and note its ID so you can find its row in the database at each step below.</p>
+<figure class="chapter-visual" data-visual="network"><a aria-label="Inspect the browser’s request and reply" href="visual-guide.html#network"><picture><source height="1296" media="(max-width:600px)" srcset="assets/visual-plates/network-phone.webp" width="460"/><img alt="A dashboard, its selected browser request and the response containing the click count." height="986" loading="lazy" src="assets/visual-plates/network-wide.webp" width="1138"/></picture></a><figcaption>When you choose April, the browser asks the backend for April’s figures. The browser’s Network panel lets you read both the question and the answer before the dashboard draws the number. <a href="visual-guide.html#network">Inspect the browser’s request and reply</a></figcaption></figure>
+<p>For each step, the middle column says what to check and what you should find. The right-hand column is the kind of failure that step can catch.</p>
+<h3>Before the backend accepts the change</h3>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Step</th>
-<th>Ask to see</th>
-<th>The failure it can reveal</th>
+<th>What to check</th>
+<th>What can go wrong here</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1. Screen</td>
-<td>Which campaign and which date the editor actually opened.</td>
-<td>The app kept showing a previous client while loading a new one.</td>
+<td>Which campaign and which date the editor actually had open.</td>
+<td>While loading a new client, the app kept showing the previous client’s calendar.</td>
 </tr>
 <tr>
-<td>2. Authentication</td>
-<td>The app recognized the signed-in editor and their still-valid session.</td>
-<td>A session expired in another tab. Preserve unsaved work safely while the person signs in again.</td>
+<td>2. Authentication (checking who you are)</td>
+<td>The app still recognizes the signed-in editor, and their <strong>session</strong> (the period they stay signed in) is still valid.</td>
+<td>The session expired in another tab. The app should keep the unsaved change safe while the editor signs in again.</td>
 </tr>
 <tr>
-<td>3. Authorization</td>
-<td>The backend checked this editor can change this campaign today.</td>
-<td>The menu looked right while the underlying record belonged to another team.</td>
+<td>3. Authorization (checking what you’re allowed to do)</td>
+<td>Sign in as an editor who isn’t on this campaign’s team and try the same change. The app should refuse, and the campaign’s row in the database should still say August 12.</td>
+<td>The menu looked right, but the record underneath belonged to another team.</td>
 </tr>
 <tr>
 <td>4. Request</td>
-<td>The request named the campaign, August 19 and the version the editor first saw.</td>
-<td>A connection drop leaves the caller uncertain whether the save arrived.</td>
-</tr>
-<tr>
-<td>5. Validation</td>
-<td>The date is a valid calendar day and only allowed fields are accepted.</td>
-<td>A blank becomes January 1 or a date shifts a day when interpreted as an instant.</td>
-</tr>
-<tr>
-<td>6. Business rule</td>
-<td>The agreed workflow permits rescheduling this item, given its actual approval state.</td>
-<td>Well-formed input silently alters a locked schedule.</td>
-</tr>
-<tr>
-<td>7. Transaction</td>
-<td>The database saves the approved change only if the expected version is still current.</td>
-<td>A second editor unknowingly overwrites newer work. Show them the current revision and let them resolve it.</td>
-</tr>
-<tr>
-<td>8. Audit record</td>
-<td>A durable record says who intended what, which revision changed and when.</td>
-<td>A success message survives despite the write failing, or a shared log exposes confidential copy.</td>
-</tr>
-<tr>
-<td>9. Dependent work</td>
-<td>The planner receives the new date or a visible pending update that can be retried.</td>
-<td>A saved calendar revision never reaches the writer’s list.</td>
-</tr>
-<tr>
-<td>10. Response</td>
-<td>The API returns the saved field and revision, or a reason the change could not finish.</td>
-<td>The UI treats a rejected save or an accepted background job as finished.</td>
-</tr>
-<tr>
-<td>11. Screen again</td>
-<td>Reopen the campaign as another permitted user, then inspect the writer’s queue.</td>
-<td>A locally updated screen conceals an unchanged record or an old cached list.</td>
+<td>In the Network panel, the request should name the campaign, the new date (August 19) and the version number of the calendar the editor started from.</td>
+<td>The connection drops, and nobody can tell whether the save arrived.</td>
 </tr>
 </tbody>
 </table></div>
-<p>For a project-management tool the same exercise works with an estimated completion date. For a booking service it might move an appointment. Decide which actions must finish before replying “saved” and which can happen later. For a later action, a <strong>transactional outbox</strong> records the pending message alongside the change. A separate worker sends it. Deliveries can repeat, so the recipient must recognize one logical change. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox</a></p>
-<h2 id="what-different-backend-designs-buy-you">What different backend designs buy you</h2>
-<p><strong>REST</strong> organizes web requests around named resources such as calendars or projects. <strong>GraphQL</strong> lets a caller request a particular set of fields, including related records. Flexible queries can help several different screens and make it harder to predict how much work a request will trigger. A simple command such as “approve this revision” can be easier to review for one tightly defined workflow. In each design check authorization at the point that supplies the actual records. <strong>Serialization</strong> means turning internal data into transferable text or another format. Agree what an absent field, an explicit empty value, a date-only field and a timestamp mean. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://graphql.org/learn/serving-over-http/" rel="external">Serving over HTTP</a> <a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI Specification</a></p>
+<h3>Checking and saving the change</h3>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Choice you may hear</th>
-<th>Why an engineer might choose it</th>
-<th>What evidence to request</th>
+<th>Step</th>
+<th>What to check</th>
+<th>What can go wrong here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5. Validation</td>
+<td>Try a blank date and a date that doesn’t exist. The app should refuse both, accept only the fields an editor may change, and leave the saved date as it was.</td>
+<td>A blank date gets saved as January 1. Or the date shifts by a day because the app treated it as an exact moment in time, which a time zone can push into the day before or after, instead of a plain calendar date.</td>
+</tr>
+<tr>
+<td>6. Business rule</td>
+<td>Try rescheduling an item whose approval should lock it. The app should refuse, and its row should keep the old date.</td>
+<td>A perfectly well-formed request quietly changes a schedule that was supposed to be locked.</td>
+</tr>
+<tr>
+<td>7. Transaction</td>
+<td>In the database, the campaign’s row should say August 19 with a version number one higher than before. Then save a different change from the second editor’s out-of-date screen. The row should not change, and that editor should be shown the current version.</td>
+<td>A second editor overwrites newer work without knowing it. The app should instead show them the current version and let them sort it out.</td>
+</tr>
+<tr>
+<td>8. Audit record</td>
+<td>In the database, a lasting history record for this change: who made it, the old and new dates, which version changed and when.</td>
+<td>The screen says “saved” even though the save failed. Or a shared log shows confidential text to people who shouldn’t see it.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>After the save</h3>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What to check</th>
+<th>What can go wrong here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9. Follow-up work</td>
+<td>The writer’s planner shows August 19. If it doesn’t yet, there should be a pending update for this change that you can see and that can be retried.</td>
+<td>The calendar saved the new version, but the change never reached the writer’s list.</td>
+</tr>
+<tr>
+<td>10. Response</td>
+<td>In the Network panel, the backend’s reply should include the saved date and the new version number, or a reason the change couldn’t be finished.</td>
+<td>The screen treats a refused save, or a job that was only queued for later, as finished.</td>
+</tr>
+<tr>
+<td>11. Screen again</td>
+<td>Sign in as another user who is allowed to see the campaign and open it. Then open the writer’s list.</td>
+<td>The editor’s own screen updated itself, hiding the fact that the saved record never changed, or a list is still showing an old stored copy.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The same exercise works in other apps. In a project-management tool, follow a change to an estimated completion date. In a booking service, follow a moved appointment. For each action, decide what must be finished before the app replies “saved” and what can happen afterward. For the work that happens afterward, a <strong>transactional outbox</strong> saves the message that still needs sending as part of the same save as the change itself. A separate program, called a worker, sends it later. Because the message may be delivered more than once, the receiving end must recognize repeats as the same change. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox</a></p>
+<h2 id="what-different-backend-designs-buy-you">What different backend designs buy you</h2>
+<p>There are a few common ways to design the requests a backend accepts. <strong>REST</strong> organizes requests around named things, called resources, such as a calendar or a project: each request reads or changes a particular one. <strong>GraphQL</strong> lets the screen ask for exactly the fields it wants, including related records, in one request. That flexibility can suit many different screens, but it also makes it harder to predict how much work one request will cause. For one tightly defined workflow, a simple command such as “approve this version” can be easier to review. Whichever design you use, the permission check has to happen at the point where the actual records are fetched. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://graphql.org/learn/serving-over-http/" rel="external">Serving over HTTP</a></p>
+<p><strong>Serialization</strong> means turning the app’s internal data into text, or another format, that can be sent to another program. Both sides need to agree on what certain values mean. Is a missing field different from a field that is present but empty? Is a date a plain calendar day, or a <strong>timestamp</strong> (an exact moment in time)? <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI Specification</a></p>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Term you may hear</th>
+<th>What it does</th>
+<th>What to check</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>An object-relational mapper (ORM)</td>
-<td>Translates familiar program objects into database queries. Useful for ordinary saves and relationships.</td>
-<td>Show the actual queries for a list of 100 articles. An innocent loop can ask separately for every author. <a href="https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying" rel="external">Efficient querying</a></td>
+<td>Translates the program’s own objects (an “Article,” an “Author”) into database queries, so developers don’t write each query by hand. Handy for everyday saves and for linking related records.</td>
+<td>Ask the developer to log the database queries sent when a list of 100 articles loads. An innocent-looking loop can send a separate query for each article’s author. <a href="https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying" rel="external">Efficient querying</a></td>
 </tr>
 <tr>
 <td>Parameterized SQL</td>
-<td>A developer writes the database question directly, supplying user-entered values separately. Good for a carefully defined cross-client aggregate.</td>
-<td>Inspect its access restrictions, date rules and execution plan. Review who owns the formula when another report needs it. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying" rel="external">Efficient querying</a></td>
+<td>The developer writes the database question directly in SQL (the language databases use), passing in any values a user typed separately, so they can’t be mistaken for part of the command. Good for one carefully defined total across many clients.</td>
+<td>Check which records it is allowed to read, its date rules and its execution plan (the database’s description of how it will run the query). Agree who owns the formula when another report needs the same total. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying" rel="external">Efficient querying</a></td>
 </tr>
 <tr>
 <td>A repository</td>
-<td>Groups access to records behind named operations such as “load approved calendar.”</td>
-<td>A meaningful name makes the rule easier to find. A wrapper around every database call can add indirection without answering a business question. <a href="https://martinfowler.com/eaaCatalog/repository.html" rel="external">Repository</a></td>
+<td>Puts access to records behind named operations, such as “load approved calendar.”</td>
+<td>A meaningful name makes the rule easier to find. Wrapping every single database call this way can add extra steps to follow without answering any business question. <a href="https://martinfowler.com/eaaCatalog/repository.html" rel="external">Repository</a></td>
 </tr>
 <tr>
 <td>A service layer</td>
-<td>Groups a whole action such as “approve and schedule.”</td>
-<td>Follow the same action from the UI, an import and a worker. Confirm each reaches the agreed rule. <a href="https://martinfowler.com/eaaCatalog/serviceLayer.html" rel="external">Service Layer</a></td>
+<td>Groups a whole action, such as “approve and schedule,” in one place.</td>
+<td>Make the same change from the screen, through an import and through a background worker. In the database, each should leave the same result and the same kind of history record, showing all three went through the agreed rule. <a href="https://martinfowler.com/eaaCatalog/serviceLayer.html" rel="external">Service Layer</a></td>
 </tr>
 <tr>
 <td>Dependency injection</td>
-<td>Supplies collaborators, such as a clock or mail sender, from outside the action.</td>
-<td>Try the deadline or notification failure using a controlled clock or sender. Also exercise the real integration separately. <a href="https://martinfowler.com/eaaCatalog/serviceLayer.html" rel="external">Service Layer</a> <a href="https://docs.stripe.com/webhooks" rel="external">Webhook delivery behavior</a></td>
+<td>Hands an action the tools it uses, such as a clock or an email sender, from outside, so a test can swap in a controlled one.</td>
+<td>A developer can test a missed deadline or a failed notification with a controlled clock or sender. The real connection still needs its own test. <a href="https://martinfowler.com/eaaCatalog/serviceLayer.html" rel="external">Service Layer</a> <a href="https://docs.stripe.com/webhooks" rel="external">Webhook delivery behavior</a></td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Middleware</strong> is code shared across requests, often used for sign-in checks and a request identifier. A middleware sign-in check alone cannot decide whether this editor may publish this specific page. A standardized error response lets a screen distinguish an invalid date, a permission failure, a conflicting edit and a temporarily busy service. Unexpected internal exceptions need usable diagnostics for staff and a restrained message for the user. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://datatracker.ietf.org/doc/html/rfc9457" rel="external">Problem Details for HTTP APIs</a></p>
+<p><strong>Middleware</strong> is code that runs on every request before the main work, often to check that someone is signed in and to give each request an ID for tracing it. A sign-in check in middleware confirms who someone is, but on its own it can’t decide whether this editor may publish this particular page. A consistent error format lets the screen tell apart an invalid date, a permission failure, an edit that clashes with someone else’s, and a service that is temporarily busy. For errors nobody expected, staff need detailed information to investigate, while the user should see a short, plain message. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://datatracker.ietf.org/doc/html/rfc9457" rel="external">Problem Details for HTTP APIs</a></p>
 <h2 id="why-try-again-can-send-a-second-invoice">Why “try again” can send a second invoice</h2>
-<p>A <strong>timeout</strong> sets how long a caller will wait. The operation might already have succeeded when its reply goes missing. A retry is safe for consequential actions when the recipient can recognize the same action twice. Engineers call that <strong>idempotency</strong>. Generate one identifier for the logical submission and reuse it after a lost reply. A fresh identifier for every attempt defeats the protection. Test two simultaneous submissions as well as two in sequence. <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" rel="external">Timeouts, retries, and backoff with jitter</a> <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" rel="external">Making retries safe with idempotent APIs</a></p>
-<figure class="chapter-visual" data-visual="jobs"><a aria-label="Retry a report export" href="visual-guide.html#jobs"><picture><source height="770" media="(max-width:600px)" srcset="assets/visual-plates/jobs-phone.webp" width="460"/><img alt="Job queue and worker log showing two attempts and one delivered file." height="591" loading="lazy" src="assets/visual-plates/jobs-wide.webp" width="1138"/></picture></a><figcaption>The worker tried twice. The delivery folder contains one PDF. Follow the request key in the worker log to see how the second attempt recognized the first export. <a href="visual-guide.html#jobs">Retry a report export</a></figcaption></figure>
-<p>A <strong>webhook</strong> is a notification another service sends your app. It can arrive late, out of order or again. Verify the sender using the provider’s documented method. Keep durable event identifiers, accept the event only once it is safely recorded, process it in a worker and reconcile against the provider afterward. <strong>Scheduled jobs</strong> run at agreed times. Give month-end jobs an explicit time zone, a record of runs and a plan for replay after interruption. <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox</a> <a href="https://docs.stripe.com/webhooks" rel="external">Webhook delivery behavior</a> <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" rel="external">Timeouts, retries, and backoff with jitter</a></p>
-<p>For temporary failures, <strong>backoff</strong> increases the wait between attempts and <strong>jitter</strong> varies it so everyone does not retry at once. Put a ceiling on attempts and surface unfinished work. A <strong>circuit breaker</strong> temporarily stops contacting an unhealthy dependency and later tests whether it has recovered. <strong>Rate limiting</strong> caps request rates to protect capacity. Pagination splits large responses into pages. Verify that consecutive pages have stable ordering, especially if new records arrive while a report is loading. When changing a public API, specify old versus new behavior and test an existing caller through the transition. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI Specification</a> <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" rel="external">Timeouts, retries, and backoff with jitter</a> <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker" rel="external">Circuit breaker pattern</a> <a href="https://www.rfc-editor.org/info/rfc6585" rel="external">Additional HTTP Status Codes</a></p>
+<p>A <strong>timeout</strong> is how long one program waits for another to answer before giving up. The catch is that the action might already have succeeded, and only the reply went missing. Retrying an important action, such as sending an invoice, is safe only if the receiving end can recognize the same action arriving twice. Engineers call that <strong>idempotency</strong>. The lesson above showed it with the client on the train: the phone gives the approval one number and reuses it on Try again. In the same way, create one ID for each real submission and reuse it on every retry after a lost reply. A new ID for every attempt defeats the protection, because each retry then looks like a new action. Test two submissions sent at the same moment, as well as two sent one after the other. Then check the database: there should be one saved record for that ID, not two. <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" rel="external">Timeouts, retries, and backoff with jitter</a> <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" rel="external">Making retries safe with idempotent APIs</a></p>
+<figure class="chapter-visual" data-visual="jobs"><a aria-label="Retry a report export" href="visual-guide.html#jobs"><picture><source height="770" media="(max-width:600px)" srcset="assets/visual-plates/jobs-phone.webp" width="460"/><img alt="Job queue and worker log showing two attempts and one delivered file." height="591" loading="lazy" src="assets/visual-plates/jobs-wide.webp" width="1138"/></picture></a><figcaption>The worker tried twice, but the delivery folder holds one PDF. Follow the request key (the ID reused on each attempt) through the worker’s log to see how the second attempt recognized the first export. <a href="visual-guide.html#jobs">Retry a report export</a></figcaption></figure>
+<p>A <strong>webhook</strong> is a notification another service sends to your app when something happens there, such as a payment provider reporting a payment. It can arrive late, out of order or more than once. Check that it really came from that service, using the method the service documents. Save each event’s ID permanently, and tell the sender you’ve accepted the event only once it is safely saved. Then process it with a background worker, and afterward compare your records with the provider’s to catch anything missed. <strong>Scheduled jobs</strong> run at set times, such as a month-end report. Give each one a stated time zone, a record of every run, and a plan for running it again if it gets interrupted. <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox</a> <a href="https://docs.stripe.com/webhooks" rel="external">Webhook delivery behavior</a> <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" rel="external">Timeouts, retries, and backoff with jitter</a></p>
+<p>Some failures are temporary, such as a service that is briefly overloaded. For these, <strong>backoff</strong> makes the app wait longer before each new retry, and <strong>jitter</strong> adds a little randomness to the wait so that every program doesn’t retry at the same instant. Put a limit on the number of attempts, and make unfinished work visible to someone. A <strong>circuit breaker</strong> stops contacting a failing service for a while, then tests whether it has recovered. <strong>Rate limiting</strong> caps how many requests can be sent in a period, to protect the system’s capacity. <strong>Pagination</strong> splits a large result into pages. Check that the pages come back in a stable order, especially if new records arrive while a report is loading. When changing an API that other programs already use, write down the old and new behavior, and test an existing caller through the change. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI Specification</a> <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" rel="external">Timeouts, retries, and backoff with jitter</a> <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker" rel="external">Circuit breaker pattern</a> <a href="https://www.rfc-editor.org/info/rfc6585" rel="external">Additional HTTP Status Codes</a></p>
 <h2 id="how-to-review-your-next-app">How to review your next app</h2>
-<p>Choose one ordinary update and one costly action. Draw their paths in plain English. Ask for a record before and after, a stale edit, an allowed user, an unassigned user and one delivery interrupted after the save. OpenAPI can describe the request and response. Browser network tools reveal what the browser actually received. A local test with a real database checks effects that a pretend success response cannot. Confidence is high in this method. The interface and number of layers remain project choices. Settle whether downstream work may lag, who resolves conflicts and how support finds an unfinished action before promising the workflow to a customer. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox</a> <a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI Specification</a> <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" rel="external">Making retries safe with idempotent APIs</a></p>
+<p>Pick one everyday update and one costly action, and write out the path each one takes in plain English. Then try these cases yourself on a practice copy, looking at the record’s row in the database before and after each one: a normal change, an edit saved from an out-of-date screen, a change by a user who is allowed to make it, a change by a user who isn’t assigned to the work, and a delivery interrupted after the save. An OpenAPI document describes each request and reply in a standard format. The browser’s Network panel shows what the browser actually received. A test that runs against a real database checks the actual effects, which a fake “success” reply can’t. Confidence in this method is high. How the API looks and how many layers the code has are still choices for each project. Before promising the workflow to a customer, settle whether follow-up work may lag behind, who sorts out clashing edits, and how support staff can find an action that never finished. <a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox</a> <a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI Specification</a> <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" rel="external">Making retries safe with idempotent APIs</a></p>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -139,7 +167,7 @@
 <th>Source</th>
 <th>Author or organization</th>
 <th>Date or version</th>
-<th>Evidence and limitation</th>
+<th>What it supports, and its limits</th>
 </tr>
 </thead>
 <tbody>
@@ -147,85 +175,85 @@
 <td><a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="external">HTTP Semantics</a></td>
 <td>IETF, Fielding, Nottingham and Reschke</td>
 <td>2022-06</td>
-<td>HTTP methods, conditional requests and 412. Application policy remains local.</td>
+<td>The rules of HTTP, the language browsers and servers use to talk: request types, conditional requests (“save this only if nothing has changed since version X”) and the 412 reply sent when that condition fails. Each app still sets its own policies.</td>
 </tr>
 <tr>
 <td><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" rel="external">Authorization Cheat Sheet</a></td>
 <td>OWASP</td>
 <td>Living guidance</td>
-<td>Recommends validating permissions for every request. Does not define any product’s roles.</td>
+<td>Recommends checking permissions on every request. It doesn’t define the roles for any particular product.</td>
 </tr>
 <tr>
 <td><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="external">Transactional outbox</a></td>
 <td>Amazon Web Services</td>
 <td>Living guide</td>
-<td>Dual-write safety and duplicate event implications.</td>
+<td>Why saving a change and sending a message as two separate writes is risky, and why, with an outbox, the same message can be delivered twice.</td>
 </tr>
 <tr>
 <td><a href="https://graphql.org/learn/serving-over-http/" rel="external">Serving over HTTP</a></td>
 <td>GraphQL project</td>
 <td>Living guidance</td>
-<td>HTTP behavior of GraphQL servers. Query authorization is an application responsibility.</td>
+<td>How GraphQL servers behave over HTTP. Deciding who may see what in a query is left to each app.</td>
 </tr>
 <tr>
 <td><a href="https://spec.openapis.org/oas/latest.html" rel="external">OpenAPI Specification</a></td>
 <td>OpenAPI Initiative</td>
 <td>Current specification</td>
-<td>Formal API description vocabulary. An accurate description does not establish runtime correctness.</td>
+<td>A standard way to describe an API in writing. An accurate description doesn’t prove the app actually behaves that way.</td>
 </tr>
 <tr>
 <td><a href="https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying" rel="external">Efficient querying</a></td>
 <td>Microsoft EF Core</td>
 <td>Living guide</td>
-<td>N+1, projection, pagination and raw SQL considerations. EF-specific examples.</td>
+<td>Covers the one-extra-query-per-row problem (called N+1), fetching only the fields you need, pagination and writing SQL directly. The examples are for Microsoft’s EF Core tool.</td>
 </tr>
 <tr>
 <td><a href="https://martinfowler.com/eaaCatalog/repository.html" rel="external">Repository</a></td>
 <td>Martin Fowler</td>
 <td>Patterns of Enterprise Application Architecture, 2002</td>
-<td>Pattern for mediating domain and data mapping. Optional design convention.</td>
+<td>A pattern that sits between the business logic and the code that maps records to the database. A design choice, not a requirement.</td>
 </tr>
 <tr>
 <td><a href="https://martinfowler.com/eaaCatalog/serviceLayer.html" rel="external">Service Layer</a></td>
 <td>Martin Fowler</td>
 <td>Patterns of Enterprise Application Architecture, 2002</td>
-<td>Defines boundaries and coordination of use cases. Example pattern.</td>
+<td>Defines where each business action begins and ends, and how its steps are coordinated. An example pattern.</td>
 </tr>
 <tr>
 <td><a href="https://docs.stripe.com/webhooks" rel="external">Webhook delivery behavior</a></td>
 <td>Stripe</td>
 <td>Living documentation</td>
-<td>Documents signed delivery, duplicates, retries and ordering for Stripe.</td>
+<td>How Stripe signs its notifications, and how it handles duplicates, retries and ordering. Specific to Stripe.</td>
 </tr>
 <tr>
 <td><a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" rel="external">Timeouts, retries, and backoff with jitter</a></td>
 <td>Amazon Builders' Library</td>
 <td>2019-12-05</td>
-<td>Practical deadline and retry tradeoffs in distributed systems.</td>
+<td>Practical trade-offs in setting wait limits and retrying between connected systems.</td>
 </tr>
 <tr>
 <td><a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" rel="external">Making retries safe with idempotent APIs</a></td>
 <td>Amazon Builders' Library</td>
 <td>Living article</td>
-<td>Intent identifiers and late/duplicate requests. Actual retention depends on contract.</td>
+<td>Using one ID per intended action to handle late and duplicate requests. How long those IDs are kept depends on the agreement with each caller.</td>
 </tr>
 <tr>
 <td><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker" rel="external">Circuit breaker pattern</a></td>
 <td>Microsoft Azure Architecture Center</td>
 <td>Living guide</td>
-<td>Failure isolation and recovery states. Not required for every integration.</td>
+<td>How to cut off a failing service and detect when it has recovered. Not needed for every connection.</td>
 </tr>
 <tr>
 <td><a href="https://datatracker.ietf.org/doc/html/rfc9457" rel="external">Problem Details for HTTP APIs</a></td>
 <td>IETF, Nottingham, Wilde and Dalal</td>
 <td>2023-07</td>
-<td>Standard problem responses. Avoid exposing implementation details.</td>
+<td>A standard format for error replies. Advises against revealing how the app works inside.</td>
 </tr>
 <tr>
 <td><a href="https://www.rfc-editor.org/info/rfc6585" rel="external">Additional HTTP Status Codes</a></td>
 <td>IETF, Nottingham and Fielding</td>
 <td>2012-04</td>
-<td>Defines 429 and 428. Does not dictate application's quotas.</td>
+<td>Defines the 429 (“too many requests”) and 428 (“condition required”) replies. It doesn’t set any app’s limits.</td>
 </tr>
 </tbody>
 </table></div></div></details></article><div class="next"><span><span class="meta">Continue reading</span><a href="05-frontend-engineering.html">What does the client see while a change is saving?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>

@@ -4,128 +4,71 @@
 <body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner"><a aria-label="BetterQueries field guide home" class="brand" href="index.html"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 64 64"><path d="M28 8c11 0 18 8 18 20S38 48 28 48 10 40 10 28 18 8 28 8Zm-1 3c-6 0-11 7-11 16s5 18 13 18c6 0 11-7 11-16s-5-18-13-18Z" fill-rule="evenodd"></path><ellipse cx="28" cy="28" fill="none" rx="17" ry="19" stroke="currentColor" stroke-width="1.4"></ellipse><path d="M29 40q7 0 13 7t12 3q-5 9-14 2z"></path></svg><span>Better<span class="brand-gap">Queries</span></span></a><nav aria-label="Primary"><a href="index.html">Guide</a><a aria-current="page" href="index.html#chapters">Chapters</a><a href="sources.html">Sources</a></nav></div></header>
 <main id="main"><div class="reader-head"><div class="wrap"><a class="breadcrumb" href="index.html#chapters">Field guide / Chapters</a><p class="meta">Chapter 09 of 25</p><h1>How would you prove the calendar fix worked?</h1></div></div>
-<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Start the two people in the right place</a><a href="#lesson-2">Give the next developer the same test</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Start the two people in the right place</a><a href="#lesson-2">Give the next developer the same test</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>Remember the calendar where Mia accidentally moved your article back to Friday? The developer says she fixed it. You want to see whether Thursday survives the same sequence of events that caused the problem.</p>
-<h2 id="lesson-1">Start the two people in the right place</h2>
-<p>In a practice calendar, put a sample article on Friday and assign it to Mia. Open the article in your browser. Ask Mia to open it in hers. Wait until you both see Friday. Now change the day to Thursday and save. Ask Mia what her screen says before she touches anything. It still says Friday.</p>
-<p>Mia changes the writer to Sam and presses Save. This is the moment you came to test. The app should show Mia the newer row before it accepts an outdated day. After Mia confirms Sam on the newer row, close both editors. Open the article again. You should both see Thursday and Sam. Reading from a newly opened editor checks what the next person will inherit.</p>
-<h2 id="lesson-2">Give the next developer the same test</h2>
-<p>Write down the starting row, what each person did in order and the final row you expected. You’ve written a <strong>test case</strong>. A developer can have software repeat it after future changes. A test kept because a particular mistake once happened is a <strong>regression test</strong>.</p>
-<section aria-label="Check your understanding" class="practice"><h3>Someone repeats the demonstration but only opens Mia’s browser after you’ve saved Thursday. What did they miss?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Mia never held an old copy</summary><p><strong>Yes.</strong> The failure required Mia’s Friday screen to stay open while you saved Thursday.</p></details><details class="choice"><summary>They needed a larger calendar</summary><p><strong>Look again.</strong> A single article is enough to show whether one edit overwrites the other.</p></details></section><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
+<div class="wrap reading-layout"><aside class="chapter-aside"><strong>On this page</strong><nav aria-label="Article sections"><a href="#lesson-1">Recreate the exact moment it went wrong</a><a href="#lesson-2">Write it down so anyone can repeat it</a><a href="#reference">Open the technical reference and sources</a></nav><a class="aside-end" href="23-engineering-glossary.html#reference">Look up a term</a></aside><div class="reading-main"><details class="mobile-contents"><summary>On this page</summary><nav aria-label="Section links"><a href="#lesson-1">Recreate the exact moment it went wrong</a><a href="#lesson-2">Write it down so anyone can repeat it</a><a href="#reference">Open the technical reference and sources</a></nav></details><article class="prose"><p>Back in chapter 3, you moved an article from Friday to Thursday while Mia, the writer, still had it open. Her screen still showed Friday. When she saved a different change (handing the article to Sam), the app saved everything on her screen, including the old Friday, and your Thursday quietly disappeared. The developer now says this is fixed. Your job is to check: repeat the same steps in the same order and see whether Thursday survives.</p>
+<h2 id="lesson-1">Recreate the exact moment it went wrong</h2>
+<p>Use a test calendar, not a real client’s. Put a sample article on Friday and assign it to Mia. Open the article on your screen and have Mia open it on hers. Wait until you both see Friday. Then change the day to Thursday and save. Before Mia touches anything, ask her what her screen shows. It should still say Friday. That out-of-date screen is the whole point: the bug only happened when someone saved from an old copy.</p>
+<p>Now Mia changes the writer to Sam and clicks <strong>Save</strong>. This is the moment you’re testing. A fixed app won’t let her save over your change without warning. It should tell her the article changed since she opened it and show her the current version, with Thursday. Mia picks Sam again on that current version and saves.</p>
+<p>Finally, both of you close the article and open it again. You should both see Thursday and Sam. Reopening matters. The screen you just saved from can still show what you typed even if something different was stored. A freshly opened article shows what was actually saved, which is what the next person will see.</p>
+<h2 id="lesson-2">Write it down so anyone can repeat it</h2>
+<p>Write down three things: what the article looked like at the start (Friday, Mia), what each person did and in what order, and what it should look like at the end (Thursday, Sam). That written recipe is a <strong>test case</strong>. A developer can turn it into an automated test, a small program that repeats those steps by itself every time the app changes. When a bug that was fixed comes back, engineers call it a regression. A test you keep because a specific bug once happened is a <strong>regression test</strong>: it makes sure that bug can’t sneak back in.</p>
+<section aria-label="Check your understanding" class="practice"><h3>Someone else repeats your check, but Mia opens the article only after you’ve already saved Thursday. She changes the writer, and Thursday survives. Why doesn’t this prove the fix works?</h3><p class="prompt-hint">Choose an answer to see why.</p><details class="choice"><summary>Mia’s screen was never out of date</summary><p><strong>Yes.</strong> She opened the article after your save, so her screen already showed Thursday. The bug needs Mia to still be looking at Friday when you save. Without that, the check passes whether or not the bug is fixed.</p></details><details class="choice"><summary>Mia should have changed the day instead of the writer</summary><p><strong>Look again.</strong> Changing only the writer is what made the original bug sneaky: a change that had nothing to do with the day still put Friday back. Keep that step.</p></details></section>
+<p><strong>Try it in your own database.</strong> Make a change in a practice table, then prove it with the database’s own list of columns and a look at the rows. <a href="https://claude.ai/artifact/YWkasyZZ9wgkVZm6i2gJQD#ex3">Workbook exercise 4: add a column and prove it worked</a> (private workbook).</p><details class="course-reference" id="reference"><summary>Open the technical reference and sources</summary><div class="reference-body">
 <a class="legacy-section" id="executive-summary"></a><a class="legacy-section" id="foundations-and-why-they-matter"></a><a class="legacy-section" id="professional-methods-strengths-and-blind-spots"></a><a class="legacy-section" id="parallel-run-against-existing-spreadsheets"></a><a class="legacy-section" id="common-failures-tools-and-future-use"></a><a class="legacy-section" id="unresolved-questions"></a><h2 id="all-tests-passed-what-question-did-they-ask">“All tests passed.” What question did they ask?</h2>
-<p>Imagine you build a report for June. A test opens the report, waits for the heading “June clicks” and passes. That checks a real thing. Now suppose the number beneath it includes July 1. The same test passes because it never examined the number. A test is only as helpful as its question and its source for the right answer.</p>
-<figure class="chapter-visual" data-visual="tests"><a aria-label="Compare a test with a hand count" href="visual-guide.html#tests"><picture><source height="570" media="(max-width:600px)" srcset="assets/visual-plates/tests-phone.webp" width="460"/><img alt="Test runner with source rows, expected and actual totals, and separate April and May results." height="553" loading="lazy" src="assets/visual-plates/tests-wide.webp" width="1138"/></picture></a><figcaption>Add April’s two rows yourself. The test expected 12 and received 15. May’s test still passed. Switch date rules and check both months again. <a href="visual-guide.html#tests">Compare a test with a hand count</a></figcaption></figure>
-<p>Put one invented click on June 30 and four on July 1. Specify the reporting time zone and what a day means. Before you open the app, write down your expectation: June contains <strong>one click</strong>. Run the report, open the client view and export the records. You know the answer independently. Engineers call this independent source of expected behavior a <strong>test oracle</strong>. It might be a hand count, a signed policy, a bank statement or an independently maintained calculation. A second AI agent that copies the first agent’s date filter can repeat the same mistake. <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a> <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a> <a href="https://philmcminn.com/publications/maton2025.pdf" rel="external">Where tests fall short</a></p>
+<p>“All tests passed” only means the tests found nothing wrong with the things they looked at. Imagine you build a report of June clicks. A test opens the report, checks that the heading “June clicks” appears, and passes. That’s a real check. But suppose the number under the heading accidentally includes clicks from July 1. The test still passes, because it never looked at the number. A test is only as useful as the question it asks and where it gets the right answer to compare against.</p>
+<figure class="chapter-visual" data-visual="tests"><a aria-label="Compare a test with a hand count" href="visual-guide.html#tests"><picture><source height="570" media="(max-width:600px)" srcset="assets/visual-plates/tests-phone.webp" width="460"/><img alt="Test runner with source rows, expected and actual totals, and separate April and May results." height="553" loading="lazy" src="assets/visual-plates/tests-wide.webp" width="1138"/></picture></a><figcaption>Add up April’s two rows yourself. The test expected 12 but got 15, while May’s test still passed. Switch the date rule and check both months again. <a href="visual-guide.html#tests">Compare a test with a hand count</a></figcaption></figure>
+<p>A better test starts with an answer you worked out yourself. Make up one click on June 30 and four on July 1. First decide which time zone the report uses, because a click late on the evening of June 30 in New York already counts as July 1 in London. Then, before you open the app, write down the right answer: June has <strong>one click</strong>. Now run the report, look at what the client sees and export the records. Compare each one with your answer. Because you worked the answer out separately, you aren’t relying on the app to tell you what’s right. Engineers call an independent source of the right answer a <strong>test oracle</strong>. It can be a hand count, a signed policy, a bank statement or a calculation someone built separately. This is also why asking a second AI to check the first one’s work isn’t enough on its own: if it borrows the same date logic, it makes the same mistake. <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a> <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a> <a href="https://philmcminn.com/publications/maton2025.pdf" rel="external">Where tests fall short</a></p>
 <a class="legacy-section" id="a-short-test-of-a-test"></a><h2 id="pick-the-test-that-can-see-the-failure">Pick the test that can see the failure</h2>
+<p>Engineers have names for many kinds of tests. Each kind answers a different question, and each has blind spots. You don’t need to memorize them. When a developer says “it’s tested,” use these tables to ask which kind of test, and whether that kind could have caught the problem you care about.</p>
+<h3>Everyday tests, from one small piece to the whole app</h3>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th>Method</th>
-<th>Question it can answer</th>
-<th>What might still be wrong?</th>
-</tr>
-</thead>
+<thead><tr><th>Type</th><th>What it checks</th><th>What it can still miss</th></tr></thead>
 <tbody>
-<tr>
-<td>Unit</td>
-<td>Does a small date function include June 30 and exclude July 1?</td>
-<td>The report may call another function.</td>
-</tr>
-<tr>
-<td>Integration</td>
-<td>Do the report service and actual test database agree about the saved period?</td>
-<td>The browser can still show another client’s cached result.</td>
-</tr>
-<tr>
-<td>Contract</td>
-<td>Does a provider response or API request have the fields, types and agreed meaning its consumer expects?</td>
-<td>A plausible value can describe the wrong period.</td>
-</tr>
-<tr>
-<td>End-to-end</td>
-<td>Can an editor approve a draft and a writer see that exact assignment?</td>
-<td>One successful journey leaves other roles and relaunch paths untested.</td>
-</tr>
-<tr>
-<td>Acceptance</td>
-<td>Can the client, using agreed examples, recognize a correct invoice or content schedule?</td>
-<td>A demonstration with easy cases misses unwritten exceptions.</td>
-</tr>
-<tr>
-<td>Regression</td>
-<td>Does an old, documented fault stay fixed on later builds?</td>
-<td>A newly added export may lie outside its reach.</td>
-</tr>
-<tr>
-<td>Property-based</td>
-<td>Across many generated cases, does replaying the same receipt keep the balance unchanged?</td>
-<td>A weak property or a narrow generator misses important cases.</td>
-</tr>
-<tr>
-<td>Metamorphic</td>
-<td>If you reorder observations, does the total remain constant when order should have no meaning?</td>
-<td>Two results can relate correctly and both be wrong.</td>
-</tr>
-<tr>
-<td>Differential</td>
-<td>Does an independently built reference computation agree on the same inputs?</td>
-<td>Both can share an incorrect assumption or source feed.</td>
-</tr>
-<tr>
-<td>Mutation</td>
-<td>Does a test fail when a temporary code change includes July 1 in June?</td>
-<td>Some changes have no meaningful external difference. Detection of one mutation covers that behavior only.</td>
-</tr>
-<tr>
-<td>Fuzz</td>
-<td>Does a parser handle a wide range of unexpected data without crashing or using unbounded resources?</td>
-<td>Remaining stable says little about business correctness.</td>
-</tr>
-<tr>
-<td>Snapshot</td>
-<td>Has a saved expected report output changed?</td>
-<td>Updating the expected file without review can approve a defect.</td>
-</tr>
-<tr>
-<td>Security</td>
-<td>Can the allowed user see their report, while a second fictional account receives none of its records?</td>
-<td>Specific tests cover specific paths and identities.</td>
-</tr>
-<tr>
-<td>Performance</td>
-<td>With a representative history and concurrent editors, how long until the correct result is usable?</td>
-<td>A small mock data set can hide real delays.</td>
-</tr>
-<tr>
-<td>Migration</td>
-<td>Can representative old records move to the new version while preserving IDs, permissions and totals?</td>
-<td>A new empty database proves little about old formats.</td>
-</tr>
-<tr>
-<td>Disaster recovery</td>
-<td>Can a fresh environment restore files, records and access and reopen a known report?</td>
-<td>A successful backup notification alone leaves the result unknown.</td>
-</tr>
-<tr>
-<td>Static analysis</td>
-<td>Can a tool spot a type error or a known risky pattern in code without running it?</td>
-<td>A correctly typed number can be expressed in the wrong units.</td>
-</tr>
-<tr>
-<td>Formal verification</td>
-<td>Does a mathematical model satisfy a specified rule, such as avoiding two allocations of the final seat?</td>
-<td>The proof applies to the chosen model and assumptions. The implementation may differ.</td>
-</tr>
-</tbody>
-</table></div>
-<p>Use inexpensive checks for frequently changed rules, integration tests at risky boundaries, and a few complete journeys where business harm warrants them. Pytest, Jest and Vitest run examples in different languages. Playwright observes browsers. Testcontainers can supply a real service for an isolated test. Hypothesis generates inputs. Stryker tries code changes and records which tests react. An elaborate percentage of each test type is a team choice. Evidence should follow the risk. <a href="https://philmcminn.com/publications/maton2025.pdf" rel="external">Where tests fall short</a> <a href="https://csrc.nist.gov/pubs/ir/8397/final" rel="external">Guidelines on developer verification</a> <a href="https://martinfowler.com/articles/practical-test-pyramid.html" rel="external">The practical test pyramid</a> <a href="https://hypothesis.readthedocs.io/en/latest/" rel="external">Hypothesis documentation</a> <a href="https://stryker-mutator.io/docs/" rel="external">What is mutation testing?</a> <a href="https://lamport.azurewebsites.net/tla/amazon-excerpt.html" rel="external">How Amazon Web Services uses formal methods, abridged</a> <a href="https://abseil.io/resources/swe-book/html/ch12.html" rel="external">Unit testing</a></p>
+<tr><td>Unit</td><td>One small piece of code on its own. Example: does the date function count June 30 in June and leave July 1 out?</td><td>The report might not actually use that function.</td></tr>
+<tr><td>Integration</td><td>Two or more parts working together for real. Example: the report code and a real test database agree on which dates were saved.</td><td>The browser might still show an old stored copy of a different client’s report.</td></tr>
+<tr><td>Contract</td><td>Two systems that pass data back and forth, such as Google sending click counts to the app. Does the data arrive in the shape, and with the meaning, both sides agreed on?</td><td>The data can be in the right shape and still cover the wrong dates.</td></tr>
+<tr><td>End-to-end</td><td>A whole task, clicked through the way a person would. Example: an editor approves a draft, and the writer then sees that exact assignment.</td><td>One successful run says nothing about other kinds of users or other routes through the app.</td></tr>
+<tr><td>Acceptance</td><td>The client checks realistic examples you agreed on together. Do they recognize the invoice or content schedule as correct?</td><td>Easy demo cases miss the exceptions nobody thought to write down.</td></tr>
+<tr><td>Regression</td><td>A bug that was already fixed, retested on every new version so it stays fixed.</td><td>It only guards that one bug. A feature added later, such as a new export, isn’t covered.</td></tr>
+<tr><td>Snapshot</td><td>Saves a copy of an output, such as a finished report, and flags any later change to it.</td><td>If someone accepts a changed copy without looking closely, the test now approves the bug.</td></tr>
+</tbody></table></div>
+<h3>Tests that go beyond one hand-checked example</h3>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead><tr><th>Type</th><th>What it checks</th><th>What it can still miss</th></tr></thead>
+<tbody>
+<tr><td>Property-based</td><td>A tool invents hundreds of examples and checks a rule that should always hold. Example: if the same payment notice arrives twice, the balance should only go down once.</td><td>If the rule is too loose or the invented examples are too similar, real problems slip through.</td></tr>
+<tr><td>Metamorphic</td><td>Useful when you can’t easily work out the exact right answer. Change the input in a way that should have a predictable effect, then check the result. Example: shuffle the order of the rows, and the total should stay the same.</td><td>Both results can be wrong in the same way and still match.</td></tr>
+<tr><td>Differential</td><td>Runs the same data through a second, separately built calculation, such as a trusted spreadsheet, and compares the answers.</td><td>Both can share the same wrong assumption or the same bad data feed.</td></tr>
+<tr><td>Fuzz</td><td>Throws large amounts of random or broken data at the part of the app that reads incoming files or messages, to see whether it crashes or freezes.</td><td>Not crashing doesn’t mean the numbers are right.</td></tr>
+<tr><td>Mutation</td><td>Tests the tests. A tool plants a small bug on purpose, such as counting July 1 in June, and checks whether any test fails.</td><td>Some planted changes make no visible difference. Catching one planted bug only shows the tests cover that one behavior.</td></tr>
+</tbody></table></div>
+<h3>Tests for specific risks</h3>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead><tr><th>Type</th><th>What it checks</th><th>What it can still miss</th></tr></thead>
+<tbody>
+<tr><td>Security</td><td>Can each user see only their own data? Example: log in as a second, made-up client and confirm none of the first client’s records appear.</td><td>It only covers the pages and accounts you actually tried.</td></tr>
+<tr><td>Performance</td><td>With a realistic amount of history and several people editing at once, how long until the right answer appears?</td><td>A small sample of data can hide slowdowns that real volumes cause.</td></tr>
+<tr><td>Migration</td><td>Move a copy of real old records into the new version. Do IDs, permissions and totals survive the move?</td><td>Testing on a brand-new, empty database proves very little about old data.</td></tr>
+<tr><td>Disaster recovery</td><td>Rebuild everything from backups in a fresh setup. Do the files, records and logins come back, and does a known report open correctly?</td><td>A “backup succeeded” message alone doesn’t show you can actually restore.</td></tr>
+</tbody></table></div>
+<h3>Checks that don’t run the app at all</h3>
+<div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
+<thead><tr><th>Type</th><th>What it checks</th><th>What it can still miss</th></tr></thead>
+<tbody>
+<tr><td>Static analysis</td><td>A tool reads the code without running it and flags likely mistakes, such as using text where a number belongs, or a pattern known to be risky.</td><td>A value can be the right type and still be in the wrong units, such as dollars instead of cents.</td></tr>
+<tr><td>Formal verification</td><td>The design is written out in mathematical terms, and a tool proves a rule always holds. Example: the last available seat can never be given to two people.</td><td>It proves the design, not the code that was actually written. The two can differ.</td></tr>
+</tbody></table></div>
+<p>How much of each kind? Use quick, cheap tests (usually unit tests) for rules that change often. Use integration tests where two parts meet and things tend to break. Save full end-to-end tests for the few journeys where a mistake would really hurt the business. There’s no correct percentage of each type. That’s the team’s choice, and the risk should drive it. Tool names you’ll hear: <strong>Pytest</strong>, <strong>Jest</strong> and <strong>Vitest</strong> run tests (Pytest for Python, the other two for JavaScript). <strong>Playwright</strong> drives a real web browser. <strong>Testcontainers</strong> starts a real database or other service just for one test. <strong>Hypothesis</strong> invents test inputs. <strong>Stryker</strong> plants small bugs and records which tests catch them. <a href="https://philmcminn.com/publications/maton2025.pdf" rel="external">Where tests fall short</a> <a href="https://csrc.nist.gov/pubs/ir/8397/final" rel="external">Guidelines on developer verification</a> <a href="https://martinfowler.com/articles/practical-test-pyramid.html" rel="external">The practical test pyramid</a> <a href="https://hypothesis.readthedocs.io/en/latest/" rel="external">Hypothesis documentation</a> <a href="https://stryker-mutator.io/docs/" rel="external">What is mutation testing?</a> <a href="https://lamport.azurewebsites.net/tla/amazon-excerpt.html" rel="external">How Amazon Web Services uses formal methods, abridged</a> <a href="https://abseil.io/resources/swe-book/html/ch12.html" rel="external">Unit testing</a></p>
 <a class="legacy-section" id="a-repeatable-independent-check-for-betterqueries"></a><h2 id="try-breaking-the-check-on-purpose">Try breaking the check on purpose</h2>
-<p>An unpaid reservation invoice is $100. A $30 credit reduces the outstanding balance to $70. Make a small practice change so the app ignores the credit. If the test still passes, ask where it inspected the balance. It may only have checked that the confirmation screen opened, or used the same faulty calculation to produce the expected result. Restore the correct behavior and retain the example as a regression check. This is the idea behind mutation testing. <strong>Line coverage</strong> says which code ran. It does not tell you which outcomes the tests would notice changing. In one empirical study, the authors found gaps between executing code and checking its effects. Their Java sample does not predict the gap in your own app. <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a> <a href="https://philmcminn.com/publications/maton2025.pdf" rel="external">Where tests fall short</a> <a href="https://stryker-mutator.io/docs/" rel="external">What is mutation testing?</a></p>
-<h2 id="what-to-ask-an-independent-reviewer-for">What to ask an independent reviewer for</h2>
-<p>Give the reviewer the business rule and a source data set, such as a small list of dated bookings, without handing over the developer’s expected answers. Ask for the expected records and totals before the app runs. Include something that makes two plausible rules disagree: a cancellation, another client’s row, a date on the boundary, a receipt delivered twice or an old report that must stay frozen.</p>
-<p>Have the developer run the exact same data through the real entry point. Check where each value lands: what the screen shows, what got saved and what the downstream person actually receives. If a comparison fails, keep the input, expected result, actual result, revision and implicated record IDs. Have the responsible business person decide which competing interpretation is right. A test double, a stand-in for a real provider, helps create repeatable failures. It also needs an independent contract or sandbox check against the service it represents. <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a> <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a> <a href="https://martinfowler.com/articles/practical-test-pyramid.html" rel="external">The practical test pyramid</a> <a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">QuickBooks webhook best practices</a></p>
-<p>For a spreadsheet replacement, freeze one input export and record the sheet version, formulas, manual overrides and reporting cutoff. Run both systems in parallel for a period that includes a close or another meaningful exception. Compare by record, then category, then total. Label each difference as an app defect, a spreadsheet defect, a genuine change of definition, timing or an unresolved discrepancy. Decide thresholds and sign-off authority before seeing the totals. Unexplained differences in permissions or duplicate payments need a different response from a documented rounding rule. <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a> <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></p>
-<p><strong>Critical before moving money or migrating client records.</strong> For your next app, ask “What result can I work out on paper?” and “Could we make this exact test go red by putting back a realistic mistake?” A second model can suggest cases and find inconsistencies. The confidence comes from independent facts, inspected evidence and human decisions about business intent. Open questions include who owns the reference data, which old exceptions matter, and what evidence would justify retiring the old process. <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a> <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a> <a href="https://philmcminn.com/publications/maton2025.pdf" rel="external">Where tests fall short</a></p>
-<p>To practice making an independent answer from an invoice and two payment notices, use the hand-worked engagement in <a href="08-financial-data-accuracy.html">Financial data accuracy</a>.</p>
+<p>Here’s a quick way to find out whether a test is really checking anything. An unpaid invoice is $100. A $30 credit should bring the balance down to $70. Make a small, temporary change so the app ignores the credit, then run the test. It should fail, because the balance is now wrong. If it still passes, the test isn’t really looking at the balance. Maybe it only checked that the confirmation screen opened. Or it worked out its expected answer with the same broken calculation, so the two wrong numbers matched. Undo the change, fix the test and keep the $100 invoice with its $30 credit as a regression test. Planting a bug on purpose to see whether the tests notice is the idea behind mutation testing.</p>
+<p>This also shows why <strong>line coverage</strong> can mislead. Line coverage is the share of the code that ran while the tests ran. But code can run without any test checking what it produced. One study found exactly this kind of gap between code that ran and code whose results were checked. It looked at a small set of Java projects, so it can’t tell you how big the gap is in your own app. <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a> <a href="https://philmcminn.com/publications/maton2025.pdf" rel="external">Where tests fall short</a> <a href="https://stryker-mutator.io/docs/" rel="external">What is mutation testing?</a></p>
+<h2 id="what-to-ask-an-independent-reviewer-for">How to get an independent check</h2>
+<p>Give the reviewer the business rule and a small set of sample data, such as a short list of dated bookings. Don’t give them the developer’s expected answers. Ask them to work out the correct records and totals first, before anyone runs the app. Include at least one tricky case where two reasonable readings of the rule would give different answers: a cancellation, a row that belongs to another client, a date right on the boundary, the same payment notice arriving twice, or an old report that must not change.</p>
+<p>Then have the developer run the exact same data through the app the normal way, using the same screen or import a real user would, not a shortcut. Check every place the result shows up: what the screen shows, what was saved and what the next person actually receives, such as an email or an export. When something doesn’t match, keep a record of the input, the expected result, the actual result, which version of the app ran and the IDs of the records involved. If the mismatch comes from two different readings of the rule, the business person who owns that rule decides which one is right, not the developer.</p>
+<p>Developers often build a <strong>test double</strong>: a fake version of an outside service, such as a pretend QuickBooks, so they can recreate a failure whenever they need to. That’s useful, but the fake needs its own check against the real service, or against the test version the service provides (called a sandbox). Otherwise the fake can quietly behave differently from the real thing. <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a> <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a> <a href="https://martinfowler.com/articles/practical-test-pyramid.html" rel="external">The practical test pyramid</a> <a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">QuickBooks webhook best practices</a></p>
+<h3>When the app replaces a spreadsheet</h3>
+<p>Run the old spreadsheet and the new app side by side. Start from one fixed copy of the input data, and note the spreadsheet’s version, its formulas, any numbers someone typed over by hand and the cutoff date for the report. Keep both running long enough to include a month-end close or some other unusual event. Compare one record at a time first, then category totals, then the grand total. Label every difference: a bug in the app, a bug in the spreadsheet, a deliberate change in how something is defined, a timing difference, or not yet explained. Decide before you see the numbers how big a difference is acceptable and who signs off. A difference in who can see what, or a payment counted twice, needs a very different response from a documented rounding rule. <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a> <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></p>
+<p><strong>Do this before the app handles money or takes over client records.</strong> For any app, ask two questions: “What result can I work out on paper?” and “If we put back a realistic mistake, would this test fail?” A second AI model can suggest test cases and spot inconsistencies, but it can’t supply the confidence. That comes from facts checked independently, evidence someone actually looked at, and people deciding what the business intended. Questions to settle with the client: who owns the reference data, which old exceptions still matter, and what evidence would be enough to retire the old process. <a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a> <a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a> <a href="https://philmcminn.com/publications/maton2025.pdf" rel="external">Where tests fall short</a></p>
+<p>To practice working out the right answer yourself from one invoice and two payment notices, try the hand-worked example in <a href="08-financial-data-accuracy.html">Financial data accuracy</a>.</p>
 <h2 id="sources">Sources</h2>
 <div aria-label="Scrollable comparison table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -133,7 +76,7 @@
 <th>Source</th>
 <th>Author or organization</th>
 <th>Date or version</th>
-<th>Supporting evidence and limitation</th>
+<th>What it supports, and its limits</th>
 </tr>
 </thead>
 <tbody>
@@ -141,61 +84,61 @@
 <td><a href="https://philmcminn.com/publications/barr2015.pdf" rel="external">The oracle problem in software testing</a></td>
 <td>Earl Barr, Mark Harman, Phil McMinn, Muzammil Shahbaz and Shin Yoo</td>
 <td>IEEE Transactions on Software Engineering, 2015</td>
-<td>Survey of automated and human sources of expected behavior. No oracle determines the client's business intent alone.</td>
+<td>Surveys the ways, automated and human, of knowing what a correct result looks like. No method can decide what the client meant; that takes the client.</td>
 </tr>
 <tr>
 <td><a href="https://www.gov.uk/guidance/the-aqua-book" rel="external">The AQuA Book</a></td>
 <td>UK Government Analysis Function and partner bodies</td>
 <td>July 2025</td>
-<td>Risk-proportionate, independent analytical assurance and validation. Guidance for government analysis, adaptable here.</td>
+<td>Guidance on checking analysis independently, with more checking where more is at stake. Written for UK government analysis, but the approach carries over.</td>
 </tr>
 <tr>
 <td><a href="https://philmcminn.com/publications/maton2025.pdf" rel="external">Where tests fall short</a></td>
 <td>Megan Maton, Gregory Kapfhammer and Phil McMinn</td>
 <td>2025</td>
-<td>Empirical study of gaps between executed and checked code. Thirty Java classes across six projects limit generalization.</td>
+<td>Study of the gap between code that ran during tests and code whose results were checked. It covers only 30 Java classes from six projects, so the findings may not generalize.</td>
 </tr>
 <tr>
 <td><a href="https://csrc.nist.gov/pubs/ir/8397/final" rel="external">Guidelines on developer verification</a></td>
 <td>Paul Black, Barbara Guttman and Vadim Okun, NIST</td>
 <td>October 2021</td>
-<td>Complementary techniques for verifying software. Scope is a baseline oriented to software security.</td>
+<td>Verification techniques that work best in combination. Written as a minimum standard focused on security.</td>
 </tr>
 <tr>
 <td><a href="https://martinfowler.com/articles/practical-test-pyramid.html" rel="external">The practical test pyramid</a></td>
 <td>Ham Vocke</td>
 <td>2018</td>
-<td>Practitioner guidance on test sizes, integration, doubles and feedback. No universally correct allocation.</td>
+<td>Practical advice on test sizes, integration tests and stand-ins for real services. There is no single correct mix.</td>
 </tr>
 <tr>
 <td><a href="https://hypothesis.readthedocs.io/en/latest/" rel="external">Hypothesis documentation</a></td>
 <td>Hypothesis project</td>
 <td>Living documentation</td>
-<td>Generated examples and shrinking for Python. Success depends on chosen data and properties.</td>
+<td>How a Python tool invents test examples and shrinks a failure down to its simplest case. Only as good as the data and rules you give it.</td>
 </tr>
 <tr>
 <td><a href="https://stryker-mutator.io/docs/" rel="external">What is mutation testing?</a></td>
 <td>Stryker project</td>
 <td>Living documentation</td>
-<td>Measures whether tests notice seeded code changes. Some mutations have equivalent outputs.</td>
+<td>Measures whether tests notice deliberately planted code changes. Some planted changes give identical results, so no test can catch them.</td>
 </tr>
 <tr>
 <td><a href="https://lamport.azurewebsites.net/tla/amazon-excerpt.html" rel="external">How Amazon Web Services uses formal methods, abridged</a></td>
 <td>Chris Newcombe and AWS colleagues</td>
 <td>CACM, April 2015</td>
-<td>Formal specifications helped engineers find design errors. Does not prove a released implementation matches its model.</td>
+<td>Writing designs in a formal language helped engineers find design errors. It does not prove the shipped code matches the design.</td>
 </tr>
 <tr>
 <td><a href="https://static.developer.intuit.com/output_html/qbo/docs/develop/webhooks/best-practices.html" rel="external">QuickBooks webhook best practices</a></td>
 <td>Intuit</td>
 <td>Living documentation</td>
-<td>Notifications may be missed and arrive out of order. Advice applies to supported QuickBooks Online entities.</td>
+<td>QuickBooks change notifications can be missed or arrive out of order. The advice covers only the QuickBooks Online record types it supports.</td>
 </tr>
 <tr>
 <td><a href="https://abseil.io/resources/swe-book/html/ch12.html" rel="external">Unit testing</a></td>
 <td>Erik Kuefler, Software Engineering at Google</td>
 <td>2020</td>
-<td>Behavior-oriented and maintainable test techniques. Examples reflect a large organization.</td>
+<td>Techniques for tests that check behavior and stay easy to maintain. Examples come from a very large organization.</td>
 </tr>
 </tbody>
 </table></div></div></details></article><div class="next"><span><span class="meta">Continue reading</span><a href="10-code-quality.html">Why do two screens disagree about new leads?</a></span><a class="text-link" href="index.html#chapters">All chapters</a></div></div></div></main>
